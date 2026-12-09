@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain: entities, enums, business rules. No external dependencies. -->
+  <PropertyGroup>
+    <RootNamespace>LanguageQuest.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

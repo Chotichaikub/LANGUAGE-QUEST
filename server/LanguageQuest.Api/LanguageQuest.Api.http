@@ -1,0 +1,9 @@
+@baseUrl = https://localhost:7250
+
+### Liveness (no database)
+GET {{baseUrl}}/api/v1/health/live
+Accept: application/json
+
+### Readiness (checks SQL Server)
+GET {{baseUrl}}/api/v1/health/ready
+Accept: application/json

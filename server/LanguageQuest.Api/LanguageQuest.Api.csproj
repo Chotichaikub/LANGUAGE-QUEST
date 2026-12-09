@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Api: HTTP host. Thin endpoints/controllers only; no business logic. -->
+  <PropertyGroup>
+    <RootNamespace>LanguageQuest.Api</RootNamespace>
+    <UserSecretsId>languagequest-api-6f1c2b4e</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Needed only so `dotnet ef` can use this project as the startup project. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LanguageQuest.Application\LanguageQuest.Application.csproj" />
+    <ProjectReference Include="..\LanguageQuest.Infrastructure\LanguageQuest.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+# ---------- OS / IDE ----------
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+
+# ---------- .NET (server) ----------
+**/bin/
+**/obj/
+TestResults/
+*.trx
+coverage*/
+# local-only config / certificates (never commit secrets)
+**/appsettings.*.local.json
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+
+# ---------- Unity (client) ----------
+client/LanguageQuest.Unity/[Ll]ibrary/
+client/LanguageQuest.Unity/[Tt]emp/
+client/LanguageQuest.Unity/[Oo]bj/
+client/LanguageQuest.Unity/[Bb]uild/
+client/LanguageQuest.Unity/[Bb]uilds/
+client/LanguageQuest.Unity/[Ll]ogs/
+client/LanguageQuest.Unity/[Uu]ser[Ss]ettings/
+client/LanguageQuest.Unity/[Mm]emoryCaptures/
+client/LanguageQuest.Unity/[Rr]ecordings/
+client/LanguageQuest.Unity/*.csproj
+client/LanguageQuest.Unity/*.sln
+client/LanguageQuest.Unity/*.slnx
+client/LanguageQuest.Unity/.vsconfig
+client/LanguageQuest.Unity/*.apk
+client/LanguageQuest.Unity/*.aab
+client/LanguageQuest.Unity/crashlytics-build.properties

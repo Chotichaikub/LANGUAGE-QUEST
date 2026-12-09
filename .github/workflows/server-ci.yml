@@ -1,0 +1,50 @@
+name: server-ci
+
+on:
+  push:
+    paths: [ "server/**", "client/LanguageQuest.Unity/Assets/Scripts/API/ApiUrlBuilder.cs", ".github/workflows/server-ci.yml" ]
+  pull_request:
+    paths: [ "server/**", "client/LanguageQuest.Unity/Assets/Scripts/API/ApiUrlBuilder.cs", ".github/workflows/server-ci.yml" ]
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  # Throw-away password for the ephemeral CI container below. Not used anywhere else.
+  CI_SA_PASSWORD: "Lq_Ci_Only_Passw0rd!"
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Lq_Ci_Only_Passw0rd!"
+        ports: [ "1433:1433" ]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Lq_Ci_Only_Passw0rd!' -Q 'SELECT 1' -b"
+          --health-interval 10s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: server/global.json
+      - run: dotnet tool restore
+      - run: dotnet restore LanguageQuest.sln
+      - run: dotnet build LanguageQuest.sln -c Release --no-restore
+      - name: Migrations snapshot matches the model
+        run: dotnet ef migrations has-pending-model-changes --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api --no-build --configuration Release
+      - name: Test (incl. SQL Server migration test)
+        env:
+          LQ_TEST_SQLSERVER: "Server=localhost,1433;User ID=sa;Password=${{ env.CI_SA_PASSWORD }};TrustServerCertificate=True;Encrypt=True"
+        run: dotnet test LanguageQuest.sln -c Release --no-build --logger "trx" --results-directory TestResults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: server/TestResults

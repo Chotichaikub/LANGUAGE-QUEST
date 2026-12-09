@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Application: use cases, DTOs, abstractions. Depends on Domain only. -->
+  <PropertyGroup>
+    <RootNamespace>LanguageQuest.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LanguageQuest.Domain\LanguageQuest.Domain.csproj" />
+  </ItemGroup>
+</Project>
