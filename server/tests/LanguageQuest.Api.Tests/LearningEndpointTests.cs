@@ -23,10 +23,21 @@ public sealed class LearningEndpointTests : IDisposable
 
         Assert.Equal(12, all!.Count);
         Assert.Equal("ลาเต้ (กาแฟใส่นม)", all[0].MeaningTh);
-        Assert.Equal("/ˈlɑːteɪ/", all[0].Pronunciation);
+        Assert.Equal("ลา-เต้", all[0].Pronunciation);
         Assert.All(cafe!, v => Assert.Equal("Cafe", v.Category));
         Assert.Contains(cafe!, v => v.Word == "to go");
         Assert.Equal(HttpStatusCode.BadRequest, (await client.GetAsync("/api/v1/vocabulary?levelCode=Z9", Ct)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Vocabulary_text_has_no_ipa_symbols_the_ui_font_cannot_draw()
+    {
+        using var client = _factory.CreateClient();
+        var all = await client.GetFromJsonAsync<List<VocabularyDto>>("/api/v1/vocabulary", Ct);
+
+        // U+0250–U+02FF: IPA extensions and spacing modifiers (ɪ ː ɔ ...), missing from the Sarabun UI font.
+        Assert.All(all!, v => Assert.DoesNotContain(
+            (v.Word + v.Pronunciation + v.MeaningTh + v.ExampleSentence).ToCharArray(), c => c is >= '\u0250' and <= '\u02FF'));
     }
 
     [Fact]

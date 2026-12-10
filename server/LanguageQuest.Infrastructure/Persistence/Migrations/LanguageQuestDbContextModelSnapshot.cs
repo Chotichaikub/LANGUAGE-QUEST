@@ -296,7 +296,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ลาเต้ (กาแฟใส่นม)",
-                            Pronunciation = "/ˈlɑːteɪ/",
+                            Pronunciation = "ลา-เต้",
                             Word = "latte"
                         },
                         new
@@ -308,7 +308,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "เล็ก",
-                            Pronunciation = "/smɔːl/",
+                            Pronunciation = "สมอล",
                             Word = "small"
                         },
                         new
@@ -320,7 +320,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ใหญ่",
-                            Pronunciation = "/lɑːrdʒ/",
+                            Pronunciation = "ลาร์จ",
                             Word = "large"
                         },
                         new
@@ -332,7 +332,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ใส่แก้วกลับบ้าน",
-                            Pronunciation = "/tə ɡoʊ/",
+                            Pronunciation = "ทู โกว",
                             Word = "to go"
                         },
                         new
@@ -344,7 +344,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "กรุณา (คำสุภาพ)",
-                            Pronunciation = "/pliːz/",
+                            Pronunciation = "พลีซ",
                             Word = "please"
                         },
                         new
@@ -356,7 +356,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ทานที่ร้าน",
-                            Pronunciation = "/fər hɪr/",
+                            Pronunciation = "ฟอร์ เฮียร์",
                             Word = "for here"
                         },
                         new
@@ -368,7 +368,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "นี่ค่ะ/ครับ (ตอนยื่นของให้)",
-                            Pronunciation = "/hɪr juː ɑːr/",
+                            Pronunciation = "เฮียร์ ยู อาร์",
                             Word = "here you are"
                         },
                         new
@@ -380,7 +380,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "กาแฟ",
-                            Pronunciation = "/ˈkɔːfi/",
+                            Pronunciation = "คอฟ-ฟี่",
                             Word = "coffee"
                         },
                         new
@@ -392,7 +392,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "เพื่อนบ้าน",
-                            Pronunciation = "/ˈneɪbər/",
+                            Pronunciation = "เน-เบอร์",
                             Word = "neighbor"
                         },
                         new
@@ -404,7 +404,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ยินดีที่ได้รู้จัก",
-                            Pronunciation = "/naɪs tə miːt juː/",
+                            Pronunciation = "ไนซ์ ทู มีท ยู",
                             Word = "nice to meet you"
                         },
                         new
@@ -416,7 +416,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "คุณมาจากที่ไหน",
-                            Pronunciation = "/wer ɑːr juː frʌm/",
+                            Pronunciation = "แวร์ อาร์ ยู ฟรอม",
                             Word = "where are you from"
                         },
                         new
@@ -428,7 +428,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LanguageId = 1,
                             LevelCode = "A1",
                             MeaningTh = "ยินดีต้อนรับ",
-                            Pronunciation = "/ˈwelkəm/",
+                            Pronunciation = "เวล-คัม",
                             Word = "welcome"
                         });
                 });
