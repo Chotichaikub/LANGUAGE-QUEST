@@ -1,6 +1,6 @@
 # Changelog / Implementation status
 
-## Phase 8B – QA & release v1.0.0 (2026-12-10) — *in PR*
+## Phase 8B – QA & release v1.0.0 (2026-12-10)
 
 ### Added
 - API failure handling: `TransientFailureExceptionHandler` — database errors / timeouts → `503 service_unavailable` + `Retry-After: 5`, nothing internal in the body; Unity shows "เซิร์ฟเวอร์ไม่พร้อมชั่วคราว…".
