@@ -98,6 +98,8 @@ public static class LearningRules
         "Listening" => [SkillType.Listening],
         "Speaking" => [SkillType.Speaking],
         "Writing" => [SkillType.Writing],
+        "MatchVocabulary" => [SkillType.GrammarVocabulary],
+        "ArrangeSentence" => [SkillType.GrammarVocabulary, SkillType.Reading],
         _ => [],
     };
 
@@ -115,6 +117,7 @@ public static class LearningRules
         {
             "MultipleChoice" => MistakeType.Grammar,
             "Listening" => MistakeType.Comprehension,
+            "ArrangeSentence" => MistakeType.Grammar,
             _ => MistakeType.Vocabulary,
         };
     }

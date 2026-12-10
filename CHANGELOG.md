@@ -1,5 +1,38 @@
 # Changelog / Implementation status
 
+## MVP2 M2.1 – Quest engine (2026-12-11, for approval)
+
+### Added
+- **Data-driven quests.**
+  - Quests now live in `content/en/quests/<CEFR>/<CODE>.json`: 10 files, of which 3 are playable (A1-HOME-001, A1-HOME-003, A1-CITY-001) and 7 are planned.
+  - `QuestContentValidator` checks codes, CEFR, zone and location, step contracts, rubrics and prerequisite cycles. CI runs it on every change to `content/**`.
+  - `ContentImporter` is transactional and idempotent, requires a `contentVersion` bump when content changes, and renames codes only through `legacyCode`. It runs at API start in Development.
+- **Migration `QuestEngineV2`.**
+  - Quest metadata, `QuestPrerequisites` and `PlayerQuestSteps` (step attempts, best score, dimension scores).
+  - Existing quest rows and player progress are kept; codes are renamed by the importer.
+- **New step types.** `MatchVocabulary` and `ArrangeSentence` (stable server-side shuffles; ids never reveal the answer). `Listening` uses a transcript until audio exists.
+- **Free-text rubric.** `Speaking` and `Writing` accept paraphrases through required concepts with alternatives. Feedback names the missing ideas in Thai, and each answer returns a score and dimension scores.
+- **API.**
+  - New: `GET /quests/path`; `POST /quests/{quest}/steps/{stepKey}/submit`.
+  - `409 quest_locked` now lists the missing prerequisites.
+  - MVP1 codes (e.g. `CITY-001`) still resolve.
+- **Unity.**
+  - New: Quest Board (**Q**: level → quests → details → play, no NPC needed).
+  - `QuestController` now picks the screen for each step type from a registry.
+  - Screens for Match, Arrange and Listening; dialogue steps load their own dialogue.
+  - Choice keys 1–9; HUD hint.
+- **Tests.** Validator, evaluators and shuffles, importer rules, v2 endpoints, client contract (board + sessions), client unit tests, Unity EditMode (JsonUtility MVP2 fields), and SQL Server (import after migrate, new indexes).
+- **Docs.** `docs/MVP2/M2.1-decisions.md`, API doc, README §14, `.http` samples.
+
+### Changed
+- Quest codes were renamed to MVP2 codes (e.g. `CITY-001` → `A1-CITY-001`); see the decisions doc for the full table.
+- `SCHOOL-002` is now A1 (`A1-SCHOOL-002`).
+- Recommendations skip quests whose prerequisites are not done.
+
+### Known limitations
+- New A1-HOME words do not enter the review deck yet (vocabulary import in M2.2).
+- Full quest attempts history is planned for M2.3.
+
 ## Phase 8B – QA & release v1.0.0 (2026-12-10)
 
 ### Added

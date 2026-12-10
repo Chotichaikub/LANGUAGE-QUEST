@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "questId": 1,
+  "questCode": "A1-HOME-001",
+  "legacyCode": "HOME-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Story",
+  "title": "Hello, Nice to Meet You",
+  "description": "Meet your new neighbor Sam: say hello, your name and where you are from.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "You have just moved in. Your neighbor Sam says hello."
+  },
+  "objectives": [
+    "Greet someone you meet for the first time",
+    "Say your name and where you are from",
+    "Use Nice to meet you"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Vocabulary",
+    "Grammar"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 5,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "meet-sam",
+      "type": "GuidedDialogue",
+      "instruction": "Say hello to Sam, your new neighbor.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-HOME-001-HELLO"
+    },
+    {
+      "order": 2,
+      "id": "greeting-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn useful phrases for meeting people.",
+      "words": [
+        {
+          "word": "neighbor",
+          "meaningTh": "เพื่อนบ้าน",
+          "example": "Sam is my neighbor."
+        },
+        {
+          "word": "nice to meet you",
+          "meaningTh": "ยินดีที่ได้รู้จัก",
+          "example": "Hi, I'm Oum. Nice to meet you!"
+        },
+        {
+          "word": "where are you from?",
+          "meaningTh": "คุณมาจากที่ไหน",
+          "example": "Where are you from? I'm from Thailand."
+        },
+        {
+          "word": "welcome",
+          "meaningTh": "ยินดีต้อนรับ",
+          "example": "Welcome to the neighborhood!"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-greetings",
+      "type": "MatchVocabulary",
+      "instruction": "Match each phrase with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "Nice to meet you.",
+          "right": "ยินดีที่ได้รู้จัก"
+        },
+        {
+          "id": "p2",
+          "left": "Where are you from?",
+          "right": "คุณมาจากที่ไหน"
+        },
+        {
+          "id": "p3",
+          "left": "I'm from Thailand.",
+          "right": "ฉันมาจากประเทศไทย"
+        },
+        {
+          "id": "p4",
+          "left": "See you around.",
+          "right": "แล้วเจอกันนะ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "arrange-intro",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Hi, my name is Sam.",
+      "hintTh": "เริ่มด้วยคำทักทาย Hi, แล้วตามด้วย my name is ..."
+    },
+    {
+      "order": 5,
+      "id": "introduce-yourself",
+      "type": "SpeakResponse",
+      "instruction": "Introduce yourself to Sam (say it or type it).",
+      "prompt": "Say hello, your name and where you are from.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "คำทักทาย",
+          "any": [
+            "hi",
+            "hello",
+            "hey",
+            "good morning",
+            "good afternoon",
+            "good evening"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "บอกชื่อ",
+          "any": [
+            "my name is",
+            "i'm",
+            "i am",
+            "call me"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "บอกว่ามาจากไหน",
+          "any": [
+            "from"
+          ]
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi, my name is Oum. I'm from Thailand.",
+        "Hello, I'm Oum and I'm from Bangkok."
+      ],
+      "sampleAnswer": "Hi, my name is Oum. I'm from Thailand. Nice to meet you!",
+      "hintTh": "ทักทาย (Hi/Hello) + my name is ... / I'm ... + I'm from ..."
+    }
+  ]
+}

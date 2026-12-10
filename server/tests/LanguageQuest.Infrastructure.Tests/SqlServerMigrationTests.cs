@@ -5,6 +5,7 @@ using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Application.Quests;
+using LanguageQuest.Infrastructure.Content;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -53,8 +54,26 @@ public sealed class SqlServerMigrationTests
             Assert.Equal(3, await db.Languages.CountAsync(ct));
             Assert.Equal(4, await db.Zones.CountAsync(ct));
             Assert.Equal(7, await db.Locations.CountAsync(ct));
+            Assert.Equal(10, await db.Quests.CountAsync(ct)); // MVP1 rows from InitialCreate (QuestEngineV2 keeps them)
+
+            // MVP2 M2.1: content/ is imported on top: codes renamed via legacyCode, steps and prerequisites synced.
+            var importer = scope.ServiceProvider.GetRequiredService<ContentImporter>();
+            var root = ContentImporter.DefaultPath(AppContext.BaseDirectory);
+            var first = await importer.ImportAsync(root, ct);
+            Assert.True(first.Succeeded, string.Join("; ", first.Errors));
+            Assert.Equal((10, 0), (first.Files, first.Created));
             Assert.Equal(10, await db.Quests.CountAsync(ct));
+            Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
+            Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
             Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
+            Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
+            Assert.Equal(1, await db.QuestPrerequisites.CountAsync(ct));
+            var again = await importer.ImportAsync(root, ct);
+            Assert.Equal((0, 0, 10), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
+            var m21Indexes = await db.Database
+                .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE is_unique = 1 AND name IN ('IX_Quests_LegacyCode', 'IX_QuestSteps_QuestId_StepKey', 'IX_PlayerQuestSteps_PlayerQuestId_StepOrder')")
+                .SingleAsync(ct);
+            Assert.Equal(3, m21Indexes);
 
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
             Assert.Equal(2, await db.Npcs.CountAsync(ct));
@@ -96,6 +115,9 @@ public sealed class SqlServerMigrationTests
         using (var setup = provider.CreateScope())
         {
             await setup.ServiceProvider.GetRequiredService<LanguageQuestDbContext>().Database.MigrateAsync(ct);
+            var import = await setup.ServiceProvider.GetRequiredService<ContentImporter>()
+                .ImportAsync(ContentImporter.DefaultPath(AppContext.BaseDirectory), ct);
+            Assert.True(import.Succeeded, string.Join("; ", import.Errors));
         }
 
         try
@@ -120,14 +142,14 @@ public sealed class SqlServerMigrationTests
             var quests = await scope.ServiceProvider.GetRequiredService<ICatalogQueries>()
                 .GetQuestsForUserAsync(registered.Value.UserId, new QuestFilter(null, "CITY", null), ct);
             Assert.True(quests.IsSuccess);
-            Assert.Equal(new[] { "CITY-001", "CITY-002", "CITY-003" }, quests.Value!.Select(q => q.QuestCode));
+            Assert.Equal(new[] { "A1-CITY-001", "A2-CITY-001", "A2-CITY-002" }, quests.Value!.Select(q => q.QuestCode)); // content sortOrder: A1 before A2
 
             var dialogues = scope.ServiceProvider.GetRequiredService<IDialogueQueries>();
             var npcs = await dialogues.GetNpcsAsync(new NpcFilter("CITY_COFFEE_SHOP", null), ct);
             Assert.Equal("DLG-CITY-001-ORDER", Assert.Single(npcs.Value!).DefaultDialogueCode);
             var order = await dialogues.GetDialogueAsync("DLG-CITY-001-ORDER", ct);
             Assert.True(order.IsSuccess, order.Error?.Message);
-            Assert.Equal("CITY-001", order.Value!.QuestCode);
+            Assert.Equal("A1-CITY-001", order.Value!.QuestCode);
             Assert.Equal(5, order.Value.Nodes.Count);
         }
         finally
@@ -155,6 +177,9 @@ public sealed class SqlServerMigrationTests
         using (var setup = provider.CreateScope())
         {
             await setup.ServiceProvider.GetRequiredService<LanguageQuestDbContext>().Database.MigrateAsync(ct);
+            var import = await setup.ServiceProvider.GetRequiredService<ContentImporter>()
+                .ImportAsync(ContentImporter.DefaultPath(AppContext.BaseDirectory), ct);
+            Assert.True(import.Succeeded, string.Join("; ", import.Errors));
         }
 
         try
@@ -167,11 +192,11 @@ public sealed class SqlServerMigrationTests
                 userId = registered.Value!.UserId;
 
                 var quests = scope.ServiceProvider.GetRequiredService<IQuestService>();
-                Assert.True((await quests.StartAsync(userId, "CITY-001", ct)).IsSuccess);
-                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 1, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
-                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 2, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
-                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 3, new SubmitStepRequest(null, "b", null), ct)).Value!.Passed);
-                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 4,
+                Assert.True((await quests.StartAsync(userId, "A1-CITY-001", ct)).IsSuccess);
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 1, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 2, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 3, new SubmitStepRequest(null, "b", null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 4,
                     new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"), ct)).Value!.Passed);
             }
 
@@ -179,7 +204,7 @@ public sealed class SqlServerMigrationTests
             var results = await Task.WhenAll(Enumerable.Range(0, 5).Select(async _ =>
             {
                 using var scope = provider.CreateScope();
-                return await scope.ServiceProvider.GetRequiredService<IQuestService>().CompleteAsync(userId, "CITY-001", ct);
+                return await scope.ServiceProvider.GetRequiredService<IQuestService>().CompleteAsync(userId, "A1-CITY-001", ct);
             }));
 
             Assert.All(results, r => Assert.True(r.IsSuccess, r.Error?.Code));

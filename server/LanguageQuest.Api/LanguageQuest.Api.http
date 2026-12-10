@@ -106,6 +106,52 @@ Authorization: Bearer {{login.response.body.$.accessToken}}
 POST {{baseUrl}}/api/v1/quests/OFFICE-001/start
 Authorization: Bearer {{login.response.body.$.accessToken}}
 
+############ MVP2 M2.1 – quest engine v2 (codes like A1-CITY-001; MVP1 codes still work) ############
+
+### Learning path for the Quest Board
+GET {{baseUrl}}/api/v1/quests/path
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Hello quest (note matchRight / tiles ids: use them below)
+GET {{baseUrl}}/api/v1/quests/A1-HOME-001
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Locked until A1-HOME-001 is completed (409 quest_locked names the missing quest)
+POST {{baseUrl}}/api/v1/quests/A1-HOME-003/start
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Start
+POST {{baseUrl}}/api/v1/quests/A1-HOME-001/start
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Submit by step key – dialogue finished
+POST {{baseUrl}}/api/v1/quests/A1-HOME-001/steps/meet-sam/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "completed": true }
+
+### Match (replace r-ids with the ones from the detail's matchRight)
+POST {{baseUrl}}/api/v1/quests/A1-HOME-001/steps/match-greetings/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "matches": ["p1:r1", "p2:r2", "p3:r3", "p4:r4"] }
+
+### Arrange (tile ids from the detail's tiles, in sentence order)
+POST {{baseUrl}}/api/v1/quests/A1-HOME-001/steps/arrange-intro/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "order": ["t1", "t2", "t3", "t4", "t5"] }
+
+### Speaking (typed) – a paraphrase with greeting + name + "from" passes
+POST {{baseUrl}}/api/v1/quests/A1-HOME-001/steps/introduce-yourself/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "text": "Hey! I am Oum and I come from Bangkok." }
+
 ############ Phase 6 – learning engine ############
 
 ### Vocabulary bank (public; filters optional: languageCode, levelCode, category)

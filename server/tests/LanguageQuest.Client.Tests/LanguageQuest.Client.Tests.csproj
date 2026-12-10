@@ -27,6 +27,8 @@
     <Compile Include="..\Shared\UnityLifecycleShim.cs" Link="Linked\UnityLifecycleShim.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="Linked\QuestData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="Linked\QuestFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestBoardFlow.cs" Link="Linked\QuestBoardFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestStepSessions.cs" Link="Linked\QuestStepSessions.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningData.cs" Link="Linked\LearningData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningFlow.cs" Link="Linked\LearningFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkData.cs" Link="Linked\FreeTalkData.cs" />

@@ -1,0 +1,203 @@
+using System.Text.Json.Nodes;
+using LanguageQuest.Application.Content;
+using LanguageQuest.Infrastructure.Content;
+
+namespace LanguageQuest.Infrastructure.Tests;
+
+/// <summary>
+/// MVP2 M2.1 content validation (§11). The first test is the CI gate for the repository's content/ folder:
+/// a broken quest file fails the build before it can reach a database.
+/// </summary>
+public sealed class QuestContentValidatorTests
+{
+    /// <summary>What the seed data provides (the importer reads the same from the database).</summary>
+    private static readonly ContentCatalog Catalog = new(
+        new HashSet<string>(StringComparer.Ordinal) { "en" },
+        new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["HOME_HOUSE"] = "HOME",
+            ["SCHOOL_CLASSROOM"] = "SCHOOL",
+            ["CITY_COFFEE_SHOP"] = "CITY",
+            ["CITY_STORE"] = "CITY",
+            ["CITY_STREET"] = "CITY",
+            ["OFFICE_WORKSPACE"] = "OFFICE",
+            ["OFFICE_MEETING_ROOM"] = "OFFICE",
+        },
+        new HashSet<string>(StringComparer.Ordinal) { "FRIEND_SAM", "BARISTA" },
+        new HashSet<string>(StringComparer.Ordinal) { "DLG-HOME-001-HELLO", "DLG-CITY-001-ORDER" });
+
+    private static string Root => ContentImporter.DefaultPath(AppContext.BaseDirectory);
+
+    [Fact]
+    public void Repository_content_is_valid()
+    {
+        var (files, errors) = ContentImporter.ReadFiles(Root);
+
+        Assert.Empty(errors);
+        Assert.Equal(10, files.Count);
+        var issues = QuestContentValidator.Validate([.. files.Select(f => (f.Source, f.File))], Catalog);
+        Assert.True(issues.Count == 0, string.Join(Environment.NewLine, issues));
+        Assert.Equal(3, files.Count(f => !f.File.IsPlanned));
+    }
+
+    [Fact]
+    public void Unknown_fields_are_rejected()
+    {
+        var node = Home001();
+        node["titel"] = "typo";
+
+        var (file, error) = QuestContentFile.Parse(node.ToJsonString());
+
+        Assert.Null(file);
+        Assert.NotNull(error);
+    }
+
+    [Theory]
+    [InlineData("questCode", "A1-HOME-1", "must look like A1-CITY-001")]
+    [InlineData("questCode", "A2-HOME-001", "must start with its cefrReference")]
+    [InlineData("cefrReference", "C2", "must be A1, A2, B1, B2 or C1")]
+    [InlineData("zoneCode", "MOON", "is not an MVP2 zone")]
+    [InlineData("locationCode", "CITY_STREET", "is in zone CITY, not HOME")]
+    [InlineData("locationCode", "NOWHERE", "does not exist")]
+    [InlineData("questType", "Puzzle", "questType 'Puzzle' is unknown")]
+    [InlineData("languageCode", "fr", "unknown or inactive")]
+    [InlineData("status", "draft", "must be 'ready' or 'planned'")]
+    public void Bad_quest_fields_are_reported(string field, string value, string expected)
+    {
+        var node = Home001();
+        node[field] = value;
+
+        AssertIssue(expected, node);
+    }
+
+    [Fact]
+    public void Missing_npc_dialogue_and_skill_are_reported()
+    {
+        var node = Home001();
+        node["scenario"]!["npcCode"] = "GHOST";
+        node["steps"]![0]!["dialogueCode"] = "DLG-NOPE";
+        node["skills"]!.AsArray().Add("Dancing");
+
+        var issues = Issues(node);
+
+        Assert.Contains(issues, i => i.Contains("scenario.npcCode 'GHOST' does not exist", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("dialogueCode 'DLG-NOPE' does not exist", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("skills may only be", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("type", "Juggling", "type 'Juggling' is unknown")]
+    [InlineData("type", "RolePlay", "comes in a later MVP2 phase")]
+    [InlineData("id", "Meet Sam", "lower-case words")]
+    [InlineData("order", "7", "order must be 1")]
+    public void Bad_steps_are_reported(string field, string value, string expected)
+    {
+        var node = Home001();
+        node["steps"]![0]![field] = field == "order" ? JsonValue.Create(int.Parse(value, System.Globalization.CultureInfo.InvariantCulture)) : value;
+
+        AssertIssue(expected, node);
+    }
+
+    [Fact]
+    public void Free_text_samples_must_pass_their_own_rubric()
+    {
+        var node = Home001();
+        var speak = node["steps"]![4]!;
+        speak["sampleAnswer"] = "Good night.";
+        speak["acceptedAnswers"]!.AsArray().Add("Bye.");
+
+        var issues = Issues(node);
+
+        Assert.Contains(issues, i => i.Contains("sampleAnswer does not pass its own rubric", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("accepted answer \"Bye.\" does not pass", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Match_and_arrange_have_size_limits()
+    {
+        var node = Home001();
+        var pairs = node["steps"]![2]!["pairs"]!.AsArray();
+        while (pairs.Count > 1) pairs.RemoveAt(0);
+        node["steps"]![3]!["sentence"] = "Hi Sam.";
+
+        var issues = Issues(node);
+
+        Assert.Contains(issues, i => i.Contains("2-8 pairs are required", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("sentence must have 3-12 words", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Planned_quests_must_not_have_steps_and_ready_quests_need_them()
+    {
+        var planned = Home001();
+        planned["status"] = "planned";
+        AssertIssue("planned quests have no steps", planned);
+
+        var empty = Home001();
+        empty["steps"] = new JsonArray();
+        AssertIssue("ready quests need at least one step", empty);
+    }
+
+    [Fact]
+    public void Duplicate_ids_and_codes_are_reported()
+    {
+        var a = Home001();
+        var b = Home001();
+        b["legacyCode"] = null;
+
+        var issues = Issues(a, b);
+
+        Assert.Contains(issues, i => i.Contains("questId 1 is used more than once", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("questCode A1-HOME-001 is used more than once", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Prerequisites_must_exist_be_lower_or_equal_level_and_have_no_cycle()
+    {
+        var a = Home001();
+        var b = Home001();
+        b["questId"] = 99;
+        b["questCode"] = "A1-HOME-099";
+        b["legacyCode"] = null;
+        b["prerequisites"] = new JsonArray("A1-HOME-001");
+        a["prerequisites"] = new JsonArray("A1-HOME-099", "A1-HOME-404");
+
+        var issues = Issues(a, b);
+        Assert.Contains(issues, i => i.Contains("prerequisite A1-HOME-404 does not exist", StringComparison.Ordinal));
+        Assert.Contains(issues, i => i.Contains("prerequisite cycle", StringComparison.Ordinal));
+
+        var self = Home001();
+        self["prerequisites"] = new JsonArray("A1-HOME-001");
+        AssertIssue("a quest cannot require itself", self);
+
+        var low = Home001();
+        var high = Home001();
+        high["questId"] = 98;
+        high["questCode"] = "A2-HOME-001";
+        high["cefrReference"] = "A2";
+        high["legacyCode"] = null;
+        low["prerequisites"] = new JsonArray("A2-HOME-001");
+        Assert.Contains(Issues(low, high), i => i.Contains("is a higher level (A2)", StringComparison.Ordinal));
+    }
+
+    private static JsonObject Home001() =>
+        JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "en", "quests", "A1", "A1-HOME-001.json")))!.AsObject();
+
+    private static List<string> Issues(params JsonObject[] nodes)
+    {
+        var files = nodes.Select((n, i) =>
+        {
+            var (file, error) = QuestContentFile.Parse(n.ToJsonString());
+            Assert.True(file is not null, error);
+            return ($"file{i}.json", file!);
+        }).ToList();
+        return [.. QuestContentValidator.Validate(files, Catalog).Select(i => i.ToString())];
+    }
+
+    private static void AssertIssue(string expected, JsonObject node)
+    {
+        var issues = Issues(node);
+        Assert.True(issues.Any(i => i.Contains(expected, StringComparison.Ordinal)),
+            $"expected an issue containing \"{expected}\" but got:{Environment.NewLine}{string.Join(Environment.NewLine, issues)}");
+    }
+}

@@ -31,6 +31,24 @@ if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Database:Migr
     }
 }
 
+// Development convenience (MVP2 M2.1): import quest content files (content/<lang>/quests) after migrations.
+// Invalid content stops the API with the list of problems, so it is never served half-imported.
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Content:ImportOnStartup", false))
+{
+    using var scope = app.Services.CreateScope();
+    var importer = scope.ServiceProvider.GetRequiredService<LanguageQuest.Infrastructure.Content.ContentImporter>();
+    var path = app.Configuration["Content:Path"];
+    var root = string.IsNullOrWhiteSpace(path) ? LanguageQuest.Infrastructure.Content.ContentImporter.DefaultPath(app.Environment.ContentRootPath) : path;
+    var report = await importer.ImportAsync(root, CancellationToken.None);
+    if (!report.Succeeded)
+    {
+        throw new InvalidOperationException("Content import failed:\n" + string.Join("\n", report.Errors));
+    }
+
+    app.Logger.LogInformation("Content imported from {Root}: {Files} file(s), {Created} created, {Updated} updated, {Unchanged} unchanged.",
+        root, report.Files, report.Created, report.Updated, report.Unchanged);
+}
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 

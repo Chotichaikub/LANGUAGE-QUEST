@@ -76,6 +76,7 @@ public static class DependencyInjection
 
         // Quest engine (Phase 5).
         services.AddScoped<IQuestService, QuestService>();
+        services.AddScoped<Content.ContentImporter>(); // MVP2: content files → database
 
         // Learning engine (Phase 6).
         services.AddScoped<ILearningService, LearningService>();

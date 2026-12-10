@@ -12,7 +12,7 @@ namespace LanguageQuest.Client.Tests
         [Test]
         public void JsonUtility_reads_new_achievements_in_a_quest_result()
         {
-            const string json = "{\"questCode\":\"CITY-001\",\"status\":\"Completed\",\"score\":100,\"rewardExp\":50,\"rewardCoins\":10," +
+            const string json = "{\"questCode\":\"A1-CITY-001\",\"status\":\"Completed\",\"score\":100,\"rewardExp\":50,\"rewardCoins\":10," +
                                 "\"alreadyCompleted\":false,\"leveledUp\":false,\"player\":{\"playerLevel\":1,\"totalExp\":80,\"coins\":10,\"expForNextLevel\":100}," +
                                 "\"newAchievements\":[{\"code\":\"FIRST_QUEST\",\"name\":\"First Quest\",\"nameTh\":\"เควสต์แรก\",\"descriptionTh\":\"x\",\"rewardExp\":20}]}";
 

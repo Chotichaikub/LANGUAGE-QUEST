@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 6,
+  "questCode": "A2-CITY-002",
+  "legacyCode": "CITY-002",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_STORE",
+  "questType": "Vocabulary",
+  "title": "Shopping for Clothes",
+  "description": "Ask about size, color and price, and try things on.",
+  "scenario": {
+    "npcRole": "Shopkeeper"
+  },
+  "objectives": [],
+  "skills": [
+    "Reading",
+    "Speaking"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 3,
+  "steps": []
+}

@@ -37,7 +37,7 @@ internal sealed partial class QuestService(
             .FirstOrDefaultAsync(pq => pq.PlayerId == player.PlayerId && pq.QuestId == quest.QuestId, cancellationToken)
             .ConfigureAwait(false);
 
-        return BuildDetail(player, quest, progress);
+        return BuildDetail(player, quest, progress, await MissingPrerequisitesAsync(player.PlayerId, quest, cancellationToken).ConfigureAwait(false));
     }
 
     public async Task<Result<QuestDetailDto>> StartAsync(Guid userId, string questKey, CancellationToken cancellationToken)
@@ -63,13 +63,15 @@ internal sealed partial class QuestService(
             // Starting again is harmless (retried request): return the current state.
             return progress.Status == QuestStatus.Completed
                 ? new Error(ErrorType.Conflict, "quest_already_completed", $"Quest {quest.QuestCode} is already completed.")
-                : BuildDetail(player, quest, progress);
+                : BuildDetail(player, quest, progress, []);
         }
 
-        if (QuestAvailability.Resolve(player.PlayerLevel, quest.ZoneRequiredLevel, null) == QuestStatus.Locked)
+        var missing = await MissingPrerequisitesAsync(player.PlayerId, quest, cancellationToken).ConfigureAwait(false);
+        if (QuestAvailability.Resolve(player.PlayerLevel, quest.ZoneRequiredLevel, null, quest.Prerequisites.Count, quest.Prerequisites.Count - missing.Count) == QuestStatus.Locked)
         {
-            return new Error(ErrorType.Conflict, "quest_locked",
-                $"Quest {quest.QuestCode} needs player level {quest.ZoneRequiredLevel}.");
+            return new Error(ErrorType.Conflict, "quest_locked", missing.Count > 0
+                ? $"Quest {quest.QuestCode} needs {string.Join(", ", missing)} first."
+                : $"Quest {quest.QuestCode} needs player level {quest.ZoneRequiredLevel}.");
         }
 
         if (quest.Steps.Count == 0)
@@ -91,7 +93,7 @@ internal sealed partial class QuestService(
         progress = await db.PlayerQuests.AsNoTracking()
             .FirstAsync(pq => pq.PlayerId == player.PlayerId && pq.QuestId == quest.QuestId, cancellationToken)
             .ConfigureAwait(false);
-        return BuildDetail(player, quest, progress);
+        return BuildDetail(player, quest, progress, []);
     }
 
     public async Task<Result<StepResultDto>> SubmitStepAsync(
@@ -148,7 +150,7 @@ internal sealed partial class QuestService(
             return new Error(ErrorType.Unavailable, "quest_unavailable", "This quest step is temporarily unavailable.");
         }
 
-        var (evaluation, validationError) = content.Evaluate(step.StepType, request);
+        var (evaluation, validationError) = content.Evaluate(step.StepType, request, ShuffleSeed(quest.QuestCode, stepOrder));
         if (evaluation is null)
         {
             return Error.Validation("answer", validationError ?? "Invalid answer.");
@@ -156,10 +158,22 @@ internal sealed partial class QuestService(
 
         progress.RecordAttempt(stepOrder, evaluation.Passed);
 
+        // MVP2: best score and dimensions per step (no answer text is stored).
+        var stepResult = await db.PlayerQuestSteps
+            .FirstOrDefaultAsync(r => r.PlayerQuestId == progress.PlayerQuestId && r.StepOrder == stepOrder, cancellationToken)
+            .ConfigureAwait(false);
+        if (stepResult is null)
+        {
+            stepResult = PlayerQuestStep.Start(progress.PlayerQuestId, stepOrder);
+            db.PlayerQuestSteps.Add(stepResult);
+        }
+
+        stepResult.RecordAttempt(evaluation.Passed, evaluation.FinalScore, System.Text.Json.JsonSerializer.Serialize(evaluation.FinalDimensions), Now());
+
         // Learning engine (Phase 6): skills, mistakes and new words — saved in the same transaction.
-        var answerText = step.StepType == "MultipleChoice"
+        var answerText = step.StepType is "MultipleChoice" or "Listening"
             ? content.Options?.FirstOrDefault(o => o.Id == request.OptionId?.Trim())?.Text
-            : request.Text;
+            : step.StepType is "Speaking" or "Writing" ? request.Text : null;
         await LearningRecorder.RecordQuestStepAsync(db, player.PlayerId, quest.LanguageId, quest.QuestId, stepOrder,
             step.StepType, content, evaluation.Passed, answerText, Now(), cancellationToken).ConfigureAwait(false);
 
@@ -172,7 +186,132 @@ internal sealed partial class QuestService(
             return new Error(ErrorType.Conflict, "concurrent_update", "The quest was updated by another request. Reload and try again.");
         }
 
-        return StepResult(stepOrder, evaluation.Passed, alreadyPassed: false, evaluation.FeedbackTh, evaluation.SampleAnswer, progress, quest);
+        return StepResult(stepOrder, evaluation.Passed, alreadyPassed: false, evaluation.FeedbackTh, evaluation.SampleAnswer, progress, quest) with
+        {
+            Score = evaluation.FinalScore,
+            Dimensions = [.. evaluation.FinalDimensions.Select(d => new DimensionScoreDto(d.Key, d.Value))],
+        };
+    }
+
+    public async Task<Result<StepResultDto>> SubmitStepByKeyAsync(
+        Guid userId, string questKey, string stepKey, SubmitStepRequest request, CancellationToken cancellationToken)
+    {
+        var quest = await FindQuestAsync(questKey, cancellationToken).ConfigureAwait(false);
+        if (quest is null)
+        {
+            return QuestNotFound(questKey);
+        }
+
+        var step = quest.Steps.FirstOrDefault(s => s.StepKey.Length > 0 && string.Equals(s.StepKey, stepKey?.Trim(), StringComparison.Ordinal));
+        return step is null
+            ? new Error(ErrorType.NotFound, "step_not_found", $"Quest {quest.QuestCode} has no step '{stepKey}'.")
+            : await SubmitStepAsync(userId, questKey, step.StepOrder, request, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task<Result<QuestPathDto>> GetPathAsync(Guid userId, CancellationToken cancellationToken)
+    {
+        var player = await FindPlayerAsync(userId, cancellationToken).ConfigureAwait(false);
+        if (player is null)
+        {
+            return PlayerNotFound();
+        }
+
+        var quests = await db.Quests.AsNoTracking()
+            .Where(q => q.IsActive && q.Location!.IsActive && q.Location.Zone!.IsActive && q.Language!.LanguageCode == Domain.Languages.Language.English)
+            .Select(q => new
+            {
+                q.QuestId,
+                q.QuestCode,
+                q.Title,
+                q.LevelCode,
+                q.Location!.Zone!.ZoneCode,
+                ZoneRequiredLevel = q.Location.Zone.RequiredLevel,
+                ZoneSort = q.Location.Zone.SortOrder,
+                q.ScenarioJson,
+                q.SkillsJson,
+                q.EstimatedMinutes,
+                q.RewardExp,
+                q.RewardCoins,
+                q.IsCheckpoint,
+                q.SortOrder,
+                StepCount = q.Steps.Count,
+            })
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+        var prerequisites = await db.QuestPrerequisites.AsNoTracking().ToListAsync(cancellationToken).ConfigureAwait(false);
+        var progress = await db.PlayerQuests.AsNoTracking()
+            .Where(pq => pq.PlayerId == player.PlayerId)
+            .Select(pq => new { pq.QuestId, pq.Status, pq.Score })
+            .ToDictionaryAsync(pq => pq.QuestId, cancellationToken)
+            .ConfigureAwait(false);
+        var codeById = quests.ToDictionary(q => q.QuestId, q => q.QuestCode);
+
+        var items = quests
+            // Within a level: the world order (HOME → SCHOOL → CITY → OFFICE …), then the quest's order in its zone.
+            .OrderBy(q => q.LevelCode).ThenBy(q => q.ZoneSort).ThenBy(q => q.SortOrder).ThenBy(q => q.QuestCode, StringComparer.Ordinal)
+            .Select(q =>
+            {
+                var required = prerequisites.Where(p => p.QuestId == q.QuestId).Select(p => p.RequiredQuestId).ToList();
+                var missing = required.Where(r => !(progress.TryGetValue(r, out var p) && p.Status == QuestStatus.Completed))
+                    .Select(r => codeById.GetValueOrDefault(r, r.ToString(System.Globalization.CultureInfo.InvariantCulture))).ToList();
+                progress.TryGetValue(q.QuestId, out var mine);
+                var status = QuestAvailability.Resolve(player.PlayerLevel, q.ZoneRequiredLevel, mine?.Status, required.Count, required.Count - missing.Count);
+                return new QuestPathItemDto(q.QuestCode, q.Title, q.LevelCode.ToString(), q.ZoneCode, ReadScenario(q.ScenarioJson)?.NpcRole,
+                    q.EstimatedMinutes, q.RewardExp, q.RewardCoins, status.ToString(), q.StepCount > 0, q.IsCheckpoint, q.StepCount, mine?.Score,
+                    ReadList(q.SkillsJson), missing);
+            })
+            .ToList();
+
+        IReadOnlyList<QuestPathLevelDto> levels =
+        [
+            .. Enum.GetValues<CefrLevel>().Select(level =>
+            {
+                var inLevel = items.Where(i => i.LevelCode == level.ToString()).ToList();
+                return new QuestPathLevelDto(level.ToString(), inLevel.Count(i => i.Status == nameof(QuestStatus.Completed)), inLevel.Count, inLevel);
+            }),
+        ];
+        return new QuestPathDto(levels);
+    }
+
+    /// <summary>Same seed for showing and checking a step, so shuffled ids map back (see StepShuffle).</summary>
+    private static string ShuffleSeed(string questCode, int stepOrder) =>
+        questCode + "|" + stepOrder.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    private async Task<IReadOnlyList<string>> MissingPrerequisitesAsync(Guid playerId, QuestRow quest, CancellationToken cancellationToken)
+    {
+        if (quest.Prerequisites.Count == 0) return [];
+        var requiredIds = quest.Prerequisites.Select(p => p.QuestId).ToList();
+        var completed = await db.PlayerQuests.AsNoTracking()
+            .Where(pq => pq.PlayerId == playerId && requiredIds.Contains(pq.QuestId) && pq.Status == QuestStatus.Completed)
+            .Select(pq => pq.QuestId)
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return [.. quest.Prerequisites.Where(p => !completed.Contains(p.QuestId)).Select(p => p.QuestCode)];
+    }
+
+    private static IReadOnlyList<string> ReadList(string? json)
+    {
+        try
+        {
+            return System.Text.Json.JsonSerializer.Deserialize<List<string>>(json ?? "[]") ?? [];
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return [];
+        }
+    }
+
+    private static QuestScenarioDto? ReadScenario(string? json)
+    {
+        try
+        {
+            var s = System.Text.Json.JsonSerializer.Deserialize<QuestScenarioDto>(json ?? "{}", new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            return s is null || (s.Location is null && s.NpcRole is null && s.NpcCode is null && s.Context is null) ? null : s;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return null;
+        }
     }
 
     public async Task<Result<QuestCompletionDto>> CompleteAsync(Guid userId, string questKey, CancellationToken cancellationToken)
@@ -273,7 +412,7 @@ internal sealed partial class QuestService(
             Stats(player));
     }
 
-    private Result<QuestDetailDto> BuildDetail(PlayerRow player, QuestRow quest, PlayerQuest? progress)
+    private Result<QuestDetailDto> BuildDetail(PlayerRow player, QuestRow quest, PlayerQuest? progress, IReadOnlyList<string> missingPrerequisites)
     {
         var steps = new List<QuestStepDto>(quest.Steps.Count);
         foreach (var step in quest.Steps)
@@ -285,10 +424,11 @@ internal sealed partial class QuestService(
                 return new Error(ErrorType.Unavailable, "quest_unavailable", "This quest is temporarily unavailable.");
             }
 
-            steps.Add(content.ToClient(step.StepOrder, step.StepType, step.Instruction));
+            steps.Add(content.ToClient(step.StepOrder, step.StepType, step.Instruction, step.StepKey, ShuffleSeed(quest.QuestCode, step.StepOrder)));
         }
 
-        var status = QuestAvailability.Resolve(player.PlayerLevel, quest.ZoneRequiredLevel, progress?.Status);
+        var status = QuestAvailability.Resolve(player.PlayerLevel, quest.ZoneRequiredLevel, progress?.Status,
+            quest.Prerequisites.Count, quest.Prerequisites.Count - missingPrerequisites.Count);
         return new QuestDetailDto(
             quest.QuestId,
             quest.QuestCode,
@@ -305,7 +445,17 @@ internal sealed partial class QuestService(
             progress?.MistakeCount ?? 0,
             progress?.Score,
             progress is { Status: QuestStatus.InProgress } && progress.AllStepsPassed(quest.Steps.Count),
-            steps);
+            steps)
+        {
+            Objectives = ReadList(quest.ObjectivesJson),
+            Skills = ReadList(quest.SkillsJson),
+            Scenario = ReadScenario(quest.ScenarioJson),
+            EstimatedMinutes = quest.EstimatedMinutes,
+            PassScore = quest.PassScore,
+            IsCheckpoint = quest.IsCheckpoint,
+            Prerequisites = [.. quest.Prerequisites.Select(p => p.QuestCode)],
+            MissingPrerequisites = missingPrerequisites,
+        };
     }
 
     private static StepResultDto StepResult(
@@ -347,7 +497,7 @@ internal sealed partial class QuestService(
         else
         {
             var code = key.ToUpperInvariant();
-            query = query.Where(q => q.QuestCode == code);
+            query = query.Where(q => q.QuestCode == code || q.LegacyCode == code); // MVP1 codes still work
         }
 
         var row = await query
@@ -365,16 +515,31 @@ internal sealed partial class QuestService(
                 q.Location.LocationCode,
                 q.RewardExp,
                 q.RewardCoins,
+                q.ObjectivesJson,
+                q.SkillsJson,
+                q.ScenarioJson,
+                q.EstimatedMinutes,
+                q.PassScore,
+                q.IsCheckpoint,
                 Steps = q.Steps.OrderBy(s => s.StepOrder)
-                    .Select(s => new { s.StepOrder, s.StepType, s.Instruction, s.ContentJson })
+                    .Select(s => new { s.StepOrder, s.StepType, s.Instruction, s.ContentJson, s.StepKey })
                     .ToList(),
             })
             .FirstOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        return row is null
-            ? null
-            : new QuestRow(
+        if (row is null)
+        {
+            return null;
+        }
+
+        var prerequisites = await db.QuestPrerequisites.AsNoTracking()
+            .Where(p => p.QuestId == row.QuestId)
+            .Join(db.Quests, p => p.RequiredQuestId, q => q.QuestId, (p, q) => new PrerequisiteRow(q.QuestId, q.QuestCode))
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+
+        return new QuestRow(
                 row.QuestId,
                 row.QuestCode,
                 row.LanguageId,
@@ -387,7 +552,16 @@ internal sealed partial class QuestService(
                 row.LocationCode,
                 row.RewardExp,
                 row.RewardCoins,
-                [.. row.Steps.Select(s => new StepRow(s.StepOrder, s.StepType.ToString(), s.Instruction, s.ContentJson))]);
+                [.. row.Steps.Select(s => new StepRow(s.StepOrder, s.StepType.ToString(), s.Instruction, s.ContentJson, s.StepKey))])
+        {
+            ObjectivesJson = row.ObjectivesJson,
+            SkillsJson = row.SkillsJson,
+            ScenarioJson = row.ScenarioJson,
+            EstimatedMinutes = row.EstimatedMinutes,
+            PassScore = row.PassScore,
+            IsCheckpoint = row.IsCheckpoint,
+            Prerequisites = prerequisites,
+        };
     }
 
     private DateTime Now() => timeProvider.GetUtcNow().UtcDateTime;
@@ -398,7 +572,9 @@ internal sealed partial class QuestService(
 
     private sealed record PlayerRow(Guid PlayerId, int PlayerLevel);
 
-    private sealed record StepRow(int StepOrder, string StepType, string Instruction, string ContentJson);
+    private sealed record StepRow(int StepOrder, string StepType, string Instruction, string ContentJson, string StepKey);
+
+    private sealed record PrerequisiteRow(int QuestId, string QuestCode);
 
     private sealed record QuestRow(
         int QuestId,
@@ -413,7 +589,22 @@ internal sealed partial class QuestService(
         string LocationCode,
         int RewardExp,
         int RewardCoins,
-        IReadOnlyList<StepRow> Steps);
+        IReadOnlyList<StepRow> Steps)
+    {
+        public string ObjectivesJson { get; init; } = "[]";
+
+        public string SkillsJson { get; init; } = "[]";
+
+        public string ScenarioJson { get; init; } = "{}";
+
+        public int EstimatedMinutes { get; init; }
+
+        public int PassScore { get; init; }
+
+        public bool IsCheckpoint { get; init; }
+
+        public IReadOnlyList<PrerequisiteRow> Prerequisites { get; init; } = [];
+    }
 
     [LoggerMessage(EventId = 3001, Level = LogLevel.Error, Message = "Quest {QuestCode} step {StepOrder} has invalid ContentJson.")]
     private static partial void LogInvalidStep(ILogger logger, string questCode, int stepOrder);

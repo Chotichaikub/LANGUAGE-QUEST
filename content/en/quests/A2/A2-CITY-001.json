@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 7,
+  "questCode": "A2-CITY-001",
+  "legacyCode": "CITY-003",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_STREET",
+  "questType": "Listening",
+  "title": "Find the Right Way",
+  "description": "Ask how to get somewhere and understand the directions.",
+  "scenario": {
+    "npcRole": "Local"
+  },
+  "objectives": [],
+  "skills": [
+    "Listening",
+    "Speaking"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 2,
+  "steps": []
+}

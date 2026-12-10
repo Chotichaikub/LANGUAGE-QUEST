@@ -70,8 +70,8 @@ public sealed class DialogueEndpointTests : IDisposable
     }
 
     [Theory]
-    [InlineData("DLG-HOME-001-HELLO", "FRIEND_SAM", "HOME-001", 3)]
-    [InlineData("DLG-CITY-001-ORDER", "BARISTA", "CITY-001", 5)]
+    [InlineData("DLG-HOME-001-HELLO", "FRIEND_SAM", "A1-HOME-001", 3)]
+    [InlineData("DLG-CITY-001-ORDER", "BARISTA", "A1-CITY-001", 5)]
     public async Task Every_seeded_dialogue_is_served_as_a_valid_graph(string code, string npc, string quest, int nodeCount)
     {
         var dialogue = await _anonymous.GetFromJsonAsync<DialogueDto>($"/api/v1/dialogues/{code}", Ct);

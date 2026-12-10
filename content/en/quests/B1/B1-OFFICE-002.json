@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 10,
+  "questCode": "B1-OFFICE-002",
+  "legacyCode": "OFFICE-003",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Speaking",
+  "title": "Attend a Team Meeting",
+  "description": "Give a work update and ask and answer questions in a meeting.",
+  "scenario": {
+    "npcRole": "Manager"
+  },
+  "objectives": [],
+  "skills": [
+    "Listening",
+    "Speaking"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 3,
+  "steps": []
+}

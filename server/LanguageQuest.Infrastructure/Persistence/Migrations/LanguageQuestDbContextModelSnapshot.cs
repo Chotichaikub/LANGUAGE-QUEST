@@ -957,20 +957,90 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.PlayerQuestStep", b =>
+                {
+                    b.Property<long>("PlayerQuestStepId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("PlayerQuestStepId"));
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BestScore")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DimensionsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Passed")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("PassedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("PlayerQuestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("StepOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerQuestStepId");
+
+                    b.HasIndex("PlayerQuestId", "StepOrder")
+                        .IsUnique();
+
+                    b.ToTable("PlayerQuestSteps", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_Attempts", "[Attempts] >= 0");
+
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_BestScore", "[BestScore] >= 0 AND [BestScore] <= 100");
+
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_StepOrder", "[StepOrder] >= 1");
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Quests.Quest", b =>
                 {
                     b.Property<int>("QuestId")
                         .HasColumnType("int");
 
+                    b.Property<string>("ContentHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("ContentVersion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<int>("EstimatedMinutes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(5);
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsCheckpoint")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<int>("LanguageId")
                         .HasColumnType("int");
+
+                    b.Property<string>("LegacyCode")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
 
                     b.Property<string>("LevelCode")
                         .IsRequired()
@@ -979,6 +1049,17 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("LocationId")
                         .HasColumnType("int");
+
+                    b.Property<string>("ObjectivesJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("[]");
+
+                    b.Property<int>("PassScore")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(70);
 
                     b.Property<string>("QuestCode")
                         .IsRequired()
@@ -996,6 +1077,18 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Property<int>("RewardExp")
                         .HasColumnType("int");
 
+                    b.Property<string>("ScenarioJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("{}");
+
+                    b.Property<string>("SkillsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("[]");
+
                     b.Property<int>("SortOrder")
                         .HasColumnType("int");
 
@@ -1006,6 +1099,10 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.HasKey("QuestId");
 
+                    b.HasIndex("LegacyCode")
+                        .IsUnique()
+                        .HasFilter("[LegacyCode] IS NOT NULL");
+
                     b.HasIndex("LocationId");
 
                     b.HasIndex("QuestCode")
@@ -1015,163 +1112,37 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Quests", null, t =>
                         {
+                            t.HasCheckConstraint("CK_Quests_ContentVersion", "[ContentVersion] >= 1");
+
+                            t.HasCheckConstraint("CK_Quests_EstimatedMinutes", "[EstimatedMinutes] >= 1");
+
+                            t.HasCheckConstraint("CK_Quests_Json", "ISJSON([ObjectivesJson]) = 1 AND ISJSON([SkillsJson]) = 1 AND ISJSON([ScenarioJson]) = 1");
+
                             t.HasCheckConstraint("CK_Quests_LevelCode", "[LevelCode] IN (N'A1', N'A2', N'B1', N'B2', N'C1')");
+
+                            t.HasCheckConstraint("CK_Quests_PassScore", "[PassScore] >= 0 AND [PassScore] <= 100");
 
                             t.HasCheckConstraint("CK_Quests_QuestType", "[QuestType] IN (N'Story', N'Daily', N'Vocabulary', N'Listening', N'Speaking', N'Writing', N'ProblemSolving', N'Boss')");
 
                             t.HasCheckConstraint("CK_Quests_Rewards", "[RewardExp] >= 0 AND [RewardCoins] >= 0");
                         });
+                });
 
-                    b.HasData(
-                        new
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestPrerequisite", b =>
+                {
+                    b.Property<int>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RequiredQuestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("QuestId", "RequiredQuestId");
+
+                    b.HasIndex("RequiredQuestId");
+
+                    b.ToTable("QuestPrerequisites", null, t =>
                         {
-                            QuestId = 1,
-                            Description = "Say hello and tell people your name, age and where you are from.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A1",
-                            LocationId = 1,
-                            QuestCode = "HOME-001",
-                            QuestType = "Story",
-                            RewardCoins = 10,
-                            RewardExp = 50,
-                            SortOrder = 1,
-                            Title = "Introduce Yourself"
-                        },
-                        new
-                        {
-                            QuestId = 2,
-                            Description = "Learn words for your day and describe what you do every morning.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A1",
-                            LocationId = 1,
-                            QuestCode = "HOME-002",
-                            QuestType = "Vocabulary",
-                            RewardCoins = 10,
-                            RewardExp = 50,
-                            SortOrder = 2,
-                            Title = "Daily Routine"
-                        },
-                        new
-                        {
-                            QuestId = 3,
-                            Description = "Greet your teacher and answer simple questions in class.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A1",
-                            LocationId = 2,
-                            QuestCode = "SCHOOL-001",
-                            QuestType = "Story",
-                            RewardCoins = 10,
-                            RewardExp = 50,
-                            SortOrder = 3,
-                            Title = "Talk to a Teacher"
-                        },
-                        new
-                        {
-                            QuestId = 4,
-                            Description = "Politely ask a teacher or classmate to help you.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A2",
-                            LocationId = 2,
-                            QuestCode = "SCHOOL-002",
-                            QuestType = "ProblemSolving",
-                            RewardCoins = 15,
-                            RewardExp = 80,
-                            SortOrder = 4,
-                            Title = "Ask for Help"
-                        },
-                        new
-                        {
-                            QuestId = 5,
-                            Description = "Order a drink at the coffee shop: size, type and to go or for here.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A1",
-                            LocationId = 3,
-                            QuestCode = "CITY-001",
-                            QuestType = "Story",
-                            RewardCoins = 10,
-                            RewardExp = 50,
-                            SortOrder = 5,
-                            Title = "Order Coffee"
-                        },
-                        new
-                        {
-                            QuestId = 6,
-                            Description = "Find items, ask about prices and pay at the store.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A2",
-                            LocationId = 4,
-                            QuestCode = "CITY-002",
-                            QuestType = "Vocabulary",
-                            RewardCoins = 15,
-                            RewardExp = 80,
-                            SortOrder = 6,
-                            Title = "Shopping"
-                        },
-                        new
-                        {
-                            QuestId = 7,
-                            Description = "Ask how to get somewhere and understand the answer.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A2",
-                            LocationId = 5,
-                            QuestCode = "CITY-003",
-                            QuestType = "Listening",
-                            RewardCoins = 15,
-                            RewardExp = 80,
-                            SortOrder = 7,
-                            Title = "Ask for Directions"
-                        },
-                        new
-                        {
-                            QuestId = 8,
-                            Description = "Introduce yourself and your role to new colleagues.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "A2",
-                            LocationId = 6,
-                            QuestCode = "OFFICE-001",
-                            QuestType = "Story",
-                            RewardCoins = 15,
-                            RewardExp = 80,
-                            SortOrder = 8,
-                            Title = "Introduce Yourself at Work"
-                        },
-                        new
-                        {
-                            QuestId = 9,
-                            Description = "Explain a problem to your manager clearly and politely.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "B1",
-                            LocationId = 6,
-                            QuestCode = "OFFICE-002",
-                            QuestType = "ProblemSolving",
-                            RewardCoins = 25,
-                            RewardExp = 120,
-                            SortOrder = 9,
-                            Title = "Report a Problem"
-                        },
-                        new
-                        {
-                            QuestId = 10,
-                            Description = "Follow a short meeting and give your opinion.",
-                            IsActive = true,
-                            LanguageId = 1,
-                            LevelCode = "B1",
-                            LocationId = 7,
-                            QuestCode = "OFFICE-003",
-                            QuestType = "Speaking",
-                            RewardCoins = 25,
-                            RewardExp = 120,
-                            SortOrder = 10,
-                            Title = "Attend a Meeting"
+                            t.HasCheckConstraint("CK_QuestPrerequisites_NotSelf", "[QuestId] <> [RequiredQuestId]");
                         });
                 });
 
@@ -1192,6 +1163,13 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Property<int>("QuestId")
                         .HasColumnType("int");
 
+                    b.Property<string>("StepKey")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasDefaultValue("");
+
                     b.Property<int>("StepOrder")
                         .HasColumnType("int");
 
@@ -1202,6 +1180,10 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.HasKey("QuestStepId");
 
+                    b.HasIndex("QuestId", "StepKey")
+                        .IsUnique()
+                        .HasFilter("[StepKey] <> ''");
+
                     b.HasIndex("QuestId", "StepOrder")
                         .IsUnique();
 
@@ -1211,45 +1193,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("CK_QuestSteps_StepOrder", "[StepOrder] >= 1");
 
-                            t.HasCheckConstraint("CK_QuestSteps_StepType", "[StepType] IN (N'Dialogue', N'Vocabulary', N'MultipleChoice', N'Listening', N'Speaking', N'Writing')");
-                        });
-
-                    b.HasData(
-                        new
-                        {
-                            QuestStepId = 1,
-                            ContentJson = "{\"npcCode\":\"BARISTA\",\"dialogueCode\":\"DLG-CITY-001-ORDER\",\"lines\":[{\"speaker\":\"BARISTA\",\"text\":\"Hi! Welcome to Bean There. What can I get for you?\",\"translationTh\":\"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ\"}]}",
-                            Instruction = "Talk to Mia the barista and order a drink.",
-                            QuestId = 5,
-                            StepOrder = 1,
-                            StepType = "Dialogue"
-                        },
-                        new
-                        {
-                            QuestStepId = 2,
-                            ContentJson = "{\"words\":[{\"word\":\"latte\",\"meaningTh\":\"ลาเต้ (กาแฟใส่นม)\",\"example\":\"Can I have a latte, please?\"},{\"word\":\"small\",\"meaningTh\":\"เล็ก\",\"example\":\"A small coffee, please.\"},{\"word\":\"large\",\"meaningTh\":\"ใหญ่\",\"example\":\"I'd like a large tea.\"},{\"word\":\"to go\",\"meaningTh\":\"กลับบ้าน / ใส่แก้วกลับ\",\"example\":\"Is that for here or to go?\"},{\"word\":\"please\",\"meaningTh\":\"กรุณา (คำสุภาพ)\",\"example\":\"One coffee, please.\"}]}",
-                            Instruction = "Learn the words you need to order a drink.",
-                            QuestId = 5,
-                            StepOrder = 2,
-                            StepType = "Vocabulary"
-                        },
-                        new
-                        {
-                            QuestStepId = 3,
-                            ContentJson = "{\"question\":\"The barista asks: \\\"What can I get for you?\\\" How do you order a small latte politely?\",\"options\":[{\"id\":\"a\",\"text\":\"Give me latte.\"},{\"id\":\"b\",\"text\":\"Can I have a small latte, please?\"},{\"id\":\"c\",\"text\":\"Latte small now.\"}],\"correctOptionId\":\"b\",\"mistakeType\":\"Politeness\",\"hintTh\":\"ใช้ Can I have ... , please? เพื่อความสุภาพ\"}",
-                            Instruction = "Choose the most polite way to order.",
-                            QuestId = 5,
-                            StepOrder = 3,
-                            StepType = "MultipleChoice"
-                        },
-                        new
-                        {
-                            QuestStepId = 4,
-                            ContentJson = "{\"prompt\":\"Order a large coffee to go.\",\"expectedPhrases\":[\"large coffee\",\"to go\",\"please\"],\"sampleAnswer\":\"Can I have a large coffee to go, please?\",\"allowTextFallback\":true}",
-                            Instruction = "Say your order out loud (or type it).",
-                            QuestId = 5,
-                            StepOrder = 4,
-                            StepType = "Speaking"
+                            t.HasCheckConstraint("CK_QuestSteps_StepType", "[StepType] IN (N'Dialogue', N'Vocabulary', N'MultipleChoice', N'Listening', N'Speaking', N'Writing', N'MatchVocabulary', N'ArrangeSentence')");
                         });
                 });
 
@@ -1685,6 +1629,15 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Navigation("Quest");
                 });
 
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.PlayerQuestStep", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Quests.PlayerQuest", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerQuestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Quests.Quest", b =>
                 {
                     b.HasOne("LanguageQuest.Domain.Languages.Language", "Language")
@@ -1702,6 +1655,21 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Navigation("Language");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestPrerequisite", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Quests.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Quests.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("RequiredQuestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestStep", b =>

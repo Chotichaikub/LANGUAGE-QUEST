@@ -50,6 +50,10 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
 
     public DbSet<Domain.Ai.AiUsage> AiUsages => Set<Domain.Ai.AiUsage>();
 
+    public DbSet<QuestPrerequisite> QuestPrerequisites => Set<QuestPrerequisite>();
+
+    public DbSet<PlayerQuestStep> PlayerQuestSteps => Set<PlayerQuestStep>();
+
     public DbSet<Domain.Achievements.Achievement> Achievements => Set<Domain.Achievements.Achievement>();
 
     public DbSet<Domain.Achievements.PlayerAchievement> PlayerAchievements => Set<Domain.Achievements.PlayerAchievement>();

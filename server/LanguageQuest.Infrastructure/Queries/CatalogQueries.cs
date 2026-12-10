@@ -134,6 +134,9 @@ internal sealed class CatalogQueries(LanguageQuestDbContext db) : ICatalogQuerie
                     .Where(pq => pq.PlayerId == player.PlayerId && pq.QuestId == q.QuestId)
                     .Select(pq => (QuestStatus?)pq.Status)
                     .FirstOrDefault(),
+                Prerequisites = db.QuestPrerequisites.Count(p => p.QuestId == q.QuestId),
+                PrerequisitesDone = db.QuestPrerequisites.Count(p => p.QuestId == q.QuestId
+                    && db.PlayerQuests.Any(pq => pq.PlayerId == player.PlayerId && pq.QuestId == p.RequiredQuestId && pq.Status == QuestStatus.Completed)),
             })
             .ToListAsync(cancellationToken)
             .ConfigureAwait(false);
@@ -152,7 +155,7 @@ internal sealed class CatalogQueries(LanguageQuestDbContext db) : ICatalogQuerie
                 r.LocationCode,
                 r.RewardExp,
                 r.RewardCoins,
-                QuestAvailability.Resolve(player.PlayerLevel, r.ZoneRequiredLevel, r.StoredStatus).ToString())),
+                QuestAvailability.Resolve(player.PlayerLevel, r.ZoneRequiredLevel, r.StoredStatus, r.Prerequisites, r.PrerequisitesDone).ToString())),
         ];
         return Result<IReadOnlyList<QuestSummaryDto>>.Success(result);
     }

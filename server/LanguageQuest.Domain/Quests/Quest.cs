@@ -47,6 +47,105 @@ public sealed class Quest
     public bool IsActive { get; private set; }
 
     public IReadOnlyCollection<QuestStep> Steps => _steps;
+
+    // ---- MVP2 quest contract (M2.1). Owned by the content importer (content/<lang>/quests/*.json). ----
+
+    /// <summary>Previous code (MVP1, e.g. "CITY-001"), still accepted by the API for old clients. Unique when set.</summary>
+    public string? LegacyCode { get; private set; }
+
+    /// <summary>JSON array of learning objectives (English).</summary>
+    public string ObjectivesJson { get; private set; } = "[]";
+
+    /// <summary>JSON array of skill tags, e.g. ["Listening","Speaking"].</summary>
+    public string SkillsJson { get; private set; } = "[]";
+
+    /// <summary>JSON object: location, npcRole, npcCode, context.</summary>
+    public string ScenarioJson { get; private set; } = "{}";
+
+    public int EstimatedMinutes { get; private set; } = 5;
+
+    /// <summary>Score (0–100) needed to pass: 70 for quests, 75 for checkpoints (MVP2 §6).</summary>
+    public int PassScore { get; private set; } = 70;
+
+    public bool IsCheckpoint { get; private set; }
+
+    /// <summary>Version of the content file; must increase whenever the content changes.</summary>
+    public int ContentVersion { get; private set; } = 1;
+
+    /// <summary>SHA-256 of the imported content file (detects changes).</summary>
+    public string? ContentHash { get; private set; }
+
+    public const int LegacyCodeMaxLength = CodeMaxLength;
+
+    /// <summary>Creates a quest from a content file (importer only).</summary>
+    public static Quest Create(int questId, string questCode) => new() { QuestId = questId, QuestCode = questCode, IsActive = true };
+
+    /// <summary>Applies a content file to this quest (importer only). Steps are synced separately.</summary>
+    public void ApplyContent(QuestContentValues v)
+    {
+        ArgumentNullException.ThrowIfNull(v);
+        QuestCode = v.QuestCode;
+        LegacyCode = v.LegacyCode;
+        LocationId = v.LocationId;
+        LanguageId = v.LanguageId;
+        LevelCode = v.LevelCode;
+        QuestType = v.QuestType;
+        Title = v.Title;
+        Description = v.Description;
+        RewardExp = v.RewardExp;
+        RewardCoins = v.RewardCoins;
+        SortOrder = v.SortOrder;
+        IsActive = v.IsActive;
+        ObjectivesJson = v.ObjectivesJson;
+        SkillsJson = v.SkillsJson;
+        ScenarioJson = v.ScenarioJson;
+        EstimatedMinutes = v.EstimatedMinutes;
+        PassScore = v.PassScore;
+        IsCheckpoint = v.IsCheckpoint;
+        ContentVersion = v.ContentVersion;
+        ContentHash = v.ContentHash;
+    }
+}
+
+/// <summary>Everything a content file sets on a <see cref="Quest"/>.</summary>
+public sealed record QuestContentValues(
+    string QuestCode,
+    string? LegacyCode,
+    int LocationId,
+    int LanguageId,
+    CefrLevel LevelCode,
+    QuestType QuestType,
+    string Title,
+    string? Description,
+    int RewardExp,
+    int RewardCoins,
+    int SortOrder,
+    bool IsActive,
+    string ObjectivesJson,
+    string SkillsJson,
+    string ScenarioJson,
+    int EstimatedMinutes,
+    int PassScore,
+    bool IsCheckpoint,
+    int ContentVersion,
+    string ContentHash);
+
+/// <summary>MVP2: <see cref="QuestId"/> can be started only after <see cref="RequiredQuestId"/> is completed.</summary>
+public sealed class QuestPrerequisite
+{
+    private QuestPrerequisite()
+    {
+    }
+
+    public int QuestId { get; private set; }
+
+    public int RequiredQuestId { get; private set; }
+
+    public static QuestPrerequisite Create(int questId, int requiredQuestId)
+    {
+        if (questId == requiredQuestId) throw new ArgumentException("A quest cannot require itself.", nameof(requiredQuestId));
+        return new QuestPrerequisite { QuestId = questId, RequiredQuestId = requiredQuestId };
+    }
 }
 
 /// <summary>One step of a quest. <see cref="ContentJson"/> holds the learning content (validated JSON).</summary>
@@ -69,6 +168,22 @@ public sealed class QuestStep
     public string Instruction { get; private set; } = string.Empty;
 
     public string ContentJson { get; private set; } = "{}";
+
+    public const int StepKeyMaxLength = 40;
+
+    /// <summary>Stable id of the step inside its quest (content "id", e.g. "order-drink"); API accepts it instead of the order.</summary>
+    public string StepKey { get; private set; } = string.Empty;
+
+    public static QuestStep Create(int questStepId, int questId, int stepOrder) => new() { QuestStepId = questStepId, QuestId = questId, StepOrder = stepOrder };
+
+    /// <summary>Applies a content step (importer only).</summary>
+    public void ApplyContent(string stepKey, QuestStepType stepType, string instruction, string contentJson)
+    {
+        StepKey = stepKey;
+        StepType = stepType;
+        Instruction = instruction;
+        ContentJson = contentJson;
+    }
 }
 
 /// <summary>Progress of one player on one quest. At most one row per (player, quest).</summary>
@@ -156,6 +271,54 @@ public sealed class PlayerQuest
         Status = QuestStatus.Completed;
         Score = score;
         CompletedAt = completedAtUtc;
+    }
+}
+
+/// <summary>
+/// MVP2: best result of a player on one step of a quest run (attempts, score 0–100, dimension scores).
+/// Answers themselves are not stored (minimal personal data).
+/// </summary>
+public sealed class PlayerQuestStep
+{
+    private PlayerQuestStep()
+    {
+    }
+
+    public long PlayerQuestStepId { get; private set; }
+
+    public long PlayerQuestId { get; private set; }
+
+    public int StepOrder { get; private set; }
+
+    public int Attempts { get; private set; }
+
+    public bool Passed { get; private set; }
+
+    public int BestScore { get; private set; }
+
+    /// <summary>JSON object of dimension → score of the best attempt, e.g. {"taskCompletion":100,"pragmatics":50}.</summary>
+    public string DimensionsJson { get; private set; } = "{}";
+
+    public DateTime? PassedAt { get; private set; }
+
+    public static PlayerQuestStep Start(long playerQuestId, int stepOrder) => new() { PlayerQuestId = playerQuestId, StepOrder = stepOrder };
+
+    public void RecordAttempt(bool passed, int score, string dimensionsJson, DateTime nowUtc)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(score, 0);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(score, 100);
+        Attempts++;
+        if (score >= BestScore)
+        {
+            BestScore = score;
+            DimensionsJson = string.IsNullOrWhiteSpace(dimensionsJson) ? "{}" : dimensionsJson;
+        }
+
+        if (passed && !Passed)
+        {
+            Passed = true;
+            PassedAt = nowUtc;
+        }
     }
 }
 

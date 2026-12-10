@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2, 4, 5, 6, 7, 8)
+# API v1 – endpoints (Phase 2, 4, 5, 6, 7, 8, MVP2 M2.1)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -15,9 +15,10 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/languages` | – | 200 `Language[]` | – |
 | GET | `/api/v1/world/zones` | – | 200 `Zone[]` (with `locations`) | – |
 | GET | `/api/v1/quests?languageCode=en&zoneCode=CITY&levelCode=A1` | Bearer | 200 `QuestSummary[]` | 400 (bad filter / inactive language), 401 |
-| GET | `/api/v1/quests/{quest}` (id or code) | Bearer | 200 `QuestDetail` (steps **without answers**) | 401, 404 `quest_not_found`, 503 `quest_unavailable` |
-| POST | `/api/v1/quests/{quest}/start` | Bearer | 200 `QuestDetail` (again = same state) | 409 `quest_locked` / `quest_already_completed`, 503 (no steps) |
-| POST | `/api/v1/quests/{quest}/steps/{n}/submit` | Bearer | 200 `StepResult` (`alreadyPassed` for retries) | 400 `validation_failed`, 404 `step_not_found`, 409 `quest_not_started` / `step_out_of_order` / `quest_already_completed` / `concurrent_update` |
+| GET | `/api/v1/quests/path` (M2.1) | Bearer | 200 `QuestPath` (A1…C1, quests with status, playable, missing prerequisites) | 401 |
+| GET | `/api/v1/quests/{quest}` (id, code or MVP1 legacy code) | Bearer | 200 `QuestDetail` (steps **without answers**) | 401, 404 `quest_not_found`, 503 `quest_unavailable` |
+| POST | `/api/v1/quests/{quest}/start` | Bearer | 200 `QuestDetail` (again = same state) | 409 `quest_locked` (level too low, or prerequisites missing: listed in the message) / `quest_already_completed`, 503 (no steps) |
+| POST | `/api/v1/quests/{quest}/steps/{n or stepKey}/submit` | Bearer | 200 `StepResult` (`alreadyPassed` for retries) | 400 `validation_failed`, 404 `step_not_found`, 409 `quest_not_started` / `step_out_of_order` / `quest_already_completed` / `concurrent_update` |
 | POST | `/api/v1/quests/{quest}/complete` | Bearer | 200 `QuestCompletion` (repeat = `alreadyCompleted: true`, no second reward) | 409 `quest_not_started` / `steps_incomplete` / `concurrent_update` |
 | GET | `/api/v1/vocabulary?languageCode=en&levelCode=A1&category=Cafe` | – | 200 `Vocabulary[]` | 400 |
 | GET | `/api/v1/learning/review?limit=10` | Bearer | 200 `ReviewQueue` (due words, 4 meaning options each) | 401 |
@@ -35,6 +36,26 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 
 
 ## Shapes
+
+### MVP2 M2.1 additions (all additive; MVP1 clients keep working)
+
+```jsonc
+// QuestDetail gains: objectives[], skills[], scenario {location, npcRole, npcCode, context},
+// estimatedMinutes, passScore, isCheckpoint, prerequisites[], missingPrerequisites[]
+// QuestStep gains: stepKey, transcript (Listening), stimulusKey,
+//   matchLeft [{id:"p1",text}] / matchRight [{id:"r1",text}] (MatchVocabulary, right side shuffled),
+//   tiles [{id:"t1",text}] (ArrangeSentence, shuffled). Shuffles are stable per quest+step.
+// SubmitStep gains: "matches": ["p1:r3", ...] (MatchVocabulary), "order": ["t4","t1",...] (ArrangeSentence)
+// StepResult gains: "score": 0-100, "dimensions": [{ "name": "meaning", "score": 100 }, ...]
+//   names: taskCompletion, meaning, vocabulary, grammar, pragmatics (no pronunciation from text)
+
+// GET /quests/path
+{ "levels": [ { "levelCode": "A1", "completed": 0, "total": 5, "quests": [
+  { "questCode": "A1-HOME-001", "title": "Hello, Nice to Meet You", "levelCode": "A1", "zoneCode": "HOME",
+    "npcRole": "Friend", "estimatedMinutes": 5, "rewardExp": 50, "rewardCoins": 10, "status": "Available",
+    "playable": true, "isCheckpoint": false, "stepCount": 5, "score": null, "skills": ["Listening", "Speaking"],
+    "missingPrerequisites": [] } ] }, { "levelCode": "A2", ... }, ..., { "levelCode": "C1", "completed": 0, "total": 0, "quests": [] } ] }
+```
 
 ```jsonc
 // POST /auth/register
