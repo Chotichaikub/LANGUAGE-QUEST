@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace LanguageQuest.Api.Tests;
 
+[Collection(nameof(HostStartupCollection))]
 public sealed class StartupValidationTests
 {
     [Fact]
