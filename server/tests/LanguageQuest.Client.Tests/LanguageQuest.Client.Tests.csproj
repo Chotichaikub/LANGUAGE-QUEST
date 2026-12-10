@@ -28,8 +28,8 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="Linked\QuestFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningData.cs" Link="Linked\LearningData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningFlow.cs" Link="Linked\LearningFlow.cs" />
-    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Ai\FreeTalkData.cs" Link="Linked\FreeTalkData.cs" />
-    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Ai\FreeTalkFlow.cs" Link="Linked\FreeTalkFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkData.cs" Link="Linked\FreeTalkData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkFlow.cs" Link="Linked\FreeTalkFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="Linked\DialogueData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="Linked\DialogueRunner.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\NPC\InteractionMath.cs" Link="Linked\InteractionMath.cs" />
