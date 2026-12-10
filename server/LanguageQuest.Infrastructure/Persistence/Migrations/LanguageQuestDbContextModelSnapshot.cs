@@ -782,7 +782,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Npcs", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer')");
+                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide')");
                         });
 
                     b.HasData(
@@ -1383,6 +1383,46 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LocationName = "Meeting Room",
                             SortOrder = 2,
                             ZoneId = 4
+                        },
+                        new
+                        {
+                            LocationId = 8,
+                            AssetKey = "Locations/City/Restaurant",
+                            IsActive = true,
+                            LocationCode = "CITY_RESTAURANT",
+                            LocationName = "Restaurant",
+                            SortOrder = 4,
+                            ZoneId = 3
+                        },
+                        new
+                        {
+                            LocationId = 9,
+                            AssetKey = "Locations/Travel/Airport",
+                            IsActive = true,
+                            LocationCode = "TRAVEL_AIRPORT",
+                            LocationName = "Airport",
+                            SortOrder = 1,
+                            ZoneId = 5
+                        },
+                        new
+                        {
+                            LocationId = 10,
+                            AssetKey = "Locations/Travel/Hotel",
+                            IsActive = true,
+                            LocationCode = "TRAVEL_HOTEL",
+                            LocationName = "Hotel",
+                            SortOrder = 2,
+                            ZoneId = 5
+                        },
+                        new
+                        {
+                            LocationId = 11,
+                            AssetKey = "Locations/Travel/TourDesk",
+                            IsActive = true,
+                            LocationCode = "TRAVEL_TOUR_DESK",
+                            LocationName = "Tour Desk",
+                            SortOrder = 3,
+                            ZoneId = 5
                         });
                 });
 
@@ -1461,9 +1501,19 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             Description = "Workplace English: introductions, problems and meetings.",
                             IsActive = true,
                             RequiredLevel = 3,
-                            SortOrder = 4,
+                            SortOrder = 5,
                             ZoneCode = "OFFICE",
                             ZoneName = "Office"
+                        },
+                        new
+                        {
+                            ZoneId = 5,
+                            Description = "Airports, hotels and day trips: polite requests and travel problems.",
+                            IsActive = true,
+                            RequiredLevel = 1,
+                            SortOrder = 4,
+                            ZoneCode = "TRAVEL",
+                            ZoneName = "Travel"
                         });
                 });
 

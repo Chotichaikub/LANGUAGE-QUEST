@@ -132,11 +132,11 @@ public sealed class QuestEngineEndpointTests : IDisposable
         using (client)
         {
             await AssertProblem(client, "/api/v1/quests/OFFICE-001/start", null, HttpStatusCode.Conflict, "quest_locked"); // legacy code of A2-OFFICE-001
-            await AssertProblem(client, "/api/v1/quests/A1-HOME-003/start", null, HttpStatusCode.Conflict, "quest_locked"); // prerequisite A1-HOME-001 not completed
+            await AssertProblem(client, "/api/v1/quests/A1-HOME-003/start", null, HttpStatusCode.Conflict, "quest_locked"); // prerequisite A1-HOME-002 not completed
             await AssertProblem(client, "/api/v1/quests/NOPE-999/start", null, HttpStatusCode.NotFound, "quest_not_found");
             await AssertProblem(client, $"/api/v1/quests/{OrderCoffee}/complete", null, HttpStatusCode.Conflict, "quest_not_started");
             await AssertProblem(client, $"/api/v1/quests/{OrderCoffee}/steps/1/submit", new SubmitStepRequest(true, null, null), HttpStatusCode.Conflict, "quest_not_started");
-            await AssertProblem(client, "/api/v1/quests/A1-SCHOOL-001/start", null, HttpStatusCode.ServiceUnavailable, "quest_unavailable"); // planned: no steps authored yet
+            await AssertProblem(client, "/api/v1/quests/B1-OFFICE-001/start", null, HttpStatusCode.Conflict, "quest_locked"); // planned and locked: the lock is reported first
 
             await Post<QuestDetailDto>(client, $"/api/v1/quests/{OrderCoffee}/start");
             await AssertProblem(client, $"/api/v1/quests/{OrderCoffee}/steps/9/submit", new SubmitStepRequest(true, null, null), HttpStatusCode.NotFound, "step_not_found");

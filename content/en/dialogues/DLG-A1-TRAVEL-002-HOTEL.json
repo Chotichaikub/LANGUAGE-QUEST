@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-TRAVEL-002-HOTEL",
+  "npcCode": "RECEPTION_EMMA",
+  "questCode": "A1-TRAVEL-002",
+  "levelCode": "A1",
+  "title": "Hotel Check-in",
+  "sortOrder": 3,
+  "startNodeId": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "text": "Good evening! Welcome to Sea View Hotel. How can I help you?",
+      "translationTh": "สวัสดีตอนเย็นค่ะ ยินดีต้อนรับสู่โรงแรมซีวิว ให้ช่วยอะไรคะ",
+      "hintTh": "บอกว่าจองไว้แล้ว: I have a reservation.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hi, I have a reservation. My name is Oum.",
+          "translationTh": "สวัสดี ฉันจองไว้แล้ว ชื่ออุ้ม",
+          "quality": "best",
+          "feedbackTh": "ถูกต้องและครบถ้วน!",
+          "next": "spell"
+        },
+        {
+          "id": "b",
+          "text": "I want room.",
+          "translationTh": "ฉันอยากได้ห้อง",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ แต่ถ้าจองไว้แล้วพูด I have a reservation.",
+          "next": "spell"
+        },
+        {
+          "id": "c",
+          "text": "Good evening. Goodbye.",
+          "translationTh": "สวัสดีตอนเย็น ลาก่อน",
+          "quality": "poor",
+          "feedbackTh": "ยังไม่ได้บอกเรื่องห้องพัก ลองบอกว่าจองไว้แล้ว",
+          "next": "hello"
+        }
+      ]
+    },
+    {
+      "id": "spell",
+      "text": "Thank you. Can you spell your last name, please?",
+      "translationTh": "ขอบคุณค่ะ ช่วยสะกดนามสกุลหน่อยได้ไหมคะ",
+      "hintTh": "spell = สะกดทีละตัวอักษร",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sure. It's S-R-I-S-U-K.",
+          "translationTh": "ได้ค่ะ/ครับ S-R-I-S-U-K",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! สะกดทีละตัว",
+          "next": "breakfast"
+        },
+        {
+          "id": "b",
+          "text": "My name is Oum.",
+          "translationTh": "ฉันชื่ออุ้ม",
+          "quality": "poor",
+          "feedbackTh": "Emma ขอให้สะกดนามสกุล (last name) ทีละตัวอักษร",
+          "next": "spell"
+        },
+        {
+          "id": "c",
+          "text": "Yes, I can.",
+          "translationTh": "ได้",
+          "quality": "ok",
+          "feedbackTh": "ตอบรับแล้ว ต่อด้วยการสะกด เช่น It's S-R-I-S-U-K.",
+          "next": "breakfast"
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "text": "You are in room 305. Do you have any questions?",
+      "translationTh": "ห้อง 305 ค่ะ มีคำถามไหมคะ",
+      "hintTh": "ถามเวลาอาหารเช้า: What time is breakfast?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What time is breakfast?",
+          "translationTh": "อาหารเช้ากี่โมง",
+          "quality": "best",
+          "feedbackTh": "คำถามที่มีประโยชน์มาก!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, thank you.",
+          "translationTh": "ไม่มี ขอบคุณ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี ลองถามเวลาอาหารเช้าด้วยก็ได้",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Breakfast is me.",
+          "translationTh": "อาหารเช้าคือฉัน",
+          "quality": "poor",
+          "feedbackTh": "ลองถาม What time is breakfast?",
+          "next": "breakfast"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Breakfast is from 7 to 10 a.m. Enjoy your stay!",
+      "translationTh": "อาหารเช้าเจ็ดโมงถึงสิบโมงค่ะ ขอให้พักผ่อนสบายนะคะ",
+      "end": true
+    }
+  ]
+}

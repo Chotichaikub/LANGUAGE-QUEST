@@ -19,6 +19,7 @@ internal static class SeedData
     public const int ZoneSchool = 2;
     public const int ZoneCity = 3;
     public const int ZoneOffice = 4;
+    public const int ZoneTravel = 5; // MVP2 M2.2
 
     public const int LocHouse = 1;
     public const int LocClassroom = 2;
@@ -27,6 +28,10 @@ internal static class SeedData
     public const int LocStreet = 5;
     public const int LocWorkspace = 6;
     public const int LocMeetingRoom = 7;
+    public const int LocRestaurant = 8; // MVP2 M2.2
+    public const int LocAirport = 9;
+    public const int LocHotel = 10;
+    public const int LocTourDesk = 11;
 
     public const int QuestIntroduceYourself = 1;
     public const int QuestOrderCoffee = 5;
@@ -46,7 +51,9 @@ internal static class SeedData
         Zone(ZoneHome, "HOME", "Home", "Your home: introduce yourself and talk about your day.", requiredLevel: 1, sort: 1),
         Zone(ZoneSchool, "SCHOOL", "School", "Talk to teachers and classmates, ask for help.", requiredLevel: 1, sort: 2),
         Zone(ZoneCity, "CITY", "City", "Order coffee, go shopping and ask for directions.", requiredLevel: 1, sort: 3),
-        Zone(ZoneOffice, "OFFICE", "Office", "Workplace English: introductions, problems and meetings.", requiredLevel: 3, sort: 4),
+        Zone(ZoneOffice, "OFFICE", "Office", "Workplace English: introductions, problems and meetings.", requiredLevel: 3, sort: 5),
+        // MVP2 M2.2: world order HOME → SCHOOL → CITY → TRAVEL → OFFICE (MVP2 doc §2). Quests here are gated by prerequisites.
+        Zone(ZoneTravel, "TRAVEL", "Travel", "Airports, hotels and day trips: polite requests and travel problems.", requiredLevel: 1, sort: 4),
     ];
 
     public static readonly object[] Locations =
@@ -58,6 +65,10 @@ internal static class SeedData
         Location(LocStreet, ZoneCity, "CITY_STREET", "Main Street", "Locations/City/Street", 3),
         Location(LocWorkspace, ZoneOffice, "OFFICE_WORKSPACE", "Office Workspace", "Locations/Office/Workspace", 1),
         Location(LocMeetingRoom, ZoneOffice, "OFFICE_MEETING_ROOM", "Meeting Room", "Locations/Office/MeetingRoom", 2),
+        Location(LocRestaurant, ZoneCity, "CITY_RESTAURANT", "Restaurant", "Locations/City/Restaurant", 4),
+        Location(LocAirport, ZoneTravel, "TRAVEL_AIRPORT", "Airport", "Locations/Travel/Airport", 1),
+        Location(LocHotel, ZoneTravel, "TRAVEL_HOTEL", "Hotel", "Locations/Travel/Hotel", 2),
+        Location(LocTourDesk, ZoneTravel, "TRAVEL_TOUR_DESK", "Tour Desk", "Locations/Travel/TourDesk", 3),
     ];
 
     // Rewards by level: A1 = 50 EXP / 10 coins, A2 = 80 / 15, B1 = 120 / 25.

@@ -1,5 +1,24 @@
 # Changelog / Implementation status
 
+## MVP2 M2.2 – A1–A2 content (2026-12-11, for approval)
+
+### Added
+- **All 23 A1–A2 quests** of the MVP2 catalogue are playable (12 A1 + 11 A2). Each has a guided dialogue, vocabulary, match, a listening or reading question, a sentence to arrange, and speaking/writing.
+- **World:** zone **TRAVEL** (airport, hotel, tour desk) and a **restaurant** in CITY, from migration `TravelZoneAndNpcRoles`; 10 new NPC roles.
+- **Content:**
+  - `content/en/npcs.json` (16 NPCs) and `content/en/dialogues/*.json` (20 dialogues), validated and imported with the quests.
+  - The words of vocabulary steps go into the vocabulary bank (about 115 words), so finished quests feed the review deck (R).
+- **Learning path:** prerequisite chains per zone; entry points A1-HOME-001 and A1-CITY-001.
+- **Review sheet:** `tools/content_review.py` writes `docs/MVP2/content-review.md`.
+- **Tests:** NPC and dialogue validation, reachability of every ready quest, importer (NPCs, dialogues, words, idempotent), planned quests can't start, vocabulary from a quest reaches the deck, SQL Server counts.
+- **Docs:** `docs/MVP2/M2.2-decisions.md`, content README.
+
+### Changed
+- A1-HOME-003 now follows A1-HOME-002.
+- A2-CITY-001/002 and A2-OFFICE-001 changed from planned to ready, keeping their ids and MVP1 codes.
+- A1-SCHOOL-001/002 changed from planned to ready.
+- Zone order is now HOME → SCHOOL → CITY → TRAVEL → OFFICE.
+
 ## MVP2 M2.1 – Quest engine (2026-12-11, for approval)
 
 ### Added

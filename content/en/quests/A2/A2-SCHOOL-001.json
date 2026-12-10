@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "questId": 21,
+  "questCode": "A2-SCHOOL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Listening",
+  "title": "Ask the Teacher",
+  "description": "Ask your teacher to repeat or explain something.",
+  "scenario": {
+    "location": "Classroom",
+    "npcRole": "Teacher",
+    "npcCode": "TEACHER_KIM",
+    "context": "Ms. Kim explains the homework very fast."
+  },
+  "objectives": [
+    "Ask the teacher to repeat or speak slowly",
+    "Ask what a word means",
+    "Check the homework deadline"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-SCHOOL-002"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Ms. Kim.",
+      "npcCode": "TEACHER_KIM",
+      "dialogueCode": "DLG-A2-SCHOOL-001-EXPLAIN"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for asking in class.",
+      "words": [
+        {
+          "word": "explain",
+          "meaningTh": "อธิบาย",
+          "example": "Can you explain this word?"
+        },
+        {
+          "word": "slowly",
+          "meaningTh": "ช้า ๆ",
+          "example": "Please speak slowly."
+        },
+        {
+          "word": "mean",
+          "meaningTh": "หมายถึง / แปลว่า",
+          "example": "What does this word mean?"
+        },
+        {
+          "word": "due",
+          "meaningTh": "ถึงกำหนดส่ง",
+          "example": "The report is due on Monday."
+        },
+        {
+          "word": "summary",
+          "meaningTh": "บทสรุป",
+          "example": "Write a short summary."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "explain",
+          "right": "อธิบาย"
+        },
+        {
+          "id": "p2",
+          "left": "slowly",
+          "right": "ช้า ๆ"
+        },
+        {
+          "id": "p3",
+          "left": "due",
+          "right": "ถึงกำหนดส่ง"
+        },
+        {
+          "id": "p4",
+          "left": "summary",
+          "right": "บทสรุป"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-kim",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Ms. Kim says (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/school-001-kim-dates",
+      "transcript": "The project is due on Friday, but don't forget: the vocabulary test is on Wednesday.",
+      "question": "When is the test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On Monday"
+        },
+        {
+          "id": "b",
+          "text": "On Wednesday"
+        },
+        {
+          "id": "c",
+          "text": "On Friday"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Ms. Kim พูดว่า the test is on Wednesday"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Could you explain that again, please?",
+      "hintTh": "Could you + explain + that + again, please?"
+    },
+    {
+      "order": 6,
+      "id": "ask-teacher",
+      "type": "SpeakResponse",
+      "instruction": "You don't understand the word 'deadline'. Ask Ms. Kim (say it or type it).",
+      "prompt": "Ask your teacher what a word means.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ถามความหมาย/ขออธิบาย",
+          "any": [
+            "what does",
+            "mean",
+            "explain",
+            "what is"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "sorry",
+            "excuse me",
+            "please",
+            "could you",
+            "can you",
+            "ms. kim",
+            "teacher"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Sorry, what does 'deadline' mean?",
+        "Excuse me, could you explain the word deadline, please?"
+      ],
+      "sampleAnswer": "Excuse me, Ms. Kim. What does 'deadline' mean?",
+      "hintTh": "ใช้ Excuse me, what does ... mean?"
+    }
+  ]
+}

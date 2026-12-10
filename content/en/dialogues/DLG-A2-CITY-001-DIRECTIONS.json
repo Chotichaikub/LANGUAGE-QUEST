@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-CITY-001-DIRECTIONS",
+  "npcCode": "LOCAL_JOE",
+  "questCode": "A2-CITY-001",
+  "levelCode": "A2",
+  "title": "Asking the Way",
+  "sortOrder": 5,
+  "startNodeId": "ask",
+  "nodes": [
+    {
+      "id": "ask",
+      "text": "Hi there. You look lost. Can I help?",
+      "translationTh": "สวัสดี ดูเหมือนหลงทางนะ ให้ช่วยไหม",
+      "hintTh": "ถามทาง: Excuse me, how do I get to ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, please. How do I get to the post office?",
+          "translationTh": "ค่ะ/ครับ ไปไปรษณีย์ยังไงคะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "สุภาพและชัดเจน!",
+          "next": "route"
+        },
+        {
+          "id": "b",
+          "text": "Where post office?",
+          "translationTh": "ไปรษณีย์ที่ไหน",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ Where is the post office?",
+          "next": "route"
+        },
+        {
+          "id": "c",
+          "text": "I am lost.",
+          "translationTh": "ฉันหลงทาง",
+          "quality": "ok",
+          "feedbackTh": "ดี! ต่อด้วยว่ากำลังจะไปไหน เช่น I'm looking for the post office.",
+          "next": "route"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "text": "Go straight for two blocks, then turn left. It's next to the bank.",
+      "translationTh": "เดินตรงไปสองช่วงตึก แล้วเลี้ยวซ้าย อยู่ข้างธนาคาร",
+      "hintTh": "ทวนเส้นทางเพื่อเช็กว่าเข้าใจถูก",
+      "choices": [
+        {
+          "id": "a",
+          "text": "So, straight for two blocks and then left?",
+          "translationTh": "ตรงไปสองช่วงตึกแล้วเลี้ยวซ้ายใช่ไหม",
+          "quality": "best",
+          "feedbackTh": "ทวนเส้นทาง: เป็นวิธีที่ดีมาก!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "So, turn right?",
+          "translationTh": "เลี้ยวขวาใช่ไหม",
+          "quality": "poor",
+          "feedbackTh": "Joe พูดว่า turn left (ซ้าย) ลองฟังอีกครั้ง",
+          "next": "route"
+        },
+        {
+          "id": "c",
+          "text": "Thank you very much!",
+          "translationTh": "ขอบคุณมาก!",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี การทวนเส้นทางจะช่วยให้ไม่หลง",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's right. It's about five minutes on foot.",
+      "translationTh": "ถูกต้อง เดินประมาณห้านาที",
+      "end": true
+    }
+  ]
+}

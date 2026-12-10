@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "questId": 25,
+  "questCode": "A2-OFFICE-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_WORKSPACE",
+  "questType": "Writing",
+  "title": "Simple Work Update",
+  "description": "Tell your manager about your work and when it will be ready.",
+  "scenario": {
+    "location": "Office",
+    "npcRole": "Manager",
+    "npcCode": "MANAGER_GRACE",
+    "context": "Grace asks how your first project is going."
+  },
+  "objectives": [
+    "Give a status update (I've finished / I'm working on)",
+    "Say when something will be ready",
+    "Ask for help if there is a problem"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Grammar",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "A2-OFFICE-001"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Grace.",
+      "npcCode": "MANAGER_GRACE",
+      "dialogueCode": "DLG-A2-OFFICE-002-UPDATE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for work updates.",
+      "words": [
+        {
+          "word": "draft",
+          "meaningTh": "ฉบับร่าง",
+          "example": "I've finished the first draft."
+        },
+        {
+          "word": "ready",
+          "meaningTh": "พร้อม / เสร็จ",
+          "example": "The report will be ready tomorrow."
+        },
+        {
+          "word": "update",
+          "meaningTh": "การอัปเดต / แจ้งความคืบหน้า",
+          "example": "Can you give me an update?"
+        },
+        {
+          "word": "working on",
+          "meaningTh": "กำลังทำ",
+          "example": "I'm working on the poster."
+        },
+        {
+          "word": "send",
+          "meaningTh": "ส่ง",
+          "example": "I'll send it this afternoon."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "draft",
+          "right": "ฉบับร่าง"
+        },
+        {
+          "id": "p2",
+          "left": "ready",
+          "right": "พร้อม / เสร็จ"
+        },
+        {
+          "id": "p3",
+          "left": "update",
+          "right": "การอัปเดต / แจ้งความคืบหน้า"
+        },
+        {
+          "id": "p4",
+          "left": "send",
+          "right": "ส่ง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-email",
+      "type": "ReadAndAnswer",
+      "instruction": "Read Grace's email and answer.",
+      "question": "Email from Grace: \"Thanks for the draft! Please add our new logo and send the final version by Friday noon.\" What must you add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new photo"
+        },
+        {
+          "id": "b",
+          "text": "The new logo"
+        },
+        {
+          "id": "c",
+          "text": "Friday's date"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Please add ... = กรุณาเพิ่ม ..."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "The final version will be ready on Friday.",
+      "hintTh": "The final version + will be ready + on + วัน"
+    },
+    {
+      "order": 6,
+      "id": "write-update",
+      "type": "WriteResponse",
+      "instruction": "Write a short update email to Grace: what you finished and when the work will be ready.",
+      "prompt": "Write your status update to your manager.",
+      "requiredConcepts": [
+        {
+          "labelTh": "งานที่ทำแล้ว/กำลังทำ",
+          "any": [
+            "finished",
+            "done",
+            "completed",
+            "working on",
+            "i've",
+            "i have"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "บอกกำหนดเสร็จ",
+          "any": [
+            "will be ready",
+            "ready by",
+            "by",
+            "will send",
+            "will finish",
+            "tomorrow"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I've finished the first draft. It will be ready by Thursday.",
+        "I'm working on the poster and I will send it to you by Friday."
+      ],
+      "sampleAnswer": "Hi Grace, I've finished the first draft of the poster. The final version will be ready by Thursday afternoon.",
+      "hintTh": "ใช้ I've finished ... และ It will be ready by ..."
+    }
+  ]
+}

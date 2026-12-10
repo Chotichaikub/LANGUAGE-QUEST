@@ -43,7 +43,7 @@ public sealed class ContentImporterTests : IDisposable
         var report = await ImportAsync();
 
         Assert.True(report.Succeeded, string.Join("; ", report.Errors));
-        Assert.Equal((10, 0, 0, 10), (report.Files, report.Created, report.Updated, report.Unchanged));
+        Assert.Equal((25, 0, 0, 25), (report.Files, report.Created, report.Updated, report.Unchanged));
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class ContentImporterTests : IDisposable
         Edit(Home001Path, n => n["contentVersion"] = 2);
         var accepted = await ImportAsync();
         Assert.True(accepted.Succeeded, string.Join("; ", accepted.Errors));
-        Assert.Equal((0, 1, 9), (accepted.Created, accepted.Updated, accepted.Unchanged));
+        Assert.Equal((0, 1, 24), (accepted.Created, accepted.Updated, accepted.Unchanged));
         Assert.Equal("Hello, Neighbor", await TitleAsync(1));
     }
 
@@ -71,13 +71,15 @@ public sealed class ContentImporterTests : IDisposable
             n["contentVersion"] = 2;
             n["steps"]!.AsArray().RemoveAt(4); // drop the speaking step
         });
-        var planned = Path.Combine(_root, "en", "quests", "A1", "A1-HOME-002.json");
-        File.WriteAllText(planned, File.ReadAllText(Path.Combine(_root, "en", "quests", "A1", "A1-SCHOOL-001.json"))
-            .Replace("\"questId\": 3", "\"questId\": 11", StringComparison.Ordinal)
-            .Replace("A1-SCHOOL-001", "A1-HOME-002", StringComparison.Ordinal)
-            .Replace("\"legacyCode\": \"SCHOOL-001\"", "\"legacyCode\": null", StringComparison.Ordinal)
-            .Replace("SCHOOL_CLASSROOM", "HOME_HOUSE", StringComparison.Ordinal)
-            .Replace("\"zoneCode\": \"SCHOOL\"", "\"zoneCode\": \"HOME\"", StringComparison.Ordinal));
+        var added = Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json");
+        File.Copy(Home001Path, added);
+        Edit(added, n =>
+        {
+            n["questId"] = 99;
+            n["questCode"] = "A1-HOME-009";
+            n.Remove("legacyCode");
+            n["sortOrder"] = 9;
+        });
 
         var report = await ImportAsync();
 
@@ -86,7 +88,8 @@ public sealed class ContentImporterTests : IDisposable
         await using var scope = _factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
         Assert.Equal(4, await db.QuestSteps.CountAsync(s => s.QuestId == 1, Ct));
-        Assert.Equal("A1-HOME-002", (await db.Quests.SingleAsync(q => q.QuestId == 11, Ct)).QuestCode);
+        Assert.Equal("A1-HOME-009", (await db.Quests.SingleAsync(q => q.QuestId == 99, Ct)).QuestCode);
+        Assert.Equal(4, await db.QuestSteps.CountAsync(s => s.QuestId == 99, Ct));
     }
 
     [Fact]
@@ -99,7 +102,16 @@ public sealed class ContentImporterTests : IDisposable
         });
         File.Move(Home001Path, Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json"));
         Edit(Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json"), n => n["questCode"] = "A1-HOME-009");
-        Edit(Path.Combine(_root, "en", "quests", "A1", "A1-HOME-003.json"), n => n["prerequisites"] = new JsonArray("A1-HOME-009"));
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(_root, "en", "quests"), "*.json", SearchOption.AllDirectories))
+        {
+            Edit(file, n =>
+            {
+                if (n["prerequisites"]!.AsArray().Any(p => p!.GetValue<string>() == "A1-HOME-001"))
+                {
+                    n["prerequisites"] = new JsonArray("A1-HOME-009");
+                }
+            });
+        }
 
         var report = await ImportAsync();
 
@@ -122,6 +134,59 @@ public sealed class ContentImporterTests : IDisposable
         Assert.False(report.Succeeded);
         Assert.Contains(report.Errors, e => e.Contains("A1-HOME-003.json", StringComparison.Ordinal));
         Assert.Equal("Hello, Nice to Meet You", await TitleAsync(1));
+    }
+
+    [Fact]
+    public async Task A_planned_quest_is_listed_but_cannot_be_started()
+    {
+        var planned = Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json");
+        File.Copy(Path.Combine(_root, "en", "quests", "B1", "B1-OFFICE-001.json"), planned);
+        Edit(planned, n =>
+        {
+            n["questId"] = 99;
+            n["questCode"] = "A1-HOME-009";
+            n.Remove("legacyCode");
+            n["cefrReference"] = "A1";
+            n["zoneCode"] = "HOME";
+            n["locationCode"] = "HOME_HOUSE";
+            n["prerequisites"] = new JsonArray();
+        });
+        Assert.True((await ImportAsync()).Succeeded);
+
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            var start = await client.PostAsync("/api/v1/quests/A1-HOME-009/start", null, Ct);
+            Assert.Equal(System.Net.HttpStatusCode.ServiceUnavailable, start.StatusCode);
+            Assert.Contains("quest_unavailable", await start.Content.ReadAsStringAsync(Ct), StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public async Task Npcs_dialogues_and_words_are_imported_and_stay_idempotent()
+    {
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            Assert.Equal(16, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(22, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 20 from content
+            var family = await db.Dialogues.Include(d => d.Npc).SingleAsync(d => d.DialogueCode == "DLG-A1-HOME-002-FAMILY", Ct);
+            Assert.Equal(("FAMILY_ANNA", 11), (family.Npc!.NpcCode, family.QuestId));
+            Assert.True(await db.VocabularyEntries.AnyAsync(v => v.Word == "boarding pass", Ct));
+        }
+
+        // Renaming an NPC is applied in place; nothing is duplicated on re-import.
+        var npcs = Path.Combine(_root, "en", "npcs.json");
+        File.WriteAllText(npcs, File.ReadAllText(npcs).Replace("\"displayName\": \"Joe\"", "\"displayName\": \"Joey\"", StringComparison.Ordinal));
+        Assert.True((await ImportAsync()).Succeeded);
+        Assert.True((await ImportAsync()).Succeeded);
+        await using (var scope = _factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            Assert.Equal(16, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(22, await db.Dialogues.CountAsync(Ct));
+            Assert.Equal("Joey", (await db.Npcs.SingleAsync(n => n.NpcCode == "LOCAL_JOE", Ct)).DisplayName);
+        }
     }
 
     [Fact]

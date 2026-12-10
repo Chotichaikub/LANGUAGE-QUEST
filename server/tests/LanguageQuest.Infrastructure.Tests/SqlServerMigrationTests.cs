@@ -52,8 +52,8 @@ public sealed class SqlServerMigrationTests
 
             // Phase 2 seed data arrives with the migrations.
             Assert.Equal(3, await db.Languages.CountAsync(ct));
-            Assert.Equal(4, await db.Zones.CountAsync(ct));
-            Assert.Equal(7, await db.Locations.CountAsync(ct));
+            Assert.Equal(5, await db.Zones.CountAsync(ct)); // M2.2: TRAVEL
+            Assert.Equal(11, await db.Locations.CountAsync(ct)); // M2.2: restaurant, airport, hotel, tour desk
             Assert.Equal(10, await db.Quests.CountAsync(ct)); // MVP1 rows from InitialCreate (QuestEngineV2 keeps them)
 
             // MVP2 M2.1: content/ is imported on top: codes renamed via legacyCode, steps and prerequisites synced.
@@ -61,26 +61,29 @@ public sealed class SqlServerMigrationTests
             var root = ContentImporter.DefaultPath(AppContext.BaseDirectory);
             var first = await importer.ImportAsync(root, ct);
             Assert.True(first.Succeeded, string.Join("; ", first.Errors));
-            Assert.Equal((10, 0), (first.Files, first.Created));
-            Assert.Equal(10, await db.Quests.CountAsync(ct));
+            Assert.Equal((25, 15), (first.Files, first.Created)); // 10 MVP1 rows updated in place, 15 new (M2.2)
+            Assert.Equal(25, await db.Quests.CountAsync(ct));
             Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
             Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
             Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
             Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
-            Assert.Equal(1, await db.QuestPrerequisites.CountAsync(ct));
+            Assert.Equal(22, await db.QuestPrerequisites.CountAsync(ct));
+            Assert.Equal(16, await db.Npcs.CountAsync(ct));
+            Assert.Equal(22, await db.Dialogues.CountAsync(ct));
+            Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100);
             var again = await importer.ImportAsync(root, ct);
-            Assert.Equal((0, 0, 10), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
+            Assert.Equal((0, 0, 25), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
             var m21Indexes = await db.Database
                 .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE is_unique = 1 AND name IN ('IX_Quests_LegacyCode', 'IX_QuestSteps_QuestId_StepKey', 'IX_PlayerQuestSteps_PlayerQuestId_StepOrder')")
                 .SingleAsync(ct);
             Assert.Equal(3, m21Indexes);
 
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
-            Assert.Equal(2, await db.Npcs.CountAsync(ct));
-            Assert.Equal(2, await db.Dialogues.CountAsync(ct));
+            Assert.Equal(16, await db.Npcs.CountAsync(ct)); // 2 seeded + 14 from content (M2.2)
+            Assert.Equal(22, await db.Dialogues.CountAsync(ct)); // 2 seeded + 20 from content
 
             // Phase 6: vocabulary bank.
-            Assert.Equal(12, await db.VocabularyEntries.CountAsync(ct));
+            Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100); // 12 seeded + words of quest vocabulary steps
 
             // Phase 8: achievements master data.
             Assert.Equal(6, await db.Achievements.CountAsync(ct));
@@ -142,7 +145,7 @@ public sealed class SqlServerMigrationTests
             var quests = await scope.ServiceProvider.GetRequiredService<ICatalogQueries>()
                 .GetQuestsForUserAsync(registered.Value.UserId, new QuestFilter(null, "CITY", null), ct);
             Assert.True(quests.IsSuccess);
-            Assert.Equal(new[] { "A1-CITY-001", "A2-CITY-001", "A2-CITY-002" }, quests.Value!.Select(q => q.QuestCode)); // content sortOrder: A1 before A2
+            Assert.Equal(new[] { "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A2-CITY-001", "A2-CITY-002", "A2-CITY-003" }, quests.Value!.Select(q => q.QuestCode)); // content sortOrder: A1 before A2
 
             var dialogues = scope.ServiceProvider.GetRequiredService<IDialogueQueries>();
             var npcs = await dialogues.GetNpcsAsync(new NpcFilter("CITY_COFFEE_SHOP", null), ct);

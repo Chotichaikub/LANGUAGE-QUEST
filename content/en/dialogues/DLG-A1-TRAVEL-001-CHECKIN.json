@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-TRAVEL-001-CHECKIN",
+  "npcCode": "AIRPORT_RAJ",
+  "questCode": "A1-TRAVEL-001",
+  "levelCode": "A1",
+  "title": "Check-in Desk",
+  "sortOrder": 2,
+  "startNodeId": "passport",
+  "nodes": [
+    {
+      "id": "passport",
+      "text": "Good morning. Can I see your passport, please?",
+      "translationTh": "อรุณสวัสดิ์ครับ ขอดูหนังสือเดินทางหน่อยครับ",
+      "hintTh": "ยื่นของพร้อมพูด Here you are.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sure. Here you are.",
+          "translationTh": "ได้ค่ะ/ครับ นี่ค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! Here you are. ใช้ตอนยื่นของให้",
+          "next": "where"
+        },
+        {
+          "id": "b",
+          "text": "Yes.",
+          "translationTh": "ใช่",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองพูด Here you are. ตอนยื่นด้วย",
+          "next": "where"
+        },
+        {
+          "id": "c",
+          "text": "No, thank you.",
+          "translationTh": "ไม่ ขอบคุณ",
+          "quality": "poor",
+          "feedbackTh": "เจ้าหน้าที่ต้องดูหนังสือเดินทาง ยื่นให้และพูด Here you are.",
+          "next": "passport"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "text": "Thank you. Where are you flying to today?",
+      "translationTh": "ขอบคุณครับ วันนี้บินไปที่ไหนครับ",
+      "hintTh": "ใช้ I'm flying to + เมือง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm flying to Tokyo.",
+          "translationTh": "ฉันจะบินไปโตเกียว",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! flying to + ปลายทาง",
+          "next": "bag"
+        },
+        {
+          "id": "b",
+          "text": "Tokyo.",
+          "translationTh": "โตเกียว",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ I'm flying to Tokyo.",
+          "next": "bag"
+        },
+        {
+          "id": "c",
+          "text": "I'm from Tokyo.",
+          "translationTh": "ฉันมาจากโตเกียว",
+          "quality": "poor",
+          "feedbackTh": "Raj ถามว่าจะไปที่ไหน (to) ไม่ใช่มาจากไหน (from)",
+          "next": "where"
+        }
+      ]
+    },
+    {
+      "id": "bag",
+      "text": "Do you have any bags to check in?",
+      "translationTh": "มีกระเป๋าจะโหลดไหมครับ",
+      "hintTh": "ตอบ Yes, one bag. หรือ No, just this one.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, one bag.",
+          "translationTh": "มีหนึ่งใบ",
+          "quality": "best",
+          "feedbackTh": "ชัดเจน!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, just this small bag.",
+          "translationTh": "ไม่มี มีแค่ใบเล็กนี้",
+          "quality": "best",
+          "feedbackTh": "ดีมาก!",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "My bag is blue.",
+          "translationTh": "กระเป๋าฉันสีฟ้า",
+          "quality": "poor",
+          "feedbackTh": "Raj ถามว่ามีกระเป๋าโหลดไหม ตอบ Yes หรือ No",
+          "next": "bag"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Here is your boarding pass. Your gate is B12. Have a nice flight!",
+      "translationTh": "นี่บอร์ดดิ้งพาสครับ ประตู B12 เดินทางปลอดภัยครับ",
+      "end": true
+    }
+  ]
+}

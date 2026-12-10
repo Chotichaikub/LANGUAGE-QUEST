@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questId": 23,
+  "questCode": "A2-TRAVEL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_HOTEL",
+  "questType": "ProblemSolving",
+  "title": "Changing a Reservation",
+  "description": "Change the date of a hotel booking by phone.",
+  "scenario": {
+    "location": "Hotel",
+    "npcRole": "Receptionist",
+    "npcCode": "RECEPTION_EMMA",
+    "context": "Your plans changed. You call the hotel to move your booking."
+  },
+  "objectives": [
+    "Say why you are calling",
+    "Ask to change dates with Could I change ...?",
+    "Confirm the new details"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-TRAVEL-002"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Emma.",
+      "npcCode": "RECEPTION_EMMA",
+      "dialogueCode": "DLG-A2-TRAVEL-001-CHANGE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for bookings.",
+      "words": [
+        {
+          "word": "booking",
+          "meaningTh": "การจอง",
+          "example": "I have a booking for Friday."
+        },
+        {
+          "word": "change",
+          "meaningTh": "เปลี่ยน",
+          "example": "Could I change the date?"
+        },
+        {
+          "word": "single room",
+          "meaningTh": "ห้องเดี่ยว",
+          "example": "I'd like a single room."
+        },
+        {
+          "word": "double room",
+          "meaningTh": "ห้องเตียงคู่ / เตียงใหญ่",
+          "example": "A double room for two people."
+        },
+        {
+          "word": "confirm",
+          "meaningTh": "ยืนยัน",
+          "example": "Can you confirm my booking?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "booking",
+          "right": "การจอง"
+        },
+        {
+          "id": "p2",
+          "left": "single room",
+          "right": "ห้องเดี่ยว"
+        },
+        {
+          "id": "p3",
+          "left": "double room",
+          "right": "ห้องเตียงคู่ / เตียงใหญ่"
+        },
+        {
+          "id": "p4",
+          "left": "confirm",
+          "right": "ยืนยัน"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-emma",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Emma says (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/travel-001-emma-booking",
+      "transcript": "I've changed your booking. You check in on the 12th and check out on the 14th of May.",
+      "question": "When can you check in now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the 10th"
+        },
+        {
+          "id": "b",
+          "text": "On the 12th"
+        },
+        {
+          "id": "c",
+          "text": "On the 14th"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "check in = วันเข้าพัก ฟังวันแรก"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Could I change my booking to Friday?",
+      "hintTh": "Could I + change + my booking + to + วัน ?"
+    },
+    {
+      "order": 6,
+      "id": "call-hotel",
+      "type": "SpeakResponse",
+      "instruction": "Call the hotel and ask to change your booking to new dates (say it or type it).",
+      "prompt": "You booked the 5th to the 7th, but you need the 8th to the 10th.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอเปลี่ยนการจอง",
+          "any": [
+            "change",
+            "move"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "การจอง",
+          "any": [
+            "booking",
+            "reservation",
+            "room"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "could i",
+            "can i",
+            "please",
+            "i'd like",
+            "would like"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi, could I change my booking to the 8th to the 10th, please?",
+        "I'd like to change my reservation. Can I move it to the 8th, please?"
+      ],
+      "sampleAnswer": "Hello, I'd like to change my reservation, please. Could I move it to the 8th to the 10th?",
+      "hintTh": "ใช้ I'd like to change my reservation. Could I move it to ...?"
+    }
+  ]
+}

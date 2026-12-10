@@ -12,7 +12,7 @@ namespace LanguageQuest.Api.Tests;
 public sealed class QuestEngineV2EndpointTests : IDisposable
 {
     private const string Hello = "A1-HOME-001";
-    private const string Routine = "A1-HOME-003";
+    private const string Routine = "A1-HOME-002"; // M2.2: My Family follows Hello
     private readonly ApiFactory _factory = new();
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
@@ -112,6 +112,10 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.True(spoken.CanComplete);
             Assert.Contains(spoken.Dimensions, d => d.Name == "meaning");
 
+            // M2.2: the words of the vocabulary step are in the bank now, so they entered the review deck.
+            var progress = await client.GetFromJsonAsync<LanguageQuest.Application.Learning.LearningProgressDto>("/api/v1/learning/progress", Ct);
+            Assert.Equal(4, progress!.Vocabulary.Learned); // neighbor, nice to meet you, where are you from?, welcome
+
             var done = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{Hello}/complete");
             Assert.False(done.AlreadyCompleted);
             Assert.Equal(80, done.Score); // 2 mistakes (match, speaking)
@@ -122,10 +126,11 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             var stepNotFound = await client.PostAsJsonAsync($"/api/v1/quests/{Routine}/steps/no-such-step/submit", new SubmitStepRequest(true, null, null), Ct);
             Assert.Equal(HttpStatusCode.NotFound, stepNotFound.StatusCode);
 
-            var listen = started.Steps[2];
-            Assert.Equal("Listening", listen.StepType);
+            var listen = started.Steps.Single(s => s.StepType == "Listening");
             Assert.False(string.IsNullOrWhiteSpace(listen.Transcript)); // text until audio exists
-            Assert.Equal("audio/a1/home-003-sam-morning", listen.StimulusKey);
+            Assert.Equal("audio/a1/home-002-anna-family", listen.StimulusKey);
+            Assert.Equal("DLG-A1-HOME-002-FAMILY", started.Steps[0].DialogueCode); // content dialogue with its own NPC
+            Assert.Equal("FAMILY_ANNA", started.Steps[0].NpcCode);
         }
     }
 
@@ -140,15 +145,17 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Equal(["A1", "A2", "B1", "B2", "C1"], path!.Levels.Select(l => l.LevelCode)); // the whole path, even before content exists
             Assert.Equal((0, 0), (path.Levels[4].Completed, path.Levels[4].Total));
             var a1 = path.Levels[0];
-            Assert.Equal((0, 5), (a1.Completed, a1.Total));
-            Assert.Equal(["A1-HOME-001", "A1-HOME-003", "A1-SCHOOL-001", "A1-SCHOOL-002", "A1-CITY-001"], a1.Quests.Select(q => q.QuestCode)); // world order, then zone order
+            Assert.Equal((0, 12), (a1.Completed, a1.Total));
+            Assert.Equal(["A1-HOME-001", "A1-HOME-002", "A1-HOME-003", "A1-HOME-004", "A1-HOME-005", "A1-SCHOOL-001", "A1-SCHOOL-002",
+                "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-TRAVEL-001", "A1-TRAVEL-002"], a1.Quests.Select(q => q.QuestCode)); // world order, then zone order
             var hello = a1.Quests.Single(q => q.QuestCode == Hello);
             Assert.Equal(("Available", true, 5), (hello.Status, hello.Playable, hello.StepCount));
             var routine = a1.Quests.Single(q => q.QuestCode == Routine);
             Assert.Equal("Locked", routine.Status);
             Assert.Equal([Hello], routine.MissingPrerequisites);
-            var planned = a1.Quests.Single(q => q.QuestCode == "A1-SCHOOL-001");
+            var planned = path.Levels.Single(l => l.LevelCode == "B1").Quests.Single(q => q.QuestCode == "B1-OFFICE-001");
             Assert.Equal((false, 0), (planned.Playable, planned.StepCount));
+            Assert.Equal((0, 11), (path.Levels[1].Completed, path.Levels[1].Total)); // A2
             Assert.All(path.Levels.Single(l => l.LevelCode == "B1").Quests, q => Assert.Equal("Locked", q.Status));
 
             using var anonymous = _factory.CreateClient();
@@ -164,7 +171,8 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
         {
             var home = await client.GetFromJsonAsync<List<QuestSummaryDto>>("/api/v1/quests?zoneCode=HOME", Ct);
 
-            Assert.Equal([(Hello, "Available"), (Routine, "Locked")], home!.Select(q => (q.QuestCode, q.Status)));
+            Assert.Equal((Hello, "Available"), (home![0].QuestCode, home[0].Status));
+            Assert.All(home.Skip(1), q => Assert.Equal("Locked", q.Status)); // the HOME chain opens one quest at a time
         }
     }
 

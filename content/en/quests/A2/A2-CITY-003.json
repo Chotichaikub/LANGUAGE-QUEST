@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "questId": 20,
+  "questCode": "A2-CITY-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_STORE",
+  "questType": "ProblemSolving",
+  "title": "Something Is Wrong",
+  "description": "Explain a problem with something you bought and ask for help.",
+  "scenario": {
+    "location": "Store",
+    "npcRole": "ServiceStaff",
+    "npcCode": "SERVICE_MAX",
+    "context": "Your new headphones don't work. You go back to the shop."
+  },
+  "objectives": [
+    "Explain a problem (It doesn't work / It's broken)",
+    "Ask for a refund or exchange",
+    "Stay polite when you complain"
+  ],
+  "skills": [
+    "Speaking",
+    "Pragmatics",
+    "Vocabulary",
+    "Listening"
+  ],
+  "prerequisites": [
+    "A2-CITY-002"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Max.",
+      "npcCode": "SERVICE_MAX",
+      "dialogueCode": "DLG-A2-CITY-003-RETURN"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for problems and returns.",
+      "words": [
+        {
+          "word": "broken",
+          "meaningTh": "เสีย / พัง",
+          "example": "My phone screen is broken."
+        },
+        {
+          "word": "it doesn't work",
+          "meaningTh": "มันใช้งานไม่ได้",
+          "example": "The remote doesn't work."
+        },
+        {
+          "word": "receipt",
+          "meaningTh": "ใบเสร็จ",
+          "example": "Please keep your receipt."
+        },
+        {
+          "word": "refund",
+          "meaningTh": "การคืนเงิน",
+          "example": "Can I get a refund?"
+        },
+        {
+          "word": "exchange",
+          "meaningTh": "เปลี่ยน (สินค้า)",
+          "example": "I'd like to exchange this shirt."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "broken",
+          "right": "เสีย / พัง"
+        },
+        {
+          "id": "p2",
+          "left": "receipt",
+          "right": "ใบเสร็จ"
+        },
+        {
+          "id": "p3",
+          "left": "refund",
+          "right": "การคืนเงิน"
+        },
+        {
+          "id": "p4",
+          "left": "exchange",
+          "right": "เปลี่ยน (สินค้า)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "polite-complain",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most polite way to complain.",
+      "question": "Your soup is cold. What do you say to the waiter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "This soup is bad. Take it!"
+        },
+        {
+          "id": "b",
+          "text": "Excuse me, my soup is a bit cold. Could you warm it up, please?"
+        },
+        {
+          "id": "c",
+          "text": "Cold. Again."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "เริ่มด้วย Excuse me แล้วขออย่างสุภาพด้วย Could you ..., please?"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "These headphones don't work very well.",
+      "hintTh": "These + สินค้า + don't work + very well"
+    },
+    {
+      "order": 6,
+      "id": "explain-problem",
+      "type": "SpeakResponse",
+      "instruction": "Explain a problem with something you bought and say what you want (say it or type it).",
+      "prompt": "Your new phone case is broken. Talk to the shop assistant.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "อธิบายปัญหา",
+          "any": [
+            "broken",
+            "doesn't work",
+            "does not work",
+            "don't work",
+            "not working",
+            "problem",
+            "damaged"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "บอกสิ่งที่ต้องการ",
+          "any": [
+            "refund",
+            "exchange",
+            "new one",
+            "another one",
+            "fix",
+            "repair",
+            "change"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please",
+            "excuse me",
+            "could",
+            "can i",
+            "i'd like",
+            "sorry"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Excuse me, this phone case is broken. Can I get a refund, please?",
+        "I bought this yesterday but it doesn't work. I'd like to exchange it, please."
+      ],
+      "sampleAnswer": "Excuse me, I bought this phone case yesterday but it's broken. Could I exchange it, please?",
+      "hintTh": "บอกปัญหา (It's broken / It doesn't work) แล้วขอ refund หรือ exchange อย่างสุภาพ"
+    }
+  ]
+}

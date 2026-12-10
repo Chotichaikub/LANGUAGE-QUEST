@@ -3,24 +3,34 @@
   "questId": 3,
   "questCode": "A1-SCHOOL-001",
   "legacyCode": "SCHOOL-001",
-  "contentVersion": 1,
-  "status": "planned",
+  "contentVersion": 2,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
   "zoneCode": "SCHOOL",
   "locationCode": "SCHOOL_CLASSROOM",
-  "questType": "Story",
+  "questType": "Listening",
   "title": "Classroom English",
   "description": "Understand basic classroom instructions from your teacher.",
   "scenario": {
-    "npcRole": "Teacher"
+    "location": "Classroom",
+    "npcRole": "Teacher",
+    "npcCode": "TEACHER_KIM",
+    "context": "It is your first English class with Ms. Kim."
   },
-  "objectives": [],
+  "objectives": [
+    "Understand instructions (open, close, listen, repeat)",
+    "Answer the teacher politely",
+    "Ask the teacher to say it again"
+  ],
   "skills": [
     "Listening",
-    "Vocabulary"
+    "Vocabulary",
+    "Pragmatics"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A1-HOME-001"
+  ],
   "estimatedMinutes": 6,
   "isCheckpoint": false,
   "rewards": {
@@ -28,5 +38,144 @@
     "coins": 10
   },
   "sortOrder": 1,
-  "steps": []
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Ms. Kim.",
+      "npcCode": "TEACHER_KIM",
+      "dialogueCode": "DLG-A1-SCHOOL-001-CLASS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn classroom instructions.",
+      "words": [
+        {
+          "word": "open your book",
+          "meaningTh": "เปิดหนังสือ",
+          "example": "Please open your book."
+        },
+        {
+          "word": "close your book",
+          "meaningTh": "ปิดหนังสือ",
+          "example": "Close your book now."
+        },
+        {
+          "word": "listen",
+          "meaningTh": "ฟัง",
+          "example": "Listen to the teacher."
+        },
+        {
+          "word": "repeat",
+          "meaningTh": "พูดตาม / ทวน",
+          "example": "Listen and repeat."
+        },
+        {
+          "word": "page",
+          "meaningTh": "หน้า (หนังสือ)",
+          "example": "Turn to page five."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "open",
+          "right": "เปิด"
+        },
+        {
+          "id": "p2",
+          "left": "close",
+          "right": "ปิด"
+        },
+        {
+          "id": "p3",
+          "left": "listen",
+          "right": "ฟัง"
+        },
+        {
+          "id": "p4",
+          "left": "repeat",
+          "right": "พูดตาม"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-teacher",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Ms. Kim says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/school-001-kim-instructions",
+      "transcript": "First, write your name on the paper. Then close your books and listen.",
+      "question": "What should the students do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Close their books"
+        },
+        {
+          "id": "b",
+          "text": "Write their names"
+        },
+        {
+          "id": "c",
+          "text": "Open the window"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Ms. Kim พูดว่า First, write your name ..."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Please open your book.",
+      "hintTh": "Please + กริยา + your + สิ่งของ"
+    },
+    {
+      "order": 6,
+      "id": "ask-again",
+      "type": "SpeakResponse",
+      "instruction": "You didn't hear the page number. Ask Ms. Kim politely (say it or type it).",
+      "prompt": "Ask the teacher to say it again.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอให้พูดซ้ำ",
+          "any": [
+            "again",
+            "repeat"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please",
+            "sorry",
+            "excuse me",
+            "could you",
+            "can you"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Sorry, can you say that again, please?",
+        "Excuse me, could you repeat that, please?"
+      ],
+      "sampleAnswer": "Sorry, can you say that again, please?",
+      "hintTh": "ใช้ Sorry, can you say that again, please?"
+    }
+  ]
 }

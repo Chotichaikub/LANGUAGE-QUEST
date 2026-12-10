@@ -63,6 +63,27 @@ public sealed class Vocabulary
     public string Category { get; private set; } = string.Empty;
 
     public bool IsActive { get; private set; }
+
+    /// <summary>MVP2: a word taught by a quest vocabulary step (added by the content importer).</summary>
+    /// <param name="vocabularyId">Not database-generated (like the seed data): the importer passes max + 1.</param>
+    public static Vocabulary Create(int languageId, string word, string meaningTh, string? exampleSentence, CefrLevel level, string category, int vocabularyId)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vocabularyId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(word);
+        ArgumentException.ThrowIfNullOrWhiteSpace(meaningTh);
+        ArgumentException.ThrowIfNullOrWhiteSpace(category);
+        return new Vocabulary
+        {
+            VocabularyId = vocabularyId,
+            LanguageId = languageId,
+            Word = word,
+            MeaningTh = meaningTh,
+            ExampleSentence = exampleSentence,
+            LevelCode = level,
+            Category = category,
+            IsActive = true,
+        };
+    }
 }
 
 /// <summary>

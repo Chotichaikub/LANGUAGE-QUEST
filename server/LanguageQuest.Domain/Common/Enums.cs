@@ -62,6 +62,18 @@ public enum NpcRole
     Colleague = 4,
     Manager = 5,
     Customer = 6,
+
+    // MVP2 M2.2 (MVP2 doc §2 NPC roles)
+    Family = 7,
+    Roommate = 8,
+    Classmate = 9,
+    Waiter = 10,
+    Cashier = 11,
+    Receptionist = 12,
+    AirportStaff = 13,
+    Local = 14,
+    ServiceStaff = 15,
+    TourGuide = 16,
 }
 
 /// <summary>Interaction modes from handoff §5. Guided = player picks answers; Free = AI conversation (Phase 7).</summary>

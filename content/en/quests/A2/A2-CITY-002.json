@@ -3,30 +3,188 @@
   "questId": 6,
   "questCode": "A2-CITY-002",
   "legacyCode": "CITY-002",
-  "contentVersion": 1,
-  "status": "planned",
+  "contentVersion": 2,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
   "zoneCode": "CITY",
   "locationCode": "CITY_STORE",
-  "questType": "Vocabulary",
+  "questType": "Story",
   "title": "Shopping for Clothes",
-  "description": "Ask about size, color and price, and try things on.",
+  "description": "Ask about size, colour and price, and try clothes on.",
   "scenario": {
-    "npcRole": "Shopkeeper"
+    "location": "Store",
+    "npcRole": "Shopkeeper",
+    "npcCode": "SHOP_LINDA",
+    "context": "You want to buy a T-shirt for a party."
   },
-  "objectives": [],
+  "objectives": [
+    "Ask for a size or colour",
+    "Ask Can I try it on?",
+    "Compare with bigger / smaller / cheaper"
+  ],
   "skills": [
     "Reading",
-    "Speaking"
+    "Speaking",
+    "Vocabulary",
+    "Grammar"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A2-CITY-001"
+  ],
   "estimatedMinutes": 8,
   "isCheckpoint": false,
   "rewards": {
     "exp": 80,
     "coins": 15
   },
-  "sortOrder": 3,
-  "steps": []
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Linda.",
+      "npcCode": "SHOP_LINDA",
+      "dialogueCode": "DLG-A2-CITY-002-CLOTHES"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for clothes shopping.",
+      "words": [
+        {
+          "word": "size",
+          "meaningTh": "ขนาด / ไซซ์",
+          "example": "What size are you?"
+        },
+        {
+          "word": "try on",
+          "meaningTh": "ลองใส่",
+          "example": "Can I try on these shoes?"
+        },
+        {
+          "word": "fitting room",
+          "meaningTh": "ห้องลองเสื้อ",
+          "example": "The fitting room is over there."
+        },
+        {
+          "word": "too small",
+          "meaningTh": "เล็กเกินไป",
+          "example": "This jacket is too small."
+        },
+        {
+          "word": "take",
+          "meaningTh": "เอา / ซื้อ (ตอนตัดสินใจซื้อ)",
+          "example": "It's perfect. I'll take it."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "size",
+          "right": "ขนาด / ไซซ์"
+        },
+        {
+          "id": "p2",
+          "left": "try on",
+          "right": "ลองใส่"
+        },
+        {
+          "id": "p3",
+          "left": "fitting room",
+          "right": "ห้องลองเสื้อ"
+        },
+        {
+          "id": "p4",
+          "left": "too small",
+          "right": "เล็กเกินไป"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-sale",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the sign and answer.",
+      "question": "Sign: \"T-shirts 300 baht — today 20% off. Jackets 900 baht — buy one, get one free.\" How much is a T-shirt today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "300 baht"
+        },
+        {
+          "id": "b",
+          "text": "240 baht"
+        },
+        {
+          "id": "c",
+          "text": "150 baht"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "20% off = ลด 20% → 300 − 60 = 240"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Do you have this jacket in black?",
+      "hintTh": "Do you have + this + สินค้า + in + สี ?"
+    },
+    {
+      "order": 6,
+      "id": "ask-shop",
+      "type": "SpeakResponse",
+      "instruction": "Ask the shop assistant for a different size or colour (say it or type it).",
+      "prompt": "The shirt is too big and you want it in another colour.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอไซซ์/สีอื่น",
+          "any": [
+            "smaller",
+            "bigger",
+            "another",
+            "different",
+            "other",
+            "in small",
+            "in medium",
+            "in large",
+            "in red",
+            "in blue",
+            "in black",
+            "in white",
+            "in green"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "รูปคำถาม",
+          "any": [
+            "do you have",
+            "can i",
+            "could i",
+            "is there"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "Do you have a smaller one in black?",
+        "This is too big. Do you have it in medium and in blue?"
+      ],
+      "sampleAnswer": "This shirt is too big. Do you have a smaller one in blue?",
+      "hintTh": "ใช้ Do you have a smaller/bigger one? หรือ Do you have it in + สี?"
+    }
+  ]
 }

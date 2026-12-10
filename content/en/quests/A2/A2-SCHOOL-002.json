@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "questId": 22,
+  "questCode": "A2-SCHOOL-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Writing",
+  "title": "Group Project",
+  "description": "Share tasks with classmates and agree on a deadline.",
+  "scenario": {
+    "location": "Classroom",
+    "npcRole": "Classmate",
+    "npcCode": "CLASSMATE_TOM",
+    "context": "You and Tom start a group presentation."
+  },
+  "objectives": [
+    "Offer to do a task with I can ... / I'll ...",
+    "Agree on who does what",
+    "Set a deadline"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A2-SCHOOL-001"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Tom.",
+      "npcCode": "CLASSMATE_TOM",
+      "dialogueCode": "DLG-A2-SCHOOL-002-PROJECT"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for group work.",
+      "words": [
+        {
+          "word": "research",
+          "meaningTh": "การค้นคว้า / หาข้อมูล",
+          "example": "I'll do the research online."
+        },
+        {
+          "word": "slides",
+          "meaningTh": "สไลด์",
+          "example": "Can you make the slides?"
+        },
+        {
+          "word": "deadline",
+          "meaningTh": "กำหนดส่ง",
+          "example": "The deadline is Friday."
+        },
+        {
+          "word": "by",
+          "meaningTh": "ภายใน (เวลา)",
+          "example": "Please finish by Wednesday."
+        },
+        {
+          "word": "presentation",
+          "meaningTh": "การนำเสนอ",
+          "example": "Our presentation is on Friday."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "research",
+          "right": "การค้นคว้า / หาข้อมูล"
+        },
+        {
+          "id": "p2",
+          "left": "slides",
+          "right": "สไลด์"
+        },
+        {
+          "id": "p3",
+          "left": "deadline",
+          "right": "กำหนดส่ง"
+        },
+        {
+          "id": "p4",
+          "left": "presentation",
+          "right": "การนำเสนอ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-chat",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the group chat and answer.",
+      "question": "Group chat — Tom: \"I'll write the script.\" Ploy: \"I can make the slides.\" Ken: \"I'll find pictures.\" Who is making the slides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tom"
+        },
+        {
+          "id": "b",
+          "text": "Ploy"
+        },
+        {
+          "id": "c",
+          "text": "Ken"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "หาชื่อที่ตามด้วย make the slides"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'll finish my part by Wednesday.",
+      "hintTh": "I'll + finish + my part + by + วัน"
+    },
+    {
+      "order": 6,
+      "id": "message-group",
+      "type": "WriteResponse",
+      "instruction": "Write a message to your group: say what you will do and when you will finish.",
+      "prompt": "Write to your group about your task and the deadline.",
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกงานที่จะทำ",
+          "any": [
+            "i'll",
+            "i will",
+            "i can",
+            "i'm going to"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "งาน",
+          "any": [
+            "research",
+            "slides",
+            "script",
+            "pictures",
+            "presentation",
+            "report",
+            "poster"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "กำหนดเวลา",
+          "any": [
+            "by",
+            "before",
+            "on monday",
+            "on tuesday",
+            "on wednesday",
+            "on thursday",
+            "on friday",
+            "tomorrow"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'll do the research and send it by Wednesday.",
+        "I can make the slides. I will finish them before Thursday."
+      ],
+      "sampleAnswer": "Hi team! I'll do the research and I'll send it to you by Wednesday.",
+      "hintTh": "ใช้ I'll + งาน + by + วัน"
+    }
+  ]
+}

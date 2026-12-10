@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-HOME-004-LIKES",
+  "npcCode": "FRIEND_SAM",
+  "questCode": "A1-HOME-004",
+  "levelCode": "A1",
+  "title": "Free Time",
+  "sortOrder": 6,
+  "startNodeId": "free-time",
+  "nodes": [
+    {
+      "id": "free-time",
+      "text": "What do you like to do in your free time?",
+      "translationTh": "เวลาว่างเธอชอบทำอะไร",
+      "hintTh": "ใช้ I like + กิจกรรม (-ing) เช่น I like reading.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I like playing games and reading.",
+          "translationTh": "ฉันชอบเล่นเกมและอ่านหนังสือ",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! I like + -ing",
+          "next": "you"
+        },
+        {
+          "id": "b",
+          "text": "I like music.",
+          "translationTh": "ฉันชอบดนตรี",
+          "quality": "ok",
+          "feedbackTh": "ดี! ลองบอกกิจกรรมด้วย เช่น I like listening to music.",
+          "next": "you"
+        },
+        {
+          "id": "c",
+          "text": "Yes, I do.",
+          "translationTh": "ใช่ ฉันชอบ",
+          "quality": "poor",
+          "feedbackTh": "Sam ถามว่าชอบทำอะไร ต้องบอกกิจกรรม ลองอีกครั้ง",
+          "next": "free-time"
+        }
+      ]
+    },
+    {
+      "id": "you",
+      "text": "Cool! I like cooking. Do you like cooking?",
+      "translationTh": "เจ๋ง! ฉันชอบทำอาหาร เธอชอบทำอาหารไหม",
+      "hintTh": "ตอบ Do you like ...? ด้วย Yes, I do. / No, I don't.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No, I don't. But I like eating!",
+          "translationTh": "ไม่ชอบ แต่ฉันชอบกิน!",
+          "quality": "best",
+          "feedbackTh": "ตอบถูกรูปแบบและเป็นธรรมชาติมาก",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes, I do. I cook every weekend.",
+          "translationTh": "ชอบ ฉันทำอาหารทุกสุดสัปดาห์",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! ตอบและเล่าเพิ่ม",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "No, I not.",
+          "translationTh": "ไม่ ฉันไม่",
+          "quality": "poor",
+          "feedbackTh": "ใช้ No, I don't. (ไม่ใช่ I not)",
+          "next": "you"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Nice! Let's cook something together one day.",
+      "translationTh": "ดีเลย! วันหลังมาทำอาหารด้วยกันนะ",
+      "end": true
+    }
+  ]
+}

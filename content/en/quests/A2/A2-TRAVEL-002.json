@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "questId": 24,
+  "questCode": "A2-TRAVEL-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_TOUR_DESK",
+  "questType": "Story",
+  "title": "A Day Trip",
+  "description": "Ask about places to visit, opening times and prices.",
+  "scenario": {
+    "location": "Tour desk",
+    "npcRole": "TourGuide",
+    "npcCode": "GUIDE_SOFIA",
+    "context": "You have one free day and ask the tour desk for ideas."
+  },
+  "objectives": [
+    "Ask What can I see ...?",
+    "Ask about opening times and tickets",
+    "Read a short tour brochure"
+  ],
+  "skills": [
+    "Reading",
+    "Speaking",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A2-TRAVEL-001"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sofia.",
+      "npcCode": "GUIDE_SOFIA",
+      "dialogueCode": "DLG-A2-TRAVEL-002-TRIP"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for sightseeing.",
+      "words": [
+        {
+          "word": "day trip",
+          "meaningTh": "ทริปไปเช้าเย็นกลับ",
+          "example": "We took a day trip to the island."
+        },
+        {
+          "word": "open",
+          "meaningTh": "เปิด",
+          "example": "The museum opens at nine."
+        },
+        {
+          "word": "close",
+          "meaningTh": "ปิด",
+          "example": "The market closes at midnight."
+        },
+        {
+          "word": "ticket",
+          "meaningTh": "ตั๋ว",
+          "example": "How much is a ticket?"
+        },
+        {
+          "word": "popular",
+          "meaningTh": "เป็นที่นิยม",
+          "example": "This beach is very popular."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "day trip",
+          "right": "ทริปไปเช้าเย็นกลับ"
+        },
+        {
+          "id": "p2",
+          "left": "ticket",
+          "right": "ตั๋ว"
+        },
+        {
+          "id": "p3",
+          "left": "popular",
+          "right": "เป็นที่นิยม"
+        },
+        {
+          "id": "p4",
+          "left": "open",
+          "right": "เปิด"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-brochure",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the brochure and answer.",
+      "question": "Brochure: \"City Museum — open 9:00-17:00, closed on Mondays. Adults 200 baht, students 100 baht.\" You are a student. When can you NOT visit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On Monday"
+        },
+        {
+          "id": "b",
+          "text": "On Saturday"
+        },
+        {
+          "id": "c",
+          "text": "At 10:00"
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Comprehension",
+      "hintTh": "closed on Mondays = ปิดทุกวันจันทร์"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "What time does the museum close?",
+      "hintTh": "What time + does + สถานที่ + close?"
+    },
+    {
+      "order": 6,
+      "id": "ask-trip",
+      "type": "SpeakResponse",
+      "instruction": "Ask the tour guide about a place: what time it opens and how much a ticket is (say it or type it).",
+      "prompt": "You want to visit the night market.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ถามเวลา",
+          "any": [
+            "what time",
+            "when",
+            "open",
+            "close"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ถามราคา",
+          "any": [
+            "how much",
+            "price",
+            "cost",
+            "ticket"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "What time does the night market open? How much is a ticket?",
+        "When does the market open, and how much does it cost?"
+      ],
+      "sampleAnswer": "Excuse me, what time does the night market open, and how much is a ticket?",
+      "hintTh": "ใช้ What time does ... open? และ How much is a ticket?"
+    }
+  ]
+}

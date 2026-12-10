@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "questId": 17,
+  "questCode": "A1-TRAVEL-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_HOTEL",
+  "questType": "Speaking",
+  "title": "Hotel Check-in Basics",
+  "description": "Give your name and booking details at a hotel.",
+  "scenario": {
+    "location": "Hotel",
+    "npcRole": "Receptionist",
+    "npcCode": "RECEPTION_EMMA",
+    "context": "You arrive at your hotel in the evening."
+  },
+  "objectives": [
+    "Say you have a reservation",
+    "Spell your name",
+    "Ask about breakfast time"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Vocabulary",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "A1-TRAVEL-001"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Emma.",
+      "npcCode": "RECEPTION_EMMA",
+      "dialogueCode": "DLG-A1-TRAVEL-002-HOTEL"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn hotel words.",
+      "words": [
+        {
+          "word": "reservation",
+          "meaningTh": "การจอง",
+          "example": "I have a reservation for two nights."
+        },
+        {
+          "word": "reception",
+          "meaningTh": "แผนกต้อนรับ",
+          "example": "Ask at reception."
+        },
+        {
+          "word": "key card",
+          "meaningTh": "บัตรห้องพัก",
+          "example": "Here is your key card."
+        },
+        {
+          "word": "spell",
+          "meaningTh": "สะกด",
+          "example": "Can you spell your name?"
+        },
+        {
+          "word": "breakfast",
+          "meaningTh": "อาหารเช้า",
+          "example": "Breakfast is at seven."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "reservation",
+          "right": "การจอง"
+        },
+        {
+          "id": "p2",
+          "left": "reception",
+          "right": "แผนกต้อนรับ"
+        },
+        {
+          "id": "p3",
+          "left": "key card",
+          "right": "บัตรห้องพัก"
+        },
+        {
+          "id": "p4",
+          "left": "spell",
+          "right": "สะกด"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-emma",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Emma says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/travel-002-emma-hotel",
+      "transcript": "Your room is 305 on the third floor. Breakfast is on the second floor, next to the lift.",
+      "question": "Where is the breakfast room?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the first floor"
+        },
+        {
+          "id": "b",
+          "text": "On the second floor"
+        },
+        {
+          "id": "c",
+          "text": "Next to the pool"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Emma พูดว่า on the second floor"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I have a reservation for two nights.",
+      "hintTh": "I have + a reservation + for + จำนวนคืน"
+    },
+    {
+      "order": 6,
+      "id": "check-in",
+      "type": "SpeakResponse",
+      "instruction": "Check in: say you have a reservation and give your name (say it or type it).",
+      "prompt": "The receptionist says: How can I help you?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกว่าจองไว้",
+          "any": [
+            "reservation",
+            "booking",
+            "booked",
+            "reserved"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "บอกชื่อ",
+          "any": [
+            "my name is",
+            "i'm",
+            "i am",
+            "under the name",
+            "name"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi, I have a reservation. My name is Oum.",
+        "Good evening, I booked a room. My name is Oum Srisuk."
+      ],
+      "sampleAnswer": "Good evening. I have a reservation for two nights. My name is Oum Srisuk.",
+      "hintTh": "ใช้ I have a reservation. My name is ..."
+    }
+  ]
+}

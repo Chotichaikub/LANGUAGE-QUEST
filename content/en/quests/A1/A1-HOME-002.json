@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "questId": 11,
+  "questCode": "A1-HOME-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Vocabulary",
+  "title": "My Family",
+  "description": "Talk about the people in your family.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Family",
+    "npcCode": "FAMILY_ANNA",
+    "context": "Your cousin Anna shows you an old family photo."
+  },
+  "objectives": [
+    "Name family members (mother, father, brother, sister)",
+    "Say how many people are in your family",
+    "Use this is / he is / she is"
+  ],
+  "skills": [
+    "Vocabulary",
+    "Speaking",
+    "Listening"
+  ],
+  "prerequisites": [
+    "A1-HOME-001"
+  ],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Anna.",
+      "npcCode": "FAMILY_ANNA",
+      "dialogueCode": "DLG-A1-HOME-002-FAMILY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for family members.",
+      "words": [
+        {
+          "word": "mother",
+          "meaningTh": "แม่",
+          "example": "My mother is a teacher."
+        },
+        {
+          "word": "father",
+          "meaningTh": "พ่อ",
+          "example": "My father likes football."
+        },
+        {
+          "word": "brother",
+          "meaningTh": "พี่ชาย / น้องชาย",
+          "example": "I have one brother."
+        },
+        {
+          "word": "sister",
+          "meaningTh": "พี่สาว / น้องสาว",
+          "example": "My sister is ten."
+        },
+        {
+          "word": "grandparents",
+          "meaningTh": "ปู่ย่าตายาย",
+          "example": "My grandparents live in Chiang Mai."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "mother",
+          "right": "แม่"
+        },
+        {
+          "id": "p2",
+          "left": "father",
+          "right": "พ่อ"
+        },
+        {
+          "id": "p3",
+          "left": "brother",
+          "right": "พี่ชาย / น้องชาย"
+        },
+        {
+          "id": "p4",
+          "left": "sister",
+          "right": "พี่สาว / น้องสาว"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-anna",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Anna says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/home-002-anna-family",
+      "transcript": "I have two brothers and one sister. My brothers are older than me.",
+      "question": "How many brothers does Anna have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One"
+        },
+        {
+          "id": "b",
+          "text": "Two"
+        },
+        {
+          "id": "c",
+          "text": "Three"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Anna พูดว่า two brothers"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "She is my younger sister.",
+      "hintTh": "She is + my + คำบอกลักษณะ + คนในครอบครัว"
+    },
+    {
+      "order": 6,
+      "id": "talk-family",
+      "type": "SpeakResponse",
+      "instruction": "Tell Anna about your family (say it or type it).",
+      "prompt": "How many people are in your family? Who are they?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "จำนวนคน",
+          "any": [
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "six",
+            "seven",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คนในครอบครัว",
+          "any": [
+            "mother",
+            "mom",
+            "father",
+            "dad",
+            "brother",
+            "sister",
+            "grandmother",
+            "grandfather",
+            "parents",
+            "grandparents"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "There are four people in my family: my mother, my father, my sister and me.",
+        "I have a mother, a father and two brothers."
+      ],
+      "sampleAnswer": "There are four people in my family. I have a mother, a father and one sister.",
+      "hintTh": "บอกจำนวนคน แล้วบอกว่ามีใครบ้าง เช่น There are four people in my family."
+    }
+  ]
+}

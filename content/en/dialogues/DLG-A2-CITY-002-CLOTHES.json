@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-CITY-002-CLOTHES",
+  "npcCode": "SHOP_LINDA",
+  "questCode": "A2-CITY-002",
+  "levelCode": "A2",
+  "title": "Clothes Shop",
+  "sortOrder": 6,
+  "startNodeId": "size",
+  "nodes": [
+    {
+      "id": "size",
+      "text": "Hello! Are you looking for something?",
+      "translationTh": "สวัสดีค่ะ กำลังหาอะไรอยู่คะ",
+      "hintTh": "บอกสิ่งที่หาและขนาด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, do you have this T-shirt in medium?",
+          "translationTh": "ค่ะ/ครับ เสื้อตัวนี้มีไซซ์ M ไหม",
+          "quality": "best",
+          "feedbackTh": "ถามไซซ์ได้ถูกต้อง!",
+          "next": "try"
+        },
+        {
+          "id": "b",
+          "text": "T-shirt medium.",
+          "translationTh": "เสื้อยืด M",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองถามเต็ม: Do you have this in medium?",
+          "next": "try"
+        },
+        {
+          "id": "c",
+          "text": "I'm medium.",
+          "translationTh": "ฉันคือไซซ์กลาง",
+          "quality": "poor",
+          "feedbackTh": "ถามว่ามีไซซ์นี้ไหม: Do you have this in medium?",
+          "next": "size"
+        }
+      ]
+    },
+    {
+      "id": "try",
+      "text": "Yes, here you are. We have it in blue and black.",
+      "translationTh": "มีค่ะ นี่ค่ะ มีสีฟ้ากับสีดำ",
+      "hintTh": "ขอลอง: Can I try it on?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Can I try the blue one on?",
+          "translationTh": "ขอลองตัวสีฟ้าได้ไหม",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! try ... on = ลองใส่",
+          "next": "fit"
+        },
+        {
+          "id": "b",
+          "text": "I try.",
+          "translationTh": "ฉันลอง",
+          "quality": "ok",
+          "feedbackTh": "ลองใช้ประโยคคำถาม Can I try it on?",
+          "next": "fit"
+        },
+        {
+          "id": "c",
+          "text": "How much is blue?",
+          "translationTh": "สีฟ้าราคาเท่าไร",
+          "quality": "ok",
+          "feedbackTh": "ถามราคาได้ ลองถามว่าลองใส่ได้ไหมด้วย",
+          "next": "fit"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "text": "How is it?",
+      "translationTh": "เป็นไงบ้างคะ",
+      "hintTh": "บอกว่าพอดีไหม: It's too small / It fits well.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's a bit small. Do you have a bigger one?",
+          "translationTh": "เล็กไปนิด มีตัวใหญ่กว่านี้ไหม",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! a bit small + bigger",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "It fits well. I'll take it.",
+          "translationTh": "พอดีเลย เอาตัวนี้",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! I'll take it. = เอาอันนี้",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "It's very bigger.",
+          "translationTh": "มันใหญ่กว่ามาก",
+          "quality": "poor",
+          "feedbackTh": "ใช้ It's too big. หรือ Do you have a smaller one?",
+          "next": "fit"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "No problem. Please pay at the counter.",
+      "translationTh": "ได้ค่ะ ชำระเงินที่เคาน์เตอร์นะคะ",
+      "end": true
+    }
+  ]
+}

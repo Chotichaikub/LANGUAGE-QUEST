@@ -3,30 +3,192 @@
   "questId": 7,
   "questCode": "A2-CITY-001",
   "legacyCode": "CITY-003",
-  "contentVersion": 1,
-  "status": "planned",
+  "contentVersion": 2,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
   "zoneCode": "CITY",
   "locationCode": "CITY_STREET",
   "questType": "Listening",
   "title": "Find the Right Way",
-  "description": "Ask how to get somewhere and understand the directions.",
+  "description": "Ask for directions and understand the answer.",
   "scenario": {
-    "npcRole": "Local"
+    "location": "Main Street",
+    "npcRole": "Local",
+    "npcCode": "LOCAL_JOE",
+    "context": "You are looking for the post office in a new city."
   },
-  "objectives": [],
+  "objectives": [
+    "Ask Excuse me, how do I get to ...?",
+    "Understand turn left/right, go straight, next to",
+    "Check the directions"
+  ],
   "skills": [
     "Listening",
-    "Speaking"
+    "Speaking",
+    "Vocabulary",
+    "Pragmatics"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A1-CITY-003"
+  ],
   "estimatedMinutes": 8,
   "isCheckpoint": false,
   "rewards": {
     "exp": 80,
     "coins": 15
   },
-  "sortOrder": 2,
-  "steps": []
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Joe.",
+      "npcCode": "LOCAL_JOE",
+      "dialogueCode": "DLG-A2-CITY-001-DIRECTIONS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for directions.",
+      "words": [
+        {
+          "word": "turn left",
+          "meaningTh": "เลี้ยวซ้าย",
+          "example": "Turn left at the corner."
+        },
+        {
+          "word": "turn right",
+          "meaningTh": "เลี้ยวขวา",
+          "example": "Turn right after the bank."
+        },
+        {
+          "word": "go straight",
+          "meaningTh": "ตรงไป",
+          "example": "Go straight for two blocks."
+        },
+        {
+          "word": "block",
+          "meaningTh": "ช่วงตึก / บล็อก",
+          "example": "It's two blocks from here."
+        },
+        {
+          "word": "corner",
+          "meaningTh": "หัวมุม",
+          "example": "The cafe is on the corner."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "turn left",
+          "right": "เลี้ยวซ้าย"
+        },
+        {
+          "id": "p2",
+          "left": "turn right",
+          "right": "เลี้ยวขวา"
+        },
+        {
+          "id": "p3",
+          "left": "go straight",
+          "right": "ตรงไป"
+        },
+        {
+          "id": "p4",
+          "left": "corner",
+          "right": "หัวมุม"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-way",
+      "type": "ListenAndSelect",
+      "instruction": "Read the directions (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/city-001-joe-directions",
+      "transcript": "Go straight and turn right at the traffic lights. The pharmacy is opposite the park.",
+      "question": "Where is the pharmacy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next to the cinema"
+        },
+        {
+          "id": "b",
+          "text": "Opposite the park"
+        },
+        {
+          "id": "c",
+          "text": "Behind the school"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "opposite = ตรงข้าม"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Turn left at the second corner.",
+      "hintTh": "Turn + left/right + at + the + ลำดับ + corner"
+    },
+    {
+      "order": 6,
+      "id": "ask-way",
+      "type": "SpeakResponse",
+      "instruction": "Ask a stranger politely how to get to the train station (say it or type it).",
+      "prompt": "You need to find the train station.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "คำถามขอทาง",
+          "any": [
+            "how do i get to",
+            "where is",
+            "tell me where",
+            "how can i get to",
+            "the way to",
+            "looking for"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สถานที่",
+          "any": [
+            "station",
+            "train station"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "excuse me",
+            "sorry",
+            "please",
+            "could you",
+            "can you"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Excuse me, how do I get to the train station?",
+        "Sorry, could you tell me where the train station is, please?"
+      ],
+      "sampleAnswer": "Excuse me, how do I get to the train station, please?",
+      "hintTh": "เริ่มด้วย Excuse me แล้วถาม How do I get to ...?"
+    }
+  ]
 }

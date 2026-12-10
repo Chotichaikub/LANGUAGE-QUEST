@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-OFFICE-002-UPDATE",
+  "npcCode": "MANAGER_GRACE",
+  "questCode": "A2-OFFICE-002",
+  "levelCode": "A2",
+  "title": "Status Update",
+  "sortOrder": 3,
+  "startNodeId": "status",
+  "nodes": [
+    {
+      "id": "status",
+      "text": "Hi Oum, how is the poster design going?",
+      "translationTh": "สวัสดีอุ้ม งานออกแบบโปสเตอร์เป็นยังไงบ้าง",
+      "hintTh": "บอกสถานะ: I've finished ... / I'm working on ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's going well. I've finished the first draft.",
+          "translationTh": "ไปได้ดีค่ะ ทำร่างแรกเสร็จแล้ว",
+          "quality": "best",
+          "feedbackTh": "อัปเดตชัดเจน! I've finished ...",
+          "next": "when"
+        },
+        {
+          "id": "b",
+          "text": "I'm working on it.",
+          "translationTh": "กำลังทำอยู่ค่ะ",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองบอกรายละเอียดเพิ่ม เช่น I've finished the first draft.",
+          "next": "when"
+        },
+        {
+          "id": "c",
+          "text": "Poster.",
+          "translationTh": "โปสเตอร์",
+          "quality": "poor",
+          "feedbackTh": "ลองบอกความคืบหน้าเป็นประโยค เช่น I'm working on the poster.",
+          "next": "status"
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "text": "Great. When will it be ready?",
+      "translationTh": "ดีมาก จะเสร็จเมื่อไหร่",
+      "hintTh": "บอกกำหนด: It will be ready by ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It will be ready by Thursday afternoon.",
+          "translationTh": "จะเสร็จภายในบ่ายวันพฤหัส",
+          "quality": "best",
+          "feedbackTh": "ชัดเจน! will be ready by + เวลา",
+          "next": "problem"
+        },
+        {
+          "id": "b",
+          "text": "Soon.",
+          "translationTh": "เร็ว ๆ นี้",
+          "quality": "ok",
+          "feedbackTh": "บอกเวลาชัดเจนจะดีกว่า เช่น by Thursday",
+          "next": "problem"
+        },
+        {
+          "id": "c",
+          "text": "It was ready yesterday.",
+          "translationTh": "มันเสร็จเมื่อวาน",
+          "quality": "poor",
+          "feedbackTh": "งานยังไม่เสร็จ บอกเวลาในอนาคตด้วย will",
+          "next": "when"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "text": "Any problems?",
+      "translationTh": "มีปัญหาอะไรไหม",
+      "hintTh": "ขอความช่วยเหลือ: Could you ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Could you send me the new logo, please?",
+          "translationTh": "ช่วยส่งโลโก้ใหม่ให้หน่อยได้ไหมคะ",
+          "quality": "best",
+          "feedbackTh": "ขอความช่วยเหลืออย่างสุภาพ!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, everything is fine.",
+          "translationTh": "ไม่มีค่ะ ทุกอย่างเรียบร้อย",
+          "quality": "best",
+          "feedbackTh": "ตอบชัดเจน",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Yes, you are the problem.",
+          "translationTh": "มี คุณนั่นแหละปัญหา",
+          "quality": "poor",
+          "feedbackTh": "ไม่สุภาพกับผู้จัดการ ลองบอกปัญหาเรื่องงานอย่างสุภาพ",
+          "next": "problem"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Perfect, thanks for the update!",
+      "translationTh": "เยี่ยม ขอบคุณที่อัปเดตนะ",
+      "end": true
+    }
+  ]
+}

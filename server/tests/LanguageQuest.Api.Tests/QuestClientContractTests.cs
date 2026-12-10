@@ -105,13 +105,13 @@ public sealed class QuestClientContractTests : IDisposable
             // Board: path → level → item → detail.
             var path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
             var a1 = path.levels[0];
-            Assert.Equal("A1   ผ่านแล้ว 0/5   · พร้อมเล่น 3 เควสต์", QuestBoardFlow.LevelChoice(a1));
+            Assert.Equal("A1   ผ่านแล้ว 0/12", QuestBoardFlow.LevelChoice(a1)); // every A1 quest is playable (M2.2)
             var item = a1.quests.Single(q => q.questCode == "A1-HOME-001");
             Assert.StartsWith("[พร้อม] Hello, Nice to Meet You", QuestBoardFlow.ItemChoice(item), StringComparison.Ordinal);
-            Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-003")));
-            Assert.Equal("[เร็วๆ นี้]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-SCHOOL-001")));
+            Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-002")));
+            Assert.Equal("[เร็วๆ นี้]", QuestBoardFlow.StatusLabel(path.levels.Single(l => l.levelCode == "B1").quests.Single(q => q.questCode == "B1-OFFICE-001")));
 
-            var locked = await Read<QuestDetailData>(await client.GetAsync("/api/v1/quests/A1-HOME-003", Ct));
+            var locked = await Read<QuestDetailData>(await client.GetAsync("/api/v1/quests/A1-HOME-002", Ct));
             Assert.Equal(BoardAction.Locked, QuestBoardFlow.Action(locked));
             Assert.Contains("ต้องผ่าน A1-HOME-001 ก่อน", QuestBoardFlow.DetailText(locked), StringComparison.Ordinal);
 
@@ -161,7 +161,7 @@ public sealed class QuestClientContractTests : IDisposable
 
             path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
             Assert.Equal("[ผ่านแล้ว]", QuestBoardFlow.StatusLabel(path.levels[0].quests.Single(q => q.questCode == "A1-HOME-001")));
-            Assert.Equal("[พร้อม]", QuestBoardFlow.StatusLabel(path.levels[0].quests.Single(q => q.questCode == "A1-HOME-003")));
+            Assert.Equal("[พร้อม]", QuestBoardFlow.StatusLabel(path.levels[0].quests.Single(q => q.questCode == "A1-HOME-002")));
         }
     }
 

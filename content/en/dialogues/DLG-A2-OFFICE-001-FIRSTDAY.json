@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-OFFICE-001-FIRSTDAY",
+  "npcCode": "COLLEAGUE_DAN",
+  "questCode": "A2-OFFICE-001",
+  "levelCode": "A2",
+  "title": "First Day",
+  "sortOrder": 2,
+  "startNodeId": "intro",
+  "nodes": [
+    {
+      "id": "intro",
+      "text": "Hi, you must be the new designer. I'm Dan from the marketing team.",
+      "translationTh": "สวัสดี คุณคงเป็นดีไซเนอร์คนใหม่ ผมแดนจากทีมการตลาด",
+      "hintTh": "แนะนำตัวและตำแหน่ง: I'm ..., the new ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, hi Dan! I'm Oum. Nice to meet you.",
+          "translationTh": "ใช่ค่ะ สวัสดีแดน ฉันอุ้ม ยินดีที่ได้รู้จัก",
+          "quality": "best",
+          "feedbackTh": "แนะนำตัวอย่างเป็นมิตร!",
+          "next": "ask"
+        },
+        {
+          "id": "b",
+          "text": "Yes.",
+          "translationTh": "ใช่",
+          "quality": "ok",
+          "feedbackTh": "ถูกต้องแต่สั้นไป แนะนำชื่อด้วย: Hi, I'm ...",
+          "next": "ask"
+        },
+        {
+          "id": "c",
+          "text": "Where is the coffee?",
+          "translationTh": "กาแฟอยู่ไหน",
+          "quality": "poor",
+          "feedbackTh": "ทักทายและแนะนำตัวก่อนนะ",
+          "next": "intro"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "text": "Welcome to the team! Do you have any questions?",
+      "translationTh": "ยินดีต้อนรับสู่ทีม มีคำถามไหม",
+      "hintTh": "ถามขั้นตอนพื้นฐาน: Who should I ask about ...? / Where can I find ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Who should I ask about my computer password?",
+          "translationTh": "ถ้าเรื่องรหัสคอมพิวเตอร์ ควรถามใคร",
+          "quality": "best",
+          "feedbackTh": "คำถามที่ใช้ได้จริงในวันแรก!",
+          "next": "answer"
+        },
+        {
+          "id": "b",
+          "text": "Where can I find the meeting room?",
+          "translationTh": "ห้องประชุมอยู่ที่ไหน",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! Where can I find ...?",
+          "next": "answer"
+        },
+        {
+          "id": "c",
+          "text": "No questions. Bye.",
+          "translationTh": "ไม่มี บาย",
+          "quality": "poor",
+          "feedbackTh": "วันแรกควรถามสิ่งที่จำเป็น ลองถามสักข้อ",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "text": "Ask Grace, our manager. Her desk is next to the window.",
+      "translationTh": "ถามเกรซ ผู้จัดการของเรา โต๊ะเธออยู่ข้างหน้าต่าง",
+      "hintTh": "ขอบคุณ และทวนข้อมูล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thanks! Grace, next to the window. Got it.",
+          "translationTh": "ขอบคุณ เกรซ ข้างหน้าต่าง เข้าใจแล้ว",
+          "quality": "best",
+          "feedbackTh": "ทวนข้อมูลช่วยให้จำได้!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thank you, Dan.",
+          "translationTh": "ขอบคุณค่ะแดน",
+          "quality": "best",
+          "feedbackTh": "สุภาพดี",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "The window is big.",
+          "translationTh": "หน้าต่างใหญ่",
+          "quality": "poor",
+          "feedbackTh": "ตอบรับข้อมูลหรือขอบคุณ เช่น Thanks, got it!",
+          "next": "answer"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "You're welcome. Lunch is at twelve. Join us!",
+      "translationTh": "ยินดีครับ มื้อเที่ยงตอนเที่ยงนะ มากินด้วยกัน!",
+      "end": true
+    }
+  ]
+}

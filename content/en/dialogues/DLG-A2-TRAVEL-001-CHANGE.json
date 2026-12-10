@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-TRAVEL-001-CHANGE",
+  "npcCode": "RECEPTION_EMMA",
+  "questCode": "A2-TRAVEL-001",
+  "levelCode": "A2",
+  "title": "Phone Call to the Hotel",
+  "sortOrder": 4,
+  "startNodeId": "why",
+  "nodes": [
+    {
+      "id": "why",
+      "text": "Sea View Hotel, Emma speaking. How can I help?",
+      "translationTh": "โรงแรมซีวิว เอ็มม่าพูดค่ะ ให้ช่วยอะไรคะ",
+      "hintTh": "บอกเหตุผลที่โทร: I'm calling to change my reservation.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hi, I'm calling to change my reservation, please.",
+          "translationTh": "สวัสดี ฉันโทรมาเพื่อเปลี่ยนการจองค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ชัดเจนและสุภาพ!",
+          "next": "dates"
+        },
+        {
+          "id": "b",
+          "text": "Change booking.",
+          "translationTh": "เปลี่ยนการจอง",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองพูดเต็ม: I'd like to change my booking.",
+          "next": "dates"
+        },
+        {
+          "id": "c",
+          "text": "I want a new hotel.",
+          "translationTh": "ฉันอยากได้โรงแรมใหม่",
+          "quality": "poor",
+          "feedbackTh": "คุณแค่อยากเลื่อนวัน ไม่ได้อยากเปลี่ยนโรงแรม",
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "text": "Of course. What dates would you like?",
+      "translationTh": "ได้ค่ะ ต้องการวันไหนคะ",
+      "hintTh": "บอกวันใหม่: Could I change it to ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Could I change it to the 12th to the 14th of May?",
+          "translationTh": "เปลี่ยนเป็นวันที่ 12 ถึง 14 พฤษภาคมได้ไหม",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! บอกวันที่ชัดเจน",
+          "next": "confirm"
+        },
+        {
+          "id": "b",
+          "text": "May.",
+          "translationTh": "พฤษภาคม",
+          "quality": "poor",
+          "feedbackTh": "บอกวันที่ให้ชัดเจน เช่น from the 12th to the 14th of May",
+          "next": "dates"
+        },
+        {
+          "id": "c",
+          "text": "Next week, please.",
+          "translationTh": "สัปดาห์หน้าค่ะ/ครับ",
+          "quality": "ok",
+          "feedbackTh": "พอเข้าใจ แต่บอกวันที่ชัดเจนจะดีกว่า",
+          "next": "confirm"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "text": "No problem. That's two nights, a double room. Is that correct?",
+      "translationTh": "ได้ค่ะ สองคืน ห้องเตียงคู่ ถูกต้องไหมคะ",
+      "hintTh": "ยืนยันหรือแก้ไขข้อมูล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, that's correct. Thank you so much!",
+          "translationTh": "ถูกต้องค่ะ/ครับ ขอบคุณมาก!",
+          "quality": "best",
+          "feedbackTh": "ยืนยันอย่างสุภาพ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Sorry, I need a single room.",
+          "translationTh": "ขอโทษค่ะ/ครับ ฉันต้องการห้องเดี่ยว",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! แก้ข้อมูลที่ไม่ถูกต้อง",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Two nights is a night.",
+          "translationTh": "สองคืนคือหนึ่งคืน",
+          "quality": "poor",
+          "feedbackTh": "ตอบว่าถูกต้องไหม: Yes, that's correct.",
+          "next": "confirm"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "All done. We look forward to seeing you!",
+      "translationTh": "เรียบร้อยค่ะ แล้วพบกันนะคะ",
+      "end": true
+    }
+  ]
+}

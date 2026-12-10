@@ -32,6 +32,25 @@ public sealed class Npc
     public int SortOrder { get; private set; }
 
     public bool IsActive { get; private set; }
+
+    /// <summary>MVP2: NPCs from content/en/npcs.json (identity id from the database).</summary>
+    /// <param name="npcId">Not database-generated (like the seed data): the importer passes max + 1.</param>
+    public static Npc Create(string npcCode, int npcId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(npcCode);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(npcId);
+        return new Npc { NpcId = npcId, NpcCode = npcCode, IsActive = true };
+    }
+
+    public void ApplyContent(string displayName, NpcRole role, int locationId, int sortOrder)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(displayName);
+        DisplayName = displayName;
+        Role = role;
+        LocationId = locationId;
+        SortOrder = sortOrder;
+        IsActive = true;
+    }
 }
 
 /// <summary>
@@ -73,4 +92,28 @@ public sealed class Dialogue
     public int SortOrder { get; private set; }
 
     public bool IsActive { get; private set; }
+
+    /// <summary>MVP2: guided dialogues from content/en/dialogues/*.json (identity id from the database).</summary>
+    /// <param name="dialogueId">Not database-generated (like the seed data): the importer passes max + 1.</param>
+    public static Dialogue Create(string dialogueCode, int dialogueId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(dialogueCode);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(dialogueId);
+        return new Dialogue { DialogueId = dialogueId, DialogueCode = dialogueCode, Mode = ConversationMode.Guided, IsActive = true };
+    }
+
+    public void ApplyContent(int npcId, int languageId, int? questId, CefrLevel level, string title, string contentJson, int sortOrder)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        ArgumentException.ThrowIfNullOrWhiteSpace(contentJson);
+        NpcId = npcId;
+        LanguageId = languageId;
+        QuestId = questId;
+        LevelCode = level;
+        Mode = ConversationMode.Guided;
+        Title = title;
+        ContentJson = contentJson;
+        SortOrder = sortOrder;
+        IsActive = true;
+    }
 }

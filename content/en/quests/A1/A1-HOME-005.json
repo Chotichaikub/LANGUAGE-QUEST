@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "questId": 13,
+  "questCode": "A1-HOME-005",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Vocabulary",
+  "title": "Where Is It?",
+  "description": "Find things in the house with in, on, under and next to.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Roommate",
+    "npcCode": "ROOMMATE_KEN",
+    "context": "Your roommate Ken can't find his things."
+  },
+  "objectives": [
+    "Use in, on, under and next to",
+    "Ask Where is ...?",
+    "Read a short note about a room"
+  ],
+  "skills": [
+    "Vocabulary",
+    "Reading",
+    "Listening",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A1-HOME-004"
+  ],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Ken.",
+      "npcCode": "ROOMMATE_KEN",
+      "dialogueCode": "DLG-A1-HOME-005-KEYS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for places in a room.",
+      "words": [
+        {
+          "word": "in",
+          "meaningTh": "ใน",
+          "example": "The milk is in the fridge."
+        },
+        {
+          "word": "on",
+          "meaningTh": "บน",
+          "example": "The book is on the desk."
+        },
+        {
+          "word": "under",
+          "meaningTh": "ใต้",
+          "example": "The cat is under the bed."
+        },
+        {
+          "word": "next to",
+          "meaningTh": "ข้าง ๆ",
+          "example": "The lamp is next to the sofa."
+        },
+        {
+          "word": "sofa",
+          "meaningTh": "โซฟา",
+          "example": "Sit on the sofa."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "in",
+          "right": "ใน"
+        },
+        {
+          "id": "p2",
+          "left": "on",
+          "right": "บน"
+        },
+        {
+          "id": "p3",
+          "left": "under",
+          "right": "ใต้"
+        },
+        {
+          "id": "p4",
+          "left": "next to",
+          "right": "ข้าง ๆ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-note",
+      "type": "ReadAndAnswer",
+      "instruction": "Read Ken's note and answer.",
+      "question": "Ken's note: \"My bag is next to the door. My laptop is in the bag.\" Where is the laptop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next to the door"
+        },
+        {
+          "id": "b",
+          "text": "In the bag"
+        },
+        {
+          "id": "c",
+          "text": "Under the bed"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "อ่านประโยคที่สอง: My laptop is in the bag."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "The cat is under the bed.",
+      "hintTh": "The + สิ่งของ + is + คำบอกตำแหน่ง + the + ที่"
+    },
+    {
+      "order": 6,
+      "id": "where-things",
+      "type": "WriteResponse",
+      "instruction": "Write where two things are in your room.",
+      "prompt": "Where are your phone and your bag right now?",
+      "requiredConcepts": [
+        {
+          "labelTh": "คำบอกตำแหน่ง",
+          "any": [
+            "in",
+            "on",
+            "under",
+            "next to",
+            "behind",
+            "near"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "สิ่งของ",
+          "any": [
+            "phone",
+            "bag",
+            "book",
+            "keys",
+            "laptop",
+            "table",
+            "bed",
+            "desk",
+            "sofa",
+            "chair"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "My phone is on the table. My bag is under the chair.",
+        "The bag is next to the bed and the phone is in my hand."
+      ],
+      "sampleAnswer": "My phone is on the desk. My bag is next to the door.",
+      "hintTh": "ใช้ My + สิ่งของ + is + in/on/under/next to + ที่"
+    }
+  ]
+}
