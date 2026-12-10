@@ -431,7 +431,7 @@ dotnet run --project LanguageQuest.Api --launch-profile https
 migration `AddLearningEngine` ต้องถูก apply แล้วใช้ `LanguageQuest.Api.http`: Register (**email ใหม่**) → Login → เล่น Phase 5 ครบ (ตอบ Step 3 ผิด 1 ครั้ง) → ส่วน **Phase 6**
 | Request | ผลที่ต้องได้ |
 |---|---|
-| Vocabulary (`category=Cafe`) | 6 คำ (latte, small, large, to go, for here, coffee) พร้อมคำอ่านและความหมายไทย |
+| Vocabulary (`category=Cafe`) | 6 คำ (latte, small, large, to go, for here, coffee) พร้อมคำอ่านภาษาไทยและความหมายไทย |
 | Progress | GrammarVocabulary **67** (3 ครั้ง), Listening/Reading/Speaking 100, Writing ไม่มีข้อมูล; mistakes อันดับแรก **Politeness 1**; vocabulary learned 5, due 5 |
 | Review queue | `dueCount 5`, ทุกคำมี options 4 ข้อ |
 | Answer first card | `correct: true`, `box 2`, `masteryScore 25`, `nextReviewAt` อีก 2 วัน |
@@ -447,7 +447,7 @@ migration `AddLearningEngine` ต้องถูก apply แล้วใช้ 
 | กด **P** ก่อนทำเควสต์ | หน้า "ความก้าวหน้า": ทักษะ 5 ด้าน "ยังไม่มีข้อมูล", แนะนำ Order Coffee |
 | กด **R** ก่อนทำเควสต์ | "ยังไม่มีคำศัพท์ในคลัง..." |
 | ทำ Order Coffee กับ Mia (ตอบขั้นที่ 3 ผิด 1 ครั้ง) แล้วกด **P** | แถบคะแนน เช่น `[####################]  100  การฟัง`, ไวยากรณ์และคำศัพท์ 67, ข้อผิดพลาด: ความสุภาพ 1, ถึงเวลาทบทวน 5 + ปุ่ม "ทบทวนคำศัพท์ตอนนี้" |
-| กด **R** (หรือปุ่มทบทวน) | การ์ดคำ เช่น `to go   /tə ɡoʊ/` + ความหมายไทย 4 ตัวเลือก; H แสดงประโยคตัวอย่าง |
+| กด **R** (หรือปุ่มทบทวน) | การ์ดคำ เช่น `to go   ทู โกว` + ความหมายไทย 4 ตัวเลือก; H แสดงประโยคตัวอย่าง |
 | ตอบถูก / ผิด | เขียว "ถูกต้อง!" / แดง "ยังไม่ถูก" + คำ = ความหมาย, ตัวอย่าง, ความแม่นยำ %, เวลาทบทวนครั้งถัดไป (เวลาไทย) |
 | ครบ 5 คำ | สรุป "ตอบถูก x/5 คำ"; กด R อีกครั้ง → "ยังไม่มีคำที่ถึงเวลาทบทวน · ครั้งถัดไป ..." |
 | ระหว่างหน้าจอทบทวน/ความก้าวหน้า | ตัวละครไม่เดิน, Esc ปิดได้ |

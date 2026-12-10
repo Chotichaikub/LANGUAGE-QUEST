@@ -144,21 +144,24 @@ internal static class SeedData
             """),
     ];
 
-    /// <summary>Vocabulary bank (Phase 6). Words are stored lower case; quest vocabulary steps match them by text.</summary>
+    /// <summary>
+    /// Vocabulary bank (Phase 6). Words are stored lower case; quest vocabulary steps match them by text.
+    /// Pronunciation = Thai reading (คำอ่าน), not IPA: the players read Thai and the UI font has no IPA symbols.
+    /// </summary>
     public static readonly object[] Vocabulary =
     [
-        Word(1, "latte", "/ˈlɑːteɪ/", "ลาเต้ (กาแฟใส่นม)", "Can I have a latte, please?", "Cafe"),
-        Word(2, "small", "/smɔːl/", "เล็ก", "A small coffee, please.", "Cafe"),
-        Word(3, "large", "/lɑːrdʒ/", "ใหญ่", "I'd like a large tea.", "Cafe"),
-        Word(4, "to go", "/tə ɡoʊ/", "ใส่แก้วกลับบ้าน", "Is that for here or to go?", "Cafe"),
-        Word(5, "please", "/pliːz/", "กรุณา (คำสุภาพ)", "One coffee, please.", "Polite"),
-        Word(6, "for here", "/fər hɪr/", "ทานที่ร้าน", "For here, please.", "Cafe"),
-        Word(7, "here you are", "/hɪr juː ɑːr/", "นี่ค่ะ/ครับ (ตอนยื่นของให้)", "Here you are.", "Polite"),
-        Word(8, "coffee", "/ˈkɔːfi/", "กาแฟ", "I drink coffee every morning.", "Cafe"),
-        Word(9, "neighbor", "/ˈneɪbər/", "เพื่อนบ้าน", "Sam is my neighbor.", "People"),
-        Word(10, "nice to meet you", "/naɪs tə miːt juː/", "ยินดีที่ได้รู้จัก", "Hi, I'm Oum. Nice to meet you!", "Greetings"),
-        Word(11, "where are you from", "/wer ɑːr juː frʌm/", "คุณมาจากที่ไหน", "Where are you from? I'm from Thailand.", "Greetings"),
-        Word(12, "welcome", "/ˈwelkəm/", "ยินดีต้อนรับ", "Welcome to the neighborhood!", "Greetings"),
+        Word(1, "latte", "ลา-เต้", "ลาเต้ (กาแฟใส่นม)", "Can I have a latte, please?", "Cafe"),
+        Word(2, "small", "สมอล", "เล็ก", "A small coffee, please.", "Cafe"),
+        Word(3, "large", "ลาร์จ", "ใหญ่", "I'd like a large tea.", "Cafe"),
+        Word(4, "to go", "ทู โกว", "ใส่แก้วกลับบ้าน", "Is that for here or to go?", "Cafe"),
+        Word(5, "please", "พลีซ", "กรุณา (คำสุภาพ)", "One coffee, please.", "Polite"),
+        Word(6, "for here", "ฟอร์ เฮียร์", "ทานที่ร้าน", "For here, please.", "Cafe"),
+        Word(7, "here you are", "เฮียร์ ยู อาร์", "นี่ค่ะ/ครับ (ตอนยื่นของให้)", "Here you are.", "Polite"),
+        Word(8, "coffee", "คอฟ-ฟี่", "กาแฟ", "I drink coffee every morning.", "Cafe"),
+        Word(9, "neighbor", "เน-เบอร์", "เพื่อนบ้าน", "Sam is my neighbor.", "People"),
+        Word(10, "nice to meet you", "ไนซ์ ทู มีท ยู", "ยินดีที่ได้รู้จัก", "Hi, I'm Oum. Nice to meet you!", "Greetings"),
+        Word(11, "where are you from", "แวร์ อาร์ ยู ฟรอม", "คุณมาจากที่ไหน", "Where are you from? I'm from Thailand.", "Greetings"),
+        Word(12, "welcome", "เวล-คัม", "ยินดีต้อนรับ", "Welcome to the neighborhood!", "Greetings"),
     ];
 
     private static object Word(int id, string word, string pronunciation, string meaningTh, string example, string category) => new

@@ -23,7 +23,7 @@ namespace LanguageQuest.Client.Tests
         public void JsonUtility_reads_a_review_queue()
         {
             const string json = "{\"dueCount\":1,\"nextDueAt\":\"2026-12-10T10:00:00Z\",\"items\":[{\"vocabularyId\":4,\"word\":\"to go\"," +
-                                "\"pronunciation\":\"/tə ɡoʊ/\",\"exampleSentence\":null,\"box\":1,\"nextReviewAt\":\"2026-12-10T10:00:00Z\"," +
+                                "\"pronunciation\":\"ทู โกว\",\"exampleSentence\":null,\"box\":1,\"nextReviewAt\":\"2026-12-10T10:00:00Z\"," +
                                 "\"options\":[{\"vocabularyId\":4,\"meaningTh\":\"ใส่แก้วกลับบ้าน\"},{\"vocabularyId\":2,\"meaningTh\":\"เล็ก\"}]}]}";
 
             var queue = JsonUtility.FromJson<ReviewQueueData>(json);

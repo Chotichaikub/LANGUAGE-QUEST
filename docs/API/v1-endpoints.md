@@ -88,11 +88,11 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 
 // Phase 6 – learning
 // Vocabulary
-{ "vocabularyId": 1, "word": "latte", "pronunciation": "/ˈlɑːteɪ/", "meaningTh": "ลาเต้ (กาแฟใส่นม)",
+{ "vocabularyId": 1, "word": "latte", "pronunciation": "ลา-เต้", "meaningTh": "ลาเต้ (กาแฟใส่นม)",
   "exampleSentence": "Can I have a latte, please?", "audioUrl": null, "levelCode": "A1", "category": "Cafe" }
 // ReviewQueue — the item has no meaning; the right one is among the options
 { "dueCount": 5, "nextDueAt": "2026-12-10T10:00:00Z",
-  "items": [ { "vocabularyId": 4, "word": "to go", "pronunciation": "/tə ɡoʊ/", "exampleSentence": "...", "box": 1,
+  "items": [ { "vocabularyId": 4, "word": "to go", "pronunciation": "ทู โกว", "exampleSentence": "...", "box": 1,
                "nextReviewAt": "...", "options": [ { "vocabularyId": 2, "meaningTh": "เล็ก" }, { "vocabularyId": 4, "meaningTh": "ใส่แก้วกลับบ้าน" }, ... ] } ] }
 // POST /learning/review
 { "vocabularyId": 4, "chosenVocabularyId": 4 }

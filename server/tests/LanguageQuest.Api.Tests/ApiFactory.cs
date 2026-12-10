@@ -33,6 +33,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Development"); // Development => temporary JWT signing key
         builder.UseSetting("ConnectionStrings:LanguageQuest", "Server=unused-in-tests;Database=unused");
         builder.UseSetting("RateLimiting:AuthPermitPerMinute", "1000");
+        builder.UseSetting("Database:MigrateOnStartup", "false"); // in-memory provider: EnsureCreated below
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IDatabaseConnectivity>();
