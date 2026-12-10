@@ -23,6 +23,9 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\CameraMath.cs" Link="Linked\CameraMath.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Core\BootDecision.cs" Link="Linked\BootDecision.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="Linked\ApiJson.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\AuthData.cs" Link="Linked\AuthData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="Linked\QuestData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="Linked\QuestFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="Linked\DialogueData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="Linked\DialogueRunner.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\NPC\InteractionMath.cs" Link="Linked\InteractionMath.cs" />

@@ -12,7 +12,8 @@ public sealed record PlayerProfileDto(
     int PlayerLevel,
     long TotalExp,
     long Coins,
-    IReadOnlyList<PlayerLanguageDto> Languages);
+    IReadOnlyList<PlayerLanguageDto> Languages,
+    long ExpForNextLevel);
 
 public interface IPlayerQueries
 {

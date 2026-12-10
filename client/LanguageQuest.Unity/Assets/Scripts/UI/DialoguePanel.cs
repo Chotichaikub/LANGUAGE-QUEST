@@ -30,6 +30,12 @@ namespace LanguageQuest.Client.UI
 
         /// <summary>Label of the continue button (null = hidden).</summary>
         public string ContinueLabel;
+
+        /// <summary>Show a one-line text box (typed answers); Continue/Enter submits it.</summary>
+        public bool TextInput;
+
+        /// <summary>Placeholder shown above the text box.</summary>
+        public string TextPrompt;
     }
 
     /// <summary>
@@ -66,6 +72,9 @@ namespace LanguageQuest.Client.UI
         private Label _feedbackText;
         private VisualElement _choices;
         private Button _continue;
+        private Label _inputPrompt;
+        private TextField _input;
+        private Label _stats;
 
         public event Action<int> ChoiceClicked;
         public event Action ContinueClicked;
@@ -74,6 +83,20 @@ namespace LanguageQuest.Client.UI
         public event Action HintToggled;
 
         public bool IsBuilt => _root != null;
+
+        /// <summary>Current content of the answer text box.</summary>
+        public string TextValue => _input != null ? _input.value : string.Empty;
+
+        /// <summary>True while the answer text box is visible (keyboard shortcuts are then disabled).</summary>
+        public bool TextInputVisible { get; private set; }
+
+        /// <summary>Top-right badge with level / EXP / coins (null or empty hides it).</summary>
+        public void SetStats(string text)
+        {
+            if (!EnsureBuilt()) return;
+            _stats.text = text ?? "";
+            _stats.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
 
         private void OnEnable() => EnsureBuilt();
 
@@ -141,15 +164,25 @@ namespace LanguageQuest.Client.UI
             }
             _choices.style.display = _choices.childCount > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 
+            TextInputVisible = view.TextInput;
+            _input.style.display = view.TextInput ? DisplayStyle.Flex : DisplayStyle.None;
+            SetText(_inputPrompt, view.TextInput ? view.TextPrompt : null);
+            if (view.TextInput)
+            {
+                _input.value = string.Empty;
+                _input.schedule.Execute(() => _input.Focus());
+            }
+
             bool canContinue = !string.IsNullOrEmpty(view.ContinueLabel);
             _continue.style.display = canContinue ? DisplayStyle.Flex : DisplayStyle.None;
-            if (canContinue) _continue.text = view.ContinueLabel + "  (Space)";
+            if (canContinue) _continue.text = view.ContinueLabel + (view.TextInput ? "  (Enter)" : "  (Space)");
         }
 
         public void Hide()
         {
             if (!EnsureBuilt()) return;
             _box.style.display = DisplayStyle.None;
+            TextInputVisible = false;
         }
 
         private bool EnsureBuilt()
@@ -237,6 +270,16 @@ namespace LanguageQuest.Client.UI
             _choices.style.marginTop = 10;
             _box.Add(_choices);
 
+            _inputPrompt = MakeLabel("", 20, MutedColor);
+            _inputPrompt.style.marginTop = 10;
+            _box.Add(_inputPrompt);
+            _input = new TextField { maxLength = 300 };
+            ApplyFont(_input);
+            _input.style.fontSize = 22;
+            _input.style.marginTop = 4;
+            _input.style.display = DisplayStyle.None;
+            _box.Add(_input);
+
             _continue = MakeButton("", () => ContinueClicked?.Invoke());
             _continue.style.marginTop = 12;
             _continue.style.alignSelf = Align.FlexEnd;
@@ -244,6 +287,20 @@ namespace LanguageQuest.Client.UI
             _continue.style.paddingLeft = 18;
             _continue.style.paddingRight = 18;
             _box.Add(_continue);
+
+            _stats = MakeLabel("", 20, TextColor);
+            _stats.style.position = Position.Absolute;
+            _stats.style.top = 16;
+            _stats.style.right = 16;
+            _stats.style.backgroundColor = new Color(0f, 0f, 0f, 0.55f);
+            SetRadius(_stats, 10);
+            _stats.style.paddingLeft = 14;
+            _stats.style.paddingRight = 14;
+            _stats.style.paddingTop = 6;
+            _stats.style.paddingBottom = 6;
+            _stats.style.display = DisplayStyle.None;
+            _stats.pickingMode = PickingMode.Ignore;
+            root.Add(_stats);
 
             _root = root;
             return true;

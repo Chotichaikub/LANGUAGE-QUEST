@@ -3,10 +3,12 @@ using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
+using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Users;
 using LanguageQuest.Infrastructure.Auth;
 using LanguageQuest.Infrastructure.Persistence;
 using LanguageQuest.Infrastructure.Queries;
+using LanguageQuest.Infrastructure.Quests;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -65,6 +67,9 @@ public static class DependencyInjection
         services.AddScoped<IPlayerQueries, PlayerQueries>();
         services.AddScoped<ICatalogQueries, CatalogQueries>();
         services.AddScoped<IDialogueQueries, DialogueQueries>();
+
+        // Quest engine (Phase 5).
+        services.AddScoped<IQuestService, QuestService>();
         return services;
     }
 }

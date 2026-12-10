@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2 + Phase 4)
+# API v1 – endpoints (Phase 2, 4, 5)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -13,10 +13,13 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/languages` | – | 200 `Language[]` | – |
 | GET | `/api/v1/world/zones` | – | 200 `Zone[]` (with `locations`) | – |
 | GET | `/api/v1/quests?languageCode=en&zoneCode=CITY&levelCode=A1` | Bearer | 200 `QuestSummary[]` | 400 (bad filter / inactive language), 401 |
+| GET | `/api/v1/quests/{quest}` (id or code) | Bearer | 200 `QuestDetail` (steps **without answers**) | 401, 404 `quest_not_found`, 503 `quest_unavailable` |
+| POST | `/api/v1/quests/{quest}/start` | Bearer | 200 `QuestDetail` (again = same state) | 409 `quest_locked` / `quest_already_completed`, 503 (no steps) |
+| POST | `/api/v1/quests/{quest}/steps/{n}/submit` | Bearer | 200 `StepResult` (`alreadyPassed` for retries) | 400 `validation_failed`, 404 `step_not_found`, 409 `quest_not_started` / `step_out_of_order` / `quest_already_completed` / `concurrent_update` |
+| POST | `/api/v1/quests/{quest}/complete` | Bearer | 200 `QuestCompletion` (repeat = `alreadyCompleted: true`, no second reward) | 409 `quest_not_started` / `steps_incomplete` / `concurrent_update` |
 | GET | `/api/v1/npcs?locationCode=CITY_COFFEE_SHOP&languageCode=en` | – | 200 `Npc[]` (both filters optional) | 400 (inactive/unknown language), 404 `location_not_found` |
 | GET | `/api/v1/dialogues/{dialogueCode}` | – | 200 `Dialogue` | 404 `dialogue_not_found`, 503 `dialogue_unavailable` (stored content invalid) |
 
-Not yet (by design): `POST /quests/{id}/start` and `/complete` → Phase 5 (quest engine, idempotent rewards).
 
 ## Shapes
 
@@ -56,4 +59,25 @@ Not yet (by design): `POST /quests/{id}/start` and `/complete` → Phase 5 (ques
       "choices": [ { "id": "a", "text": "Can I have a latte, please?", "translationTh": "...", "quality": "best",
                      "feedbackTh": "...", "next": "size" } ] },
     { "id": "bye", "text": "Thank you! ...", "translationTh": "...", "hintTh": null, "next": null, "end": true, "choices": [] } ] }
+
+// QuestDetail (Phase 5) — step fields depend on stepType; answers are never included
+{ "questId": 5, "questCode": "CITY-001", "title": "Order Coffee", "status": "InProgress", "currentStepOrder": 3,
+  "mistakeCount": 1, "score": null, "canComplete": false, "rewardExp": 50, "rewardCoins": 10, ...,
+  "steps": [ { "stepOrder": 1, "stepType": "Dialogue", "instruction": "...", "npcCode": "BARISTA", "dialogueCode": "DLG-CITY-001-ORDER", "words": [], "options": [], ... },
+             { "stepOrder": 3, "stepType": "MultipleChoice", "question": "...", "options": [ { "id": "a", "text": "..." } ], "hintTh": "..." },
+             { "stepOrder": 4, "stepType": "Speaking", "prompt": "Order a large coffee to go.", "allowTextFallback": true } ] }
+
+// POST .../steps/{n}/submit — send the field the step needs
+{ "completed": true }            // Dialogue, Vocabulary
+{ "optionId": "b" }              // MultipleChoice
+{ "text": "Can I have ..." }     // Speaking (typed fallback), Writing
+// StepResult
+{ "stepOrder": 3, "passed": false, "alreadyPassed": false, "feedbackTh": "ยังไม่ถูก: ...", "sampleAnswer": null,
+  "currentStepOrder": 3, "mistakeCount": 1, "canComplete": false }
+
+// QuestCompletion
+{ "questCode": "CITY-001", "status": "Completed", "score": 90, "rewardExp": 50, "rewardCoins": 10,
+  "alreadyCompleted": false, "leveledUp": false,
+  "player": { "playerLevel": 1, "totalExp": 50, "coins": 10, "expForNextLevel": 100 } }
+// PlayerProfile now also has "expForNextLevel".
 ```

@@ -1,9 +1,11 @@
 using System.IO;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Core;
+using LanguageQuest.Client.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace LanguageQuest.Client.Editor
 {
@@ -46,6 +48,14 @@ namespace LanguageQuest.Client.Editor
                 Debug.LogError("[Language Quest] ApiClientSettings was not assigned to Boot. Drag "
                                + SettingsPath + " onto the Boot object's Settings field and save the scene.");
             }
+
+            // Login / Register screen (Phase 5), shown when the backend is healthy.
+            var loginGo = new GameObject("LoginUI");
+            loginGo.AddComponent<UIDocument>().panelSettings = UiAssets.GetOrCreatePanelSettings();
+            var login = loginGo.AddComponent<LoginPanel>();
+            UiAssets.SetReference(login, "settings", settings);
+            UiAssets.SetReference(login, "font", UiAssets.LoadFont());
+            UiAssets.SetReference(check, "loginPanel", login);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

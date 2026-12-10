@@ -33,6 +33,8 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
 
     public DbSet<PlayerQuest> PlayerQuests => Set<PlayerQuest>();
 
+    public DbSet<RewardTransaction> RewardTransactions => Set<RewardTransaction>();
+
     public DbSet<Npc> Npcs => Set<Npc>();
 
     public DbSet<Dialogue> Dialogues => Set<Dialogue>();

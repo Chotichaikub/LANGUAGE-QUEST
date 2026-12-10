@@ -129,8 +129,13 @@ internal sealed class PlayerQuestConfiguration : IEntityTypeConfiguration<Player
         {
             t.HasCheckConstraint("CK_PlayerQuests_Status", ConfigurationHelpers.EnumCheck<QuestStatus>(nameof(PlayerQuest.Status)));
             t.HasCheckConstraint("CK_PlayerQuests_Score", "[Score] IS NULL OR ([Score] >= 0 AND [Score] <= 100)");
+            t.HasCheckConstraint("CK_PlayerQuests_CurrentStepOrder", "[CurrentStepOrder] >= 1");
+            t.HasCheckConstraint("CK_PlayerQuests_MistakeCount", "[MistakeCount] >= 0");
         });
         builder.HasKey(pq => pq.PlayerQuestId);
+        builder.Property(pq => pq.CurrentStepOrder).HasDefaultValue(1);
+        builder.Property(pq => pq.MistakeCount).HasDefaultValue(0);
+        builder.Property<byte[]>("RowVersion").IsRowVersion();
         builder.Property(pq => pq.Status).HasConversion<string>().HasMaxLength(ConfigurationHelpers.EnumMaxLength).IsRequired();
 
         builder.HasOne<Domain.Players.Player>()
@@ -144,5 +149,23 @@ internal sealed class PlayerQuestConfiguration : IEntityTypeConfiguration<Player
 
         // One progress row per player and quest: the base for idempotent completion in Phase 5.
         builder.HasIndex(pq => new { pq.PlayerId, pq.QuestId }).IsUnique();
+    }
+}
+
+internal sealed class RewardTransactionConfiguration : IEntityTypeConfiguration<RewardTransaction>
+{
+    public void Configure(EntityTypeBuilder<RewardTransaction> builder)
+    {
+        builder.ToTable("RewardTransactions", t =>
+            t.HasCheckConstraint("CK_RewardTransactions_Amounts", "[Exp] >= 0 AND [Coins] >= 0"));
+        builder.HasKey(r => r.RewardTransactionId);
+        builder.Property(r => r.Source).HasMaxLength(RewardTransaction.SourceMaxLength).IsRequired();
+        builder.Property(r => r.CreatedAt).IsRequired();
+
+        builder.HasOne<Domain.Players.Player>().WithMany().HasForeignKey(r => r.PlayerId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Quest>().WithMany().HasForeignKey(r => r.QuestId).OnDelete(DeleteBehavior.Restrict);
+
+        // The idempotency guarantee: one reward per player, quest and source — enforced by SQL Server.
+        builder.HasIndex(r => new { r.PlayerId, r.QuestId, r.Source }).IsUnique();
     }
 }

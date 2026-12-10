@@ -1,5 +1,18 @@
 # Changelog / Implementation status
 
+## Phase 5 – Quest engine (2026-12-10) — *in PR; pending verification on developer machine*
+
+### Added
+- Backend: `GET /quests/{quest}`, `POST /quests/{quest}/start`, `POST /quests/{quest}/steps/{n}/submit`, `POST /quests/{quest}/complete` (id or code); server-side answer checks (multiple choice, typed speaking key phrases, learning steps); score 100 − 10/mistake; levels (L2 100, L3 250, L4 450 EXP …); `expForNextLevel` on `players/me`.
+- Idempotent rewards: one transaction (quest + player + ledger), `RewardTransactions` with unique (player, quest, source), `rowversion` on Players/PlayerQuests, retry on conflict; migration `AddQuestProgressAndRewards` (+ CITY-001 step 1 linked to `DLG-CITY-001-ORDER`).
+- Unity: login/register screen in Boot (`LoginPanel`, token in memory only via `AuthSession`), `ApiClient.PostJson` + bearer token, `QuestController` (offer/resume, dialogue → vocabulary → multiple choice → typed speaking → complete → result, retry screens), HUD badge (level / EXP / coins), text input + custom screens in the dialogue panel.
+- Tests: domain/evaluation rules, full API flow incl. duplicate start/submit/complete and wrong answers, SQL Server test with 5 parallel completes (one reward), client contract tests (JsonUtility-style responses and request bodies), `AuthSession`/`AuthMessages`/`QuestFlow` under .NET, Unity EditMode (12).
+- Docs: `docs/Architecture/phase-5-decisions.md`, API doc, README §9.
+
+### Remaining
+- Phase 6: learning engine (vocabulary & grammar feedback, spaced repetition, progress).
+- Steps for the other 9 quests (content), quest board UI, refresh tokens.
+
 ## Phase 4 – NPC & Dialogue (2026-12-10) — *in PR; pending verification in Unity on developer machine*
 
 ### Added
