@@ -79,11 +79,11 @@ public sealed class SqlServerMigrationTests
             Assert.Equal(3, m21Indexes);
 
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
-            Assert.Equal(2, await db.Npcs.CountAsync(ct));
-            Assert.Equal(2, await db.Dialogues.CountAsync(ct));
+            Assert.Equal(16, await db.Npcs.CountAsync(ct)); // 2 seeded + 14 from content (M2.2)
+            Assert.Equal(22, await db.Dialogues.CountAsync(ct)); // 2 seeded + 20 from content
 
             // Phase 6: vocabulary bank.
-            Assert.Equal(12, await db.VocabularyEntries.CountAsync(ct));
+            Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100); // 12 seeded + words of quest vocabulary steps
 
             // Phase 8: achievements master data.
             Assert.Equal(6, await db.Achievements.CountAsync(ct));
