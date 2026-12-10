@@ -19,5 +19,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiUrlBuilder.cs" Link="Linked\ApiUrlBuilder.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\MovementMath.cs" Link="Linked\MovementMath.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\CameraMath.cs" Link="Linked\CameraMath.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Core\BootDecision.cs" Link="Linked\BootDecision.cs" />
   </ItemGroup>
 </Project>
