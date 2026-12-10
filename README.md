@@ -1,7 +1,7 @@
-# LANGUAGE QUEST — Phase 1–2: Foundation + Core backend
+# LANGUAGE QUEST — Phase 1–3: Foundation, Core backend, Unity core
 
 เกม 3D Life-Sim + RPG สำหรับเรียนภาษา (ดูขอบเขตเต็มใน *Language Quest Development Handoff v1.0*)
-Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6)
+Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7)
 
 ```
 LANGUAGE-QUEST/
@@ -119,9 +119,11 @@ curl.exe -i https://localhost:7250/api/v1/health/ready
 
 ## 3. Unity client
 
-> สคริปต์ Unity อยู่ใน repo แล้ว แต่ไฟล์ `ProjectSettings/` และ `Packages/` ต้องให้ Unity Hub สร้างตามเวอร์ชัน Editor ของคุณ
+> ตั้งแต่ Phase 3 โปรเจกต์ Unity ทั้งหมด (`Assets/`, `Packages/`, `ProjectSettings/`) อยู่ใน repo แล้ว (Unity **6.7 LTS, 6000.7.0f1**):
+> เครื่องใหม่แค่ Unity Hub → **Add → Add project from disk** → เลือก `client\LanguageQuest.Unity` แล้วข้ามไปข้อ 3.3
+> ขั้นตอน 3.1–3.2 ด้านล่างเก็บไว้เป็นประวัติการตั้งค่าครั้งแรก
 
-### 3.1 สร้าง Unity project (ครั้งแรกครั้งเดียว)
+### 3.1 สร้าง Unity project (ครั้งแรกครั้งเดียว — ทำแล้วใน Phase 1)
 1. เปลี่ยนชื่อโฟลเดอร์ `client\LanguageQuest.Unity` → `client\_unity_src` ชั่วคราว
 2. Unity Hub → **New project** → Editor **Unity 6 LTS** → Template **Universal 3D** →
    Project name `LanguageQuest.Unity`, Location `<repo>\client` → **Create project**
@@ -243,3 +245,53 @@ dotnet user-secrets set "Jwt:SigningKey" "<สุ่มอย่างน้อ�
 **เงื่อนไขเข้า Phase 3 (Unity core):** Phase 1 ข้อ 6–9 และ Phase 2 ข้อ 1–7 ผ่าน
 
 ดูเหตุผลการตัดสินใจทางเทคนิคที่ `docs/Architecture/phase-1-decisions.md`, `docs/Architecture/phase-2-decisions.md` และสถานะงานที่ `CHANGELOG.md`
+
+---
+
+## 7. Phase 3 — Unity core (Input, Player, Camera, ฉากทดสอบ)
+
+### 7.1 เปิดโปรเจกต์และสร้างฉาก
+1. `git pull` แล้วเปิด `client\LanguageQuest.Unity` ใน Unity Hub → รอ compile, **Console ไม่มี error สีแดง**
+2. เมนู **Language Quest → Create Home Test Scene** → ได้ `Assets/Scenes/Home_Test.unity` + วัสดุใน `Assets/Art/Materials/Placeholder/`
+3. *File → Build Profiles* (หรือ Build Settings): ลำดับฉากต้องเป็น **0 Boot, 1 Home_Test**
+4. ถ้า Boot scene ยังไม่มี/เสีย: เมนู **Language Quest → Create Boot Scene** แล้วทำข้อ 2 ซ้ำ
+
+### 7.2 ทดสอบในฉาก Home_Test (เปิด `Home_Test.unity` → Play)
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| คลิกใน Game view | เมาส์ถูกจับ (ซ่อน) — ขยับเมาส์แล้วกล้องหมุนรอบตัวละคร; **Esc** ปล่อยเมาส์ |
+| W/A/S/D หรือลูกศร | แคปซูลสีน้ำเงินเดินตามทิศ **ที่กล้องหันอยู่** และหันหน้าไปทางที่เดิน (กล่องสีส้มคือด้านหน้า) |
+| กด Shift ค้าง | วิ่ง — HUD มุมซ้ายบน Speed ≈ **6.5** (เดิน ≈ **3.5**) |
+| เดินออกประตูทิศเหนือ → ตามทางเดินหิน | ถึงอาคาร Coffee Shop (กล่องน้ำตาล ป้ายส้ม) |
+| ทางลาดด้านตะวันออก (x ≈ 12) | เดินขึ้นได้ถึงแท่นบน, ลงได้ ไม่ลื่นไถล |
+| บันได 8 ขั้นด้านตะวันตก (x ≈ −12) | เดินขึ้น/ลงได้เอง ไม่ต้องกระโดด |
+| เดินชิดกำแพงบ้าน / เสา แล้วหมุนกล้องไปด้านหลัง | กล้องเลื่อนเข้ามาหน้ากำแพง **ไม่มองทะลุ** |
+| เดินตกขอบพื้น | กลับมาเกิดที่จุดเริ่มในบ้าน |
+| (มี gamepad) Left stick / Right stick / L3 | เดิน / หมุนกล้อง / วิ่ง |
+
+### 7.3 ทดสอบ Boot → Home_Test
+1. รัน API (ข้อ 2.4) → เปิด `Boot.unity` → Play → health ทั้งสองเป็น OK 200 → **โหลด Home_Test เอง** ภายใน ~1 วินาที
+2. หยุด API → Play ใหม่ → ขึ้น `Backend not ready...` → กด **Continue offline** → เข้า Home_Test ได้
+
+### 7.4 Unity tests
+*Window → General → Test Runner*
+- **EditMode → Run All**: ผ่านทั้งหมด (6 tests)
+- **PlayMode → Run All**: ผ่านทั้งหมด (7 tests: เดิน, ตกถึงพื้น, วิ่ง, เดินตามทิศกล้อง, respawn, กล้องชนกำแพง, จำกัดมุมก้มเงย)
+
+.NET (CI): `dotnet test` ใน `server/` รวม test ของ `MovementMath`, `CameraMath`, `BootDecision` แล้ว
+
+### 7.5 Phase 3 Acceptance Checklist
+| # | เกณฑ์ | วิธีตรวจ | ผ่าน? |
+|---|---|---|---|
+| 1 | Unity project อยู่ใน repo, เปิดได้ไม่มี error สีแดง, ไม่มีไฟล์ตัวอย่างของ template | ข้อ 7.1 | ☐ |
+| 2 | สร้าง Home_Test ด้วยเมนูได้, Build order = Boot, Home_Test | ข้อ 7.1 | ☐ |
+| 3 | เดิน/วิ่ง/หันตัวตามทิศกล้อง ด้วย keyboard + mouse | ข้อ 7.2 | ☐ |
+| 4 | ขึ้นทางลาดและบันไดได้, ตกขอบแล้ว respawn | ข้อ 7.2 | ☐ |
+| 5 | กล้องหมุนด้วยเมาส์, จำกัดมุม, ไม่มองทะลุกำแพง | ข้อ 7.2 | ☐ |
+| 6 | Boot → Home_Test อัตโนมัติ (online) และ Continue offline ได้ | ข้อ 7.3 | ☐ |
+| 7 | Unity EditMode + PlayMode tests ผ่าน | ข้อ 7.4 | ☐ |
+| 8 | CI `server-ci` เขียว | PR | ☐ |
+
+**เงื่อนไขเข้า Phase 4 (NPC & Dialogue):** ข้อ 1–8 ผ่าน
+
+ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-3-decisions.md`
