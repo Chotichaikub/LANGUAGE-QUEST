@@ -44,15 +44,31 @@ namespace LanguageQuest.Client.Learning
             return "[" + new string('#', filled) + new string('-', BarLength - filled) + "]";
         }
 
+        public const string BarFilledColor = "#7CD992";
+        public const string BarEmptyColor = "#5A6472";
+
+        /// <summary>
+        /// Bar for the UI: filled and empty cells use the SAME glyph ('#') in two colours (rich text),
+        /// so every bar has exactly the same width even with a proportional font ('#' and '-' differ in width).
+        /// </summary>
+        public static string ColoredBar(int score)
+        {
+            int filled = (int)Math.Round(Math.Max(0, Math.Min(100, score)) / 100.0 * BarLength, MidpointRounding.AwayFromZero);
+            var sb = new StringBuilder("[");
+            if (filled > 0) sb.Append("<color=").Append(BarFilledColor).Append('>').Append('#', filled).Append("</color>");
+            if (filled < BarLength) sb.Append("<color=").Append(BarEmptyColor).Append('>').Append('#', BarLength - filled).Append("</color>");
+            return sb.Append(']').ToString();
+        }
+
         public static string SkillLine(SkillProgressData skill)
         {
             if (skill == null) return string.Empty;
-            // Bar first: every line starts with the same 22 ASCII characters, so the bars line up
+            // Bar first, drawn with one glyph in two colours (ColoredBar), so the bars line up
             // even with a proportional font and Thai skill names of different widths.
             string name = SkillNameTh(skill.skill);
             return skill.attempts == 0
-                ? Bar(0) + "    -    " + name + "  (ยังไม่มีข้อมูล)"
-                : Bar(skill.score) + "  " + skill.score.ToString().PadLeft(3) + "  " + name + "  (" + skill.attempts + " ครั้ง)";
+                ? ColoredBar(0) + "    -    " + name + "  (ยังไม่มีข้อมูล)"
+                : ColoredBar(skill.score) + "  " + skill.score.ToString().PadLeft(3) + "  " + name + "  (" + skill.attempts + " ครั้ง)";
         }
 
         public static string SkillsText(LearningProgressData progress)

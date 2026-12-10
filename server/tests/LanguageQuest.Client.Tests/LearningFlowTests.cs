@@ -13,14 +13,32 @@ public sealed class LearningFlowTests
     [InlineData(-5, "[--------------------]")]
     public void Ascii_bar(int score, string expected) => Assert.Equal(expected, LearningFlow.Bar(score));
 
+    [Theory]
+    [InlineData(0, "[<color=#5A6472>####################</color>]")]
+    [InlineData(50, "[<color=#7CD992>##########</color><color=#5A6472>##########</color>]")]
+    [InlineData(100, "[<color=#7CD992>####################</color>]")]
+    public void Colored_bar_uses_one_glyph_in_two_colours(int score, string expected) =>
+        Assert.Equal(expected, LearningFlow.ColoredBar(score));
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(33)]
+    [InlineData(67)]
+    [InlineData(100)]
+    public void Colored_bars_have_the_same_visible_width(int score)
+    {
+        var visible = System.Text.RegularExpressions.Regex.Replace(LearningFlow.ColoredBar(score), "<[^>]+>", "");
+        Assert.Equal("[" + new string('#', LearningFlow.BarLength) + "]", visible);
+    }
+
     [Fact]
     public void Skill_lines_show_thai_names_scores_and_missing_data()
     {
-        Assert.Equal("[#############-------]   67  ไวยากรณ์และคำศัพท์  (3 ครั้ง)",
+        Assert.Equal(LearningFlow.ColoredBar(67) + "   67  ไวยากรณ์และคำศัพท์  (3 ครั้ง)",
             LearningFlow.SkillLine(new SkillProgressData { skill = "GrammarVocabulary", score = 67, attempts = 3 }));
-        Assert.Equal("[####################]  100  การฟัง  (1 ครั้ง)",
+        Assert.Equal(LearningFlow.ColoredBar(100) + "  100  การฟัง  (1 ครั้ง)",
             LearningFlow.SkillLine(new SkillProgressData { skill = "Listening", score = 100, attempts = 1 }));
-        Assert.Equal("[--------------------]    -    การเขียน  (ยังไม่มีข้อมูล)",
+        Assert.Equal(LearningFlow.ColoredBar(0) + "    -    การเขียน  (ยังไม่มีข้อมูล)",
             LearningFlow.SkillLine(new SkillProgressData { skill = "Writing", score = 0, attempts = 0 }));
         Assert.Equal("ไวยากรณ์และคำศัพท์", LearningFlow.SkillNameTh("GrammarVocabulary"));
         Assert.Equal("ความสุภาพ", LearningFlow.MistakeNameTh("Politeness"));
