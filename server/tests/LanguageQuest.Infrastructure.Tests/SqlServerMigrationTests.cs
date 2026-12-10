@@ -58,6 +58,9 @@ public sealed class SqlServerMigrationTests
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
             Assert.Equal(2, await db.Npcs.CountAsync(ct));
             Assert.Equal(2, await db.Dialogues.CountAsync(ct));
+
+            // Phase 6: vocabulary bank.
+            Assert.Equal(12, await db.VocabularyEntries.CountAsync(ct));
         }
         finally
         {

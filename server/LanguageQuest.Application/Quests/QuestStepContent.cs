@@ -42,6 +42,9 @@ public sealed class QuestStepContent
 
     public bool AllowTextFallback { get; init; }
 
+    /// <summary>Optional: mistake type recorded when this step is failed (Grammar, Vocabulary, Comprehension, Politeness).</summary>
+    public string? MistakeType { get; init; }
+
     /// <summary>Parses ContentJson. Returns null for invalid JSON (logged by the caller as a data bug).</summary>
     public static QuestStepContent? Parse(string? json)
     {

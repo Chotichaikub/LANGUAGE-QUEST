@@ -3,6 +3,7 @@ using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Common;
 using LanguageQuest.Domain.Players;
 using LanguageQuest.Domain.Quests;
+using LanguageQuest.Infrastructure.Learning;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -152,6 +153,14 @@ internal sealed partial class QuestService(
         }
 
         progress.RecordAttempt(stepOrder, evaluation.Passed);
+
+        // Learning engine (Phase 6): skills, mistakes and new words — saved in the same transaction.
+        var answerText = step.StepType == "MultipleChoice"
+            ? content.Options?.FirstOrDefault(o => o.Id == request.OptionId?.Trim())?.Text
+            : request.Text;
+        await LearningRecorder.RecordQuestStepAsync(db, player.PlayerId, quest.LanguageId, quest.QuestId, stepOrder,
+            step.StepType, content, evaluation.Passed, answerText, Now(), cancellationToken).ConfigureAwait(false);
+
         try
         {
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
@@ -339,6 +348,7 @@ internal sealed partial class QuestService(
             {
                 q.QuestId,
                 q.QuestCode,
+                q.LanguageId,
                 q.Title,
                 q.Description,
                 q.LevelCode,
@@ -360,6 +370,7 @@ internal sealed partial class QuestService(
             : new QuestRow(
                 row.QuestId,
                 row.QuestCode,
+                row.LanguageId,
                 row.Title,
                 row.Description,
                 row.LevelCode.ToString(),
@@ -385,6 +396,7 @@ internal sealed partial class QuestService(
     private sealed record QuestRow(
         int QuestId,
         string QuestCode,
+        int LanguageId,
         string Title,
         string? Description,
         string LevelCode,

@@ -3,13 +3,14 @@ using LanguageQuest.Api.Auth;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
+using LanguageQuest.Application.Learning;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Application.Quests;
 
 namespace LanguageQuest.Api.Endpoints;
 
 /// <summary>
-/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine). Endpoints stay thin: bind → call one application service → map the result.
+/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine, Phase 6 learning). Endpoints stay thin: bind → call one application service → map the result.
 /// </summary>
 public static class V1Endpoints
 {
@@ -95,6 +96,32 @@ public static class V1Endpoints
         quests.MapPost("/{quest}/complete", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
             user.GetUserId() is { } userId
                 ? ToResult(await service.CompleteAsync(userId, quest, ct))
+                : Results.Unauthorized());
+
+        // ---- learning engine (Phase 6) ----
+        v1.MapGet("/vocabulary", async (ILearningService service, string? languageCode, string? levelCode, string? category, CancellationToken ct) =>
+            ToResult(await service.GetVocabularyAsync(new VocabularyFilter(languageCode, levelCode, category), ct))).AllowAnonymous();
+
+        var learning = v1.MapGroup("/learning").RequireAuthorization();
+
+        learning.MapGet("/review", async (ClaimsPrincipal user, ILearningService service, int? limit, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetReviewQueueAsync(userId, LearningRules.ClampLimit(limit), ct))
+                : Results.Unauthorized());
+
+        learning.MapPost("/review", async (ReviewAnswerRequest request, ClaimsPrincipal user, ILearningService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.SubmitReviewAsync(userId, request, ct))
+                : Results.Unauthorized());
+
+        learning.MapGet("/progress", async (ClaimsPrincipal user, ILearningService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetProgressAsync(userId, ct))
+                : Results.Unauthorized());
+
+        learning.MapGet("/recommendations", async (ClaimsPrincipal user, ILearningService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetRecommendationsAsync(userId, ct))
                 : Results.Unauthorized());
 
         // ---- NPCs and guided dialogues (public content; practice only, rewards are server-side in Phase 5) ----

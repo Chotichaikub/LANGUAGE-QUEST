@@ -71,6 +71,368 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerMistake", b =>
+                {
+                    b.Property<long>("PlayerMistakeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("PlayerMistakeId"));
+
+                    b.Property<string>("Answer")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MistakeType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SkillType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("StepOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("VocabularyId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerMistakeId");
+
+                    b.HasIndex("QuestId");
+
+                    b.HasIndex("VocabularyId");
+
+                    b.HasIndex("PlayerId", "CreatedAt");
+
+                    b.ToTable("PlayerMistakes", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerMistakes_MistakeType", "[MistakeType] IN (N'Grammar', N'Vocabulary', N'Comprehension', N'Politeness')");
+
+                            t.HasCheckConstraint("CK_PlayerMistakes_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'GrammarVocabulary')");
+
+                            t.HasCheckConstraint("CK_PlayerMistakes_Source", "[Source] IN (N'Quest', N'Review')");
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerProgress", b =>
+                {
+                    b.Property<long>("ProgressId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("ProgressId"));
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("RecordedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SkillType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("ProgressId");
+
+                    b.HasIndex("LanguageId");
+
+                    b.HasIndex("PlayerId", "SkillType", "RecordedAt");
+
+                    b.ToTable("PlayerProgress", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerProgress_Score", "[Score] BETWEEN 0 AND 100");
+
+                            t.HasCheckConstraint("CK_PlayerProgress_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'GrammarVocabulary')");
+
+                            t.HasCheckConstraint("CK_PlayerProgress_Source", "[Source] IN (N'Quest', N'Review')");
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerVocabulary", b =>
+                {
+                    b.Property<long>("PlayerVocabularyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("PlayerVocabularyId"));
+
+                    b.Property<int>("Box")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CorrectCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("IncorrectCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("LastReviewedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MasteryScore")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NextReviewAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("VocabularyId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerVocabularyId");
+
+                    b.HasIndex("VocabularyId");
+
+                    b.HasIndex("PlayerId", "NextReviewAt");
+
+                    b.HasIndex("PlayerId", "VocabularyId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerVocabulary", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerVocabulary_Box", "[Box] BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("CK_PlayerVocabulary_Counts", "[CorrectCount] >= 0 AND [IncorrectCount] >= 0");
+
+                            t.HasCheckConstraint("CK_PlayerVocabulary_Mastery", "[MasteryScore] BETWEEN 0 AND 100");
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.Vocabulary", b =>
+                {
+                    b.Property<int>("VocabularyId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AudioUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("ExampleSentence")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LevelCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("MeaningTh")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Pronunciation")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Word")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.HasKey("VocabularyId");
+
+                    b.HasIndex("LanguageId", "Word")
+                        .IsUnique();
+
+                    b.HasIndex("LanguageId", "LevelCode", "Category");
+
+                    b.ToTable("Vocabulary", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Vocabulary_LevelCode", "[LevelCode] IN (N'A1', N'A2', N'B1', N'B2', N'C1')");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            VocabularyId = 1,
+                            Category = "Cafe",
+                            ExampleSentence = "Can I have a latte, please?",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ลาเต้ (กาแฟใส่นม)",
+                            Pronunciation = "/ˈlɑːteɪ/",
+                            Word = "latte"
+                        },
+                        new
+                        {
+                            VocabularyId = 2,
+                            Category = "Cafe",
+                            ExampleSentence = "A small coffee, please.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "เล็ก",
+                            Pronunciation = "/smɔːl/",
+                            Word = "small"
+                        },
+                        new
+                        {
+                            VocabularyId = 3,
+                            Category = "Cafe",
+                            ExampleSentence = "I'd like a large tea.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ใหญ่",
+                            Pronunciation = "/lɑːrdʒ/",
+                            Word = "large"
+                        },
+                        new
+                        {
+                            VocabularyId = 4,
+                            Category = "Cafe",
+                            ExampleSentence = "Is that for here or to go?",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ใส่แก้วกลับบ้าน",
+                            Pronunciation = "/tə ɡoʊ/",
+                            Word = "to go"
+                        },
+                        new
+                        {
+                            VocabularyId = 5,
+                            Category = "Polite",
+                            ExampleSentence = "One coffee, please.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "กรุณา (คำสุภาพ)",
+                            Pronunciation = "/pliːz/",
+                            Word = "please"
+                        },
+                        new
+                        {
+                            VocabularyId = 6,
+                            Category = "Cafe",
+                            ExampleSentence = "For here, please.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ทานที่ร้าน",
+                            Pronunciation = "/fər hɪr/",
+                            Word = "for here"
+                        },
+                        new
+                        {
+                            VocabularyId = 7,
+                            Category = "Polite",
+                            ExampleSentence = "Here you are.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "นี่ค่ะ/ครับ (ตอนยื่นของให้)",
+                            Pronunciation = "/hɪr juː ɑːr/",
+                            Word = "here you are"
+                        },
+                        new
+                        {
+                            VocabularyId = 8,
+                            Category = "Cafe",
+                            ExampleSentence = "I drink coffee every morning.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "กาแฟ",
+                            Pronunciation = "/ˈkɔːfi/",
+                            Word = "coffee"
+                        },
+                        new
+                        {
+                            VocabularyId = 9,
+                            Category = "People",
+                            ExampleSentence = "Sam is my neighbor.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "เพื่อนบ้าน",
+                            Pronunciation = "/ˈneɪbər/",
+                            Word = "neighbor"
+                        },
+                        new
+                        {
+                            VocabularyId = 10,
+                            Category = "Greetings",
+                            ExampleSentence = "Hi, I'm Oum. Nice to meet you!",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ยินดีที่ได้รู้จัก",
+                            Pronunciation = "/naɪs tə miːt juː/",
+                            Word = "nice to meet you"
+                        },
+                        new
+                        {
+                            VocabularyId = 11,
+                            Category = "Greetings",
+                            ExampleSentence = "Where are you from? I'm from Thailand.",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "คุณมาจากที่ไหน",
+                            Pronunciation = "/wer ɑːr juː frʌm/",
+                            Word = "where are you from"
+                        },
+                        new
+                        {
+                            VocabularyId = 12,
+                            Category = "Greetings",
+                            ExampleSentence = "Welcome to the neighborhood!",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            MeaningTh = "ยินดีต้อนรับ",
+                            Pronunciation = "/ˈwelkəm/",
+                            Word = "welcome"
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Npcs.Dialogue", b =>
                 {
                     b.Property<int>("DialogueId")
@@ -658,7 +1020,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         new
                         {
                             QuestStepId = 3,
-                            ContentJson = "{\"question\":\"The barista asks: \\\"What can I get for you?\\\" How do you order a small latte politely?\",\"options\":[{\"id\":\"a\",\"text\":\"Give me latte.\"},{\"id\":\"b\",\"text\":\"Can I have a small latte, please?\"},{\"id\":\"c\",\"text\":\"Latte small now.\"}],\"correctOptionId\":\"b\",\"hintTh\":\"ใช้ Can I have ... , please? เพื่อความสุภาพ\"}",
+                            ContentJson = "{\"question\":\"The barista asks: \\\"What can I get for you?\\\" How do you order a small latte politely?\",\"options\":[{\"id\":\"a\",\"text\":\"Give me latte.\"},{\"id\":\"b\",\"text\":\"Can I have a small latte, please?\"},{\"id\":\"c\",\"text\":\"Latte small now.\"}],\"correctOptionId\":\"b\",\"mistakeType\":\"Politeness\",\"hintTh\":\"ใช้ Can I have ... , please? เพื่อความสุภาพ\"}",
                             Instruction = "Choose the most polite way to order.",
                             QuestId = 5,
                             StepOrder = 3,
@@ -943,6 +1305,66 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             ZoneCode = "OFFICE",
                             ZoneName = "Office"
                         });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerMistake", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Quests.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("LanguageQuest.Domain.Learning.Vocabulary", null)
+                        .WithMany()
+                        .HasForeignKey("VocabularyId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerProgress", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerVocabulary", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Learning.Vocabulary", "Vocabulary")
+                        .WithMany()
+                        .HasForeignKey("VocabularyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Vocabulary");
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Learning.Vocabulary", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Npcs.Dialogue", b =>

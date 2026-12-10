@@ -89,7 +89,7 @@ internal static class SeedData
             """{"words":[{"word":"latte","meaningTh":"ลาเต้ (กาแฟใส่นม)","example":"Can I have a latte, please?"},{"word":"small","meaningTh":"เล็ก","example":"A small coffee, please."},{"word":"large","meaningTh":"ใหญ่","example":"I'd like a large tea."},{"word":"to go","meaningTh":"กลับบ้าน / ใส่แก้วกลับ","example":"Is that for here or to go?"},{"word":"please","meaningTh":"กรุณา (คำสุภาพ)","example":"One coffee, please."}]}"""),
         Step(3, QuestOrderCoffee, 3, QuestStepType.MultipleChoice,
             "Choose the most polite way to order.",
-            """{"question":"The barista asks: \"What can I get for you?\" How do you order a small latte politely?","options":[{"id":"a","text":"Give me latte."},{"id":"b","text":"Can I have a small latte, please?"},{"id":"c","text":"Latte small now."}],"correctOptionId":"b","hintTh":"ใช้ Can I have ... , please? เพื่อความสุภาพ"}"""),
+            """{"question":"The barista asks: \"What can I get for you?\" How do you order a small latte politely?","options":[{"id":"a","text":"Give me latte."},{"id":"b","text":"Can I have a small latte, please?"},{"id":"c","text":"Latte small now."}],"correctOptionId":"b","mistakeType":"Politeness","hintTh":"ใช้ Can I have ... , please? เพื่อความสุภาพ"}"""),
         Step(4, QuestOrderCoffee, 4, QuestStepType.Speaking,
             "Say your order out loud (or type it).",
             """{"prompt":"Order a large coffee to go.","expectedPhrases":["large coffee","to go","please"],"sampleAnswer":"Can I have a large coffee to go, please?","allowTextFallback":true}"""),
@@ -143,6 +143,37 @@ internal static class SeedData
             {"id":"bye","text":"Thank you! Your latte will be ready in a minute. Have a nice day!","translationTh":"ขอบคุณค่ะ ลาเต้จะได้ในอีกสักครู่ ขอให้เป็นวันที่ดีนะคะ","end":true}]}
             """),
     ];
+
+    /// <summary>Vocabulary bank (Phase 6). Words are stored lower case; quest vocabulary steps match them by text.</summary>
+    public static readonly object[] Vocabulary =
+    [
+        Word(1, "latte", "/ˈlɑːteɪ/", "ลาเต้ (กาแฟใส่นม)", "Can I have a latte, please?", "Cafe"),
+        Word(2, "small", "/smɔːl/", "เล็ก", "A small coffee, please.", "Cafe"),
+        Word(3, "large", "/lɑːrdʒ/", "ใหญ่", "I'd like a large tea.", "Cafe"),
+        Word(4, "to go", "/tə ɡoʊ/", "ใส่แก้วกลับบ้าน", "Is that for here or to go?", "Cafe"),
+        Word(5, "please", "/pliːz/", "กรุณา (คำสุภาพ)", "One coffee, please.", "Polite"),
+        Word(6, "for here", "/fər hɪr/", "ทานที่ร้าน", "For here, please.", "Cafe"),
+        Word(7, "here you are", "/hɪr juː ɑːr/", "นี่ค่ะ/ครับ (ตอนยื่นของให้)", "Here you are.", "Polite"),
+        Word(8, "coffee", "/ˈkɔːfi/", "กาแฟ", "I drink coffee every morning.", "Cafe"),
+        Word(9, "neighbor", "/ˈneɪbər/", "เพื่อนบ้าน", "Sam is my neighbor.", "People"),
+        Word(10, "nice to meet you", "/naɪs tə miːt juː/", "ยินดีที่ได้รู้จัก", "Hi, I'm Oum. Nice to meet you!", "Greetings"),
+        Word(11, "where are you from", "/wer ɑːr juː frʌm/", "คุณมาจากที่ไหน", "Where are you from? I'm from Thailand.", "Greetings"),
+        Word(12, "welcome", "/ˈwelkəm/", "ยินดีต้อนรับ", "Welcome to the neighborhood!", "Greetings"),
+    ];
+
+    private static object Word(int id, string word, string pronunciation, string meaningTh, string example, string category) => new
+    {
+        VocabularyId = id,
+        LanguageId = English,
+        Word = word,
+        Pronunciation = pronunciation,
+        MeaningTh = meaningTh,
+        ExampleSentence = example,
+        AudioUrl = (string?)null,
+        LevelCode = CefrLevel.A1,
+        Category = category,
+        IsActive = true,
+    };
 
     private static object Zone(int id, string code, string name, string description, int requiredLevel, int sort) => new
     {

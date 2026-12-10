@@ -1,4 +1,5 @@
 using LanguageQuest.Domain.Languages;
+using LanguageQuest.Domain.Learning;
 using LanguageQuest.Domain.Npcs;
 using LanguageQuest.Domain.Players;
 using LanguageQuest.Domain.Quests;
@@ -38,6 +39,14 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
     public DbSet<Npc> Npcs => Set<Npc>();
 
     public DbSet<Dialogue> Dialogues => Set<Dialogue>();
+
+    public DbSet<Vocabulary> VocabularyEntries => Set<Vocabulary>();
+
+    public DbSet<PlayerVocabulary> PlayerVocabularies => Set<PlayerVocabulary>();
+
+    public DbSet<PlayerMistake> PlayerMistakes => Set<PlayerMistake>();
+
+    public DbSet<PlayerProgress> PlayerProgressRecords => Set<PlayerProgress>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
