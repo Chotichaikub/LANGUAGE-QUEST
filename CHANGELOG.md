@@ -1,6 +1,6 @@
 # Changelog / Implementation status
 
-## Phase 6 – Learning engine (2026-12-10) — *in PR; pending verification on developer machine*
+## Phase 6 – Learning engine (2026-12-10)
 
 ### Added
 - Backend: tables `Vocabulary` (12 seeded words with Thai reading + Thai meaning), `PlayerVocabulary` (5-box Leitner), `PlayerMistakes`, `PlayerProgress` (migration `AddLearningEngine`); CITY-001 step 3 tagged `mistakeType: Politeness`.
