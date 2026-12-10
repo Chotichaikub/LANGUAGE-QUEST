@@ -47,10 +47,12 @@ namespace LanguageQuest.Client.Learning
         public static string SkillLine(SkillProgressData skill)
         {
             if (skill == null) return string.Empty;
+            // Bar first: every line starts with the same 22 ASCII characters, so the bars line up
+            // even with a proportional font and Thai skill names of different widths.
             string name = SkillNameTh(skill.skill);
             return skill.attempts == 0
-                ? name + "   " + Bar(0) + "  ยังไม่มีข้อมูล"
-                : name + "   " + Bar(skill.score) + "  " + skill.score + "  (" + skill.attempts + " ครั้ง)";
+                ? Bar(0) + "    -    " + name + "  (ยังไม่มีข้อมูล)"
+                : Bar(skill.score) + "  " + skill.score.ToString().PadLeft(3) + "  " + name + "  (" + skill.attempts + " ครั้ง)";
         }
 
         public static string SkillsText(LearningProgressData progress)
