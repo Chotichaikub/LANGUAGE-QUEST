@@ -64,7 +64,7 @@ public sealed class SqlServerMigrationTests
             Assert.Equal((10, 0), (first.Files, first.Created));
             Assert.Equal(10, await db.Quests.CountAsync(ct));
             Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
-            Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
+            Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
             Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
             Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
             Assert.Equal(1, await db.QuestPrerequisites.CountAsync(ct));
