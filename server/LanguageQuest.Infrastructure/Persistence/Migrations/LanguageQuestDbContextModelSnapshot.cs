@@ -252,6 +252,11 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Property<int>("PlayerLevel")
                         .HasColumnType("int");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<long>("TotalExp")
                         .HasColumnType("bigint");
 
@@ -323,11 +328,26 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("CurrentStepOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<int>("MistakeCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<Guid>("PlayerId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("QuestId")
                         .HasColumnType("int");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
                     b.Property<int?>("Score")
                         .HasColumnType("int");
@@ -349,6 +369,10 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("PlayerQuests", null, t =>
                         {
+                            t.HasCheckConstraint("CK_PlayerQuests_CurrentStepOrder", "[CurrentStepOrder] >= 1");
+
+                            t.HasCheckConstraint("CK_PlayerQuests_MistakeCount", "[MistakeCount] >= 0");
+
                             t.HasCheckConstraint("CK_PlayerQuests_Score", "[Score] IS NULL OR ([Score] >= 0 AND [Score] <= 100)");
 
                             t.HasCheckConstraint("CK_PlayerQuests_Status", "[Status] IN (N'Locked', N'Available', N'InProgress', N'Completed', N'Failed')");
@@ -616,8 +640,8 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         new
                         {
                             QuestStepId = 1,
-                            ContentJson = "{\"npcCode\":\"BARISTA\",\"lines\":[{\"speaker\":\"BARISTA\",\"text\":\"Hi! Welcome to Bean There. What can I get for you?\",\"translationTh\":\"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ\"}]}",
-                            Instruction = "Listen to the barista greet you.",
+                            ContentJson = "{\"npcCode\":\"BARISTA\",\"dialogueCode\":\"DLG-CITY-001-ORDER\",\"lines\":[{\"speaker\":\"BARISTA\",\"text\":\"Hi! Welcome to Bean There. What can I get for you?\",\"translationTh\":\"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ\"}]}",
+                            Instruction = "Talk to Mia the barista and order a drink.",
                             QuestId = 5,
                             StepOrder = 1,
                             StepType = "Dialogue"
@@ -648,6 +672,47 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             QuestId = 5,
                             StepOrder = 4,
                             StepType = "Speaking"
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.RewardTransaction", b =>
+                {
+                    b.Property<long>("RewardTransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("RewardTransactionId"));
+
+                    b.Property<int>("Coins")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Exp")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("RewardTransactionId");
+
+                    b.HasIndex("QuestId");
+
+                    b.HasIndex("PlayerId", "QuestId", "Source")
+                        .IsUnique();
+
+                    b.ToTable("RewardTransactions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_RewardTransactions_Amounts", "[Exp] >= 0 AND [Coins] >= 0");
                         });
                 });
 
@@ -983,6 +1048,21 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         .WithMany("Steps")
                         .HasForeignKey("QuestId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.RewardTransaction", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Quests.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

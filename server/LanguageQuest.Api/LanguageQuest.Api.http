@@ -52,3 +52,56 @@ GET {{baseUrl}}/api/v1/dialogues/DLG-CITY-001-ORDER
 
 ### Unknown dialogue (404)
 GET {{baseUrl}}/api/v1/dialogues/DLG-NOPE
+
+############ Phase 5 – quest engine (run Login above first; {quest} = id or code) ############
+
+### Quest detail: steps without answers
+GET {{baseUrl}}/api/v1/quests/CITY-001
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Start (again = harmless)
+POST {{baseUrl}}/api/v1/quests/CITY-001/start
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Step 1 – Dialogue finished
+POST {{baseUrl}}/api/v1/quests/CITY-001/steps/1/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "completed": true }
+
+### Step 2 – Vocabulary finished
+POST {{baseUrl}}/api/v1/quests/CITY-001/steps/2/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "completed": true }
+
+### Step 3 – Multiple choice: WRONG answer (passed=false, mistakeCount 1)
+POST {{baseUrl}}/api/v1/quests/CITY-001/steps/3/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "optionId": "a" }
+
+### Step 3 – Multiple choice: right answer
+POST {{baseUrl}}/api/v1/quests/CITY-001/steps/3/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "optionId": "b" }
+
+### Step 4 – Speaking (typed): all key phrases
+POST {{baseUrl}}/api/v1/quests/CITY-001/steps/4/submit
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "text": "Can I have a large coffee to go, please?" }
+
+### Complete (send twice: second answer has alreadyCompleted=true and no extra EXP)
+POST {{baseUrl}}/api/v1/quests/CITY-001/complete
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Locked quest (409 quest_locked until level 3)
+POST {{baseUrl}}/api/v1/quests/OFFICE-001/start
+Authorization: Bearer {{login.response.body.$.accessToken}}

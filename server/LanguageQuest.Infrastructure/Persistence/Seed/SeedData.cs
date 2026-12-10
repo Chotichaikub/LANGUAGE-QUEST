@@ -82,8 +82,8 @@ internal static class SeedData
     public static readonly object[] QuestSteps =
     [
         Step(1, QuestOrderCoffee, 1, QuestStepType.Dialogue,
-            "Listen to the barista greet you.",
-            """{"npcCode":"BARISTA","lines":[{"speaker":"BARISTA","text":"Hi! Welcome to Bean There. What can I get for you?","translationTh":"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ"}]}"""),
+            "Talk to Mia the barista and order a drink.",
+            """{"npcCode":"BARISTA","dialogueCode":"DLG-CITY-001-ORDER","lines":[{"speaker":"BARISTA","text":"Hi! Welcome to Bean There. What can I get for you?","translationTh":"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ"}]}"""),
         Step(2, QuestOrderCoffee, 2, QuestStepType.Vocabulary,
             "Learn the words you need to order a drink.",
             """{"words":[{"word":"latte","meaningTh":"ลาเต้ (กาแฟใส่นม)","example":"Can I have a latte, please?"},{"word":"small","meaningTh":"เล็ก","example":"A small coffee, please."},{"word":"large","meaningTh":"ใหญ่","example":"I'd like a large tea."},{"word":"to go","meaningTh":"กลับบ้าน / ใส่แก้วกลับ","example":"Is that for here or to go?"},{"word":"please","meaningTh":"กรุณา (คำสุภาพ)","example":"One coffee, please."}]}"""),

@@ -42,6 +42,9 @@ internal sealed class PlayerConfiguration : IEntityTypeConfiguration<Player>
         builder.Property(p => p.AvatarConfig);
         builder.Property(p => p.CreatedAt).IsRequired();
 
+        // Optimistic concurrency: reward grants re-read and retry if another request changed the player.
+        builder.Property<byte[]>("RowVersion").IsRowVersion();
+
         // MVP: one player per user (unique FK).
         builder.HasOne(p => p.User)
             .WithOne()

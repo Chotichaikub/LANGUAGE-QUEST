@@ -1,4 +1,5 @@
 using LanguageQuest.Application.Players;
+using LanguageQuest.Domain.Players;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -45,6 +46,7 @@ internal sealed class PlayerQueries(LanguageQuestDbContext db) : IPlayerQueries
             row.PlayerLevel,
             row.TotalExp,
             row.Coins,
-            [.. row.Languages.Select(l => new PlayerLanguageDto(l.LanguageCode, l.LanguageName, l.CurrentLevel.ToString(), l.LearningXp))]);
+            [.. row.Languages.Select(l => new PlayerLanguageDto(l.LanguageCode, l.LanguageName, l.CurrentLevel.ToString(), l.LearningXp))],
+            PlayerLevels.ExpRequiredFor(row.PlayerLevel + 1));
     }
 }

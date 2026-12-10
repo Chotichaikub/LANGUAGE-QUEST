@@ -4,11 +4,12 @@ using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
+using LanguageQuest.Application.Quests;
 
 namespace LanguageQuest.Api.Endpoints;
 
 /// <summary>
-/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues). Endpoints stay thin: bind → call one application service → map the result.
+/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine). Endpoints stay thin: bind → call one application service → map the result.
 /// </summary>
 public static class V1Endpoints
 {
@@ -72,6 +73,30 @@ public static class V1Endpoints
             return result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
         }).RequireAuthorization();
 
+        // ---- quest engine (authenticated; {quest} = quest id or code, e.g. 5 or CITY-001) ----
+        var quests = v1.MapGroup("/quests").RequireAuthorization();
+
+        quests.MapGet("/{quest}", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetAsync(userId, quest, ct))
+                : Results.Unauthorized());
+
+        quests.MapPost("/{quest}/start", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.StartAsync(userId, quest, ct))
+                : Results.Unauthorized());
+
+        quests.MapPost("/{quest}/steps/{stepOrder:int}/submit", async (
+            string quest, int stepOrder, SubmitStepRequest request, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.SubmitStepAsync(userId, quest, stepOrder, request, ct))
+                : Results.Unauthorized());
+
+        quests.MapPost("/{quest}/complete", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.CompleteAsync(userId, quest, ct))
+                : Results.Unauthorized());
+
         // ---- NPCs and guided dialogues (public content; practice only, rewards are server-side in Phase 5) ----
         v1.MapGet("/npcs", async (IDialogueQueries queries, string? locationCode, string? languageCode, CancellationToken ct) =>
         {
@@ -87,4 +112,7 @@ public static class V1Endpoints
 
         return endpoints;
     }
+
+    private static IResult ToResult<T>(LanguageQuest.Application.Common.Result<T> result) =>
+        result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
 }

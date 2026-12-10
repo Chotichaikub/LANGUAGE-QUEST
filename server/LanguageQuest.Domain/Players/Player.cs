@@ -57,6 +57,22 @@ public sealed class Player
         };
     }
 
+    /// <summary>
+    /// Adds a backend-decided reward and recomputes the level. Only called inside the reward transaction
+    /// (quest completion); returns true when the player levelled up.
+    /// </summary>
+    public bool GrantReward(int exp, int coins)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(exp);
+        ArgumentOutOfRangeException.ThrowIfNegative(coins);
+
+        var before = PlayerLevel;
+        TotalExp += exp;
+        Coins += coins;
+        PlayerLevel = Math.Max(PlayerLevel, PlayerLevels.LevelFor(TotalExp));
+        return PlayerLevel > before;
+    }
+
     public PlayerLanguage StartLearning(int languageId, CefrLevel startingLevel)
     {
         if (_languages.Any(l => l.LanguageId == languageId))

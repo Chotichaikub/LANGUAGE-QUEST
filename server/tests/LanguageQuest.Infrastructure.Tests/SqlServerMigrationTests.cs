@@ -3,6 +3,7 @@ using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
+using LanguageQuest.Application.Quests;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -114,6 +115,69 @@ public sealed class SqlServerMigrationTests
             Assert.True(order.IsSuccess, order.Error?.Message);
             Assert.Equal("CITY-001", order.Value!.QuestCode);
             Assert.Equal(5, order.Value.Nodes.Count);
+        }
+        finally
+        {
+            using var cleanup = provider.CreateScope();
+            await cleanup.ServiceProvider.GetRequiredService<LanguageQuestDbContext>()
+                .Database.EnsureDeletedAsync(CancellationToken.None);
+        }
+    }
+
+    [Fact]
+    public async Task Parallel_completions_grant_the_reward_exactly_once()
+    {
+        var serverConnection = Environment.GetEnvironmentVariable(EnvVar);
+        Assert.SkipWhen(string.IsNullOrWhiteSpace(serverConnection),
+            $"Set {EnvVar} to a SQL Server connection string to run this test.");
+
+        var ct = TestContext.Current.CancellationToken;
+        var csb = new SqlConnectionStringBuilder(serverConnection)
+        {
+            InitialCatalog = $"LanguageQuest_Test_{Guid.NewGuid():N}",
+        };
+
+        using var provider = TestServices.Build(csb.ConnectionString);
+        using (var setup = provider.CreateScope())
+        {
+            await setup.ServiceProvider.GetRequiredService<LanguageQuestDbContext>().Database.MigrateAsync(ct);
+        }
+
+        try
+        {
+            Guid userId;
+            using (var scope = provider.CreateScope())
+            {
+                var registered = await scope.ServiceProvider.GetRequiredService<IAuthService>()
+                    .RegisterAsync(new RegisterRequest("race@example.com", "Passw0rd!", "Racer"), ct);
+                userId = registered.Value!.UserId;
+
+                var quests = scope.ServiceProvider.GetRequiredService<IQuestService>();
+                Assert.True((await quests.StartAsync(userId, "CITY-001", ct)).IsSuccess);
+                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 1, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 2, new SubmitStepRequest(true, null, null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 3, new SubmitStepRequest(null, "b", null), ct)).Value!.Passed);
+                Assert.True((await quests.SubmitStepAsync(userId, "CITY-001", 4,
+                    new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"), ct)).Value!.Passed);
+            }
+
+            // Five "complete" requests at the same time (double click, network retry...): one reward only.
+            var results = await Task.WhenAll(Enumerable.Range(0, 5).Select(async _ =>
+            {
+                using var scope = provider.CreateScope();
+                return await scope.ServiceProvider.GetRequiredService<IQuestService>().CompleteAsync(userId, "CITY-001", ct);
+            }));
+
+            Assert.All(results, r => Assert.True(r.IsSuccess, r.Error?.Code));
+            Assert.Single(results, r => !r.Value!.AlreadyCompleted);
+            Assert.All(results, r => Assert.Equal(100, r.Value!.Score));
+
+            using var check = provider.CreateScope();
+            var db = check.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            Assert.Equal(1, await db.RewardTransactions.CountAsync(ct));
+            var player = await db.Players.SingleAsync(p => p.UserId == userId, ct);
+            Assert.Equal(50, player.TotalExp);
+            Assert.Equal(10, player.Coins);
         }
         finally
         {
