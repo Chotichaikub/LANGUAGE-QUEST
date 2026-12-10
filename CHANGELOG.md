@@ -1,6 +1,6 @@
 # Changelog / Implementation status
 
-## Phase 7 – AI & voice (2026-12-10) — *in PR; pending verification on developer machine*
+## Phase 7 – AI & voice (2026-12-10)
 
 Offline-first by agreement: no AI / speech vendor yet, no keys, no cost. Providers plug in later by name.
 
