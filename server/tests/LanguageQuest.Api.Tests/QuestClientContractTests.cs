@@ -96,6 +96,75 @@ public sealed class QuestClientContractTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task Hello_quest_can_be_played_from_the_board_with_client_dtos_and_sessions()
+    {
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            // Board: path → level → item → detail.
+            var path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
+            var a1 = path.levels[0];
+            Assert.Equal("A1   ผ่านแล้ว 0/5   · พร้อมเล่น 3 เควสต์", QuestBoardFlow.LevelChoice(a1));
+            var item = a1.quests.Single(q => q.questCode == "A1-HOME-001");
+            Assert.StartsWith("[พร้อม] Hello, Nice to Meet You", QuestBoardFlow.ItemChoice(item), StringComparison.Ordinal);
+            Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-003")));
+            Assert.Equal("[เร็วๆ นี้]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-SCHOOL-001")));
+
+            var locked = await Read<QuestDetailData>(await client.GetAsync("/api/v1/quests/A1-HOME-003", Ct));
+            Assert.Equal(BoardAction.Locked, QuestBoardFlow.Action(locked));
+            Assert.Contains("ต้องผ่าน A1-HOME-001 ก่อน", QuestBoardFlow.DetailText(locked), StringComparison.Ordinal);
+
+            var quest = await Read<QuestDetailData>(await client.PostAsync("/api/v1/quests/A1-HOME-001/start", null, Ct));
+            Assert.All(quest.steps, s => Assert.True(QuestFlow.IsSupported(s), s.stepType));
+            Assert.Contains("เป้าหมาย:", QuestBoardFlow.DetailText(quest), StringComparison.Ordinal);
+
+            async Task<StepResultData> Submit(QuestStepData step, SubmitStepData answer) =>
+                await Read<StepResultData>(await client.PostAsync($"/api/v1/quests/A1-HOME-001/steps/{step.stepKey}/submit", JsonUtilityBody(answer), Ct));
+
+            Assert.True((await Submit(quest.steps[0], new SubmitStepData { completed = true })).passed);
+            Assert.True((await Submit(quest.steps[1], new SubmitStepData { completed = true })).passed);
+
+            // Match: the player picks meanings in the dialogue box, the session builds "leftId:rightId".
+            var meaningOf = new Dictionary<string, string>
+            {
+                ["Nice to meet you."] = "ยินดีที่ได้รู้จัก", ["Where are you from?"] = "คุณมาจากที่ไหน",
+                ["I'm from Thailand."] = "ฉันมาจากประเทศไทย", ["See you around."] = "แล้วเจอกันนะ",
+            };
+            var match = new MatchSession(quest.steps[2]);
+            match.Choose(0);
+            Assert.True(match.CanUndo);
+            Assert.True(match.Choose(match.ChoiceTexts().Length - 1)); // undo
+            while (!match.IsComplete)
+            {
+                Assert.True(match.Choose(Array.IndexOf(match.ChoiceTexts(), meaningOf[match.Current.text])));
+            }
+            var matched = await Submit(quest.steps[2], new SubmitStepData { matches = match.Answer() });
+            Assert.True(matched.passed, matched.feedbackTh);
+            Assert.Equal("คะแนน 100 · ทำภารกิจ 100 · คำศัพท์ 100", QuestFlow.ScoreText(matched));
+
+            // Arrange: tap tiles in sentence order.
+            var arrange = new ArrangeSession(quest.steps[3]);
+            foreach (var word in "Hi, my name is Sam.".Split(' '))
+            {
+                Assert.True(arrange.Choose(Array.IndexOf(arrange.ChoiceTexts(), word)));
+            }
+            Assert.Equal("Hi, my name is Sam.", arrange.Sentence());
+            Assert.True((await Submit(quest.steps[3], new SubmitStepData { order = arrange.Answer() })).passed);
+
+            var spoken = await Submit(quest.steps[4], new SubmitStepData { text = "Hello, I'm Oum. I'm from Thailand." });
+            Assert.True(spoken.passed, spoken.feedbackTh);
+            Assert.Contains("ความหมาย", QuestFlow.ScoreText(spoken), StringComparison.Ordinal);
+
+            var done = await Read<QuestCompletionData>(await client.PostAsync("/api/v1/quests/A1-HOME-001/complete", null, Ct));
+            Assert.Equal(100, done.score);
+
+            path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
+            Assert.Equal("[ผ่านแล้ว]", QuestBoardFlow.StatusLabel(path.levels[0].quests.Single(q => q.questCode == "A1-HOME-001")));
+            Assert.Equal("[พร้อม]", QuestBoardFlow.StatusLabel(path.levels[0].quests.Single(q => q.questCode == "A1-HOME-003")));
+        }
+    }
+
     private static async Task<T> Read<T>(HttpResponseMessage response)
     {
         var text = await response.Content.ReadAsStringAsync(Ct);
@@ -111,6 +180,10 @@ public sealed class QuestClientContractTests : IDisposable
             if (field.FieldType == typeof(string) && field.GetValue(dto) is null)
             {
                 field.SetValue(dto, string.Empty);
+            }
+            else if (field.FieldType == typeof(string[]) && field.GetValue(dto) is null)
+            {
+                field.SetValue(dto, Array.Empty<string>()); // JsonUtility writes null arrays as []
             }
         }
 

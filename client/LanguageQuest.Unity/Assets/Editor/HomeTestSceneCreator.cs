@@ -143,6 +143,12 @@ namespace LanguageQuest.Client.Editor
             SetReference(quest, "panel", panel);
             SetReference(dialogue, "extensionSource", quest);
 
+            // Quest Board (MVP2 M2.1): Q = learning path → quest details → play (no NPC needed).
+            var board = dialogueGo.AddComponent<QuestBoardController>();
+            SetReference(board, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
+            SetReference(board, "dialogue", dialogue);
+            SetReference(board, "quests", quest);
+
             // Learning engine (Phase 6): R = vocabulary review, P = progress.
             var learning = dialogueGo.AddComponent<LearningController>();
             SetReference(learning, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));

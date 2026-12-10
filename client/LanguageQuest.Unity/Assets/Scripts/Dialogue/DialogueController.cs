@@ -219,6 +219,18 @@ namespace LanguageQuest.Client.Dialogue
             if (panel != null) panel.Show(view);
         }
 
+        /// <summary>0-based choice for keys 1-9 (top row or numpad), or -1. MVP2: boards and word tiles can have more than 4 choices.</summary>
+        private static int PressedDigit(Keyboard keyboard)
+        {
+            var top = new[] { keyboard.digit1Key, keyboard.digit2Key, keyboard.digit3Key, keyboard.digit4Key, keyboard.digit5Key, keyboard.digit6Key, keyboard.digit7Key, keyboard.digit8Key, keyboard.digit9Key };
+            var pad = new[] { keyboard.numpad1Key, keyboard.numpad2Key, keyboard.numpad3Key, keyboard.numpad4Key, keyboard.numpad5Key, keyboard.numpad6Key, keyboard.numpad7Key, keyboard.numpad8Key, keyboard.numpad9Key };
+            for (int i = 0; i < top.Length; i++)
+            {
+                if (top[i].wasPressedThisFrame || pad[i].wasPressedThisFrame) return i;
+            }
+            return -1;
+        }
+
         private void Update()
         {
             if (!IsInConversation)
@@ -250,10 +262,8 @@ namespace LanguageQuest.Client.Dialogue
 
             if (keyboard != null)
             {
-                if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) Choose(0);
-                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) Choose(1);
-                else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame) Choose(2);
-                else if (keyboard.digit4Key.wasPressedThisFrame || keyboard.numpad4Key.wasPressedThisFrame) Choose(3);
+                int digit = PressedDigit(keyboard);
+                if (digit >= 0) Choose(digit);
                 else if (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame
                          || keyboard.numpadEnterKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame) Continue();
                 else if (keyboard.tKey.wasPressedThisFrame) ToggleTranslation();

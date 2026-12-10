@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Dialogue;
 using LanguageQuest.Client.NPC;
@@ -15,6 +16,8 @@ namespace LanguageQuest.Client.Quest
     /// Every answer is checked and every reward decided by the server; the client only shows results.
     /// Progress is saved by the server after each step, so closing the window and talking again resumes.
     /// Not signed in or offline: the NPC conversation is plain practice (handled by DialogueController).
+    /// MVP2 (M2.1): quests can also be started from the Quest Board (key Q, no NPC), and each step type is
+    /// played by a renderer from a registry (add a type = add one renderer), submitted by its stable step key.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class QuestController : MonoBehaviour, IConversationExtension
@@ -26,12 +29,50 @@ namespace LanguageQuest.Client.Quest
         private ApiClient _client;
         private int _conversation;
 
+        /// <summary>Plays one step on screen and fills <see cref="StepContext.Answer"/> (or sets Cancelled).</summary>
+        private delegate IEnumerator StepRenderer(StepContext context);
+
+        private readonly Dictionary<string, StepRenderer> _renderers = new Dictionary<string, StepRenderer>(StringComparer.Ordinal);
+
+        private sealed class StepContext
+        {
+            public int Id;
+            public QuestDetailData Quest;
+            public QuestStepData Step;
+            public string Label;
+            public DialogueData NpcDialogue;
+            public SubmitStepData Answer = new SubmitStepData();
+            public string PlayerAnswer;
+            public bool Cancelled;
+        }
+
         /// <summary>Raised after a quest is completed (result from the server).</summary>
         public event Action<QuestCompletionData> QuestCompleted;
 
         private void Awake()
         {
             if (settings != null) _client = new ApiClient(settings);
+
+            _renderers[QuestFlow.Dialogue] = PlayDialogue;
+            _renderers[QuestFlow.Vocabulary] = PlayVocabulary;
+            _renderers[QuestFlow.MultipleChoice] = PlayChoice;
+            _renderers[QuestFlow.Listening] = PlayChoice;
+            _renderers[QuestFlow.Speaking] = PlayFreeText;
+            _renderers[QuestFlow.Writing] = PlayFreeText;
+            _renderers[QuestFlow.MatchVocabulary] = PlayMatch;
+            _renderers[QuestFlow.ArrangeSentence] = PlayArrange;
+        }
+
+        /// <summary>
+        /// Quest Board entry (no NPC): plays <paramref name="quest"/> inside the already open system conversation.
+        /// The board showed the details, so there is no offer screen.
+        /// </summary>
+        public bool PlayFromBoard(QuestDetailData quest)
+        {
+            if (_client == null || quest == null || dialogue == null || !dialogue.IsInConversation || !AuthSession.IsLoggedIn) return false;
+            _conversation++;
+            StartCoroutine(Run(_conversation, null, null, quest));
+            return true;
         }
 
         private void OnEnable()
@@ -50,7 +91,7 @@ namespace LanguageQuest.Client.Quest
         {
             if (_client == null || data == null || string.IsNullOrEmpty(data.questCode) || !AuthSession.IsLoggedIn) return false;
             _conversation++;
-            StartCoroutine(Run(_conversation, npc, data));
+            StartCoroutine(Run(_conversation, npc, data, null));
             return true;
         }
 
@@ -63,20 +104,24 @@ namespace LanguageQuest.Client.Quest
 
         private bool Alive(int id) => id == _conversation && dialogue != null && dialogue.IsInConversation;
 
-        private IEnumerator Run(int id, NpcCharacter npc, DialogueData data)
+        private IEnumerator Run(int id, NpcCharacter npc, DialogueData data, QuestDetailData fromBoard)
         {
-            string name = npc.DisplayName;
-            ShowView(new DialogueView { Speaker = name, Line = "...", Translation = "กำลังโหลดเควสต์", ShowTranslation = true }, null);
-
-            QuestDetailData quest = null;
+            bool board = fromBoard != null;
+            string name = npc != null ? npc.DisplayName : fromBoard.title;
+            string questPath = "api/v1/quests/" + Uri.EscapeDataString(board ? fromBoard.questCode : data.questCode);
+            QuestDetailData quest = fromBoard;
             long failStatus = 0;
-            string questPath = "api/v1/quests/" + Uri.EscapeDataString(data.questCode);
-            yield return _client.GetJson<QuestDetailData>(questPath, r =>
+
+            if (!board)
             {
-                if (r.Success) quest = r.Data;
-                else failStatus = r.StatusCode;
-            });
-            if (!Alive(id)) yield break;
+                ShowView(new DialogueView { Speaker = name, Line = "...", Translation = "กำลังโหลดเควสต์", ShowTranslation = true }, null);
+                yield return _client.GetJson<QuestDetailData>(questPath, r =>
+                {
+                    if (r.Success) quest = r.Data;
+                    else failStatus = r.StatusCode;
+                });
+                if (!Alive(id)) yield break;
+            }
 
             if (quest == null)
             {
@@ -86,7 +131,8 @@ namespace LanguageQuest.Client.Quest
                 yield break;
             }
 
-            switch (QuestFlow.Entry(quest))
+            // From the board the details were shown already and the player chose to play: no offer screen.
+            if (!board) switch (QuestFlow.Entry(quest))
             {
                 case QuestEntry.Offer:
                 case QuestEntry.Resume:
@@ -132,7 +178,7 @@ namespace LanguageQuest.Client.Quest
             while (current <= QuestFlow.StepCount(quest))
             {
                 var step = QuestFlow.Step(quest, current);
-                if (!QuestFlow.IsSupported(step))
+                if (!QuestFlow.IsSupported(step) || !_renderers.ContainsKey(step.stepType))
                 {
                     ShowView(new DialogueView { Speaker = quest.title, Line = "This step is not available yet.", Translation = "ขั้นนี้ยังไม่พร้อมใช้งาน", ShowTranslation = true, ContinueLabel = "ปิด" },
                         new ScreenHandlers { OnContinue = dialogue.EndConversation });
@@ -172,108 +218,42 @@ namespace LanguageQuest.Client.Quest
         private IEnumerator PlayStep(int id, QuestDetailData quest, QuestStepData step, DialogueData data, Action<StepResultData> onPassed)
         {
             string label = quest.title + " · " + QuestFlow.StepLabel(quest, step.stepOrder);
-            string submitPath = "api/v1/quests/" + Uri.EscapeDataString(quest.questCode) + "/steps/" + step.stepOrder + "/submit";
+            // MVP2: submit by the stable step key; the order is the MVP1 fallback.
+            string stepRef = !string.IsNullOrEmpty(step.stepKey) ? Uri.EscapeDataString(step.stepKey) : step.stepOrder.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string submitPath = "api/v1/quests/" + Uri.EscapeDataString(quest.questCode) + "/steps/" + stepRef + "/submit";
 
             while (Alive(id))
             {
-                var answer = new SubmitStepData();
-                string playerAnswer = null;
-
-                switch (step.stepType)
-                {
-                    case QuestFlow.Dialogue:
-                    {
-                        bool finished = false;
-                        dialogue.RunDialogue(data, _ => finished = true);
-                        while (!finished && Alive(id)) yield return null;
-                        answer.completed = true;
-                        break;
-                    }
-                    case QuestFlow.Vocabulary:
-                    {
-                        var wait = new ScreenWait();
-                        ShowView(new DialogueView
-                        {
-                            Speaker = label,
-                            Line = step.instruction,
-                            Translation = QuestFlow.VocabularyText(step),
-                            ShowTranslation = true,
-                            ContinueLabel = "จำแล้ว ไปต่อ",
-                        }, wait.Handlers());
-                        yield return wait.Until(() => !Alive(id));
-                        answer.completed = true;
-                        break;
-                    }
-                    case QuestFlow.MultipleChoice:
-                    {
-                        var options = step.options ?? new ChoiceOptionData[0];
-                        var texts = new string[options.Length];
-                        for (int i = 0; i < options.Length; i++) texts[i] = options[i].text;
-                        var wait = new ScreenWait();
-                        ShowView(new DialogueView
-                        {
-                            Speaker = label,
-                            Line = step.question,
-                            Translation = step.instruction,
-                            Hint = step.hintTh,
-                            ShowTranslation = true,
-                            Choices = texts,
-                        }, wait.Handlers());
-                        yield return wait.Until(() => !Alive(id));
-                        if (wait.Choice < 0 || wait.Choice >= options.Length) yield break;
-                        answer.optionId = options[wait.Choice].id;
-                        playerAnswer = options[wait.Choice].text;
-                        break;
-                    }
-                    default: // Speaking (typed fallback) / Writing
-                    {
-                        var wait = new ScreenWait();
-                        ShowView(new DialogueView
-                        {
-                            Speaker = label,
-                            Line = step.prompt,
-                            Translation = step.instruction,
-                            Hint = step.hintTh,
-                            ShowTranslation = true,
-                            TextInput = true,
-                            TextPrompt = step.stepType == QuestFlow.Speaking
-                                ? "พิมพ์สิ่งที่จะพูด (โหมดพิมพ์: ไมโครโฟนจะใช้ได้เมื่อเปิดบริการเสียงที่เซิร์ฟเวอร์)"
-                                : "พิมพ์คำตอบเป็นภาษาอังกฤษ",
-                            ContinueLabel = "ส่งคำตอบ",
-                        }, wait.Handlers());
-                        yield return wait.Until(() => !Alive(id));
-                        answer.text = wait.Text;
-                        playerAnswer = wait.Text;
-                        break;
-                    }
-                }
-
-                if (!Alive(id)) yield break;
+                var context = new StepContext { Id = id, Quest = quest, Step = step, Label = label, NpcDialogue = data };
+                yield return _renderers[step.stepType](context);
+                if (!Alive(id) || context.Cancelled) yield break;
 
                 StepResultData result = null;
-                yield return Retrying(id, label, "ส่งคำตอบไม่สำเร็จ", done => _client.PostJson<StepResultData>(submitPath, answer, r =>
+                yield return Retrying(id, label, "ส่งคำตอบไม่สำเร็จ", done => _client.PostJson<StepResultData>(submitPath, context.Answer, r =>
                 {
                     if (r.Success) result = r.Data;
                     done(r.Success, r.StatusCode, r.RawBody);
                 }));
                 if (!Alive(id) || result == null) yield break;
 
-                bool learningStep = step.stepType == QuestFlow.Dialogue || step.stepType == QuestFlow.Vocabulary;
-                if (result.passed && learningStep)
+                if (result.passed && QuestFlow.IsLearningStep(step))
                 {
                     onPassed(result);
                     yield break;
                 }
 
+                string scores = QuestFlow.ScoreText(result);
                 var feedback = new ScreenWait();
                 ShowView(new DialogueView
                 {
                     Speaker = label,
-                    Line = result.passed && !string.IsNullOrEmpty(result.sampleAnswer) ? "Model answer: " + result.sampleAnswer : (!string.IsNullOrEmpty(step.question) ? step.question : step.prompt),
-                    PlayerAnswer = playerAnswer,
+                    Line = result.passed && !string.IsNullOrEmpty(result.sampleAnswer)
+                        ? "Model answer: " + result.sampleAnswer
+                        : (!string.IsNullOrEmpty(step.question) ? step.question : !string.IsNullOrEmpty(step.prompt) ? step.prompt : step.instruction),
+                    PlayerAnswer = context.PlayerAnswer,
                     FeedbackQuality = result.passed ? "best" : "poor",
                     FeedbackTitle = result.passed ? "ถูกต้อง!" : "ยังไม่ถูก ลองอีกครั้งนะ",
-                    FeedbackText = result.feedbackTh,
+                    FeedbackText = string.IsNullOrEmpty(scores) ? result.feedbackTh : result.feedbackTh + "\n" + scores,
                     ContinueLabel = result.passed ? "ต่อไป" : "ลองใหม่",
                 }, feedback.Handlers());
                 yield return feedback.Until(() => !Alive(id));
@@ -284,6 +264,148 @@ namespace LanguageQuest.Client.Quest
                     yield break;
                 }
             }
+        }
+
+        // ---------------- step renderers (registry: one per step type) ----------------
+
+        private IEnumerator PlayDialogue(StepContext c)
+        {
+            var data = c.NpcDialogue;
+            if (data == null || data.dialogueCode != c.Step.dialogueCode)
+            {
+                // From the Quest Board (or another NPC's quest): load the step's own dialogue.
+                data = null;
+                yield return Retrying(c.Id, c.Label, "โหลดบทสนทนาไม่สำเร็จ", done => _client.GetJson<DialogueData>(
+                    "api/v1/dialogues/" + Uri.EscapeDataString(c.Step.dialogueCode ?? string.Empty), r =>
+                    {
+                        if (r.Success) data = r.Data;
+                        done(r.Success, r.StatusCode, r.RawBody);
+                    }));
+                if (data == null)
+                {
+                    c.Cancelled = true;
+                    yield break;
+                }
+            }
+
+            bool finished = false;
+            dialogue.RunDialogue(data, _ => finished = true);
+            while (!finished && Alive(c.Id)) yield return null;
+            c.Answer.completed = true;
+        }
+
+        private IEnumerator PlayVocabulary(StepContext c)
+        {
+            var wait = new ScreenWait();
+            ShowView(new DialogueView
+            {
+                Speaker = c.Label,
+                Line = c.Step.instruction,
+                Translation = QuestFlow.VocabularyText(c.Step),
+                ShowTranslation = true,
+                ContinueLabel = "จำแล้ว ไปต่อ",
+            }, wait.Handlers());
+            yield return wait.Until(() => !Alive(c.Id));
+            c.Answer.completed = true;
+        }
+
+        /// <summary>MultipleChoice and Listening (Listening shows the transcript until audio exists).</summary>
+        private IEnumerator PlayChoice(StepContext c)
+        {
+            var options = c.Step.options ?? new ChoiceOptionData[0];
+            var texts = new string[options.Length];
+            for (int i = 0; i < options.Length; i++) texts[i] = options[i].text;
+            bool listening = c.Step.stepType == QuestFlow.Listening;
+            var wait = new ScreenWait();
+            ShowView(new DialogueView
+            {
+                Speaker = c.Label,
+                Line = listening ? QuestFlow.ListeningText(c.Step) + "\n\n" + c.Step.question : c.Step.question,
+                Translation = c.Step.instruction,
+                Hint = c.Step.hintTh,
+                ShowTranslation = true,
+                Choices = texts,
+            }, wait.Handlers());
+            yield return wait.Until(() => !Alive(c.Id));
+            if (wait.Choice < 0 || wait.Choice >= options.Length)
+            {
+                c.Cancelled = true;
+                yield break;
+            }
+            c.Answer.optionId = options[wait.Choice].id;
+            c.PlayerAnswer = options[wait.Choice].text;
+        }
+
+        /// <summary>Speaking (typed fallback) and Writing.</summary>
+        private IEnumerator PlayFreeText(StepContext c)
+        {
+            var wait = new ScreenWait();
+            ShowView(new DialogueView
+            {
+                Speaker = c.Label,
+                Line = c.Step.prompt,
+                Translation = c.Step.instruction,
+                Hint = c.Step.hintTh,
+                ShowTranslation = true,
+                TextInput = true,
+                TextPrompt = c.Step.stepType == QuestFlow.Speaking
+                    ? "พิมพ์สิ่งที่จะพูด (โหมดพิมพ์: ไมโครโฟนจะใช้ได้เมื่อเปิดบริการเสียงที่เซิร์ฟเวอร์)"
+                    : "พิมพ์คำตอบเป็นภาษาอังกฤษ",
+                ContinueLabel = "ส่งคำตอบ",
+            }, wait.Handlers());
+            yield return wait.Until(() => !Alive(c.Id));
+            c.Answer.text = wait.Text;
+            c.PlayerAnswer = wait.Text;
+        }
+
+        private IEnumerator PlayMatch(StepContext c)
+        {
+            var session = new MatchSession(c.Step);
+            while (!session.IsComplete && Alive(c.Id))
+            {
+                string done = session.SummaryText();
+                var wait = new ScreenWait();
+                ShowView(new DialogueView
+                {
+                    Speaker = c.Label + "  (" + (session.Index + 1) + "/" + session.Total + ")",
+                    Line = session.Current.text,
+                    Translation = c.Step.instruction + (done.Length > 0 ? "\n" + done : ""),
+                    ShowTranslation = true,
+                    Hint = c.Step.hintTh,
+                    Choices = session.ChoiceTexts(),
+                }, wait.Handlers());
+                yield return wait.Until(() => !Alive(c.Id));
+                if (!Alive(c.Id)) yield break;
+                session.Choose(wait.Choice);
+            }
+
+            c.Answer.matches = session.Answer();
+            c.PlayerAnswer = session.SummaryText();
+        }
+
+        private IEnumerator PlayArrange(StepContext c)
+        {
+            var session = new ArrangeSession(c.Step);
+            while (!session.IsComplete && Alive(c.Id))
+            {
+                string sentence = session.Sentence();
+                var wait = new ScreenWait();
+                ShowView(new DialogueView
+                {
+                    Speaker = c.Label,
+                    Line = sentence.Length > 0 ? sentence + " ..." : "...",
+                    Translation = c.Step.instruction,
+                    ShowTranslation = true,
+                    Hint = c.Step.hintTh,
+                    Choices = session.ChoiceTexts(),
+                }, wait.Handlers());
+                yield return wait.Until(() => !Alive(c.Id));
+                if (!Alive(c.Id)) yield break;
+                session.Choose(wait.Choice);
+            }
+
+            c.Answer.order = session.Answer();
+            c.PlayerAnswer = session.Sentence();
         }
 
         /// <summary>

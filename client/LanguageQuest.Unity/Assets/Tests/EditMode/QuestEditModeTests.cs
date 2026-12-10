@@ -11,7 +11,7 @@ namespace LanguageQuest.Client.Tests
         [Test]
         public void JsonUtility_reads_a_quest_detail()
         {
-            const string json = "{\"questId\":5,\"questCode\":\"CITY-001\",\"title\":\"Order Coffee\",\"status\":\"Available\"," +
+            const string json = "{\"questId\":5,\"questCode\":\"A1-CITY-001\",\"title\":\"Order Coffee\",\"status\":\"Available\"," +
                                 "\"rewardExp\":50,\"rewardCoins\":10,\"currentStepOrder\":0,\"steps\":[" +
                                 "{\"stepOrder\":1,\"stepType\":\"Dialogue\",\"dialogueCode\":\"DLG-CITY-001-ORDER\",\"words\":[],\"options\":[],\"allowTextFallback\":false}," +
                                 "{\"stepOrder\":3,\"stepType\":\"MultipleChoice\",\"question\":\"Q?\",\"options\":[{\"id\":\"a\",\"text\":\"A\"},{\"id\":\"b\",\"text\":\"B\"}],\"hintTh\":null,\"words\":[]}]}";
@@ -31,6 +31,30 @@ namespace LanguageQuest.Client.Tests
             StringAssert.Contains("\"completed\":false", json);
             StringAssert.Contains("\"optionId\":\"b\"", json);
             StringAssert.Contains("\"text\":", json);
+        }
+
+        [Test]
+        public void JsonUtility_reads_mvp2_step_fields_and_the_path()
+        {
+            const string step = "{\"stepOrder\":3,\"stepType\":\"MatchVocabulary\",\"stepKey\":\"match-greetings\",\"transcript\":null," +
+                                "\"matchLeft\":[{\"id\":\"p1\",\"text\":\"Hi\"},{\"id\":\"p2\",\"text\":\"Bye\"}]," +
+                                "\"matchRight\":[{\"id\":\"r1\",\"text\":\"ลาก่อน\"},{\"id\":\"r2\",\"text\":\"สวัสดี\"}],\"tiles\":[]}";
+            var data = JsonUtility.FromJson<QuestStepData>(step);
+            Assert.AreEqual("match-greetings", data.stepKey);
+            Assert.IsTrue(QuestFlow.IsSupported(data));
+            Assert.AreEqual("ลาก่อน", new MatchSession(data).ChoiceTexts()[0]);
+
+            const string path = "{\"levels\":[{\"levelCode\":\"A1\",\"completed\":0,\"total\":1,\"quests\":[" +
+                                "{\"questCode\":\"A1-HOME-001\",\"title\":\"Hello\",\"status\":\"Available\",\"playable\":true,\"score\":null," +
+                                "\"estimatedMinutes\":5,\"skills\":[\"Speaking\"],\"missingPrerequisites\":[]}]}]}";
+            var board = JsonUtility.FromJson<QuestPathData>(path);
+            Assert.AreEqual("[พร้อม] Hello  · 5 นาที", QuestBoardFlow.ItemChoice(board.levels[0].quests[0]));
+
+            var result = JsonUtility.FromJson<StepResultData>("{\"passed\":true,\"score\":100,\"dimensions\":[{\"name\":\"meaning\",\"score\":100}]}");
+            Assert.AreEqual("คะแนน 100 · ความหมาย 100", QuestFlow.ScoreText(result));
+
+            var body = JsonUtility.ToJson(new SubmitStepData { matches = new[] { "p1:r2" } });
+            StringAssert.Contains("\"matches\":[\"p1:r2\"]", body);
         }
 
         [Test]

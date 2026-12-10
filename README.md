@@ -549,3 +549,22 @@ EditMode → Run All: **20** ผ่าน · PlayMode → Run All: **10** ผ่
 
 รายละเอียด release, MVP checklist และ known issues: `docs/Release/v1.0.0-mvp.md`
 
+
+## 14. MVP2 M2.1 — Quest Engine (เนื้อหาแบบ data-driven + Quest Board)
+
+### 14.1 เล่น
+1. เปิด API: ดับเบิลคลิก `scripts/start-api.cmd`. ตอนเริ่ม API จะ migrate ฐานข้อมูลและนำเข้าเควสต์จาก `content/` เอง (Development)
+2. Unity → **Language Quest → Create Home Test Scene** → Play (เริ่มจาก Boot แล้วเข้าสู่ระบบ)
+3. กด **Q** เพื่อเปิดกระดานเควสต์ → เลือกระดับ → เลือกเควสต์ → ดูรายละเอียด → เริ่มเควสต์ (ใช้ปุ่ม 1–9 หรือคลิก)
+4. เควสต์ที่เล่นได้ตอนนี้ (อีก 7 เควสต์แสดงเป็น "เร็วๆ นี้" ไว้ทำใน M2.2):
+   - **A1-HOME-001**: มีขั้นจับคู่คำและเรียงประโยค
+   - **A1-HOME-003**: ปลดล็อกเมื่อผ่าน A1-HOME-001 แล้ว และมีขั้นฟัง (ตอนนี้แสดงเป็นข้อความแทนเสียง)
+   - **A1-CITY-001**: Order Coffee (คุยกับ Mia ได้เหมือนเดิม)
+
+### 14.2 เพิ่มหรือแก้เควสต์
+- แก้ไฟล์ `content/en/quests/<CEFR>/<CODE>.json`. ชื่อไฟล์ต้องตรงกับ `questCode`
+- ถ้าแก้เนื้อหา ต้องเพิ่ม `contentVersion` ด้วย ไม่อย่างนั้น API จะไม่ยอมนำเข้า
+- ตรวจไฟล์ก่อน commit: `dotnet test server/tests/LanguageQuest.Infrastructure.Tests --filter Repository_content_is_valid`
+- ถ้ามีไฟล์ใดไม่ถูกต้อง ระบบจะไม่เขียนอะไรลงฐานข้อมูลเลย และ API จะไม่เริ่มทำงาน พร้อมบอกว่าไฟล์ไหนผิดตรงไหน
+
+รายละเอียดการตัดสินใจและข้อจำกัดที่รู้แล้ว: `docs/MVP2/M2.1-decisions.md`

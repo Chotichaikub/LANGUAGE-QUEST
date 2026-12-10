@@ -31,6 +31,9 @@ namespace LanguageQuest.Client.Quest
         public const string MultipleChoice = "MultipleChoice";
         public const string Speaking = "Speaking";
         public const string Writing = "Writing";
+        public const string Listening = "Listening";
+        public const string MatchVocabulary = "MatchVocabulary";
+        public const string ArrangeSentence = "ArrangeSentence";
 
         public static int StepCount(QuestDetailData quest) => quest?.steps == null ? 0 : quest.steps.Length;
 
@@ -68,12 +71,55 @@ namespace LanguageQuest.Client.Quest
                 case MultipleChoice:
                 case Writing:
                     return true;
+                case Listening:
+                    return !string.IsNullOrEmpty(step.transcript); // audio comes later: the transcript is shown
+                case MatchVocabulary:
+                    return step.matchLeft != null && step.matchLeft.Length > 0 && step.matchRight != null && step.matchRight.Length == step.matchLeft.Length;
+                case ArrangeSentence:
+                    return step.tiles != null && step.tiles.Length > 0;
                 case Speaking:
                     return step.allowTextFallback; // voice input arrives in Phase 7
                 default:
                     return false;
             }
         }
+
+        /// <summary>Steps that only teach (pass on completion): no right/wrong feedback screen.</summary>
+        public static bool IsLearningStep(QuestStepData step) =>
+            step != null && (step.stepType == Dialogue || step.stepType == Vocabulary);
+
+        public static string DimensionName(string name)
+        {
+            switch (name)
+            {
+                case "taskCompletion": return "ทำภารกิจ";
+                case "meaning": return "ความหมาย";
+                case "vocabulary": return "คำศัพท์";
+                case "grammar": return "ไวยากรณ์";
+                case "pragmatics": return "ความเหมาะสม";
+                default: return name;
+            }
+        }
+
+        /// <summary>"คะแนน 75 · ความหมาย 100 · ไวยากรณ์ 50" (MVP2 step scores), or null when there is no score.</summary>
+        public static string ScoreText(StepResultData result)
+        {
+            if (result == null || (result.score == 0 && (result.dimensions == null || result.dimensions.Length == 0))) return null;
+            var sb = new StringBuilder("คะแนน ").Append(result.score);
+            if (result.dimensions != null)
+            {
+                foreach (var d in result.dimensions)
+                {
+                    if (d == null || string.IsNullOrEmpty(d.name)) continue;
+                    sb.Append(" · ").Append(DimensionName(d.name)).Append(' ').Append(d.score);
+                }
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>Listening without audio yet: what Sam says, shown as text.</summary>
+        public static string ListeningText(QuestStepData step) =>
+            step == null || string.IsNullOrEmpty(step.transcript) ? string.Empty : "ฟัง (ข้อความแทนเสียง): \"" + step.transcript + "\"";
 
         public static string StepLabel(QuestDetailData quest, int stepOrder) =>
             "ขั้นที่ " + stepOrder + "/" + StepCount(quest);

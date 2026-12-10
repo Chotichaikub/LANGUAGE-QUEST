@@ -26,6 +26,25 @@ namespace LanguageQuest.Client.Quest
         public int mistakeCount;
         public bool canComplete;
         public QuestStepData[] steps;
+
+        // ---- MVP2 (M2.1) ----
+        public string[] objectives;
+        public string[] skills;
+        public QuestScenarioData scenario;
+        public int estimatedMinutes;
+        public int passScore;
+        public bool isCheckpoint;
+        public string[] prerequisites;
+        public string[] missingPrerequisites;
+    }
+
+    [Serializable]
+    public sealed class QuestScenarioData
+    {
+        public string location;
+        public string npcRole;
+        public string npcCode;
+        public string context;
     }
 
     [Serializable]
@@ -42,6 +61,14 @@ namespace LanguageQuest.Client.Quest
         public string hintTh;
         public string prompt;
         public bool allowTextFallback;
+
+        // ---- MVP2 (M2.1) ----
+        public string stepKey;
+        public string transcript;
+        public string stimulusKey;
+        public ChoiceOptionData[] matchLeft;
+        public ChoiceOptionData[] matchRight;
+        public ChoiceOptionData[] tiles;
     }
 
     [Serializable]
@@ -66,6 +93,12 @@ namespace LanguageQuest.Client.Quest
         public bool completed;
         public string optionId;
         public string text;
+
+        /// <summary>MatchVocabulary: "leftId:rightId" items.</summary>
+        public string[] matches;
+
+        /// <summary>ArrangeSentence: tile ids in the chosen order.</summary>
+        public string[] order;
     }
 
     [Serializable]
@@ -79,6 +112,53 @@ namespace LanguageQuest.Client.Quest
         public int currentStepOrder;
         public int mistakeCount;
         public bool canComplete;
+
+        // ---- MVP2 (M2.1) ----
+        public int score;
+        public DimensionScoreData[] dimensions;
+    }
+
+    [Serializable]
+    public sealed class DimensionScoreData
+    {
+        public string name;
+        public int score;
+    }
+
+    /// <summary>GET /quests/path: the learning path for the Quest Board.</summary>
+    [Serializable]
+    public sealed class QuestPathData
+    {
+        public QuestPathLevelData[] levels;
+    }
+
+    [Serializable]
+    public sealed class QuestPathLevelData
+    {
+        public string levelCode;
+        public int completed;
+        public int total;
+        public QuestPathItemData[] quests;
+    }
+
+    [Serializable]
+    public sealed class QuestPathItemData
+    {
+        public string questCode;
+        public string title;
+        public string levelCode;
+        public string zoneCode;
+        public string npcRole;
+        public int estimatedMinutes;
+        public int rewardExp;
+        public int rewardCoins;
+        public string status;
+        public bool playable;
+        public bool isCheckpoint;
+        public int stepCount;
+        // "score" (int?, null until completed) is not mapped: JsonUtility has no nullable ints.
+        public string[] skills;
+        public string[] missingPrerequisites;
     }
 
     [Serializable]
