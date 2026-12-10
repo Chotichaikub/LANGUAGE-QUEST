@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using LanguageQuest.Api.Auth;
+using LanguageQuest.Application.Ai;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
@@ -10,7 +11,7 @@ using LanguageQuest.Application.Quests;
 namespace LanguageQuest.Api.Endpoints;
 
 /// <summary>
-/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine, Phase 6 learning). Endpoints stay thin: bind → call one application service → map the result.
+/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine, Phase 6 learning, Phase 7 AI and voice). Endpoints stay thin: bind → call one application service → map the result.
 /// </summary>
 public static class V1Endpoints
 {
@@ -136,6 +137,60 @@ public static class V1Endpoints
             var result = await queries.GetDialogueAsync(dialogueCode, ct);
             return result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
         }).AllowAnonymous();
+
+        // ---- AI & voice gateway (Phase 7): keys stay on the server; Offline by default ----
+        v1.MapGet("/ai/status", (IAiStatusProvider status) => Results.Ok(status.GetStatus())).AllowAnonymous();
+
+        v1.MapPost("/npcs/{npcCode}/chat", async (
+            string npcCode, NpcChatRequest request, ClaimsPrincipal user, INpcChatService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.ChatAsync(userId, npcCode, request, ct))
+                : Results.Unauthorized())
+            .RequireAuthorization()
+            .RequireRateLimiting(AuthSetup.AiRateLimitPolicy);
+
+        var speech = v1.MapGroup("/speech").RequireAuthorization().RequireRateLimiting(AuthSetup.AiRateLimitPolicy);
+
+        // Body = raw audio (Content-Type audio/wav, audio/ogg, audio/webm or audio/mpeg), ?languageCode=en.
+        speech.MapPost("/transcribe", async (HttpRequest http, ClaimsPrincipal user, ISpeechService service, IAiStatusProvider status,
+            Microsoft.Extensions.Options.IOptions<AiOptions> options, string? languageCode, CancellationToken ct) =>
+        {
+            if (user.GetUserId() is not { } userId) return Results.Unauthorized();
+            if (!status.GetStatus().SpeechToTextAvailable)
+            {
+                // Do not read the upload when there is nobody to send it to.
+                return ToResult(await service.TranscribeAsync(userId, [], http.ContentType, languageCode, ct));
+            }
+
+            var max = options.Value.MaxAudioBytes;
+            if (http.ContentLength is { } length && length > max)
+            {
+                return ApiResults.Problem(LanguageQuest.Application.Common.Error.Validation("audio", $"Audio must be at most {max} bytes."));
+            }
+
+            using var buffer = new MemoryStream();
+            var chunk = new byte[81920];
+            int read;
+            while ((read = await http.Body.ReadAsync(chunk, ct)) > 0)
+            {
+                if (buffer.Length + read > max)
+                {
+                    return ApiResults.Problem(LanguageQuest.Application.Common.Error.Validation("audio", $"Audio must be at most {max} bytes."));
+                }
+
+                buffer.Write(chunk, 0, read);
+            }
+
+            return ToResult(await service.TranscribeAsync(userId, buffer.ToArray(), http.ContentType, languageCode, ct));
+        });
+
+        // Returns the audio itself (e.g. audio/mpeg).
+        speech.MapPost("/synthesize", async (SynthesizeRequest request, ClaimsPrincipal user, ISpeechService service, CancellationToken ct) =>
+        {
+            if (user.GetUserId() is not { } userId) return Results.Unauthorized();
+            var result = await service.SynthesizeAsync(userId, request, ct);
+            return result.IsSuccess ? Results.File(result.Value!.Content, result.Value.ContentType) : ApiResults.Problem(result.Error!);
+        });
 
         return endpoints;
     }

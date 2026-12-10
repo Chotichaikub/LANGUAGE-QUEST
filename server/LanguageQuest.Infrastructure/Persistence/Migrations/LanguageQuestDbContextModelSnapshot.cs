@@ -22,6 +22,47 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LanguageQuest.Domain.Ai.AiUsage", b =>
+                {
+                    b.Property<long>("AiUsageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("AiUsageId"));
+
+                    b.Property<int>("ChatMessages")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("SpeechToTextRequests")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TextToSpeechCharacters")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("UsageDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("AiUsageId");
+
+                    b.HasIndex("PlayerId", "UsageDate")
+                        .IsUnique();
+
+                    b.ToTable("AiUsage", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AiUsage_ChatMessages", "[ChatMessages] >= 0");
+
+                            t.HasCheckConstraint("CK_AiUsage_SpeechToTextRequests", "[SpeechToTextRequests] >= 0");
+
+                            t.HasCheckConstraint("CK_AiUsage_TextToSpeechCharacters", "[TextToSpeechCharacters] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Languages.Language", b =>
                 {
                     b.Property<int>("LanguageId")
@@ -1305,6 +1346,15 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             ZoneCode = "OFFICE",
                             ZoneName = "Office"
                         });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Ai.AiUsage", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Learning.PlayerMistake", b =>

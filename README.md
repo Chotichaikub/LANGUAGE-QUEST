@@ -467,3 +467,46 @@ EditMode → Run All: **14** ผ่าน · PlayMode → Run All: **10** ผ่
 **เงื่อนไขเข้า Phase 7 (AI & Voice):** ข้อ 1–5 ผ่าน
 
 ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-6-decisions.md`
+
+## 11. Phase 7 — AI & Voice (โหมดออฟไลน์)
+
+ตอนนี้ยังไม่ใช้ผู้ให้บริการ AI/เสียงจริง: ไม่มี key ไม่มีค่าใช้จ่าย NPC ตอบตามบทของฉาก (ดู `docs/Architecture/phase-7-decisions.md`)
+
+### 11.1 Backend
+ดับเบิลคลิก `scripts/start-api.cmd` (apply migration `AddAiUsage` ให้เอง) แล้วใช้ส่วน **Phase 7** ใน `LanguageQuest.Api.http`
+| Request | ผลที่ต้องได้ |
+|---|---|
+| AI status | `chatProvider: offline`, `chatMode: scripted`, เสียงทั้งสองเป็น `false` |
+| Chat start | Mia ทักทาย, `nodeId: greet`, `remainingToday: 200` |
+| ข้อความนอกเรื่อง | `understood: false`, Mia ถามซ้ำ, `remainingToday: 199` |
+| สั่งด้วยคำของตัวเอง | `quality: best`, `nodeId: size` |
+| Synthesize | `503 speech_unavailable` |
+
+### 11.2 Unity
+1. Console ไม่มี error → เมนู **Language Quest → Create Home Test Scene** (สร้างทับ)
+2. Boot → Play → เข้าสู่ระบบ → เดินไปหา Mia: ป้ายต้องเป็น `[E] คุยกับ Mia    [F] คุยอิสระ`
+
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| กด **F** | Mia ทักทาย + คำแปลไทย + คำใบ้ "ลองพูด เช่น ..." + ช่องพิมพ์ + "โหมดออฟไลน์ · วันนี้เหลือ 200 ข้อความ" |
+| พิมพ์ `what time is it` | แดง "NPC ยังไม่เข้าใจ ลองพูดใหม่", Mia ถามซ้ำ |
+| พิมพ์ `latte please` | เขียว "ยอดเยี่ยม!", Mia ถามขนาด |
+| `small please` → `to go please` → `here you are` | จบบทสนทนา ปุ่ม "จบบทสนทนา" |
+| Esc ระหว่างคุย | ปิดได้ ตัวละครเดินต่อได้ |
+| ไม่มีปุ่มไมค์ / ฟังเสียง | (เสียงยังปิดอยู่) |
+
+### 11.3 Unity tests
+EditMode → Run All: **17** ผ่าน · PlayMode → Run All: **10** ผ่าน
+
+### 11.4 Phase 7 Acceptance Checklist
+| # | เกณฑ์ | ผ่าน? |
+|---|---|---|
+| 1 | Migration + test .NET ผ่าน, CI เขียว | ☐ |
+| 2 | AI gateway: NPC ตอบเฉพาะในฉาก, fallback เมื่อ provider ล่ม/ช้า, โควตารายวัน | ☐ |
+| 3 | Speech adapters: endpoint พร้อม, ออฟไลน์ตอบ 503, Unity ซ่อนปุ่มเสียง | ☐ |
+| 4 | Unity คุยอิสระ (F) ทำงานครบตามข้อ 11.2 | ☐ |
+| 5 | Unity EditMode + PlayMode tests ผ่าน | ☐ |
+| 6 | ไม่มี key ใน git / Unity | ☐ |
+
+**เงื่อนไขเข้า Phase 8 (Polish & release):** ข้อ 1–6 ผ่าน
+

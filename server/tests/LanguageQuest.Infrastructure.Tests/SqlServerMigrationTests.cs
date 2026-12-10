@@ -61,6 +61,13 @@ public sealed class SqlServerMigrationTests
 
             // Phase 6: vocabulary bank.
             Assert.Equal(12, await db.VocabularyEntries.CountAsync(ct));
+
+            // Phase 7: one AI usage row per player per day.
+            Assert.Equal(0, await db.AiUsages.CountAsync(ct));
+            var uniqueIndexes = await db.Database
+                .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE name = 'IX_AiUsage_PlayerId_UsageDate' AND is_unique = 1")
+                .SingleAsync(ct);
+            Assert.Equal(1, uniqueIndexes);
         }
         finally
         {

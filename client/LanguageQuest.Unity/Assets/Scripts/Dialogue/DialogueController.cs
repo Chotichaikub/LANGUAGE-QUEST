@@ -215,7 +215,7 @@ namespace LanguageQuest.Client.Dialogue
                 if (panel != null)
                 {
                     var target = interactor != null ? interactor.CurrentTarget : null;
-                    panel.SetPrompt(target != null ? "[E] คุยกับ " + target.DisplayName : null);
+                    panel.SetPrompt(target != null ? "[E] คุยกับ " + target.DisplayName + "    [F] คุยอิสระ" : null);
                 }
                 return;
             }

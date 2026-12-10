@@ -1,5 +1,21 @@
 # Changelog / Implementation status
 
+## Phase 7 – AI & voice (2026-12-10) — *in PR; pending verification on developer machine*
+
+Offline-first by agreement: no AI / speech vendor yet, no keys, no cost. Providers plug in later by name.
+
+### Added
+- Backend AI gateway: `IAiChatProvider` / `ISpeechToTextProvider` / `ITextToSpeechProvider`, Offline implementations, provider selection by `Ai:*Provider` with fallback to Offline; `ScenarioMatcher` (free talk follows the NPC's dialogue graph) and `NpcPrompt` (scene-constrained system prompt for future providers); timeout / error / empty reply → scripted reply.
+- APIs: `GET /ai/status`, `POST /npcs/{npcCode}/chat`, `POST /speech/transcribe`, `POST /speech/synthesize` (503 `speech_unavailable` while offline); per-user rate limit `ai`; daily quotas in new table `AiUsage` (migration `AddAiUsage`); `ErrorType.TooManyRequests` → 429.
+- Unity: `FreeTalkController` — **F** near an NPC = free talk (type English, NPC answers with Thai translation, feedback colour, hint and example replies, remaining messages); `[F] คุยอิสระ` prompt and HUD hint; Home_Test scene creator adds it.
+- `scripts/set-ai-key.cmd` (stores a provider key in User Secrets for later).
+- Tests: matcher / prompt / options, chat flow, validation, daily limit, fake providers (phrasing, cut, throw / empty / timeout fallback, unknown / unavailable), speech plug-in with quotas, SQL Server unique index, client contract (JsonUtility-style), `FreeTalkFlow` texts, Unity EditMode (+3).
+- Docs: `docs/Architecture/phase-7-decisions.md`, API doc, README §11.
+
+### Remaining
+- Choose and add real providers (chat, STT, TTS) and microphone capture in Unity.
+- Phase 8: polish & release (incl. Unity 6.7 warning UAL0013 in `AuthData.cs`).
+
 ## Phase 6 – Learning engine (2026-12-10)
 
 ### Added
@@ -11,7 +27,6 @@
 - Docs: `docs/Architecture/phase-6-decisions.md`, API doc, README §10.
 
 ### Remaining
-- Phase 7: AI and voice (AI gateway, scenario-constrained NPC, STT/TTS adapters, fallback).
 - Quest step content for the other 9 quests; audio files for vocabulary.
 
 ## Phase 5 – Quest engine (2026-12-10) — *in PR; pending verification on developer machine*

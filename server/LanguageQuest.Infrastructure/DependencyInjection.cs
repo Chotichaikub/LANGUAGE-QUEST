@@ -1,4 +1,5 @@
 using LanguageQuest.Application.Abstractions.Persistence;
+using LanguageQuest.Application.Ai;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
@@ -6,6 +7,7 @@ using LanguageQuest.Application.Learning;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Users;
+using LanguageQuest.Infrastructure.Ai;
 using LanguageQuest.Infrastructure.Auth;
 using LanguageQuest.Infrastructure.Learning;
 using LanguageQuest.Infrastructure.Persistence;
@@ -75,6 +77,20 @@ public static class DependencyInjection
 
         // Learning engine (Phase 6).
         services.AddScoped<ILearningService, LearningService>();
+
+        // AI & voice gateway (Phase 7). Offline providers are always registered; a real provider is added the same
+        // way (AddSingleton<IAiChatProvider, ...>) and selected with Ai:ChatProvider. Keys stay on the server.
+        services.AddOptions<AiOptions>()
+            .Bind(configuration.GetSection(AiOptions.SectionName))
+            .Validate(AiOptions.IsValid, "Invalid 'Ai' settings (providers must be named, limits within range).")
+            .ValidateOnStart();
+        services.AddSingleton<IAiChatProvider, OfflineChatProvider>();
+        services.AddSingleton<ISpeechToTextProvider, OfflineSpeechToTextProvider>();
+        services.AddSingleton<ITextToSpeechProvider, OfflineTextToSpeechProvider>();
+        services.AddSingleton<AiProviders>();
+        services.AddSingleton<IAiStatusProvider>(sp => sp.GetRequiredService<AiProviders>());
+        services.AddScoped<INpcChatService, NpcChatService>();
+        services.AddScoped<ISpeechService, SpeechService>();
         return services;
     }
 }

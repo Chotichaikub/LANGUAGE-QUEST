@@ -13,6 +13,9 @@ public static class AuthSetup
     /// <summary>Rate-limit policy for /auth endpoints (per client IP).</summary>
     public const string AuthRateLimitPolicy = "auth";
 
+    /// <summary>Rate-limit policy for the AI / speech endpoints (per signed-in user, Ai:PermitPerMinute).</summary>
+    public const string AiRateLimitPolicy = "ai";
+
     public static IServiceCollection AddApiAuth(
         this IServiceCollection services, IConfiguration configuration, IHostEnvironment environment)
     {
@@ -39,6 +42,7 @@ public static class AuthSetup
         services.AddAuthorization();
 
         var permitPerMinute = configuration.GetValue("RateLimiting:AuthPermitPerMinute", 10);
+        var aiPermitPerMinute = configuration.GetValue("Ai:PermitPerMinute", 20);
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -48,6 +52,15 @@ public static class AuthSetup
                     _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = permitPerMinute,
+                        Window = TimeSpan.FromMinutes(1),
+                        QueueLimit = 0,
+                    }));
+            options.AddPolicy(AiRateLimitPolicy, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    context.User.GetUserId()?.ToString() ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = aiPermitPerMinute,
                         Window = TimeSpan.FromMinutes(1),
                         QueueLimit = 0,
                     }));

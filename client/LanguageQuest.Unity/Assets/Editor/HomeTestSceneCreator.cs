@@ -1,4 +1,5 @@
 using System.IO;
+using LanguageQuest.Client.Ai;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Dialogue;
 using LanguageQuest.Client.Learning;
@@ -145,6 +146,12 @@ namespace LanguageQuest.Client.Editor
             var learning = dialogueGo.AddComponent<LearningController>();
             SetReference(learning, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
             SetReference(learning, "dialogue", dialogue);
+
+            // AI & voice (Phase 7): F = free talk with the NPC in front (backend AI gateway, offline by default).
+            var freeTalk = dialogueGo.AddComponent<FreeTalkController>();
+            SetReference(freeTalk, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
+            SetReference(freeTalk, "dialogue", dialogue);
+            SetReference(freeTalk, "interactor", interactor);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

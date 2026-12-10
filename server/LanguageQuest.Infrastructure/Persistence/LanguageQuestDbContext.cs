@@ -48,6 +48,8 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
 
     public DbSet<PlayerProgress> PlayerProgressRecords => Set<PlayerProgress>();
 
+    public DbSet<Domain.Ai.AiUsage> AiUsages => Set<Domain.Ai.AiUsage>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(LanguageQuestDbContext).Assembly);
