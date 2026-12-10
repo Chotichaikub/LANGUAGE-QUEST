@@ -1,6 +1,7 @@
 using LanguageQuest.Application.Abstractions.Persistence;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
+using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Domain.Users;
 using LanguageQuest.Infrastructure.Auth;
@@ -63,6 +64,7 @@ public static class DependencyInjection
         // Read models for the API.
         services.AddScoped<IPlayerQueries, PlayerQueries>();
         services.AddScoped<ICatalogQueries, CatalogQueries>();
+        services.AddScoped<IDialogueQueries, DialogueQueries>();
         return services;
     }
 }

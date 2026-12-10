@@ -6,6 +6,9 @@ public enum ErrorType
     Unauthorized = 2,
     NotFound = 3,
     Conflict = 4,
+
+    /// <summary>The resource exists but cannot be served right now (e.g. invalid content). HTTP 503.</summary>
+    Unavailable = 5,
 }
 
 /// <summary>An expected failure of a use case. The API maps it to ProblemDetails.</summary>
