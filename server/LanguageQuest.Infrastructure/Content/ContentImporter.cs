@@ -162,10 +162,8 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
         {
             db.ChangeTracker.Clear();
             await using var tx = await db.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
-            // SQL Server generates ids (identity). The in-memory test provider does not continue after seeded rows,
-            // so there the importer numbers new rows itself.
-            bool explicitIds = !db.Database.IsRelational();
-
+            // Npcs, Dialogues and Vocabulary keys are not database-generated (ValueGeneratedNever, like the seed data):
+            // new rows get max(id) + 1, inside this transaction.
             // NPCs first: dialogues and quests reference them.
             if (npcFile is { } npcContent)
             {
@@ -175,7 +173,7 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
                 {
                     if (!existingNpcs.TryGetValue(entry.NpcCode, out var npc))
                     {
-                        npc = Npc.Create(entry.NpcCode, explicitIds ? nextNpcId++ : 0);
+                        npc = Npc.Create(entry.NpcCode, nextNpcId++);
                         db.Npcs.Add(npc);
                     }
 
@@ -266,7 +264,7 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
                 {
                     if (!existingDialogues.TryGetValue(d.DialogueCode, out var dialogue))
                     {
-                        dialogue = Dialogue.Create(d.DialogueCode, explicitIds ? nextDialogueId++ : 0);
+                        dialogue = Dialogue.Create(d.DialogueCode, nextDialogueId++);
                         db.Dialogues.Add(dialogue);
                     }
 
@@ -281,8 +279,7 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
             int nextWordId = bank.Count == 0 ? 1 : bank.Max(v => v.VocabularyId) + 1;
             foreach (var w in words.Where(w => !known.Contains(w.Word)))
             {
-                db.VocabularyEntries.Add(Vocabulary.Create(languages[w.LanguageCode], w.Word, w.MeaningTh, w.Example, Enum.Parse<CefrLevel>(w.Level), w.Category,
-                    explicitIds ? nextWordId++ : 0));
+                db.VocabularyEntries.Add(Vocabulary.Create(languages[w.LanguageCode], w.Word, w.MeaningTh, w.Example, Enum.Parse<CefrLevel>(w.Level), w.Category, nextWordId++));
             }
 
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
