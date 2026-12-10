@@ -1,7 +1,7 @@
-# LANGUAGE QUEST — Phase 1–5: Foundation, Core backend, Unity core, NPC & Dialogue, Quest engine
+# LANGUAGE QUEST — Phase 1–6: Foundation, Core backend, Unity core, NPC & Dialogue, Quest engine, Learning engine
 
 เกม 3D Life-Sim + RPG สำหรับเรียนภาษา (ดูขอบเขตเต็มใน *Language Quest Development Handoff v1.0*)
-Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7) + Phase 4 (NPC, การโต้ตอบ, หน้าต่างบทสนทนา, บทสนทนาแบบ guided จาก API — ดูข้อ 8) + Phase 5 (Quest engine: เข้าสู่ระบบ, ทำเควสต์ Order Coffee ครบทุกขั้น, EXP/Coins แบบไม่ซ้ำ — ดูข้อ 9)
+Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7) + Phase 4 (NPC, การโต้ตอบ, หน้าต่างบทสนทนา, บทสนทนาแบบ guided จาก API — ดูข้อ 8) + Phase 5 (Quest engine: เข้าสู่ระบบ, ทำเควสต์ Order Coffee ครบทุกขั้น, EXP/Coins แบบไม่ซ้ำ — ดูข้อ 9) + Phase 6 (Learning engine: คลังคำศัพท์, ทบทวนแบบ spaced repetition, ทักษะ 5 ด้าน, คำแนะนำ — ดูข้อ 10)
 
 ```
 LANGUAGE-QUEST/
@@ -416,3 +416,54 @@ EditMode → Run All: **12** ผ่าน · PlayMode → Run All: **10** ผ่
 **เงื่อนไขเข้า Phase 6 (Learning engine):** ข้อ 1–7 ผ่าน
 
 ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-5-decisions.md`
+
+---
+
+## 10. Phase 6 — Learning engine
+
+### 10.1 รอบที่ 1: Backend
+```powershell
+cd server
+git pull
+dotnet ef database update --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api
+dotnet run --project LanguageQuest.Api --launch-profile https
+```
+migration `AddLearningEngine` ต้องถูก apply แล้วใช้ `LanguageQuest.Api.http`: Register (**email ใหม่**) → Login → เล่น Phase 5 ครบ (ตอบ Step 3 ผิด 1 ครั้ง) → ส่วน **Phase 6**
+| Request | ผลที่ต้องได้ |
+|---|---|
+| Vocabulary (`category=Cafe`) | 6 คำ (latte, small, large, to go, for here, coffee) พร้อมคำอ่านและความหมายไทย |
+| Progress | GrammarVocabulary **67** (3 ครั้ง), Listening/Reading/Speaking 100, Writing ไม่มีข้อมูล; mistakes อันดับแรก **Politeness 1**; vocabulary learned 5, due 5 |
+| Review queue | `dueCount 5`, ทุกคำมี options 4 ข้อ |
+| Answer first card | `correct: true`, `box 2`, `masteryScore 25`, `nextReviewAt` อีก 2 วัน |
+| Recommendations | `Review`: "มีคำศัพท์ที่ถึงเวลาทบทวน 4 คำ (กด R)" |
+
+### 10.2 รอบที่ 2: Unity
+1. `git pull` → เปิด Unity → Console ไม่มี error สีแดง
+2. เมนู **Language Quest → Create Home Test Scene** (สร้างทับ) — Boot ไม่ต้องสร้างใหม่
+3. รัน API → เปิด `Boot.unity` → Play → สมัครด้วย **email ใหม่**
+
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| กด **P** ก่อนทำเควสต์ | หน้า "ความก้าวหน้า": ทักษะ 5 ด้าน "ยังไม่มีข้อมูล", แนะนำ Order Coffee |
+| กด **R** ก่อนทำเควสต์ | "ยังไม่มีคำศัพท์ในคลัง..." |
+| ทำ Order Coffee กับ Mia (ตอบขั้นที่ 3 ผิด 1 ครั้ง) แล้วกด **P** | แถบคะแนน เช่น `การฟัง [####################] 100`, ไวยากรณ์และคำศัพท์ 67, ข้อผิดพลาด: ความสุภาพ 1, ถึงเวลาทบทวน 5 + ปุ่ม "ทบทวนคำศัพท์ตอนนี้" |
+| กด **R** (หรือปุ่มทบทวน) | การ์ดคำ เช่น `to go   /tə ɡoʊ/` + ความหมายไทย 4 ตัวเลือก; H แสดงประโยคตัวอย่าง |
+| ตอบถูก / ผิด | เขียว "ถูกต้อง!" / แดง "ยังไม่ถูก" + คำ = ความหมาย, ตัวอย่าง, ความแม่นยำ %, เวลาทบทวนครั้งถัดไป (เวลาไทย) |
+| ครบ 5 คำ | สรุป "ตอบถูก x/5 คำ"; กด R อีกครั้ง → "ยังไม่มีคำที่ถึงเวลาทบทวน · ครั้งถัดไป ..." |
+| ระหว่างหน้าจอทบทวน/ความก้าวหน้า | ตัวละครไม่เดิน, Esc ปิดได้ |
+
+### 10.3 Unity tests
+EditMode → Run All: **14** ผ่าน · PlayMode → Run All: **10** ผ่าน
+
+### 10.4 Phase 6 Acceptance Checklist
+| # | เกณฑ์ | วิธีตรวจ | ผ่าน? |
+|---|---|---|---|
+| 1 | Migration + test .NET ผ่าน, CI เขียว | ข้อ 10.1 / PR | ☐ |
+| 2 | คำตอบในเควสต์บันทึกทักษะ/ข้อผิดพลาด/คำศัพท์ถูกต้อง | ข้อ 10.1 | ☐ |
+| 3 | ทบทวนคำศัพท์ (spaced repetition) ทำงานทั้ง API และ Unity | ข้อ 10.1–10.2 | ☐ |
+| 4 | หน้าความก้าวหน้าแสดงทักษะ 5 ด้าน + คำแนะนำ | ข้อ 10.2 | ☐ |
+| 5 | Unity EditMode + PlayMode tests ผ่าน | ข้อ 10.3 | ☐ |
+
+**เงื่อนไขเข้า Phase 7 (AI & Voice):** ข้อ 1–5 ผ่าน
+
+ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-6-decisions.md`

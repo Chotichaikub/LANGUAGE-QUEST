@@ -68,8 +68,10 @@ namespace LanguageQuest.Client.Dialogue
         private bool _showTranslation;
         private bool _showHint;
         private int _openedFrame = -1;
+        private bool _active;
 
-        public bool IsInConversation => _npc != null;
+        /// <summary>True while the dialogue box is open (NPC conversation or a system screen such as review).</summary>
+        public bool IsInConversation => _active;
 
         public NpcCharacter CurrentNpc => _npc;
 
@@ -113,6 +115,7 @@ namespace LanguageQuest.Client.Dialogue
         {
             if (npc == null || IsInConversation) return;
 
+            _active = true;
             _npc = npc;
             _runner = null;
             _onDialogueFinished = null;
@@ -129,6 +132,32 @@ namespace LanguageQuest.Client.Dialogue
                 panel.ShowLoading(npc.DisplayName);
             }
             StartCoroutine(Load(npc));
+        }
+
+        /// <summary>
+        /// Opens the dialogue box without an NPC (vocabulary review, progress). Returns false if something is already open.
+        /// Drive it with <see cref="ShowScreen"/> and finish with <see cref="EndConversation"/>.
+        /// </summary>
+        public bool OpenSystemConversation(string title)
+        {
+            if (IsInConversation) return false;
+
+            _active = true;
+            _npc = null;
+            _runner = null;
+            _onDialogueFinished = null;
+            _screen = null;
+            _screenView = null;
+            _fallback = false;
+            _showHint = false;
+            _openedFrame = Time.frameCount;
+            SetGameplayInput(false);
+            if (panel != null)
+            {
+                panel.SetPrompt(null);
+                panel.ShowLoading(title);
+            }
+            return true;
         }
 
         /// <summary>Closes the conversation (player pressed Esc / Close).</summary>
@@ -162,7 +191,7 @@ namespace LanguageQuest.Client.Dialogue
             _onDialogueFinished = onFinished;
             _screen = null;
             _screenView = null;
-            if (data != null && !string.IsNullOrEmpty(data.npcName)) _npc.SetDisplayName(data.npcName);
+            if (_npc != null && data != null && !string.IsNullOrEmpty(data.npcName)) _npc.SetDisplayName(data.npcName);
             Render();
         }
 
@@ -378,7 +407,7 @@ namespace LanguageQuest.Client.Dialogue
             }
 
             _runner = null;
-            if (panel != null) panel.ShowLoading(_npc.DisplayName);
+            if (panel != null) panel.ShowLoading(_npc != null ? _npc.DisplayName : "");
             callback(finished);
         }
 
@@ -409,7 +438,7 @@ namespace LanguageQuest.Client.Dialogue
             var node = _runner.Current;
             var view = new DialogueView
             {
-                Speaker = string.IsNullOrEmpty(_runner.Data.npcName) ? _npc.DisplayName : _runner.Data.npcName,
+                Speaker = !string.IsNullOrEmpty(_runner.Data.npcName) ? _runner.Data.npcName : _npc != null ? _npc.DisplayName : "",
                 Line = node.text,
                 Translation = node.translationTh,
                 Hint = node.hintTh,
@@ -452,6 +481,7 @@ namespace LanguageQuest.Client.Dialogue
         {
             var npc = _npc;
             var runner = _runner;
+            _active = false;
             _npc = null;
             _runner = null;
             _onDialogueFinished = null;

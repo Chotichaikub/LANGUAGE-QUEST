@@ -1,5 +1,19 @@
 # Changelog / Implementation status
 
+## Phase 6 – Learning engine (2026-12-10) — *in PR; pending verification on developer machine*
+
+### Added
+- Backend: tables `Vocabulary` (12 seeded words with IPA + Thai meaning), `PlayerVocabulary` (5-box Leitner), `PlayerMistakes`, `PlayerProgress` (migration `AddLearningEngine`); CITY-001 step 3 tagged `mistakeType: Politeness`.
+- Quest step answers now record skill measurements and mistakes, and vocabulary steps add words to the review deck — in the same transaction as quest progress.
+- APIs: `GET /vocabulary`, `GET`/`POST /learning/review`, `GET /learning/progress`, `GET /learning/recommendations`.
+- Unity: `LearningController` — **R** vocabulary review (4-choice meanings, feedback with example and next review time), **P** progress (5 skill bars, vocabulary summary, mistakes, recommendations); `DialogueController.OpenSystemConversation`; HUD hint.
+- Tests: Leitner / rules / recorder through the API, review & progress flows, recommendations, SQL Server seed, client contract (JsonUtility-style), `LearningFlow` texts, Unity EditMode (14).
+- Docs: `docs/Architecture/phase-6-decisions.md`, API doc, README §10.
+
+### Remaining
+- Phase 7: AI and voice (AI gateway, scenario-constrained NPC, STT/TTS adapters, fallback).
+- Quest step content for the other 9 quests; audio files for vocabulary.
+
 ## Phase 5 – Quest engine (2026-12-10) — *in PR; pending verification on developer machine*
 
 ### Added

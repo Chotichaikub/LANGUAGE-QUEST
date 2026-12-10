@@ -1,3 +1,6 @@
+// Unity code (no nullable annotations). Also compiled by the .NET test projects, which enable nullable.
+#nullable disable
+
 using System;
 using System.Collections.Generic;
 

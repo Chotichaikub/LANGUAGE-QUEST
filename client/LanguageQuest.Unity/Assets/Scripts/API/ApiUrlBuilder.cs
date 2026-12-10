@@ -1,3 +1,6 @@
+// Unity code (no nullable annotations). Also compiled by the .NET test projects, which enable nullable.
+#nullable disable
+
 // Engine-independent: no UnityEngine references, so it is also compiled and unit-tested
 // under .NET by server/tests/LanguageQuest.Client.Tests. Keep it C# 9 compatible (Unity).
 #nullable disable

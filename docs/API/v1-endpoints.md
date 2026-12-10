@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2, 4, 5)
+# API v1 – endpoints (Phase 2, 4, 5, 6)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -17,6 +17,11 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | POST | `/api/v1/quests/{quest}/start` | Bearer | 200 `QuestDetail` (again = same state) | 409 `quest_locked` / `quest_already_completed`, 503 (no steps) |
 | POST | `/api/v1/quests/{quest}/steps/{n}/submit` | Bearer | 200 `StepResult` (`alreadyPassed` for retries) | 400 `validation_failed`, 404 `step_not_found`, 409 `quest_not_started` / `step_out_of_order` / `quest_already_completed` / `concurrent_update` |
 | POST | `/api/v1/quests/{quest}/complete` | Bearer | 200 `QuestCompletion` (repeat = `alreadyCompleted: true`, no second reward) | 409 `quest_not_started` / `steps_incomplete` / `concurrent_update` |
+| GET | `/api/v1/vocabulary?languageCode=en&levelCode=A1&category=Cafe` | – | 200 `Vocabulary[]` | 400 |
+| GET | `/api/v1/learning/review?limit=10` | Bearer | 200 `ReviewQueue` (due words, 4 meaning options each) | 401 |
+| POST | `/api/v1/learning/review` | Bearer | 200 `ReviewResult` | 400, 401, 404 `word_not_learned` |
+| GET | `/api/v1/learning/progress` | Bearer | 200 `LearningProgress` | 401 |
+| GET | `/api/v1/learning/recommendations` | Bearer | 200 `Recommendation[]` | 401 |
 | GET | `/api/v1/npcs?locationCode=CITY_COFFEE_SHOP&languageCode=en` | – | 200 `Npc[]` (both filters optional) | 400 (inactive/unknown language), 404 `location_not_found` |
 | GET | `/api/v1/dialogues/{dialogueCode}` | – | 200 `Dialogue` | 404 `dialogue_not_found`, 503 `dialogue_unavailable` (stored content invalid) |
 
@@ -80,4 +85,24 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
   "alreadyCompleted": false, "leveledUp": false,
   "player": { "playerLevel": 1, "totalExp": 50, "coins": 10, "expForNextLevel": 100 } }
 // PlayerProfile now also has "expForNextLevel".
+
+// Phase 6 – learning
+// Vocabulary
+{ "vocabularyId": 1, "word": "latte", "pronunciation": "/ˈlɑːteɪ/", "meaningTh": "ลาเต้ (กาแฟใส่นม)",
+  "exampleSentence": "Can I have a latte, please?", "audioUrl": null, "levelCode": "A1", "category": "Cafe" }
+// ReviewQueue — the item has no meaning; the right one is among the options
+{ "dueCount": 5, "nextDueAt": "2026-12-10T10:00:00Z",
+  "items": [ { "vocabularyId": 4, "word": "to go", "pronunciation": "/tə ɡoʊ/", "exampleSentence": "...", "box": 1,
+               "nextReviewAt": "...", "options": [ { "vocabularyId": 2, "meaningTh": "เล็ก" }, { "vocabularyId": 4, "meaningTh": "ใส่แก้วกลับบ้าน" }, ... ] } ] }
+// POST /learning/review
+{ "vocabularyId": 4, "chosenVocabularyId": 4 }
+// ReviewResult
+{ "vocabularyId": 4, "correct": true, "word": "to go", "meaningTh": "ใส่แก้วกลับบ้าน", "exampleSentence": "...",
+  "box": 2, "masteryScore": 25, "nextReviewAt": "2026-12-12T10:00:00Z" }
+// LearningProgress — score = average of the last 20 measurements; attempts 0 = no data
+{ "skills": [ { "skill": "Listening", "score": 100, "attempts": 1 }, ... 5 skills ],
+  "vocabulary": { "learned": 5, "mastered": 0, "due": 5 },
+  "recentMistakes": [ { "mistakeType": "Politeness", "count": 1 }, { "mistakeType": "Grammar", "count": 0 }, ... ] }
+// Recommendation — kind: Review | Quest
+{ "kind": "Quest", "questCode": "CITY-001", "title": "Order Coffee", "reasonTh": "ทำเควสต์ที่ค้างไว้ให้จบ", "skill": null }
 ```
