@@ -17,7 +17,27 @@ public sealed record QuestStepDto(
     IReadOnlyList<ChoiceOptionDto> Options,
     string? HintTh,
     string? Prompt,
-    bool AllowTextFallback);
+    bool AllowTextFallback)
+{
+    // ---- MVP2 (M2.1), additive ----
+
+    /// <summary>Stable step id; POST .../steps/{stepKey}/submit accepts it instead of the order.</summary>
+    public string StepKey { get; init; } = string.Empty;
+
+    /// <summary>Listening: text of what is heard (shown until audio exists).</summary>
+    public string? Transcript { get; init; }
+
+    public string? StimulusKey { get; init; }
+
+    /// <summary>MatchVocabulary: items to match (content order).</summary>
+    public IReadOnlyList<ChoiceOptionDto> MatchLeft { get; init; } = [];
+
+    /// <summary>MatchVocabulary: meanings in shuffled order, with ids that do not reveal the pairs.</summary>
+    public IReadOnlyList<ChoiceOptionDto> MatchRight { get; init; } = [];
+
+    /// <summary>ArrangeSentence: shuffled word tiles.</summary>
+    public IReadOnlyList<ChoiceOptionDto> Tiles { get; init; } = [];
+}
 
 public sealed record VocabularyWordDto(string Word, string MeaningTh, string? Example);
 
@@ -41,13 +61,37 @@ public sealed record QuestDetailDto(
     int MistakeCount,
     int? Score,
     bool CanComplete,
-    IReadOnlyList<QuestStepDto> Steps);
+    IReadOnlyList<QuestStepDto> Steps)
+{
+    // ---- MVP2 quest contract (M2.1), additive ----
+    public IReadOnlyList<string> Objectives { get; init; } = [];
+
+    public IReadOnlyList<string> Skills { get; init; } = [];
+
+    public QuestScenarioDto? Scenario { get; init; }
+
+    public int EstimatedMinutes { get; init; }
+
+    public int PassScore { get; init; }
+
+    public bool IsCheckpoint { get; init; }
+
+    /// <summary>Codes of the quests that must be completed first.</summary>
+    public IReadOnlyList<string> Prerequisites { get; init; } = [];
+
+    /// <summary>Prerequisites not completed yet (why the quest is locked).</summary>
+    public IReadOnlyList<string> MissingPrerequisites { get; init; } = [];
+}
+
+public sealed record QuestScenarioDto(string? Location, string? NpcRole, string? NpcCode, string? Context);
 
 /// <summary>Body of POST /quests/{quest}/steps/{stepOrder}/submit. Which field is needed depends on the step type.</summary>
 /// <param name="Completed">Dialogue / Vocabulary: the player finished the step.</param>
 /// <param name="OptionId">MultipleChoice: the chosen option id.</param>
 /// <param name="Text">Speaking (text fallback) / Writing: what the player typed or said.</param>
-public sealed record SubmitStepRequest(bool? Completed, string? OptionId, string? Text);
+/// <param name="Matches">MatchVocabulary: "leftId:rightId" pairs.</param>
+/// <param name="Order">ArrangeSentence: tile ids in the chosen order.</param>
+public sealed record SubmitStepRequest(bool? Completed, string? OptionId, string? Text, IReadOnlyList<string>? Matches = null, IReadOnlyList<string>? Order = null);
 
 /// <param name="AlreadyPassed">The step had been passed before (retried request); nothing changed.</param>
 /// <param name="SampleAnswer">Model answer, shown after a Speaking step is passed.</param>
@@ -59,7 +103,16 @@ public sealed record StepResultDto(
     string? SampleAnswer,
     int CurrentStepOrder,
     int MistakeCount,
-    bool CanComplete);
+    bool CanComplete)
+{
+    /// <summary>Score of this attempt, 0–100 (MVP2).</summary>
+    public int Score { get; init; }
+
+    /// <summary>Dimension scores of this attempt (MVP2 §6), e.g. taskCompletion, meaning, pragmatics.</summary>
+    public IReadOnlyList<DimensionScoreDto> Dimensions { get; init; } = [];
+}
+
+public sealed record DimensionScoreDto(string Name, int Score);
 
 public sealed record PlayerStatsDto(int PlayerLevel, long TotalExp, long Coins, long ExpForNextLevel);
 
@@ -91,5 +144,36 @@ public interface IQuestService
     Task<Result<StepResultDto>> SubmitStepAsync(
         Guid userId, string questKey, int stepOrder, SubmitStepRequest request, CancellationToken cancellationToken);
 
+    /// <summary>Same as <see cref="SubmitStepAsync(Guid, string, int, SubmitStepRequest, CancellationToken)"/> with the step's key (MVP2).</summary>
+    Task<Result<StepResultDto>> SubmitStepByKeyAsync(
+        Guid userId, string questKey, string stepKey, SubmitStepRequest request, CancellationToken cancellationToken);
+
+    /// <summary>Learning path for the Quest Board (MVP2): quests grouped by CEFR level with the player's status.</summary>
+    Task<Result<QuestPathDto>> GetPathAsync(Guid userId, CancellationToken cancellationToken);
+
     Task<Result<QuestCompletionDto>> CompleteAsync(Guid userId, string questKey, CancellationToken cancellationToken);
 }
+
+// ---- MVP2 learning path (GET /api/v1/quests/path) ----
+
+/// <param name="Playable">The quest has steps (planned quests are listed but cannot be started yet).</param>
+public sealed record QuestPathItemDto(
+    string QuestCode,
+    string Title,
+    string LevelCode,
+    string ZoneCode,
+    string? NpcRole,
+    int EstimatedMinutes,
+    int RewardExp,
+    int RewardCoins,
+    string Status,
+    bool Playable,
+    bool IsCheckpoint,
+    int StepCount,
+    int? Score,
+    IReadOnlyList<string> Skills,
+    IReadOnlyList<string> MissingPrerequisites);
+
+public sealed record QuestPathLevelDto(string LevelCode, int Completed, int Total, IReadOnlyList<QuestPathItemDto> Quests);
+
+public sealed record QuestPathDto(IReadOnlyList<QuestPathLevelDto> Levels);

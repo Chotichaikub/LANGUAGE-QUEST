@@ -20,4 +20,15 @@ public static class QuestAvailability
 
         return playerLevel >= zoneRequiredLevel ? QuestStatus.Available : QuestStatus.Locked;
     }
+
+    /// <summary>
+    /// MVP2: a quest with prerequisites is available exactly when all of them are completed (the zone level
+    /// is not used then); a quest without prerequisites keeps the zone-level rule. Stored progress always wins.
+    /// </summary>
+    public static QuestStatus Resolve(int playerLevel, int zoneRequiredLevel, QuestStatus? storedStatus, int prerequisiteCount, int prerequisitesCompleted)
+    {
+        if (storedStatus is { } status) return status;
+        if (prerequisiteCount > 0) return prerequisitesCompleted >= prerequisiteCount ? QuestStatus.Available : QuestStatus.Locked;
+        return Resolve(playerLevel, zoneRequiredLevel, null);
+    }
 }

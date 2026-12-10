@@ -74,6 +74,10 @@ internal sealed class QuestConfiguration : IEntityTypeConfiguration<Quest>
             t.HasCheckConstraint("CK_Quests_LevelCode", ConfigurationHelpers.EnumCheck<CefrLevel>(nameof(Quest.LevelCode)));
             t.HasCheckConstraint("CK_Quests_QuestType", ConfigurationHelpers.EnumCheck<QuestType>(nameof(Quest.QuestType)));
             t.HasCheckConstraint("CK_Quests_Rewards", "[RewardExp] >= 0 AND [RewardCoins] >= 0");
+            t.HasCheckConstraint("CK_Quests_PassScore", "[PassScore] >= 0 AND [PassScore] <= 100");
+            t.HasCheckConstraint("CK_Quests_EstimatedMinutes", "[EstimatedMinutes] >= 1");
+            t.HasCheckConstraint("CK_Quests_ContentVersion", "[ContentVersion] >= 1");
+            t.HasCheckConstraint("CK_Quests_Json", "ISJSON([ObjectivesJson]) = 1 AND ISJSON([SkillsJson]) = 1 AND ISJSON([ScenarioJson]) = 1");
         });
         builder.HasKey(q => q.QuestId);
         builder.Property(q => q.QuestId).ValueGeneratedNever();
@@ -96,7 +100,18 @@ internal sealed class QuestConfiguration : IEntityTypeConfiguration<Quest>
         // GET /quests filters by language and level.
         builder.HasIndex(q => new { q.LanguageId, q.LevelCode });
 
-        builder.HasData(SeedData.Quests);
+        // MVP2 (M2.1) quest contract. Quests and steps are no longer seed data: content/<lang>/quests/*.json is the
+        // source of truth, written by ContentImporter (rows created by earlier migrations are kept and renamed).
+        builder.Property(q => q.LegacyCode).HasMaxLength(Quest.LegacyCodeMaxLength);
+        builder.HasIndex(q => q.LegacyCode).IsUnique().HasFilter("[LegacyCode] IS NOT NULL");
+        builder.Property(q => q.ObjectivesJson).IsRequired().HasDefaultValue("[]");
+        builder.Property(q => q.SkillsJson).IsRequired().HasDefaultValue("[]");
+        builder.Property(q => q.ScenarioJson).IsRequired().HasDefaultValue("{}");
+        builder.Property(q => q.EstimatedMinutes).HasDefaultValue(5);
+        builder.Property(q => q.PassScore).HasDefaultValue(70);
+        builder.Property(q => q.IsCheckpoint).HasDefaultValue(false);
+        builder.Property(q => q.ContentVersion).HasDefaultValue(1);
+        builder.Property(q => q.ContentHash).HasMaxLength(64);
     }
 }
 
@@ -116,8 +131,8 @@ internal sealed class QuestStepConfiguration : IEntityTypeConfiguration<QuestSte
         builder.Property(s => s.Instruction).HasMaxLength(QuestStep.InstructionMaxLength).IsRequired();
         builder.Property(s => s.ContentJson).IsRequired();
         builder.HasIndex(s => new { s.QuestId, s.StepOrder }).IsUnique();
-
-        builder.HasData(SeedData.QuestSteps);
+        builder.Property(s => s.StepKey).HasMaxLength(QuestStep.StepKeyMaxLength).IsRequired().HasDefaultValue("");
+        builder.HasIndex(s => new { s.QuestId, s.StepKey }).IsUnique().HasFilter("[StepKey] <> ''");
     }
 }
 
@@ -167,5 +182,35 @@ internal sealed class RewardTransactionConfiguration : IEntityTypeConfiguration<
 
         // The idempotency guarantee: one reward per player, quest and source — enforced by SQL Server.
         builder.HasIndex(r => new { r.PlayerId, r.QuestId, r.Source }).IsUnique();
+    }
+}
+
+internal sealed class QuestPrerequisiteConfiguration : IEntityTypeConfiguration<QuestPrerequisite>
+{
+    public void Configure(EntityTypeBuilder<QuestPrerequisite> builder)
+    {
+        builder.ToTable("QuestPrerequisites", t => t.HasCheckConstraint("CK_QuestPrerequisites_NotSelf", "[QuestId] <> [RequiredQuestId]"));
+        builder.HasKey(p => new { p.QuestId, p.RequiredQuestId });
+        builder.HasOne<Quest>().WithMany().HasForeignKey(p => p.QuestId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne<Quest>().WithMany().HasForeignKey(p => p.RequiredQuestId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(p => p.RequiredQuestId);
+    }
+}
+
+internal sealed class PlayerQuestStepConfiguration : IEntityTypeConfiguration<PlayerQuestStep>
+{
+    public void Configure(EntityTypeBuilder<PlayerQuestStep> builder)
+    {
+        builder.ToTable("PlayerQuestSteps", t =>
+        {
+            t.HasCheckConstraint("CK_PlayerQuestSteps_BestScore", "[BestScore] >= 0 AND [BestScore] <= 100");
+            t.HasCheckConstraint("CK_PlayerQuestSteps_Attempts", "[Attempts] >= 0");
+            t.HasCheckConstraint("CK_PlayerQuestSteps_StepOrder", "[StepOrder] >= 1");
+            t.HasCheckConstraint("CK_PlayerQuestSteps_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+        });
+        builder.HasKey(s => s.PlayerQuestStepId);
+        builder.Property(s => s.DimensionsJson).IsRequired();
+        builder.HasOne<PlayerQuest>().WithMany().HasForeignKey(s => s.PlayerQuestId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(s => new { s.PlayerQuestId, s.StepOrder }).IsUnique();
     }
 }

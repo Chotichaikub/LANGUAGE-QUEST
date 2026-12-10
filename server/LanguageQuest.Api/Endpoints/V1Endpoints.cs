@@ -79,6 +79,12 @@ public static class V1Endpoints
         // ---- quest engine (authenticated; {quest} = quest id or code, e.g. 5 or CITY-001) ----
         var quests = v1.MapGroup("/quests").RequireAuthorization();
 
+        // MVP2: learning path for the Quest Board (literal segment, so it wins over /{quest}).
+        quests.MapGet("/path", async (ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetPathAsync(userId, ct))
+                : Results.Unauthorized());
+
         quests.MapGet("/{quest}", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
             user.GetUserId() is { } userId
                 ? ToResult(await service.GetAsync(userId, quest, ct))
@@ -93,6 +99,13 @@ public static class V1Endpoints
             string quest, int stepOrder, SubmitStepRequest request, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
             user.GetUserId() is { } userId
                 ? ToResult(await service.SubmitStepAsync(userId, quest, stepOrder, request, ct))
+                : Results.Unauthorized());
+
+        // MVP2: submit by the step's key (content "id") instead of its order.
+        quests.MapPost("/{quest}/steps/{stepKey}/submit", async (
+            string quest, string stepKey, SubmitStepRequest request, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.SubmitStepByKeyAsync(userId, quest, stepKey, request, ct))
                 : Results.Unauthorized());
 
         quests.MapPost("/{quest}/complete", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 9,
+  "questCode": "B1-OFFICE-001",
+  "legacyCode": "OFFICE-002",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_WORKSPACE",
+  "questType": "ProblemSolving",
+  "title": "Report a Technical Problem",
+  "description": "Explain the symptoms, the impact and what you have tried.",
+  "scenario": {
+    "npcRole": "Colleague"
+  },
+  "objectives": [],
+  "skills": [
+    "Speaking",
+    "Writing"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 2,
+  "steps": []
+}

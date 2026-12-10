@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "questId": 5,
+  "questCode": "A1-CITY-001",
+  "legacyCode": "CITY-001",
+  "contentVersion": 2,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_COFFEE_SHOP",
+  "questType": "Story",
+  "title": "Order a Coffee",
+  "description": "Order a drink at the coffee shop: size, type and to go or for here.",
+  "scenario": {
+    "location": "Coffee Shop",
+    "npcRole": "Barista",
+    "npcCode": "BARISTA",
+    "context": "The player wants a drink before work."
+  },
+  "objectives": [
+    "Recognize drink and size vocabulary",
+    "Make a polite order",
+    "Say if the drink is for here or to go"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Vocabulary",
+    "Pragmatics"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "order-dialogue",
+      "type": "DialogueChoice",
+      "instruction": "Talk to Mia the barista and order a drink.",
+      "npcCode": "BARISTA",
+      "dialogueCode": "DLG-CITY-001-ORDER"
+    },
+    {
+      "order": 2,
+      "id": "drink-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn the words you need to order a drink.",
+      "words": [
+        {
+          "word": "latte",
+          "meaningTh": "ลาเต้ (กาแฟใส่นม)",
+          "example": "Can I have a latte, please?"
+        },
+        {
+          "word": "small",
+          "meaningTh": "เล็ก",
+          "example": "A small coffee, please."
+        },
+        {
+          "word": "large",
+          "meaningTh": "ใหญ่",
+          "example": "I'd like a large tea."
+        },
+        {
+          "word": "to go",
+          "meaningTh": "กลับบ้าน / ใส่แก้วกลับ",
+          "example": "Is that for here or to go?"
+        },
+        {
+          "word": "please",
+          "meaningTh": "กรุณา (คำสุภาพ)",
+          "example": "One coffee, please."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "polite-order",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most polite way to order.",
+      "question": "The barista asks: \"What can I get for you?\" How do you order a small latte politely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give me latte."
+        },
+        {
+          "id": "b",
+          "text": "Can I have a small latte, please?"
+        },
+        {
+          "id": "c",
+          "text": "Latte small now."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "ใช้ Can I have ... , please? เพื่อความสุภาพ"
+    },
+    {
+      "order": 4,
+      "id": "order-own-words",
+      "type": "SpeakResponse",
+      "instruction": "Say your order out loud (or type it).",
+      "prompt": "Order a large coffee to go.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขนาดใหญ่",
+          "any": [
+            "large",
+            "big"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "เครื่องดื่ม",
+          "any": [
+            "coffee",
+            "latte",
+            "americano",
+            "espresso",
+            "cappuccino"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "กลับบ้าน",
+          "any": [
+            "to go",
+            "take away",
+            "takeaway",
+            "to take away"
+          ]
+        },
+        {
+          "labelTh": "คำสุภาพ",
+          "any": [
+            "please",
+            "could i",
+            "can i",
+            "may i",
+            "i'd like",
+            "i would like"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Can I have a large coffee to go, please?",
+        "I'd like a large coffee to go, please.",
+        "Could I get a big coffee to take away, please?"
+      ],
+      "sampleAnswer": "Can I have a large coffee to go, please?",
+      "hintTh": "บอกขนาด (large) + เครื่องดื่ม (coffee) + to go และใช้คำสุภาพ เช่น Can I have ... , please?"
+    }
+  ]
+}

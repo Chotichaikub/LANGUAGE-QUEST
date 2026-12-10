@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 4,
+  "questCode": "A1-SCHOOL-002",
+  "legacyCode": "SCHOOL-002",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "ProblemSolving",
+  "title": "Can You Help Me?",
+  "description": "Politely ask a classmate for help and say thank you.",
+  "scenario": {
+    "npcRole": "Classmate"
+  },
+  "objectives": [],
+  "skills": [
+    "Speaking",
+    "Pragmatics"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 2,
+  "steps": []
+}

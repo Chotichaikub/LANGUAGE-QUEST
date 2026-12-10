@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "questId": 2,
+  "questCode": "A1-HOME-003",
+  "legacyCode": "HOME-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Vocabulary",
+  "title": "A Day in My Life",
+  "description": "Talk about your daily routine and the time you do things.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Roommate",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam asks about your normal day."
+  },
+  "objectives": [
+    "Use routine verbs (wake up, have breakfast, go to work)",
+    "Tell the time with at + time",
+    "Describe your morning in the present simple"
+  ],
+  "skills": [
+    "Listening",
+    "Reading",
+    "Writing",
+    "Vocabulary",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A1-HOME-001"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "routine-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for your day.",
+      "words": [
+        {
+          "word": "wake up",
+          "meaningTh": "ตื่นนอน",
+          "example": "I wake up at 6:30."
+        },
+        {
+          "word": "have breakfast",
+          "meaningTh": "กินอาหารเช้า",
+          "example": "I have breakfast at 7."
+        },
+        {
+          "word": "go to work",
+          "meaningTh": "ไปทำงาน",
+          "example": "I go to work by bus."
+        },
+        {
+          "word": "every day",
+          "meaningTh": "ทุกวัน",
+          "example": "I drink coffee every day."
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "match-routine",
+      "type": "MatchVocabulary",
+      "instruction": "Match each activity with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "wake up",
+          "right": "ตื่นนอน"
+        },
+        {
+          "id": "p2",
+          "left": "have breakfast",
+          "right": "กินอาหารเช้า"
+        },
+        {
+          "id": "p3",
+          "left": "go to work",
+          "right": "ไปทำงาน"
+        },
+        {
+          "id": "p4",
+          "left": "go to bed",
+          "right": "เข้านอน"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "listen-sam",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Sam says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/home-003-sam-morning",
+      "transcript": "I wake up at seven. I have breakfast at half past seven, and I go to work at eight.",
+      "question": "What time does Sam have breakfast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At seven"
+        },
+        {
+          "id": "b",
+          "text": "At half past seven"
+        },
+        {
+          "id": "c",
+          "text": "At eight"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "half past seven = 7:30 (เจ็ดโมงครึ่ง)"
+    },
+    {
+      "order": 4,
+      "id": "arrange-routine",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I wake up at six every day.",
+      "hintTh": "ประธาน + กริยา + at + เวลา + every day"
+    },
+    {
+      "order": 5,
+      "id": "write-morning",
+      "type": "WriteResponse",
+      "instruction": "Write two sentences about your morning.",
+      "prompt": "What do you do in the morning? Write what you do and what time.",
+      "requiredConcepts": [
+        {
+          "labelTh": "กิจวัตร (กริยา)",
+          "any": [
+            "wake up",
+            "get up",
+            "have breakfast",
+            "eat breakfast",
+            "go to work",
+            "go to school",
+            "take a shower",
+            "drink coffee",
+            "brush my teeth"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "บอกเวลา (at ...)",
+          "any": [
+            "at"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "พูดถึงตัวเอง (I ...)",
+          "any": [
+            "i"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "I wake up at six. I have breakfast at seven.",
+        "I get up at 7 and I go to work at 8."
+      ],
+      "sampleAnswer": "I wake up at six. I have breakfast at seven and I go to work at eight.",
+      "hintTh": "ใช้ I + กริยา + at + เวลา เช่น I wake up at six."
+    }
+  ]
+}

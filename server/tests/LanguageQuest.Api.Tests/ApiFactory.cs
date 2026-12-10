@@ -34,6 +34,7 @@ public sealed class ApiFactory(Action<IWebHostBuilder>? configure = null) : WebA
         builder.UseSetting("ConnectionStrings:LanguageQuest", "Server=unused-in-tests;Database=unused");
         builder.UseSetting("RateLimiting:AuthPermitPerMinute", "1000");
         builder.UseSetting("Database:MigrateOnStartup", "false"); // in-memory provider: EnsureCreated below
+        builder.UseSetting("Content:ImportOnStartup", "false"); // imported after EnsureCreated below
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IDatabaseConnectivity>();
@@ -53,6 +54,12 @@ public sealed class ApiFactory(Action<IWebHostBuilder>? configure = null) : WebA
         var host = base.CreateHost(builder);
         using var scope = host.Services.CreateScope();
         scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>().Database.EnsureCreated(); // applies seed data
+
+        // MVP2: quests and steps come from the repository's content files, as in Development.
+        var importer = scope.ServiceProvider.GetRequiredService<LanguageQuest.Infrastructure.Content.ContentImporter>();
+        var report = importer.ImportAsync(LanguageQuest.Infrastructure.Content.ContentImporter.DefaultPath(AppContext.BaseDirectory), CancellationToken.None)
+            .GetAwaiter().GetResult();
+        if (!report.Succeeded) throw new InvalidOperationException("Content import failed: " + string.Join("; ", report.Errors));
         return host;
     }
 

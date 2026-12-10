@@ -144,7 +144,7 @@ public sealed class QuestStepContentTests
         Assert.Equal(passed ? "Can I have a large coffee to go, please?" : null, result.SampleAnswer);
         if (!passed)
         {
-            Assert.StartsWith("ยังขาดคำว่า:", result.FeedbackTh, StringComparison.Ordinal);
+            Assert.StartsWith("ยังขาด: ", result.FeedbackTh, StringComparison.Ordinal); // MVP1 expectedPhrases still work as single-alternative concepts
         }
     }
 

@@ -66,8 +66,9 @@ public sealed class LearningEndpointTests : IDisposable
             Assert.Equal(4, progress.RecentMistakes.Count);
             Assert.Equal(0, queue!.DueCount);
             Assert.Null(queue.NextDueAt);
-            var only = Assert.Single(recs!);
-            Assert.Equal(("Quest", "CITY-001"), (only.Kind, only.QuestCode)); // only quest with steps so far
+            // Playable and unlocked: A1-HOME-001 and A1-CITY-001 (A1-HOME-003 needs A1-HOME-001 first).
+            Assert.Equal(["A1-HOME-001", "A1-CITY-001"], recs!.Select(r => r.QuestCode));
+            Assert.All(recs!, r => Assert.Equal("Quest", r.Kind));
         }
     }
 
@@ -117,9 +118,10 @@ public sealed class LearningEndpointTests : IDisposable
             Assert.Equal(1, progress.RecentMistakes.Single(m => m.MistakeType == "Vocabulary").Count);
 
             var recs = await client.GetFromJsonAsync<List<RecommendationDto>>("/api/v1/learning/recommendations", Ct);
-            var review = Assert.Single(recs!); // CITY-001 is completed, so only the review is left
+            var review = recs![0]; // the due review comes first; A1-CITY-001 is completed and no longer recommended
             Assert.Equal("Review", review.Kind);
             Assert.Contains("3", review.ReasonTh, StringComparison.Ordinal);
+            Assert.DoesNotContain(recs, r => r.QuestCode == "A1-CITY-001");
         }
     }
 

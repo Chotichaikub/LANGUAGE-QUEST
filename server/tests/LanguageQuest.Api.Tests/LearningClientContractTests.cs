@@ -51,7 +51,7 @@ public sealed class LearningClientContractTests : IDisposable
 
             var recs = Read<RecommendationListData>(ApiJson.WrapArray(await client.GetStringAsync("/api/v1/learning/recommendations", Ct)));
             Assert.Equal("Review", recs.items[0].kind);
-            Assert.Contains(recs.items, r => r.kind == "Quest" && r.questCode == "CITY-001"); // in progress: finish it
+            Assert.Contains(recs.items, r => r.kind == "Quest" && r.questCode == "A1-CITY-001"); // in progress: finish it
             Assert.Contains("ทำเควสต์ที่ค้างไว้ให้จบ", LearningFlow.SummaryText(progress, recs.items), StringComparison.Ordinal);
         }
     }

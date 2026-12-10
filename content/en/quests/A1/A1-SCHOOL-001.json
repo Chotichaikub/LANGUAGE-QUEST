@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 3,
+  "questCode": "A1-SCHOOL-001",
+  "legacyCode": "SCHOOL-001",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Story",
+  "title": "Classroom English",
+  "description": "Understand basic classroom instructions from your teacher.",
+  "scenario": {
+    "npcRole": "Teacher"
+  },
+  "objectives": [],
+  "skills": [
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 1,
+  "steps": []
+}

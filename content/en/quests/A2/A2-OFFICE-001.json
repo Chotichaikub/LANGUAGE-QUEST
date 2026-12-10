@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "questId": 8,
+  "questCode": "A2-OFFICE-001",
+  "legacyCode": "OFFICE-001",
+  "contentVersion": 1,
+  "status": "planned",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_WORKSPACE",
+  "questType": "Story",
+  "title": "My First Day at Work",
+  "description": "Introduce yourself to colleagues and ask about basic procedures.",
+  "scenario": {
+    "npcRole": "Colleague"
+  },
+  "objectives": [],
+  "skills": [
+    "Speaking",
+    "Listening"
+  ],
+  "prerequisites": [],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 1,
+  "steps": []
+}

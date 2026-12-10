@@ -35,6 +35,12 @@ public enum QuestStepType
     Listening = 4,
     Speaking = 5,
     Writing = 6,
+
+    /// <summary>MVP2: match words with meanings (pairs).</summary>
+    MatchVocabulary = 7,
+
+    /// <summary>MVP2: put shuffled word tiles in the right order.</summary>
+    ArrangeSentence = 8,
 }
 
 /// <summary>Quest states from handoff §4: LOCKED → AVAILABLE → IN_PROGRESS → COMPLETED (+ optional FAILED).</summary>

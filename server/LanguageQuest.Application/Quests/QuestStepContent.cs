@@ -45,6 +45,29 @@ public sealed class QuestStepContent
     /// <summary>Optional: mistake type recorded when this step is failed (Grammar, Vocabulary, Comprehension, Politeness).</summary>
     public string? MistakeType { get; init; }
 
+    // ---- MVP2 (M2.1) ----
+
+    /// <summary>Listening: what is heard. Shown as text until audio exists (no pronunciation is inferred from it).</summary>
+    public string? Transcript { get; init; }
+
+    /// <summary>Listening: audio asset key for later (e.g. "audio/a1/order-coffee-01").</summary>
+    public string? StimulusKey { get; init; }
+
+    /// <summary>MatchVocabulary: pairs to match.</summary>
+    public IReadOnlyList<Pair>? Pairs { get; init; }
+
+    /// <summary>ArrangeSentence: the sentence; its words are shuffled into tiles.</summary>
+    public string? Sentence { get; init; }
+
+    /// <summary>ArrangeSentence: other correct word orders.</summary>
+    public IReadOnlyList<string>? AcceptedOrders { get; init; }
+
+    /// <summary>Speaking / Writing: complete answers that are correct (paraphrases are matched by similarity).</summary>
+    public IReadOnlyList<string>? AcceptedAnswers { get; init; }
+
+    /// <summary>Speaking / Writing: ideas the answer must contain; any of the alternatives counts.</summary>
+    public IReadOnlyList<Concept>? RequiredConcepts { get; init; }
+
     /// <summary>Parses ContentJson. Returns null for invalid JSON (logged by the caller as a data bug).</summary>
     public static QuestStepContent? Parse(string? json)
     {
@@ -63,74 +86,43 @@ public sealed class QuestStepContent
         }
     }
 
-    /// <summary>Client view of the step: answers stripped.</summary>
-    public QuestStepDto ToClient(int stepOrder, string stepType, string instruction) => new(
-        stepOrder,
-        stepType,
-        instruction,
-        NpcCode,
-        DialogueCode,
-        [.. (Words ?? []).Select(w => new VocabularyWordDto(w.Word, w.MeaningTh, w.Example))],
-        Question,
-        [.. (Options ?? []).Select(o => new ChoiceOptionDto(o.Id, o.Text))],
-        HintTh,
-        Prompt,
-        AllowTextFallback);
+    /// <summary>Client view of the step: answers stripped; match options and tiles shuffled with <paramref name="shuffleSeed"/>.</summary>
+    public QuestStepDto ToClient(int stepOrder, string stepType, string instruction, string? stepKey = null, string? shuffleSeed = null)
+    {
+        var seed = shuffleSeed ?? stepOrder.ToString(CultureInfo.InvariantCulture);
+        return new QuestStepDto(
+            stepOrder,
+            stepType,
+            instruction,
+            NpcCode,
+            DialogueCode,
+            [.. (Words ?? []).Select(w => new VocabularyWordDto(w.Word, w.MeaningTh, w.Example))],
+            Question,
+            [.. (Options ?? []).Select(o => new ChoiceOptionDto(o.Id, o.Text))],
+            HintTh,
+            Prompt,
+            AllowTextFallback)
+        {
+            StepKey = stepKey ?? string.Empty,
+            Transcript = Transcript,
+            StimulusKey = StimulusKey,
+            MatchLeft = [.. (Pairs ?? []).Select(p => new ChoiceOptionDto(p.Id, p.Left))],
+            MatchRight = stepType == "MatchVocabulary" ? [.. StepShuffle.MatchRight(this, seed).Select(r => new ChoiceOptionDto(r.Id, r.Text))] : [],
+            Tiles = stepType == "ArrangeSentence" ? [.. StepShuffle.Tiles(this, seed).Select(t => new ChoiceOptionDto(t.Id, t.Text))] : [],
+        };
+    }
 
     /// <summary>
-    /// Checks an answer. Returns null with a validation message when the request does not fit the step type.
+    /// Checks an answer with the evaluator of <paramref name="stepType"/> (<see cref="StepEvaluators"/>).
+    /// Returns null with a validation message when the request does not fit the step type.
     /// </summary>
-    public (StepEvaluation? Result, string? ValidationError) Evaluate(string stepType, SubmitStepRequest request)
+    public (StepEvaluation? Result, string? ValidationError) Evaluate(string stepType, SubmitStepRequest request, string? shuffleSeed = null)
     {
         ArgumentNullException.ThrowIfNull(request);
-
-        switch (stepType)
-        {
-            case "Dialogue":
-            case "Vocabulary":
-                return request.Completed is true
-                    ? (new StepEvaluation(true, "เยี่ยม! ไปขั้นต่อไปกัน", null), null)
-                    : (null, "completed must be true for this step.");
-
-            case "MultipleChoice":
-            {
-                var chosen = request.OptionId?.Trim();
-                if (string.IsNullOrEmpty(chosen) || (Options ?? []).All(o => o.Id != chosen))
-                {
-                    return (null, "optionId must be one of the step's options.");
-                }
-
-                return string.Equals(chosen, CorrectOptionId, StringComparison.Ordinal)
-                    ? (new StepEvaluation(true, "ถูกต้อง!", null), null)
-                    : (new StepEvaluation(false, string.IsNullOrWhiteSpace(HintTh) ? "ยังไม่ถูก ลองอีกครั้ง" : "ยังไม่ถูก: " + HintTh, null), null);
-            }
-
-            case "Speaking":
-            case "Writing":
-            {
-                if (stepType == "Speaking" && !AllowTextFallback)
-                {
-                    return (null, "This speaking step needs voice input (available in a later phase).");
-                }
-
-                var text = request.Text?.Trim();
-                if (string.IsNullOrEmpty(text) || text.Length > MaxAnswerLength)
-                {
-                    return (null, $"text is required (1-{MaxAnswerLength} characters).");
-                }
-
-                var normalized = Normalize(text);
-                var missing = (ExpectedPhrases ?? [])
-                    .Where(p => !ContainsPhrase(normalized, Normalize(p)))
-                    .ToList();
-                return missing.Count == 0
-                    ? (new StepEvaluation(true, "ยอดเยี่ยม! ประโยคครบถ้วน", SampleAnswer), null)
-                    : (new StepEvaluation(false, "ยังขาดคำว่า: " + string.Join(", ", missing), null), null);
-            }
-
-            default:
-                return (null, $"Step type '{stepType}' is not supported yet.");
-        }
+        var evaluator = StepEvaluators.For(stepType);
+        return evaluator is null
+            ? (null, $"Step type '{stepType}' is not supported yet.")
+            : evaluator.Evaluate(this, request, shuffleSeed ?? string.Empty);
     }
 
     /// <summary>Lower case, letters/digits/apostrophes kept, everything else becomes single spaces.</summary>
@@ -156,16 +148,28 @@ public sealed class QuestStepContent
     }
 
     /// <summary>Whole-word phrase match on normalized text ("to go" matches "to go please", not "togo").</summary>
-    private static bool ContainsPhrase(string normalizedText, string normalizedPhrase) =>
+    public static bool ContainsPhrase(string normalizedText, string normalizedPhrase) =>
         normalizedPhrase.Length > 0 && $" {normalizedText} ".Contains($" {normalizedPhrase} ", StringComparison.Ordinal);
 
     public sealed record VocabularyEntry(string Word, string MeaningTh, string? Example);
 
     public sealed record Option(string Id, string Text);
+
+    public sealed record Pair(string Id, string Left, string Right);
+
+    /// <param name="Dimension">taskCompletion (default) | vocabulary | grammar | pragmatics.</param>
+    public sealed record Concept(string LabelTh, IReadOnlyList<string> Any, string? Dimension = null);
 }
 
 /// <param name="SampleAnswer">Model answer revealed after passing (Speaking/Writing).</param>
-public sealed record StepEvaluation(bool Passed, string FeedbackTh, string? SampleAnswer);
+/// <param name="Score">0–100 for this attempt (MVP2).</param>
+/// <param name="Dimensions">Dimension scores 0–100, e.g. taskCompletion, meaning, pragmatics (MVP2 §6).</param>
+public sealed record StepEvaluation(bool Passed, string FeedbackTh, string? SampleAnswer, int Score = -1, IReadOnlyDictionary<string, int>? Dimensions = null)
+{
+    public int FinalScore => Score >= 0 ? Score : (Passed ? 100 : 0);
+
+    public IReadOnlyDictionary<string, int> FinalDimensions => Dimensions ?? new Dictionary<string, int>();
+}
 
 /// <summary>Learning score: 100 minus 10 per wrong answer, never below 0 (handoff §4: reward understanding, not speed).</summary>
 public static class QuestScoring

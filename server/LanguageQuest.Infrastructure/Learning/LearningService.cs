@@ -184,8 +184,12 @@ internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider ti
         var candidates = await db.Quests.AsNoTracking()
             .Where(q => q.IsActive && q.Location!.IsActive && q.Location.Zone!.IsActive
                         && q.Language!.LanguageCode == Language.English
-                        && q.Location.Zone.RequiredLevel <= player.PlayerLevel
-                        && q.Steps.Any())
+                        && q.Steps.Any()
+                        // MVP2: with prerequisites they decide (all completed); without, the zone level does.
+                        && (db.QuestPrerequisites.Any(p => p.QuestId == q.QuestId)
+                            ? db.QuestPrerequisites.Where(p => p.QuestId == q.QuestId).All(p =>
+                                db.PlayerQuests.Any(pq => pq.PlayerId == player.PlayerId && pq.QuestId == p.RequiredQuestId && pq.Status == QuestStatus.Completed))
+                            : q.Location.Zone.RequiredLevel <= player.PlayerLevel))
             .OrderBy(q => q.Location!.Zone!.SortOrder)
             .ThenBy(q => q.SortOrder)
             .Select(q => new

@@ -60,17 +60,18 @@ public sealed class CatalogEndpointTests : IDisposable
 
             Assert.NotNull(quests);
             Assert.Equal(10, quests.Count);
-            Assert.Equal("HOME-001", quests[0].QuestCode);
-            var coffee = quests.Single(q => q.QuestCode == "CITY-001");
+            Assert.Equal("A1-HOME-001", quests[0].QuestCode); // MVP2 codes (renamed from HOME-001 …)
+            var coffee = quests.Single(q => q.QuestCode == "A1-CITY-001");
             Assert.Equal(("Available", "A1", "CITY_COFFEE_SHOP", 50, 10),
                 (coffee.Status, coffee.LevelCode, coffee.LocationCode, coffee.RewardExp, coffee.RewardCoins));
             Assert.All(quests.Where(q => q.ZoneCode == "OFFICE"), q => Assert.Equal("Locked", q.Status));
-            Assert.All(quests.Where(q => q.ZoneCode != "OFFICE"), q => Assert.Equal("Available", q.Status));
+            Assert.Equal("Locked", quests.Single(q => q.QuestCode == "A1-HOME-003").Status); // prerequisite A1-HOME-001
+            Assert.All(quests.Where(q => q.ZoneCode != "OFFICE" && q.QuestCode != "A1-HOME-003"), q => Assert.Equal("Available", q.Status));
         }
     }
 
     [Theory]
-    [InlineData("?levelCode=a1", 4)]
+    [InlineData("?levelCode=a1", 5)]
     [InlineData("?zoneCode=city", 3)]
     [InlineData("?zoneCode=CITY&levelCode=A2", 2)]
     [InlineData("?languageCode=EN", 10)]
