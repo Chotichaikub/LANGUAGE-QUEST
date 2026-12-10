@@ -61,26 +61,26 @@ public sealed class SqlServerMigrationTests
             var root = ContentImporter.DefaultPath(AppContext.BaseDirectory);
             var first = await importer.ImportAsync(root, ct);
             Assert.True(first.Succeeded, string.Join("; ", first.Errors));
-            Assert.Equal((25, 15), (first.Files, first.Created)); // 10 MVP1 rows updated in place, 15 new (M2.2)
-            Assert.Equal(25, await db.Quests.CountAsync(ct));
+            Assert.Equal((27, 17), (first.Files, first.Created)); // 10 MVP1 rows updated in place, 17 new
+            Assert.Equal(27, await db.Quests.CountAsync(ct));
             Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
             Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
             Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
             Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
-            Assert.Equal(22, await db.QuestPrerequisites.CountAsync(ct));
-            Assert.Equal(16, await db.Npcs.CountAsync(ct));
-            Assert.Equal(22, await db.Dialogues.CountAsync(ct));
+            Assert.Equal(35, await db.QuestPrerequisites.CountAsync(ct));
+            Assert.Equal(17, await db.Npcs.CountAsync(ct));
+            Assert.Equal(24, await db.Dialogues.CountAsync(ct));
             Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100);
             var again = await importer.ImportAsync(root, ct);
-            Assert.Equal((0, 0, 25), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
+            Assert.Equal((0, 0, 27), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
             var m21Indexes = await db.Database
                 .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE is_unique = 1 AND name IN ('IX_Quests_LegacyCode', 'IX_QuestSteps_QuestId_StepKey', 'IX_PlayerQuestSteps_PlayerQuestId_StepOrder')")
                 .SingleAsync(ct);
             Assert.Equal(3, m21Indexes);
 
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
-            Assert.Equal(16, await db.Npcs.CountAsync(ct)); // 2 seeded + 14 from content (M2.2)
-            Assert.Equal(22, await db.Dialogues.CountAsync(ct)); // 2 seeded + 20 from content
+            Assert.Equal(17, await db.Npcs.CountAsync(ct)); // 2 seeded + 15 from content
+            Assert.Equal(24, await db.Dialogues.CountAsync(ct)); // 2 seeded + 22 from content
 
             // Phase 6: vocabulary bank.
             Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100); // 12 seeded + words of quest vocabulary steps

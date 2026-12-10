@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "questId": 26,
+  "questCode": "A1-CITY-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_STREET",
+  "questType": "Story",
+  "title": "First Day in Town",
+  "description": "A1 checkpoint: introduce yourself, order food and ask for basic information.",
+  "scenario": {
+    "location": "Main Street",
+    "npcRole": "Local",
+    "npcCode": "GUIDE_LUCAS",
+    "context": "Your first day in a new town. Lucas from the welcome centre shows you around. Show what you learned in A1."
+  },
+  "objectives": [
+    "Introduce yourself and say where you are from",
+    "Order food and drink politely",
+    "Ask for and understand basic information (time, price, place)"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Reading",
+    "Pragmatics",
+    "Vocabulary",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A1-HOME-005",
+    "A1-SCHOOL-002",
+    "A1-TRAVEL-002"
+  ],
+  "estimatedMinutes": 10,
+  "isCheckpoint": true,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Lucas.",
+      "npcCode": "GUIDE_LUCAS",
+      "dialogueCode": "DLG-A1-CITY-004-WELCOME"
+    },
+    {
+      "order": 2,
+      "id": "listen-lucas",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Lucas says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/city-004-lucas-town",
+      "transcript": "The night market opens at six in the evening and closes at midnight. The bus stop is next to the bank.",
+      "question": "When does the night market close?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 6 p.m."
+        },
+        {
+          "id": "b",
+          "text": "At 10 p.m."
+        },
+        {
+          "id": "c",
+          "text": "At midnight"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "close = ปิด หาเวลาที่ตามหลังคำว่า closes"
+    },
+    {
+      "order": 3,
+      "id": "read-poster",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the poster and answer.",
+      "question": "Poster: \"Welcome Lunch — Saturday 12:00 — Town Hall — Free for new residents. Please bring your ID card.\" What do you need to bring?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Money"
+        },
+        {
+          "id": "b",
+          "text": "Your ID card"
+        },
+        {
+          "id": "c",
+          "text": "A friend"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Please bring ... = กรุณานำ ... มาด้วย"
+    },
+    {
+      "order": 4,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Where is the nearest bus stop?",
+      "hintTh": "Where is + the + nearest + สถานที่ ?"
+    },
+    {
+      "order": 5,
+      "id": "introduce",
+      "type": "SpeakResponse",
+      "instruction": "Introduce yourself to a new neighbor (say it or type it).",
+      "prompt": "Say hello, your name and where you are from.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "คำทักทาย",
+          "any": [
+            "hi",
+            "hello",
+            "hey",
+            "good morning",
+            "good afternoon",
+            "good evening"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "บอกชื่อ",
+          "any": [
+            "my name is",
+            "i'm",
+            "i am",
+            "call me"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "บอกว่ามาจากไหน",
+          "any": [
+            "from"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi, I'm Oum. I'm from Thailand.",
+        "Hello! My name is Oum and I come from Bangkok."
+      ],
+      "sampleAnswer": "Hi! My name is Oum. I'm from Thailand. Nice to meet you!",
+      "hintTh": "Hi + ชื่อ (I'm ...) + I'm from ..."
+    },
+    {
+      "order": 6,
+      "id": "order-lunch",
+      "type": "SpeakResponse",
+      "instruction": "Order a meal and a drink at the cafe (say it or type it).",
+      "prompt": "The waiter asks: What would you like?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "สั่งอาหาร",
+          "any": [
+            "i'd like",
+            "i would like",
+            "can i have",
+            "could i have",
+            "i'll have"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "อาหาร/เครื่องดื่ม",
+          "any": [
+            "sandwich",
+            "salad",
+            "rice",
+            "soup",
+            "water",
+            "juice",
+            "tea",
+            "coffee",
+            "noodles",
+            "pizza",
+            "chicken"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'd like a chicken sandwich and a coffee, please.",
+        "Can I have the soup and a glass of water, please?"
+      ],
+      "sampleAnswer": "I'd like a chicken sandwich and an orange juice, please.",
+      "hintTh": "I'd like + อาหาร + and + เครื่องดื่ม, please."
+    }
+  ]
+}

@@ -43,8 +43,8 @@ public sealed class LearningClientContractTests : IDisposable
             Assert.NotEqual(string.Empty, LearningFlow.LocalTime(result.nextReviewAt));
 
             var progress = Read<LearningProgressData>(await client.GetStringAsync("/api/v1/learning/progress", Ct));
-            Assert.Equal(5, progress.skills.Length);
-            Assert.Equal(new[] { "Listening", "Speaking", "Reading", "Writing", "GrammarVocabulary" }, progress.skills.Select(s => s.skill));
+            Assert.Equal(new[] { "Listening", "Speaking", "Reading", "Writing", "Vocabulary", "Grammar", "Pragmatics" }, progress.skills.Select(s => s.skill)); // M2.3
+            Assert.Contains("ความเหมาะสมในการสื่อสาร", LearningFlow.SkillsText(progress), StringComparison.Ordinal);
             Assert.Equal(5, progress.vocabulary.learned);
             Assert.Equal(4, progress.vocabulary.due);
             Assert.Contains("การฟัง", LearningFlow.SkillsText(progress), StringComparison.Ordinal);

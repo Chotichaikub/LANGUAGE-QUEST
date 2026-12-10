@@ -58,6 +58,20 @@ namespace LanguageQuest.Client.Tests
         }
 
         [Test]
+        public void JsonUtility_reads_a_failed_result_with_its_assessment()
+        {
+            const string json = "{\"questCode\":\"A1-CITY-001\",\"status\":\"Failed\",\"score\":60,\"passed\":false,\"passScore\":70," +
+                                "\"attemptNumber\":1,\"dimensions\":[{\"name\":\"reading\",\"score\":0}],\"strengthsTh\":[],\"tipsTh\":[\"x\"]," +
+                                "\"review\":[{\"stepOrder\":3,\"instruction\":\"Order\",\"modelAnswer\":\"Can I have a latte, please?\"}]}";
+
+            var result = JsonUtility.FromJson<QuestCompletionData>(json);
+
+            Assert.IsTrue(QuestFlow.IsFailed(result));
+            Assert.AreEqual(70, result.passScore);
+            StringAssert.Contains("Can I have a latte, please?", QuestFlow.ReviewText(result));
+        }
+
+        [Test]
         public void Login_response_signs_in_and_out()
         {
             try

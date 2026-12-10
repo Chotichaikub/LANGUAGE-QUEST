@@ -3,7 +3,7 @@
   "questId": 7,
   "questCode": "A2-CITY-001",
   "legacyCode": "CITY-003",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -30,7 +30,8 @@
     "Pragmatics"
   ],
   "prerequisites": [
-    "A1-CITY-003"
+    "A1-CITY-003",
+    "A1-CITY-004"
   ],
   "estimatedMinutes": 8,
   "isCheckpoint": false,

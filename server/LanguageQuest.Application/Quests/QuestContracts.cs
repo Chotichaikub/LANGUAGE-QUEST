@@ -129,7 +129,43 @@ public sealed record QuestCompletionDto(
 {
     /// <summary>Achievements earned by this request (Phase 8); empty when none.</summary>
     public IReadOnlyList<Achievements.AchievementEarnedDto> NewAchievements { get; init; } = [];
+
+    // ---- MVP2 M2.3 assessment, additive ----
+
+    /// <summary>Score ≥ pass score. False: Status is "Failed", no reward, start the quest again to retry.</summary>
+    public bool Passed { get; init; } = true;
+
+    public int PassScore { get; init; }
+
+    /// <summary>1 for the first try of this quest, 2 for the second …</summary>
+    public int AttemptNumber { get; init; }
+
+    public bool IsCheckpoint { get; init; }
+
+    /// <summary>Dimension scores of this try (first try of each graded step), e.g. meaning, grammar, pragmatics.</summary>
+    public IReadOnlyList<DimensionScoreDto> Dimensions { get; init; } = [];
+
+    public IReadOnlyList<string> StrengthsTh { get; init; } = [];
+
+    public IReadOnlyList<string> TipsTh { get; init; } = [];
+
+    /// <summary>Steps that were hard on the first try, with the model answer to study.</summary>
+    public IReadOnlyList<ReviewItemDto> Review { get; init; } = [];
 }
+
+public sealed record ReviewItemDto(int StepOrder, string Instruction, string ModelAnswer);
+
+/// <summary>GET /quests/{quest}/attempts: the assessment history of one quest (MVP2 M2.3, auditable results).</summary>
+public sealed record QuestAttemptDto(
+    int AttemptNumber,
+    DateTime StartedAt,
+    DateTime FinishedAt,
+    int Score,
+    int PassScore,
+    bool Passed,
+    int MistakeCount,
+    int ContentVersion,
+    IReadOnlyList<DimensionScoreDto> Dimensions);
 
 /// <summary>
 /// Quest engine (handoff §4): LOCKED → AVAILABLE → IN_PROGRESS → COMPLETED. Answers are evaluated on the server
@@ -149,6 +185,8 @@ public interface IQuestService
         Guid userId, string questKey, string stepKey, SubmitStepRequest request, CancellationToken cancellationToken);
 
     /// <summary>Learning path for the Quest Board (MVP2): quests grouped by CEFR level with the player's status.</summary>
+    Task<Result<IReadOnlyList<QuestAttemptDto>>> GetAttemptsAsync(Guid userId, string questKey, CancellationToken cancellationToken);
+
     Task<Result<QuestPathDto>> GetPathAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<Result<QuestCompletionDto>> CompleteAsync(Guid userId, string questKey, CancellationToken cancellationToken);

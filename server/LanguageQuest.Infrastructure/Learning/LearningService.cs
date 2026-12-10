@@ -139,10 +139,10 @@ internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider ti
         var now = Now();
 
         entry.Review(correct, now);
-        db.PlayerProgressRecords.Add(PlayerProgress.Record(playerId.Value, word.LanguageId, SkillType.GrammarVocabulary, correct ? 100 : 0, LearningSource.Review, now));
+        db.PlayerProgressRecords.Add(PlayerProgress.Record(playerId.Value, word.LanguageId, SkillType.Vocabulary, correct ? 100 : 0, LearningSource.Review, now));
         if (!correct)
         {
-            db.PlayerMistakes.Add(PlayerMistake.Create(playerId.Value, MistakeType.Vocabulary, SkillType.GrammarVocabulary,
+            db.PlayerMistakes.Add(PlayerMistake.Create(playerId.Value, MistakeType.Vocabulary, SkillType.Vocabulary,
                 LearningSource.Review, questId: null, stepOrder: null, word.VocabularyId, chosen.MeaningTh, now));
         }
 
@@ -177,7 +177,7 @@ internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider ti
         if (progress.Vocabulary.Due > 0)
         {
             result.Add(new RecommendationDto("Review", null, "Vocabulary review",
-                $"มีคำศัพท์ที่ถึงเวลาทบทวน {progress.Vocabulary.Due} คำ (กด R)", SkillType.GrammarVocabulary.ToString()));
+                $"มีคำศัพท์ที่ถึงเวลาทบทวน {progress.Vocabulary.Due} คำ (กด R)", SkillType.Vocabulary.ToString()));
         }
 
         // Candidates: active English quests with steps, unlocked for the player's level and not completed.

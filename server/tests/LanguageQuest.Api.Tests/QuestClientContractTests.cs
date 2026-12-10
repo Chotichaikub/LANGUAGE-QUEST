@@ -105,7 +105,7 @@ public sealed class QuestClientContractTests : IDisposable
             // Board: path → level → item → detail.
             var path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
             var a1 = path.levels[0];
-            Assert.Equal("A1   ผ่านแล้ว 0/12", QuestBoardFlow.LevelChoice(a1)); // every A1 quest is playable (M2.2)
+            Assert.Equal("A1   ผ่านแล้ว 0/13", QuestBoardFlow.LevelChoice(a1)); // every A1 quest is playable, incl. the checkpoint
             var item = a1.quests.Single(q => q.questCode == "A1-HOME-001");
             Assert.StartsWith("[พร้อม] Hello, Nice to Meet You", QuestBoardFlow.ItemChoice(item), StringComparison.Ordinal);
             Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-002")));

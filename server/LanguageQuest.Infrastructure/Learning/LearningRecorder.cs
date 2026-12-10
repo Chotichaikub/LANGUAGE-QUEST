@@ -21,22 +21,27 @@ internal static class LearningRecorder
         string stepType,
         QuestStepContent content,
         bool passed,
+        int score,
+        IReadOnlyDictionary<string, int>? dimensions,
         string? answer,
         DateTime nowUtc,
         CancellationToken cancellationToken)
     {
-        var skills = LearningRules.SkillsFor(stepType);
-        foreach (var skill in skills)
+        // MVP2 M2.3: the step's rubric score (not just pass/fail) feeds each skill it measures.
+        var measured = LearningRules.Measure(stepType, score, dimensions, content.MistakeType);
+        foreach (var (skill, value) in measured)
         {
-            db.PlayerProgressRecords.Add(PlayerProgress.Record(playerId, languageId, skill, passed ? 100 : 0, LearningSource.Quest, nowUtc));
+            db.PlayerProgressRecords.Add(PlayerProgress.Record(playerId, languageId, skill, value, LearningSource.Quest, nowUtc));
         }
+
+        var skills = LearningRules.SkillsFor(stepType);
 
         if (!passed)
         {
             db.PlayerMistakes.Add(PlayerMistake.Create(
                 playerId,
                 LearningRules.MistakeFor(stepType, content.MistakeType),
-                skills.Count > 0 ? skills[0] : SkillType.GrammarVocabulary,
+                skills.Count > 0 ? skills[0] : SkillType.Vocabulary,
                 LearningSource.Quest,
                 questId,
                 stepOrder,

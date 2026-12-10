@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Quests;
@@ -57,6 +58,26 @@ internal sealed partial class QuestService(
         var progress = await db.PlayerQuests.AsNoTracking()
             .FirstOrDefaultAsync(pq => pq.PlayerId == player.PlayerId && pq.QuestId == quest.QuestId, cancellationToken)
             .ConfigureAwait(false);
+
+        if (progress is { Status: QuestStatus.Failed })
+        {
+            // MVP2 M2.3: a new try after a failed one. The old try stays in QuestAttempts; step results start fresh.
+            var tracked = await db.PlayerQuests.FirstAsync(pq => pq.PlayerQuestId == progress.PlayerQuestId, cancellationToken).ConfigureAwait(false);
+            tracked.Restart(Now());
+            db.PlayerQuestSteps.RemoveRange(await db.PlayerQuestSteps.Where(r => r.PlayerQuestId == tracked.PlayerQuestId).ToListAsync(cancellationToken).ConfigureAwait(false));
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                // A concurrent start restarted it already: return the fresh state below.
+                db.ChangeTracker.Clear();
+            }
+
+            progress = await db.PlayerQuests.AsNoTracking().FirstAsync(pq => pq.PlayerQuestId == tracked.PlayerQuestId, cancellationToken).ConfigureAwait(false);
+            return BuildDetail(player, quest, progress, []);
+        }
 
         if (progress is not null)
         {
@@ -132,6 +153,11 @@ internal sealed partial class QuestService(
             return new Error(ErrorType.Conflict, "quest_already_completed", $"Quest {quest.QuestCode} is already completed.");
         }
 
+        if (progress.Status == QuestStatus.Failed)
+        {
+            return new Error(ErrorType.Conflict, "quest_failed", $"The last try of {quest.QuestCode} did not pass. Start it again.");
+        }
+
         if (stepOrder < progress.CurrentStepOrder)
         {
             // Retried request for a step that was already passed: report success, change nothing.
@@ -175,7 +201,7 @@ internal sealed partial class QuestService(
             ? content.Options?.FirstOrDefault(o => o.Id == request.OptionId?.Trim())?.Text
             : step.StepType is "Speaking" or "Writing" ? request.Text : null;
         await LearningRecorder.RecordQuestStepAsync(db, player.PlayerId, quest.LanguageId, quest.QuestId, stepOrder,
-            step.StepType, content, evaluation.Passed, answerText, Now(), cancellationToken).ConfigureAwait(false);
+            step.StepType, content, evaluation.Passed, evaluation.FinalScore, evaluation.FinalDimensions, answerText, Now(), cancellationToken).ConfigureAwait(false);
 
         try
         {
@@ -206,6 +232,29 @@ internal sealed partial class QuestService(
         return step is null
             ? new Error(ErrorType.NotFound, "step_not_found", $"Quest {quest.QuestCode} has no step '{stepKey}'.")
             : await SubmitStepAsync(userId, questKey, step.StepOrder, request, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task<Result<IReadOnlyList<QuestAttemptDto>>> GetAttemptsAsync(Guid userId, string questKey, CancellationToken cancellationToken)
+    {
+        var player = await FindPlayerAsync(userId, cancellationToken).ConfigureAwait(false);
+        if (player is null)
+        {
+            return PlayerNotFound();
+        }
+
+        var quest = await FindQuestAsync(questKey, cancellationToken).ConfigureAwait(false);
+        if (quest is null)
+        {
+            return QuestNotFound(questKey);
+        }
+
+        var rows = await db.QuestAttempts.AsNoTracking()
+            .Where(a => a.PlayerId == player.PlayerId && a.QuestId == quest.QuestId)
+            .OrderBy(a => a.AttemptNumber)
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return rows.Select(a => new QuestAttemptDto(a.AttemptNumber, a.StartedAt, a.FinishedAt, a.Score, a.PassScore, a.Passed, a.MistakeCount, a.ContentVersion,
+            [.. (JsonSerializer.Deserialize<Dictionary<string, int>>(a.DimensionsJson) ?? []).Select(d => new DimensionScoreDto(d.Key, d.Value))])).ToList();
     }
 
     public async Task<Result<QuestPathDto>> GetPathAsync(Guid userId, CancellationToken cancellationToken)
@@ -342,6 +391,14 @@ internal sealed partial class QuestService(
                 return await AlreadyCompletedAsync(player, quest, progress, cancellationToken).ConfigureAwait(false);
             }
 
+            if (progress is { Status: QuestStatus.Failed })
+            {
+                // Retried "complete" after a failed try: the same result again, nothing written.
+                var last = await LastAttemptAsync(progress.PlayerQuestId, cancellationToken).ConfigureAwait(false);
+                return WithAssessment(new QuestCompletionDto(quest.QuestCode, QuestStatus.Failed.ToString(), progress.Score ?? 0, 0, 0,
+                    AlreadyCompleted: false, LeveledUp: false, Stats(player)), quest, last.Attempt, last.Steps);
+            }
+
             if (progress is not { Status: QuestStatus.InProgress })
             {
                 return new Error(ErrorType.Conflict, "quest_not_started", $"Start quest {quest.QuestCode} first.");
@@ -353,12 +410,33 @@ internal sealed partial class QuestService(
                     $"Pass all {quest.Steps.Count} steps first (next: step {progress.CurrentStepOrder}).");
             }
 
-            // One SaveChanges = one transaction: quest completed + player reward + ledger row, or nothing.
+            // MVP2 M2.3: assess the try (score vs pass score, dimensions from the first tries) and keep it as an attempt.
             var now = Now();
             var score = QuestScoring.Score(progress.MistakeCount);
-            progress.Complete(score, now);
-            var leveledUp = player.GrantReward(quest.RewardExp, quest.RewardCoins);
-            db.RewardTransactions.Add(RewardTransaction.ForQuest(player.PlayerId, quest.QuestId, quest.RewardExp, quest.RewardCoins, now));
+            var passScore = quest.PassScore > 0 ? quest.PassScore : QuestScoring.DefaultPassScore;
+            var stepResults = await db.PlayerQuestSteps.AsNoTracking()
+                .Where(r => r.PlayerQuestId == progress.PlayerQuestId)
+                .ToListAsync(cancellationToken)
+                .ConfigureAwait(false);
+            var dimensions = QuestAssessment.Dimensions(quest.Steps.Select(st => (st.StepOrder, st.StepType)).ToList(),
+                stepResults.Select(r => (r.StepOrder, r.FirstDimensionsJson)).ToList());
+            int attemptNumber = await db.QuestAttempts.CountAsync(a => a.PlayerQuestId == progress.PlayerQuestId, cancellationToken).ConfigureAwait(false) + 1;
+            var attemptRow = QuestAttempt.Record(progress.PlayerQuestId, player.PlayerId, quest.QuestId, attemptNumber,
+                progress.StartedAt ?? now, now, score, passScore, progress.MistakeCount, JsonSerializer.Serialize(dimensions), quest.ContentVersion);
+            db.QuestAttempts.Add(attemptRow);
+
+            bool leveledUp = false;
+            if (attemptRow.Passed)
+            {
+                // One SaveChanges = one transaction: quest completed + attempt + player reward + ledger row, or nothing.
+                progress.Complete(score, now);
+                leveledUp = player.GrantReward(quest.RewardExp, quest.RewardCoins);
+                db.RewardTransactions.Add(RewardTransaction.ForQuest(player.PlayerId, quest.QuestId, quest.RewardExp, quest.RewardCoins, now));
+            }
+            else
+            {
+                progress.Fail(score, now);
+            }
 
             try
             {
@@ -366,16 +444,23 @@ internal sealed partial class QuestService(
             }
             catch (DbUpdateException ex)
             {
-                // Concurrency (row versions) or the unique reward index: another request got there first.
-                // Re-read; the next attempt returns AlreadyCompleted or retries with fresh player values.
+                // Concurrency (row versions) or a unique index (reward ledger, attempt number): another request got there first.
+                // Re-read; the next attempt returns the stored result or retries with fresh player values.
                 LogCompletionRetry(logger, quest.QuestCode, attempt, ex.GetType().Name);
                 continue;
             }
 
-            LogQuestCompleted(logger, player.PlayerId, quest.QuestCode, score, quest.RewardExp, quest.RewardCoins);
             var stats = Stats(player);
+            if (!attemptRow.Passed)
+            {
+                LogQuestFailed(logger, player.PlayerId, quest.QuestCode, score, passScore);
+                return WithAssessment(new QuestCompletionDto(quest.QuestCode, QuestStatus.Failed.ToString(), score, 0, 0,
+                    AlreadyCompleted: false, LeveledUp: false, stats), quest, attemptRow, stepResults);
+            }
+
+            LogQuestCompleted(logger, player.PlayerId, quest.QuestCode, score, quest.RewardExp, quest.RewardCoins);
             var earned = await achievements.EvaluateAsync(player.PlayerId, cancellationToken).ConfigureAwait(false);
-            return new QuestCompletionDto(
+            return WithAssessment(new QuestCompletionDto(
                 quest.QuestCode,
                 QuestStatus.Completed.ToString(),
                 score,
@@ -386,7 +471,7 @@ internal sealed partial class QuestService(
                 earned.Player ?? stats)
             {
                 NewAchievements = earned.Earned,
-            };
+            }, quest, attemptRow, stepResults);
         }
 
         return new Error(ErrorType.Conflict, "concurrent_update", "The quest is being updated by another request. Try again.");
@@ -401,7 +486,8 @@ internal sealed partial class QuestService(
             .FirstOrDefaultAsync(cancellationToken)
             .ConfigureAwait(false);
 
-        return new QuestCompletionDto(
+        var last = await LastAttemptAsync(progress.PlayerQuestId, cancellationToken).ConfigureAwait(false);
+        return WithAssessment(new QuestCompletionDto(
             quest.QuestCode,
             QuestStatus.Completed.ToString(),
             progress.Score ?? 0,
@@ -409,7 +495,52 @@ internal sealed partial class QuestService(
             reward?.Coins ?? 0,
             AlreadyCompleted: true,
             LeveledUp: false,
-            Stats(player));
+            Stats(player)), quest, last.Attempt, last.Steps);
+    }
+
+    private async Task<(QuestAttempt? Attempt, List<PlayerQuestStep> Steps)> LastAttemptAsync(long playerQuestId, CancellationToken cancellationToken)
+    {
+        var attempt = await db.QuestAttempts.AsNoTracking()
+            .Where(a => a.PlayerQuestId == playerQuestId)
+            .OrderByDescending(a => a.AttemptNumber)
+            .FirstOrDefaultAsync(cancellationToken)
+            .ConfigureAwait(false);
+        var steps = await db.PlayerQuestSteps.AsNoTracking().Where(r => r.PlayerQuestId == playerQuestId).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return (attempt, steps);
+    }
+
+    /// <summary>MVP2 M2.3: adds the assessment (pass score, dimensions, strengths, tips, model answers) to a result.</summary>
+    private static QuestCompletionDto WithAssessment(QuestCompletionDto dto, QuestRow quest, QuestAttempt? attempt, IReadOnlyList<PlayerQuestStep> steps)
+    {
+        if (attempt is null)
+        {
+            // Completed before M2.3 (no attempt row): only the MVP1 fields.
+            return dto with { Passed = dto.Status == nameof(QuestStatus.Completed), PassScore = quest.PassScore };
+        }
+
+        var dims = JsonSerializer.Deserialize<Dictionary<string, int>>(attempt.DimensionsJson) ?? [];
+        var firstScores = steps.ToDictionary(r => r.StepOrder, r => r.FirstScore ?? r.BestScore);
+        var review = new List<ReviewItemDto>();
+        foreach (var step in quest.Steps)
+        {
+            if (QuestAssessment.IsGraded(step.StepType) && firstScores.TryGetValue(step.StepOrder, out var first) && first < QuestAssessment.ReviewBelow
+                && QuestStepContent.Parse(step.ContentJson) is { } content && QuestAssessment.ModelAnswer(step.StepType, content) is { } model)
+            {
+                review.Add(new ReviewItemDto(step.StepOrder, step.Instruction, model));
+            }
+        }
+
+        return dto with
+        {
+            Passed = attempt.Passed,
+            PassScore = attempt.PassScore,
+            AttemptNumber = attempt.AttemptNumber,
+            IsCheckpoint = quest.IsCheckpoint,
+            Dimensions = [.. dims.Select(d => new DimensionScoreDto(d.Key, d.Value))],
+            StrengthsTh = QuestAssessment.Strengths(dims),
+            TipsTh = QuestAssessment.Tips(dims),
+            Review = review,
+        };
     }
 
     private Result<QuestDetailDto> BuildDetail(PlayerRow player, QuestRow quest, PlayerQuest? progress, IReadOnlyList<string> missingPrerequisites)
@@ -521,6 +652,7 @@ internal sealed partial class QuestService(
                 q.EstimatedMinutes,
                 q.PassScore,
                 q.IsCheckpoint,
+                q.ContentVersion,
                 Steps = q.Steps.OrderBy(s => s.StepOrder)
                     .Select(s => new { s.StepOrder, s.StepType, s.Instruction, s.ContentJson, s.StepKey })
                     .ToList(),
@@ -560,6 +692,7 @@ internal sealed partial class QuestService(
             EstimatedMinutes = row.EstimatedMinutes,
             PassScore = row.PassScore,
             IsCheckpoint = row.IsCheckpoint,
+            ContentVersion = row.ContentVersion,
             Prerequisites = prerequisites,
         };
     }
@@ -603,6 +736,8 @@ internal sealed partial class QuestService(
 
         public bool IsCheckpoint { get; init; }
 
+        public int ContentVersion { get; init; } = 1;
+
         public IReadOnlyList<PrerequisiteRow> Prerequisites { get; init; } = [];
     }
 
@@ -611,6 +746,9 @@ internal sealed partial class QuestService(
 
     [LoggerMessage(EventId = 3002, Level = LogLevel.Information, Message = "Quest completion for {QuestCode} retried (attempt {Attempt}, {Reason}).")]
     private static partial void LogCompletionRetry(ILogger logger, string questCode, int attempt, string reason);
+
+    [LoggerMessage(EventId = 3004, Level = LogLevel.Information, Message = "Player {PlayerId} did not pass {QuestCode}: score {Score} < {PassScore}.")]
+    private static partial void LogQuestFailed(ILogger logger, Guid playerId, string questCode, int score, int passScore);
 
     [LoggerMessage(EventId = 3003, Level = LogLevel.Information, Message = "Player {PlayerId} completed {QuestCode}: score {Score}, +{Exp} EXP, +{Coins} coins.")]
     private static partial void LogQuestCompleted(ILogger logger, Guid playerId, string questCode, int score, int exp, int coins);

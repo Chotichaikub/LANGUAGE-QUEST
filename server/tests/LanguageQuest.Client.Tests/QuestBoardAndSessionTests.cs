@@ -89,7 +89,7 @@ public sealed class QuestBoardAndSessionTests
             dimensions = [new() { name = "taskCompletion", score = 67 }, new() { name = "meaning", score = 67 }, new() { name = "pragmatics", score = 0 }],
         };
 
-        Assert.Equal("คะแนน 67 · ทำภารกิจ 67 · ความหมาย 67 · ความเหมาะสม 0", QuestFlow.ScoreText(result));
+        Assert.Equal("คะแนน 67 · ทำภารกิจ 67 · ความหมาย 67 · ความสุภาพ/เหมาะสม 0", QuestFlow.ScoreText(result));
         Assert.Null(QuestFlow.ScoreText(new StepResultData()));
         Assert.Equal("การฟัง", QuestFlow.DimensionName("listening")); // every name the server sends has a Thai label
         Assert.Equal("การอ่าน", QuestFlow.DimensionName("reading"));
@@ -102,6 +102,7 @@ public sealed class QuestBoardAndSessionTests
     [InlineData("Locked", true, "[ล็อก]")]
     [InlineData("Available", false, "[เร็วๆ นี้]")]
     [InlineData("Locked", false, "[เร็วๆ นี้]")]
+    [InlineData("Failed", true, "[ลองใหม่]")]
     public void Board_status_labels(string status, bool playable, string expected) =>
         Assert.Equal(expected, QuestBoardFlow.StatusLabel(new QuestPathItemData { status = status, playable = playable }));
 
@@ -158,5 +159,42 @@ public sealed class QuestBoardAndSessionTests
         quest.status = "Available";
         Assert.Equal(BoardAction.ComingSoon, QuestBoardFlow.Action(quest));
         Assert.Contains("เร็วๆ นี้", QuestBoardFlow.DetailText(quest), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Failed_results_explain_the_pass_score_and_offer_a_retry()
+    {
+        var failed = new QuestCompletionData
+        {
+            status = "Failed", passed = false, score = 60, passScore = 70, attemptNumber = 1,
+            dimensions = [new() { name = "taskCompletion", score = 100 }, new() { name = "reading", score = 0 }],
+            tipsTh = ["ควรฝึก: การอ่าน"],
+            review = [new() { stepOrder = 3, instruction = "Choose the most polite way to order.", modelAnswer = "Can I have a small latte, please?" }],
+        };
+
+        Assert.True(QuestFlow.IsFailed(failed));
+        var text = QuestFlow.ResultText(failed);
+        Assert.StartsWith("คะแนน 60/100 · ต้องได้อย่างน้อย 70 จึงจะผ่าน (ครั้งที่ 1)", text, StringComparison.Ordinal);
+        Assert.Contains("ทำภารกิจ 100 · การอ่าน 0", text, StringComparison.Ordinal);
+        Assert.Contains("ควรฝึก: การอ่าน", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("EXP", text, StringComparison.Ordinal);
+        Assert.Equal("• ขั้นที่ 3: Choose the most polite way to order.\n   → Can I have a small latte, please?", QuestFlow.ReviewText(failed));
+
+        var quest = new QuestDetailData { status = "Failed", passScore = 70, steps = [new QuestStepData { stepOrder = 1, stepType = QuestFlow.Vocabulary }] };
+        Assert.Equal(BoardAction.Retry, QuestBoardFlow.Action(quest));
+        Assert.True(QuestBoardFlow.CanPlay(quest));
+        Assert.Equal(["เริ่มใหม่อีกครั้ง", QuestBoardFlow.Back], QuestBoardFlow.DetailChoices(quest));
+        Assert.Contains("ต้องได้ 70 คะแนน", QuestBoardFlow.DetailText(quest), StringComparison.Ordinal);
+        Assert.Equal(QuestEntry.Offer, QuestFlow.Entry(quest));
+    }
+
+    [Fact]
+    public void Passed_checkpoints_say_the_next_level_is_open()
+    {
+        var passed = new QuestCompletionData { status = "Completed", passed = true, score = 90, passScore = 75, isCheckpoint = true, rewardExp = 50, rewardCoins = 10 };
+
+        Assert.False(QuestFlow.IsFailed(passed));
+        Assert.Contains("ผ่านด่านทดสอบ! ปลดล็อกระดับถัดไปแล้ว", QuestFlow.ResultText(passed), StringComparison.Ordinal);
+        Assert.Equal(string.Empty, QuestFlow.ReviewText(passed));
     }
 }

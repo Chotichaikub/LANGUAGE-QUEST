@@ -176,5 +176,8 @@ public static class QuestScoring
 {
     public const int PenaltyPerMistake = 10;
 
+    /// <summary>MVP2 §6: a normal quest passes at 70; checkpoints at 75 (set in content).</summary>
+    public const int DefaultPassScore = 70;
+
     public static int Score(int mistakeCount) => Math.Clamp(100 - (PenaltyPerMistake * Math.Max(0, mistakeCount)), 0, 100);
 }

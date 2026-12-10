@@ -40,7 +40,8 @@ public sealed class LearningFlowTests
             LearningFlow.SkillLine(new SkillProgressData { skill = "Listening", score = 100, attempts = 1 }));
         Assert.Equal(LearningFlow.ColoredBar(0) + "    -    การเขียน  (ยังไม่มีข้อมูล)",
             LearningFlow.SkillLine(new SkillProgressData { skill = "Writing", score = 0, attempts = 0 }));
-        Assert.Equal("ไวยากรณ์และคำศัพท์", LearningFlow.SkillNameTh("GrammarVocabulary"));
+        Assert.Equal("ไวยากรณ์และคำศัพท์", LearningFlow.SkillNameTh("GrammarVocabulary")); // MVP1 servers
+        Assert.Equal("ความเหมาะสมในการสื่อสาร", LearningFlow.SkillNameTh("Pragmatics")); // M2.3
         Assert.Equal("ความสุภาพ", LearningFlow.MistakeNameTh("Politeness"));
     }
 

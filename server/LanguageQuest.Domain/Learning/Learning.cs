@@ -9,7 +9,12 @@ public enum SkillType
     Speaking = 2,
     Reading = 3,
     Writing = 4,
-    GrammarVocabulary = 5,
+
+    // MVP2 M2.3: the MVP1 combined skill "GrammarVocabulary" is split (MVP2 doc §6: mastery per skill).
+    // Existing rows are migrated to Vocabulary (most of them came from vocabulary steps and reviews).
+    Vocabulary = 5,
+    Grammar = 6,
+    Pragmatics = 7,
 }
 
 /// <summary>Kinds of mistakes recorded per player (handoff §6 Adaptive Learning).</summary>

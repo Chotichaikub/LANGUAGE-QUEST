@@ -62,8 +62,8 @@ public sealed class LearningRulesTests
 {
     [Theory]
     [InlineData("Dialogue", new[] { SkillType.Listening, SkillType.Reading })]
-    [InlineData("Vocabulary", new[] { SkillType.GrammarVocabulary })]
-    [InlineData("MultipleChoice", new[] { SkillType.GrammarVocabulary })]
+    [InlineData("Vocabulary", new[] { SkillType.Vocabulary })]
+    [InlineData("MultipleChoice", new[] { SkillType.Reading })]
     [InlineData("Speaking", new[] { SkillType.Speaking })]
     [InlineData("Writing", new[] { SkillType.Writing })]
     [InlineData("Unknown", new SkillType[0])]

@@ -89,18 +89,46 @@ public static class LearningRules
     public const int MaxReviewLimit = 30;
     public const int ReviewOptionCount = 4;
 
-    /// <summary>Skills a quest step trains (handoff §6). Speaking is typed for now and still counts as Speaking.</summary>
+    /// <summary>Skills a quest step trains (handoff §6, split in MVP2 M2.3). Speaking is typed for now and still counts as Speaking.</summary>
     public static IReadOnlyList<SkillType> SkillsFor(string stepType) => stepType switch
     {
         "Dialogue" => [SkillType.Listening, SkillType.Reading],
-        "Vocabulary" => [SkillType.GrammarVocabulary],
-        "MultipleChoice" => [SkillType.GrammarVocabulary],
+        "Vocabulary" => [SkillType.Vocabulary],
+        "MultipleChoice" => [SkillType.Reading],
         "Listening" => [SkillType.Listening],
         "Speaking" => [SkillType.Speaking],
         "Writing" => [SkillType.Writing],
-        "MatchVocabulary" => [SkillType.GrammarVocabulary],
-        "ArrangeSentence" => [SkillType.GrammarVocabulary, SkillType.Reading],
+        "MatchVocabulary" => [SkillType.Vocabulary],
+        "ArrangeSentence" => [SkillType.Grammar, SkillType.Reading],
         _ => [],
+    };
+
+    /// <summary>
+    /// MVP2 M2.3: skill measurements of one checked step. Every skill of the step type gets the step score; rubric
+    /// dimensions that are skills (grammar, vocabulary, pragmatics, listening, reading) add their own score, and a
+    /// politeness question also measures pragmatics. Dimension scores win over the step score for the same skill.
+    /// </summary>
+    public static IReadOnlyDictionary<SkillType, int> Measure(string stepType, int score, IReadOnlyDictionary<string, int>? dimensions, string? mistakeType)
+    {
+        var result = new Dictionary<SkillType, int>();
+        foreach (var skill in SkillsFor(stepType)) result[skill] = score;
+        foreach (var (name, value) in dimensions ?? new Dictionary<string, int>())
+        {
+            if (SkillForDimension(name) is { } skill) result[skill] = Math.Clamp(value, 0, 100);
+        }
+
+        if (string.Equals(mistakeType, nameof(MistakeType.Politeness), StringComparison.OrdinalIgnoreCase)) result[SkillType.Pragmatics] = score;
+        return result;
+    }
+
+    public static SkillType? SkillForDimension(string dimension) => dimension switch
+    {
+        "grammar" => SkillType.Grammar,
+        "vocabulary" => SkillType.Vocabulary,
+        "pragmatics" => SkillType.Pragmatics,
+        "listening" => SkillType.Listening,
+        "reading" => SkillType.Reading,
+        _ => null,
     };
 
     /// <summary>Mistake type of a failed step: from the step content when given, otherwise by step type.</summary>
@@ -137,7 +165,10 @@ public static class LearningRules
         SkillType.Speaking => "การพูด",
         SkillType.Reading => "การอ่าน",
         SkillType.Writing => "การเขียน",
-        _ => "ไวยากรณ์และคำศัพท์",
+        SkillType.Vocabulary => "คำศัพท์",
+        SkillType.Grammar => "ไวยากรณ์",
+        SkillType.Pragmatics => "ความเหมาะสมในการสื่อสาร",
+        _ => skill.ToString(),
     };
 
     public static int ClampLimit(int? limit) =>

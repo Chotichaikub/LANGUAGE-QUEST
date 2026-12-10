@@ -45,12 +45,14 @@ public sealed class QuestContentValidatorTests
         var issues = worldIssues.Concat(QuestContentValidator.Validate(quests, catalog)).Concat(QuestVocabulary.Collect(quests).Issues).ToList();
         Assert.True(issues.Count == 0, string.Join(Environment.NewLine, issues));
 
-        // M2.2: the 23 A1–A2 quests of the MVP2 catalogue are playable; B1 stubs wait for M2.4.
-        Assert.Equal(25, files.Count);
-        Assert.Equal(23, files.Count(f => !f.File.IsPlanned));
+        // The A1–A2 quests of the MVP2 catalogue are playable; B1 stubs wait for M2.4.
+        Assert.Equal(27, files.Count);
+        Assert.Equal(25, files.Count(f => !f.File.IsPlanned)); // 23 A1–A2 quests + 2 checkpoints (M2.3)
+        Assert.Equal(["A1-CITY-004", "A2-TRAVEL-003"], files.Where(f => f.File.IsCheckpoint).Select(f => f.File.QuestCode).Order());
+        Assert.All(files.Where(f => f.File.IsCheckpoint), f => Assert.Equal(75, f.File.EffectivePassScore));
         Assert.All(files.Where(f => f.File.CefrReference is "A1" or "A2"), f => Assert.False(f.File.IsPlanned, f.File.QuestCode));
-        Assert.Equal(16, npcs!.Value.File.Npcs.Count);
-        Assert.Equal(20, dialogues.Count);
+        Assert.Equal(17, npcs!.Value.File.Npcs.Count);
+        Assert.Equal(22, dialogues.Count);
         Assert.True(QuestVocabulary.Collect(quests).Words.Count >= 100);
     }
 
