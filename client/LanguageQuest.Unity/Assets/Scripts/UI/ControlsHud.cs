@@ -19,7 +19,7 @@ namespace LanguageQuest.Client.UI
             GUILayout.Label("Language Quest - Phase 3 test environment");
             GUILayout.Label("WASD / arrows: move    Shift: run    Mouse: look");
             GUILayout.Label("Click: capture mouse    Esc: release mouse    Gamepad supported");
-            GUILayout.Label("E: talk    F: free talk    R: review words    P: learning progress");
+            GUILayout.Label("E: talk    F: free talk    R: review words    P: progress    O: settings");
             if (player != null)
             {
                 Vector3 p = player.transform.position;

@@ -29,11 +29,15 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="UnityClient\DialogueRunner.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="UnityClient\ApiJson.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\AuthData.cs" Link="UnityClient\AuthData.cs" />
+    <Compile Include="..\Shared\UnityLifecycleShim.cs" Link="Linked\UnityLifecycleShim.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="UnityClient\QuestData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="UnityClient\QuestFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningData.cs" Link="UnityClient\LearningData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningFlow.cs" Link="UnityClient\LearningFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkData.cs" Link="UnityClient\FreeTalkData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkFlow.cs" Link="UnityClient\FreeTalkFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Achievements\AchievementData.cs" Link="UnityClient\AchievementData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Achievements\AchievementFlow.cs" Link="UnityClient\AchievementFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Settings\GameSettings.cs" Link="UnityClient\GameSettings.cs" />
   </ItemGroup>
 </Project>

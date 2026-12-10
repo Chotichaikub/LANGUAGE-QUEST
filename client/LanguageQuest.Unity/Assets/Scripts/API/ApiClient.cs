@@ -54,26 +54,43 @@ namespace LanguageQuest.Client.Api
                 yield break;
             }
 
-            using (var request = new UnityWebRequest(url, method))
+            for (int attempt = 1; ; attempt++)
             {
-                request.downloadHandler = new DownloadHandlerBuffer();
-                if (jsonBody != null)
+                long status;
+                string body;
+                string error;
+                bool success;
+                using (var request = new UnityWebRequest(url, method))
                 {
-                    request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(jsonBody));
-                    request.SetRequestHeader("Content-Type", "application/json");
+                    request.downloadHandler = new DownloadHandlerBuffer();
+                    if (jsonBody != null)
+                    {
+                        request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(jsonBody));
+                        request.SetRequestHeader("Content-Type", "application/json");
+                    }
+                    request.timeout = _settings.TimeoutSeconds;
+                    request.SetRequestHeader("Accept", "application/json");
+                    if (AuthSession.IsLoggedIn) request.SetRequestHeader("Authorization", "Bearer " + AuthSession.AccessToken);
+
+                    yield return request.SendWebRequest();
+
+                    status = request.responseCode;
+                    body = request.downloadHandler != null ? request.downloadHandler.text : null;
+                    error = request.error;
+                    success = request.result == UnityWebRequest.Result.Success;
                 }
-                request.timeout = _settings.TimeoutSeconds;
-                request.SetRequestHeader("Accept", "application/json");
-                if (AuthSession.IsLoggedIn) request.SetRequestHeader("Authorization", "Bearer " + AuthSession.AccessToken);
 
-                yield return request.SendWebRequest();
-
-                var status = request.responseCode;
-                var body = request.downloadHandler != null ? request.downloadHandler.text : null;
-
-                if (request.result != UnityWebRequest.Result.Success)
+                if (!success)
                 {
-                    onComplete(ApiResult<T>.Fail(status, request.error, body));
+                    if (ApiRetryPolicy.ShouldRetry(method, status, attempt))
+                    {
+                        // Network interruption: one more try after a short pause (GET only, see ApiRetryPolicy).
+                        Debug.LogWarning("[API] " + method + " " + relativePath + " failed (" + status + " " + error + "), retrying once.");
+                        yield return new WaitForSecondsRealtime(ApiRetryPolicy.DelaySeconds);
+                        continue;
+                    }
+
+                    onComplete(ApiResult<T>.Fail(status, error, body));
                     yield break;
                 }
 
@@ -91,6 +108,7 @@ namespace LanguageQuest.Client.Api
                 onComplete(parseError == null
                     ? ApiResult<T>.Ok(status, data, body)
                     : ApiResult<T>.Fail(status, parseError, body));
+                yield break;
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LanguageQuest.Client.UI
 {
@@ -48,14 +49,14 @@ namespace LanguageQuest.Client.UI
         [Tooltip("Font with Thai + Latin glyphs (Assets/Art/Fonts/Sarabun-Regular.ttf).")]
         [SerializeField] private Font font = null;
 
-        private static readonly Color BoxColor = new Color(0.07f, 0.09f, 0.15f, 0.93f);
-        private static readonly Color TextColor = new Color(0.97f, 0.97f, 0.97f);
-        private static readonly Color MutedColor = new Color(0.74f, 0.78f, 0.86f);
-        private static readonly Color AccentColor = new Color(1f, 0.72f, 0.3f);
-        private static readonly Color HintColor = new Color(1f, 0.9f, 0.55f);
-        private static readonly Color BestColor = new Color(0.45f, 0.85f, 0.45f);
-        private static readonly Color OkColor = new Color(0.98f, 0.8f, 0.35f);
-        private static readonly Color PoorColor = new Color(1f, 0.5f, 0.45f);
+        [NoAutoStaticsCleanup] private static readonly Color BoxColor = new Color(0.07f, 0.09f, 0.15f, 0.93f);
+        [NoAutoStaticsCleanup] private static readonly Color TextColor = new Color(0.97f, 0.97f, 0.97f);
+        [NoAutoStaticsCleanup] private static readonly Color MutedColor = new Color(0.74f, 0.78f, 0.86f);
+        [NoAutoStaticsCleanup] private static readonly Color AccentColor = new Color(1f, 0.72f, 0.3f);
+        [NoAutoStaticsCleanup] private static readonly Color HintColor = new Color(1f, 0.9f, 0.55f);
+        [NoAutoStaticsCleanup] private static readonly Color BestColor = new Color(0.45f, 0.85f, 0.45f);
+        [NoAutoStaticsCleanup] private static readonly Color OkColor = new Color(0.98f, 0.8f, 0.35f);
+        [NoAutoStaticsCleanup] private static readonly Color PoorColor = new Color(1f, 0.5f, 0.45f);
 
         private VisualElement _root;
         private Label _prompt;
@@ -91,6 +92,23 @@ namespace LanguageQuest.Client.UI
         public bool TextInputVisible { get; private set; }
 
         /// <summary>Top-right badge with level / EXP / coins (null or empty hides it).</summary>
+        private readonly System.Collections.Generic.Dictionary<VisualElement, int> _baseFontSizes =
+            new System.Collections.Generic.Dictionary<VisualElement, int>();
+        private float _textScale = 1f;
+
+        /// <summary>Text size multiplier from the player's settings (Phase 8); applies to every label and button.</summary>
+        public void SetTextScale(float scale)
+        {
+            _textScale = Mathf.Clamp(scale, 0.5f, 2f);
+            foreach (var pair in _baseFontSizes) pair.Key.style.fontSize = Mathf.RoundToInt(pair.Value * _textScale);
+        }
+
+        private void SetFontSize(VisualElement element, int size)
+        {
+            _baseFontSizes[element] = size;
+            element.style.fontSize = Mathf.RoundToInt(size * _textScale);
+        }
+
         public void SetStats(string text)
         {
             if (!EnsureBuilt()) return;
@@ -141,6 +159,7 @@ namespace LanguageQuest.Client.UI
                 SetText(_feedbackText, view.FeedbackText);
             }
 
+            foreach (var old in _choices.Children()) _baseFontSizes.Remove(old);
             _choices.Clear();
             if (view.Choices != null)
             {
@@ -158,7 +177,7 @@ namespace LanguageQuest.Client.UI
                     button.style.marginTop = 6;
                     button.style.paddingTop = 8;
                     button.style.paddingBottom = 8;
-                    button.style.fontSize = 22;
+                    SetFontSize(button, 22);
                     _choices.Add(button);
                 }
             }
@@ -275,7 +294,7 @@ namespace LanguageQuest.Client.UI
             _box.Add(_inputPrompt);
             _input = new TextField { maxLength = 300 };
             ApplyFont(_input);
-            _input.style.fontSize = 22;
+            SetFontSize(_input, 22);
             _input.style.marginTop = 4;
             _input.style.display = DisplayStyle.None;
             _box.Add(_input);
@@ -283,7 +302,7 @@ namespace LanguageQuest.Client.UI
             _continue = MakeButton("", () => ContinueClicked?.Invoke());
             _continue.style.marginTop = 12;
             _continue.style.alignSelf = Align.FlexEnd;
-            _continue.style.fontSize = 22;
+            SetFontSize(_continue, 22);
             _continue.style.paddingLeft = 18;
             _continue.style.paddingRight = 18;
             _box.Add(_continue);
@@ -310,7 +329,7 @@ namespace LanguageQuest.Client.UI
         {
             var label = new Label(text);
             ApplyFont(label);
-            label.style.fontSize = size;
+            SetFontSize(label, size);
             label.style.color = color;
             label.style.whiteSpace = WhiteSpace.Normal;
             return label;
@@ -320,7 +339,7 @@ namespace LanguageQuest.Client.UI
         {
             var button = new Button(onClick) { text = text };
             ApplyFont(button);
-            button.style.fontSize = 18;
+            SetFontSize(button, 18);
             button.style.whiteSpace = WhiteSpace.Normal;
             return button;
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using LanguageQuest.Client.Achievements;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Dialogue;
 using LanguageQuest.Client.UI;
@@ -160,47 +161,107 @@ namespace LanguageQuest.Client.Learning
         private IEnumerator ProgressFlow(int id)
         {
             const string title = "ความก้าวหน้า";
-            LearningProgressData progress = null;
-            RecommendationData[] recommendations = null;
+            while (Alive(id))
+            {
+                LearningProgressData progress = null;
+                RecommendationData[] recommendations = null;
+                DashboardData dashboard = null;
+                long status = 0;
+                string body = null;
+
+                yield return _client.GetJson<LearningProgressData>("api/v1/learning/progress", r =>
+                {
+                    progress = r.Success ? r.Data : null;
+                    status = r.StatusCode;
+                    body = r.RawBody;
+                });
+                if (!Alive(id)) yield break;
+                if (progress == null)
+                {
+                    ShowError(title, status, body);
+                    yield break;
+                }
+
+                yield return _client.GetJsonArray<RecommendationListData>("api/v1/learning/recommendations", r =>
+                {
+                    if (r.Success && r.Data != null) recommendations = r.Data.items;
+                });
+                yield return _client.GetJson<DashboardData>("api/v1/players/me/dashboard", r =>
+                {
+                    if (r.Success) dashboard = r.Data;
+                });
+                if (!Alive(id)) yield break;
+
+                bool reviewDue = progress.vocabulary != null && progress.vocabulary.due > 0;
+                var choices = new System.Collections.Generic.List<string> { "ดูความสำเร็จ" + (dashboard != null ? " (" + dashboard.achievementsEarned + "/" + dashboard.achievementsTotal + ")" : "") };
+                if (reviewDue) choices.Add("ทบทวนคำศัพท์ตอนนี้");
+
+                string summary = LearningFlow.SummaryText(progress, recommendations);
+                string head = AchievementFlow.DashboardText(dashboard);
+                int choice = -1;
+                bool done = false;
+                dialogue.ShowScreen(new DialogueView
+                {
+                    Speaker = title + (string.IsNullOrEmpty(AuthSession.DisplayName) ? "" : " · " + AuthSession.DisplayName),
+                    Line = LearningFlow.SkillsText(progress),
+                    Translation = string.IsNullOrEmpty(head) ? summary : head + "\n" + summary,
+                    ShowTranslation = true,
+                    Choices = choices.ToArray(),
+                    ContinueLabel = "ปิด",
+                }, new ScreenHandlers { OnChoice = c => { choice = c; done = true; }, OnContinue = () => done = true });
+                while (!done && Alive(id)) yield return null;
+                if (!Alive(id)) yield break;
+
+                if (choice == 0)
+                {
+                    bool back = false;
+                    yield return AchievementsScreen(id, () => back = true);
+                    if (back && Alive(id)) continue; // back to the progress screen
+                    yield break;
+                }
+
+                dialogue.EndConversation();
+                if (choice == 1) OpenReview();
+                yield break;
+            }
+        }
+
+        /// <summary>List of achievements; <paramref name="onBack"/> runs when the player picks "back".</summary>
+        private IEnumerator AchievementsScreen(int id, Action onBack)
+        {
+            const string title = "ความสำเร็จ";
+            AchievementData[] items = null;
             long status = 0;
             string body = null;
-
-            yield return _client.GetJson<LearningProgressData>("api/v1/learning/progress", r =>
+            yield return _client.GetJsonArray<AchievementListData>("api/v1/achievements", r =>
             {
-                progress = r.Success ? r.Data : null;
+                items = r.Success && r.Data != null ? r.Data.items : null;
                 status = r.StatusCode;
                 body = r.RawBody;
             });
             if (!Alive(id)) yield break;
-            if (progress == null)
+            if (items == null)
             {
                 ShowError(title, status, body);
                 yield break;
             }
 
-            yield return _client.GetJsonArray<RecommendationListData>("api/v1/learning/recommendations", r =>
-            {
-                if (r.Success && r.Data != null) recommendations = r.Data.items;
-            });
-            if (!Alive(id)) yield break;
-
-            bool reviewDue = progress.vocabulary != null && progress.vocabulary.due > 0;
-            int choice = -1;
             bool done = false;
+            bool back = false;
             dialogue.ShowScreen(new DialogueView
             {
-                Speaker = title + (string.IsNullOrEmpty(AuthSession.DisplayName) ? "" : " · " + AuthSession.DisplayName),
-                Line = LearningFlow.SkillsText(progress),
-                Translation = LearningFlow.SummaryText(progress, recommendations),
+                Speaker = title + "  " + AchievementFlow.EarnedCount(items) + "/" + items.Length,
+                Line = "Achievements",
+                Translation = AchievementFlow.ListText(items),
                 ShowTranslation = true,
-                Choices = reviewDue ? new[] { "ทบทวนคำศัพท์ตอนนี้" } : null,
+                Choices = new[] { "กลับไปหน้าความก้าวหน้า" },
                 ContinueLabel = "ปิด",
-            }, new ScreenHandlers { OnChoice = c => { choice = c; done = true; }, OnContinue = () => done = true });
+            }, new ScreenHandlers { OnChoice = _ => { back = true; done = true; }, OnContinue = () => done = true });
             while (!done && Alive(id)) yield return null;
             if (!Alive(id)) yield break;
 
-            dialogue.EndConversation();
-            if (choice == 0) OpenReview();
+            if (back) onBack();
+            else dialogue.EndConversation();
         }
 
         private void ShowMessage(string title, string line, string thai)

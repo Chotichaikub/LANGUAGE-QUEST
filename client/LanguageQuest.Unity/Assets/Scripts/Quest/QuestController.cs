@@ -54,7 +54,12 @@ namespace LanguageQuest.Client.Quest
             return true;
         }
 
-        private void OnConversationEnded(NpcCharacter npc, DialogueRunner runner) => _conversation++;
+        private void OnConversationEnded(NpcCharacter npc, DialogueRunner runner)
+        {
+            _conversation++;
+            // Reviews and free talk can grant achievement EXP (Phase 8): keep the HUD badge current.
+            if (isActiveAndEnabled) StartCoroutine(RefreshStats());
+        }
 
         private bool Alive(int id) => id == _conversation && dialogue != null && dialogue.IsInConversation;
 

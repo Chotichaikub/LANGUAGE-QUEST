@@ -75,6 +75,17 @@ namespace LanguageQuest.Client.Dialogue
 
         public NpcCharacter CurrentNpc => _npc;
 
+        /// <summary>Whether Thai translations start shown in NPC dialogues (player setting, Phase 8). T still toggles.</summary>
+        public bool ShowTranslationByDefault
+        {
+            get => showTranslationByDefault;
+            set
+            {
+                showTranslationByDefault = value;
+                _showTranslation = value;
+            }
+        }
+
         /// <summary>Raised when a conversation closes (finished or cancelled). Runner is null for fallback lines / screens.</summary>
         public event Action<NpcCharacter, DialogueRunner> ConversationEnded;
 

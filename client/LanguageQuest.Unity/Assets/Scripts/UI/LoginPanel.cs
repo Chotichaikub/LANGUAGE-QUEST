@@ -2,6 +2,7 @@ using System;
 using LanguageQuest.Client.Api;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LanguageQuest.Client.UI
 {
@@ -18,11 +19,11 @@ namespace LanguageQuest.Client.UI
         [SerializeField] private ApiClientSettings settings = null;
         [SerializeField] private Font font = null;
 
-        private static readonly Color BoxColor = new Color(0.07f, 0.09f, 0.15f, 0.95f);
-        private static readonly Color TextColor = new Color(0.97f, 0.97f, 0.97f);
-        private static readonly Color MutedColor = new Color(0.74f, 0.78f, 0.86f);
-        private static readonly Color AccentColor = new Color(1f, 0.72f, 0.3f);
-        private static readonly Color ErrorColor = new Color(1f, 0.5f, 0.45f);
+        [NoAutoStaticsCleanup] private static readonly Color BoxColor = new Color(0.07f, 0.09f, 0.15f, 0.95f);
+        [NoAutoStaticsCleanup] private static readonly Color TextColor = new Color(0.97f, 0.97f, 0.97f);
+        [NoAutoStaticsCleanup] private static readonly Color MutedColor = new Color(0.74f, 0.78f, 0.86f);
+        [NoAutoStaticsCleanup] private static readonly Color AccentColor = new Color(1f, 0.72f, 0.3f);
+        [NoAutoStaticsCleanup] private static readonly Color ErrorColor = new Color(1f, 0.5f, 0.45f);
 
         private ApiClient _client;
         private VisualElement _box;

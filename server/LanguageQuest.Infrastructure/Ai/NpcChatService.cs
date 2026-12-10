@@ -1,3 +1,4 @@
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Ai;
 using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Dialogues;
@@ -17,6 +18,7 @@ internal sealed partial class NpcChatService(
     LanguageQuestDbContext db,
     AiProviders providers,
     TimeProvider time,
+    IAchievementService achievements,
     ILogger<NpcChatService> logger) : INpcChatService
 {
     public async Task<Result<NpcChatResponse>> ChatAsync(Guid userId, string npcCode, NpcChatRequest request, CancellationToken cancellationToken)
@@ -123,10 +125,16 @@ internal sealed partial class NpcChatService(
         }
 
         usage.AddChatMessage(now);
+        bool finished = turn.Ended && turn.Understood;
+        if (finished) usage.AddFreeTalkCompleted(now);
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
 
-        return Response(npc.NpcCode, npc.DisplayName, dialogue.DialogueCode, turn, reply, source, fallback,
+        var response = Response(npc.NpcCode, npc.DisplayName, dialogue.DialogueCode, turn, reply, source, fallback,
             Math.Max(0, options.DailyChatLimit - usage.ChatMessages));
+        if (!finished) return response;
+
+        var earned = await achievements.EvaluateAsync(playerId, cancellationToken).ConfigureAwait(false);
+        return response with { NewAchievements = earned.Earned };
     }
 
     /// <summary>Provider reply, cleaned and limited; null on error, timeout or an empty answer.</summary>

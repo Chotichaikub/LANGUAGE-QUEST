@@ -12,6 +12,7 @@ internal sealed class AiUsageConfiguration : IEntityTypeConfiguration<AiUsage>
         builder.ToTable("AiUsage", t =>
         {
             t.HasCheckConstraint("CK_AiUsage_ChatMessages", "[ChatMessages] >= 0");
+            t.HasCheckConstraint("CK_AiUsage_FreeTalksCompleted", "[FreeTalksCompleted] >= 0");
             t.HasCheckConstraint("CK_AiUsage_SpeechToTextRequests", "[SpeechToTextRequests] >= 0");
             t.HasCheckConstraint("CK_AiUsage_TextToSpeechCharacters", "[TextToSpeechCharacters] >= 0");
         });

@@ -34,6 +34,7 @@ namespace LanguageQuest.Client.Ai
         public string source;
         public bool fallback;
         public int remainingToday;
+        public LanguageQuest.Client.Achievements.AchievementEarnedData[] newAchievements;
     }
 
     /// <summary>GET /api/v1/ai/status.</summary>

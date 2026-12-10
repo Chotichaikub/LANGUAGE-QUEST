@@ -109,8 +109,20 @@ public sealed class PlayerVocabulary
         CreatedAt = nowUtc,
     };
 
+    /// <summary>
+    /// Applies a review answer. A correct answer before <see cref="NextReviewAt"/> (early practice) is counted but
+    /// does not move the word up a box: only spaced, due reviews build mastery (Phase 8: no mastery farming).
+    /// A wrong answer always sends the word back to box 1.
+    /// </summary>
     public void Review(bool correct, DateTime nowUtc)
     {
+        if (correct && nowUtc < NextReviewAt)
+        {
+            CorrectCount++;
+            LastReviewedAt = nowUtc;
+            return;
+        }
+
         Box = SpacedRepetition.NextBox(Box, correct);
         if (correct)
         {

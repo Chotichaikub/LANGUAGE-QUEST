@@ -1,5 +1,20 @@
 # Changelog / Implementation status
 
+## Phase 8A – Gamification & polish (2026-12-10) — *in PR; pending verification on developer machine*
+
+### Added
+- Backend: tables `Achievements` (6 seeded) and `PlayerAchievements`, `AiUsage.FreeTalksCompleted` (migration `AddAchievements`); `AchievementService` (server-side, granted once, cascades to LEVEL_2); `GET /achievements`, `GET /players/me/dashboard`; `newAchievements` in quest completion, review and free-chat responses.
+- Unity: progress screen (**P**) shows the dashboard and an achievements list; "ปลดล็อกความสำเร็จ" lines in quest results, review feedback and free talk; HUD refreshes after each conversation; **O** settings (text size, Thai translation default) with `DialoguePanel.SetTextScale`; `ApiRetryPolicy` (one retry for GETs on network errors / 502-504).
+- Tests: achievement rules / seed, API flow (cascade, once only), SQL Server parallel evaluations, client contract, `AchievementFlow` / `GameSettings` / `ApiRetryPolicy`, Unity EditMode (+3).
+- Docs: `docs/Architecture/phase-8a-decisions.md`, API doc, README §12.
+
+### Changed
+- Reviews before a word is due no longer move it up a box (prevents mastery farming).
+- Unity 6.7 warnings UAL0010/UAL0013 fixed with `[NoAutoStaticsCleanup]`.
+
+### Remaining
+- Phase 8B: QA (duplicate requests, network interruption, API failure, save/restore) and the Windows build; release notes.
+
 ## Phase 7 – AI & voice (2026-12-10)
 
 Offline-first by agreement: no AI / speech vendor yet, no keys, no cost. Providers plug in later by name.
@@ -14,7 +29,7 @@ Offline-first by agreement: no AI / speech vendor yet, no keys, no cost. Provide
 
 ### Remaining
 - Choose and add real providers (chat, STT, TTS) and microphone capture in Unity.
-- Phase 8: polish & release (incl. Unity 6.7 warning UAL0013 in `AuthData.cs`).
+- Phase 8: polish & release.
 
 ## Phase 6 – Learning engine (2026-12-10)
 

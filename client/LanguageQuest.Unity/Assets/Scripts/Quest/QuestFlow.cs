@@ -103,6 +103,8 @@ namespace LanguageQuest.Client.Quest
               .Append(" EXP   +").Append(result.rewardCoins).Append(" Coins");
             if (result.alreadyCompleted) sb.Append("\n(เควสต์นี้รับรางวัลไปแล้ว ไม่ได้รับซ้ำ)");
             if (result.leveledUp && result.player != null) sb.Append("\nเลเวลอัป! ตอนนี้ Level ").Append(result.player.playerLevel);
+            var earned = LanguageQuest.Client.Achievements.AchievementFlow.EarnedText(result.newAchievements);
+            if (earned != null) sb.Append('\n').Append(earned);
             return sb.ToString();
         }
 

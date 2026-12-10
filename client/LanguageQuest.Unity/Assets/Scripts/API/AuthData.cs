@@ -3,6 +3,7 @@
 
 using System;
 using System.Globalization;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LanguageQuest.Client.Api
 {
@@ -50,13 +51,13 @@ namespace LanguageQuest.Client.Api
     /// </summary>
     public static class AuthSession
     {
-        public static string AccessToken { get; private set; }
-        public static DateTime ExpiresAtUtc { get; private set; }
-        public static string DisplayName { get; private set; }
-        public static string PlayerId { get; private set; }
+        [NoAutoStaticsCleanup] public static string AccessToken { get; private set; }
+        [NoAutoStaticsCleanup] public static DateTime ExpiresAtUtc { get; private set; }
+        [NoAutoStaticsCleanup] public static string DisplayName { get; private set; }
+        [NoAutoStaticsCleanup] public static string PlayerId { get; private set; }
 
         /// <summary>Clock used for expiry checks (replaceable in tests).</summary>
-        public static Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
+        [NoAutoStaticsCleanup] public static Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 
         /// <summary>True while a token exists and has more than 30 seconds left.</summary>
         public static bool IsLoggedIn =>

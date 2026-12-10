@@ -1,3 +1,4 @@
+using LanguageQuest.Domain.Achievements;
 using LanguageQuest.Domain.Common;
 
 namespace LanguageQuest.Infrastructure.Persistence.Seed;
@@ -226,6 +227,32 @@ internal static class SeedData
             IsActive = true,
         };
     }
+
+    /// <summary>Achievements (Phase 8): data-driven criterion + target; EXP granted once by the backend.</summary>
+    public static readonly object[] Achievements =
+    [
+        Achievement(1, "FIRST_QUEST", "First Quest", "เควสต์แรก", "ทำเควสต์สำเร็จ 1 เควสต์", AchievementCriterion.QuestsCompleted, 1, 20),
+        Achievement(2, "WORDS_5", "Word Collector", "นักสะสมคำศัพท์", "เรียนคำศัพท์ครบ 5 คำ", AchievementCriterion.WordsLearned, 5, 10),
+        Achievement(3, "REVIEW_10", "Review Habit", "ขยันทบทวน", "ทบทวนคำศัพท์ครบ 10 ครั้ง", AchievementCriterion.ReviewsAnswered, 10, 20),
+        Achievement(4, "FREE_TALK_1", "Small Talk", "คุยเก่ง", "คุยอิสระกับ NPC จนจบบทสนทนา 1 ครั้ง", AchievementCriterion.FreeTalksCompleted, 1, 20),
+        Achievement(5, "LEVEL_2", "Level Up", "เลเวลอัป", "ถึงเลเวล 2", AchievementCriterion.PlayerLevel, 2, 10),
+        Achievement(6, "MASTER_1", "Word Master", "จำแม่น", "จำคำศัพท์ได้แม่นที่สุด (กล่อง 5) 1 คำ", AchievementCriterion.WordsMastered, 1, 30),
+    ];
+
+    private static object Achievement(int id, string code, string name, string nameTh, string descriptionTh,
+        AchievementCriterion criterion, int target, int rewardExp) => new
+    {
+        AchievementId = id,
+        AchievementCode = code,
+        AchievementName = name,
+        NameTh = nameTh,
+        DescriptionTh = descriptionTh,
+        Criterion = criterion,
+        Target = target,
+        RewardExp = rewardExp,
+        SortOrder = id,
+        IsActive = true,
+    };
 
     private static object Dialogue(int id, string code, int npcId, int? questId, CefrLevel level, string title, string contentJson) => new
     {

@@ -22,6 +22,176 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LanguageQuest.Domain.Achievements.Achievement", b =>
+                {
+                    b.Property<int>("AchievementId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AchievementCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("AchievementName")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("Criterion")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("DescriptionTh")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("NameTh")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<int>("RewardExp")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Target")
+                        .HasColumnType("int");
+
+                    b.HasKey("AchievementId");
+
+                    b.HasIndex("AchievementCode")
+                        .IsUnique();
+
+                    b.ToTable("Achievements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Achievements_Criterion", "[Criterion] IN (N'QuestsCompleted', N'PlayerLevel', N'WordsLearned', N'WordsMastered', N'ReviewsAnswered', N'FreeTalksCompleted')");
+
+                            t.HasCheckConstraint("CK_Achievements_RewardExp", "[RewardExp] >= 0");
+
+                            t.HasCheckConstraint("CK_Achievements_Target", "[Target] >= 1");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            AchievementId = 1,
+                            AchievementCode = "FIRST_QUEST",
+                            AchievementName = "First Quest",
+                            Criterion = "QuestsCompleted",
+                            DescriptionTh = "ทำเควสต์สำเร็จ 1 เควสต์",
+                            IsActive = true,
+                            NameTh = "เควสต์แรก",
+                            RewardExp = 20,
+                            SortOrder = 1,
+                            Target = 1
+                        },
+                        new
+                        {
+                            AchievementId = 2,
+                            AchievementCode = "WORDS_5",
+                            AchievementName = "Word Collector",
+                            Criterion = "WordsLearned",
+                            DescriptionTh = "เรียนคำศัพท์ครบ 5 คำ",
+                            IsActive = true,
+                            NameTh = "นักสะสมคำศัพท์",
+                            RewardExp = 10,
+                            SortOrder = 2,
+                            Target = 5
+                        },
+                        new
+                        {
+                            AchievementId = 3,
+                            AchievementCode = "REVIEW_10",
+                            AchievementName = "Review Habit",
+                            Criterion = "ReviewsAnswered",
+                            DescriptionTh = "ทบทวนคำศัพท์ครบ 10 ครั้ง",
+                            IsActive = true,
+                            NameTh = "ขยันทบทวน",
+                            RewardExp = 20,
+                            SortOrder = 3,
+                            Target = 10
+                        },
+                        new
+                        {
+                            AchievementId = 4,
+                            AchievementCode = "FREE_TALK_1",
+                            AchievementName = "Small Talk",
+                            Criterion = "FreeTalksCompleted",
+                            DescriptionTh = "คุยอิสระกับ NPC จนจบบทสนทนา 1 ครั้ง",
+                            IsActive = true,
+                            NameTh = "คุยเก่ง",
+                            RewardExp = 20,
+                            SortOrder = 4,
+                            Target = 1
+                        },
+                        new
+                        {
+                            AchievementId = 5,
+                            AchievementCode = "LEVEL_2",
+                            AchievementName = "Level Up",
+                            Criterion = "PlayerLevel",
+                            DescriptionTh = "ถึงเลเวล 2",
+                            IsActive = true,
+                            NameTh = "เลเวลอัป",
+                            RewardExp = 10,
+                            SortOrder = 5,
+                            Target = 2
+                        },
+                        new
+                        {
+                            AchievementId = 6,
+                            AchievementCode = "MASTER_1",
+                            AchievementName = "Word Master",
+                            Criterion = "WordsMastered",
+                            DescriptionTh = "จำคำศัพท์ได้แม่นที่สุด (กล่อง 5) 1 คำ",
+                            IsActive = true,
+                            NameTh = "จำแม่น",
+                            RewardExp = 30,
+                            SortOrder = 6,
+                            Target = 1
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Achievements.PlayerAchievement", b =>
+                {
+                    b.Property<long>("PlayerAchievementId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("PlayerAchievementId"));
+
+                    b.Property<int>("AchievementId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EarnedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("RewardExp")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerAchievementId");
+
+                    b.HasIndex("AchievementId");
+
+                    b.HasIndex("PlayerId", "AchievementId")
+                        .IsUnique();
+
+                    b.ToTable("PlayerAchievements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PlayerAchievements_RewardExp", "[RewardExp] >= 0");
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Ai.AiUsage", b =>
                 {
                     b.Property<long>("AiUsageId")
@@ -31,6 +201,9 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("AiUsageId"));
 
                     b.Property<int>("ChatMessages")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FreeTalksCompleted")
                         .HasColumnType("int");
 
                     b.Property<Guid>("PlayerId")
@@ -56,6 +229,8 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.ToTable("AiUsage", null, t =>
                         {
                             t.HasCheckConstraint("CK_AiUsage_ChatMessages", "[ChatMessages] >= 0");
+
+                            t.HasCheckConstraint("CK_AiUsage_FreeTalksCompleted", "[FreeTalksCompleted] >= 0");
 
                             t.HasCheckConstraint("CK_AiUsage_SpeechToTextRequests", "[SpeechToTextRequests] >= 0");
 
@@ -1346,6 +1521,21 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             ZoneCode = "OFFICE",
                             ZoneName = "Office"
                         });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Achievements.PlayerAchievement", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Achievements.Achievement", null)
+                        .WithMany()
+                        .HasForeignKey("AchievementId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Ai.AiUsage", b =>

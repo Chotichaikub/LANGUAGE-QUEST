@@ -52,6 +52,7 @@ namespace LanguageQuest.Client.Learning
         public int box;
         public int masteryScore;
         public string nextReviewAt;
+        public LanguageQuest.Client.Achievements.AchievementEarnedData[] newAchievements;
     }
 
     [Serializable]

@@ -1,3 +1,4 @@
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Common;
@@ -61,6 +62,9 @@ public sealed class SqlServerMigrationTests
 
             // Phase 6: vocabulary bank.
             Assert.Equal(12, await db.VocabularyEntries.CountAsync(ct));
+
+            // Phase 8: achievements master data.
+            Assert.Equal(6, await db.Achievements.CountAsync(ct));
 
             // Phase 7: one AI usage row per player per day.
             Assert.Equal(0, await db.AiUsages.CountAsync(ct));
@@ -186,8 +190,21 @@ public sealed class SqlServerMigrationTests
             var db = check.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
             Assert.Equal(1, await db.RewardTransactions.CountAsync(ct));
             var player = await db.Players.SingleAsync(p => p.UserId == userId, ct);
-            Assert.Equal(50, player.TotalExp);
+            Assert.Equal(80, player.TotalExp); // 50 quest + FIRST_QUEST 20 + WORDS_5 10 (Phase 8), each once
             Assert.Equal(10, player.Coins);
+            Assert.Equal(2, await db.PlayerAchievements.CountAsync(ct));
+
+            // Phase 8: five achievement evaluations at once (screens opened together): still each reward once.
+            var lists = await Task.WhenAll(Enumerable.Range(0, 5).Select(async _ =>
+            {
+                using var scope = provider.CreateScope();
+                return await scope.ServiceProvider.GetRequiredService<IAchievementService>().GetAsync(userId, ct);
+            }));
+            Assert.All(lists, l => Assert.True(l.IsSuccess));
+            using var recheck = provider.CreateScope();
+            var db2 = recheck.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            Assert.Equal(2, await db2.PlayerAchievements.CountAsync(ct));
+            Assert.Equal(80, (await db2.Players.SingleAsync(p => p.UserId == userId, ct)).TotalExp);
         }
         finally
         {

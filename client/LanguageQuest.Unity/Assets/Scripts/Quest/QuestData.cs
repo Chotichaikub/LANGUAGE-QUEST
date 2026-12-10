@@ -101,6 +101,7 @@ namespace LanguageQuest.Client.Quest
         public bool alreadyCompleted;
         public bool leveledUp;
         public PlayerStatsData player;
+        public LanguageQuest.Client.Achievements.AchievementEarnedData[] newAchievements;
     }
 
     /// <summary>Subset of GET /players/me used by the HUD.</summary>
