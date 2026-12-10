@@ -1,4 +1,5 @@
 using LanguageQuest.Application.Abstractions.Persistence;
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Ai;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
@@ -7,6 +8,7 @@ using LanguageQuest.Application.Learning;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Users;
+using LanguageQuest.Infrastructure.Achievements;
 using LanguageQuest.Infrastructure.Ai;
 using LanguageQuest.Infrastructure.Auth;
 using LanguageQuest.Infrastructure.Learning;
@@ -91,6 +93,9 @@ public static class DependencyInjection
         services.AddSingleton<IAiStatusProvider>(sp => sp.GetRequiredService<AiProviders>());
         services.AddScoped<INpcChatService, NpcChatService>();
         services.AddScoped<ISpeechService, SpeechService>();
+
+        // Achievements & dashboard (Phase 8).
+        services.AddScoped<IAchievementService, AchievementService>();
         return services;
     }
 }

@@ -510,3 +510,24 @@ EditMode → Run All: **17** ผ่าน · PlayMode → Run All: **10** ผ่
 
 **เงื่อนไขเข้า Phase 8 (Polish & release):** ข้อ 1–6 ผ่าน
 
+## 12. Phase 8A — Gamification & Polish
+
+### 12.1 Backend
+ดับเบิลคลิก `scripts/start-api.cmd` (apply migration `AddAchievements`) → ส่วน **Phase 8** ใน `LanguageQuest.Api.http`
+| Request | ผลที่ต้องได้ |
+|---|---|
+| Achievements (บัญชีที่ทำ Order Coffee แล้ว) | 6 รายการ, FIRST_QUEST และ WORDS_5 `earned: true` |
+| Dashboard | เควสต์สำเร็จ 1, คำศัพท์ 5, ความสำเร็จ ≥ 2/6 |
+
+### 12.2 Unity (สร้าง Home_Test ใหม่ก่อน)
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| ทำ Order Coffee ให้จบ (บัญชีใหม่) | ผลเควสต์มีบรรทัด "ปลดล็อกความสำเร็จ: เควสต์แรก (+20 EXP) · นักสะสมคำศัพท์ (+10 EXP)", HUD EXP 80 |
+| คุยอิสระกับ Mia จนจบ (F) | "ปลดล็อกความสำเร็จ: คุยเก่ง (+20 EXP) · เลเวลอัป (+10 EXP)", HUD Lv 2 |
+| กด **P** | บรรทัดบน: Lv / EXP / ความสำเร็จ x/6 / สถิติ + ปุ่ม "ดูความสำเร็จ" → รายการ `[สำเร็จ]` / `[2/10]` + "กลับไปหน้าความก้าวหน้า" |
+| กด **O** | เปลี่ยนขนาดตัวอักษร (เล็ก → กลาง → ใหญ่ → ใหญ่มาก) เห็นผลทันที, ปิด/เปิดคำแปลไทย; ออกจาก Play แล้วเข้าใหม่ค่ายังอยู่ |
+| Console | ไม่มีคำเตือน UAL0013 |
+
+### 12.3 Unity tests
+EditMode → Run All: **20** ผ่าน · PlayMode → Run All: **10** ผ่าน
+

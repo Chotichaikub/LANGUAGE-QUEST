@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LanguageQuest.Client.NPC
 {
@@ -11,7 +12,7 @@ namespace LanguageQuest.Client.NPC
     [DisallowMultipleComponent]
     public sealed class NpcCharacter : MonoBehaviour
     {
-        private static readonly List<NpcCharacter> ActiveList = new List<NpcCharacter>();
+        [NoAutoStaticsCleanup] private static readonly List<NpcCharacter> ActiveList = new List<NpcCharacter>();
 
         [Tooltip("Backend Npcs.NpcCode, e.g. BARISTA.")]
         [SerializeField] private string npcCode = "";

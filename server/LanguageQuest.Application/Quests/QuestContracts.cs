@@ -72,7 +72,11 @@ public sealed record QuestCompletionDto(
     int RewardCoins,
     bool AlreadyCompleted,
     bool LeveledUp,
-    PlayerStatsDto Player);
+    PlayerStatsDto Player)
+{
+    /// <summary>Achievements earned by this request (Phase 8); empty when none.</summary>
+    public IReadOnlyList<Achievements.AchievementEarnedDto> NewAchievements { get; init; } = [];
+}
 
 /// <summary>
 /// Quest engine (handoff §4): LOCKED → AVAILABLE → IN_PROGRESS → COMPLETED. Answers are evaluated on the server

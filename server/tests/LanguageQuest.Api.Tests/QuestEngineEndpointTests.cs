@@ -98,7 +98,9 @@ public sealed class QuestEngineEndpointTests : IDisposable
             Assert.Equal(80, done.Score); // 2 mistakes
             Assert.Equal(50, done.RewardExp);
             Assert.Equal(10, done.RewardCoins);
-            Assert.Equal(50, done.Player.TotalExp);
+            // Phase 8: the completion also unlocks FIRST_QUEST (+20) and WORDS_5 (+10, five words learned).
+            Assert.Equal(["FIRST_QUEST", "WORDS_5"], done.NewAchievements.Select(a => a.Code));
+            Assert.Equal(80, done.Player.TotalExp);
             Assert.Equal(10, done.Player.Coins);
             Assert.Equal(1, done.Player.PlayerLevel);
             Assert.Equal(100, done.Player.ExpForNextLevel);
@@ -107,10 +109,11 @@ public sealed class QuestEngineEndpointTests : IDisposable
             var again = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{OrderCoffee}/complete");
             Assert.True(again.AlreadyCompleted);
             Assert.Equal(50, again.RewardExp);
-            Assert.Equal(50, again.Player.TotalExp);
+            Assert.Equal(80, again.Player.TotalExp);
+            Assert.Empty(again.NewAchievements);
 
             var me = await client.GetFromJsonAsync<PlayerProfileDto>("/api/v1/players/me", Ct);
-            Assert.Equal(50, me!.TotalExp);
+            Assert.Equal(80, me!.TotalExp);
             Assert.Equal(10, me.Coins);
             Assert.Equal(100, me.ExpForNextLevel);
 

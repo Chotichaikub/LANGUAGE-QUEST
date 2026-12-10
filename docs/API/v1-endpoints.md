@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2, 4, 5, 6, 7)
+# API v1 – endpoints (Phase 2, 4, 5, 6, 7, 8)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -24,6 +24,8 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/learning/recommendations` | Bearer | 200 `Recommendation[]` | 401 |
 | GET | `/api/v1/npcs?locationCode=CITY_COFFEE_SHOP&languageCode=en` | – | 200 `Npc[]` (both filters optional) | 400 (inactive/unknown language), 404 `location_not_found` |
 | GET | `/api/v1/dialogues/{dialogueCode}` | – | 200 `Dialogue` | 404 `dialogue_not_found`, 503 `dialogue_unavailable` (stored content invalid) |
+| GET | `/api/v1/achievements` | Bearer | 200 `Achievement[]` (all active, with progress; earns any reached first) | 401, 404 `player_not_found` |
+| GET | `/api/v1/players/me/dashboard` | Bearer | 200 `Dashboard` | 401, 404 `player_not_found` |
 | GET | `/api/v1/ai/status` | – | 200 `AiStatus` | – |
 | POST | `/api/v1/npcs/{npcCode}/chat` | Bearer (rate limited `Ai:PermitPerMinute`) | 200 `NpcChatResponse` | 400 `validation_failed`, 401, 404 `npc_not_found` / `dialogue_not_found`, 429 `ai_daily_limit`, 503 `dialogue_unavailable` |
 | POST | `/api/v1/speech/transcribe?languageCode=en` (body = raw audio, `Content-Type: audio/wav` / `audio/ogg` / `audio/webm` / `audio/mpeg`, max `Ai:MaxAudioBytes`) | Bearer (rate limited) | 200 `Transcription` | 400, 401, 429 `speech_daily_limit`, **503 `speech_unavailable`** (offline) |
@@ -127,4 +129,15 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 { "text": "Hello", "languageCode": "en" }
 // Transcription
 { "text": "can i have a latte", "source": "<provider>", "remainingToday": 99 }
+
+// Phase 8 – achievements & dashboard
+// Achievement — current is capped at target
+{ "code": "REVIEW_10", "name": "Review Habit", "nameTh": "ขยันทบทวน", "descriptionTh": "ทบทวนคำศัพท์ครบ 10 ครั้ง", "rewardExp": 20,
+  "criterion": "ReviewsAnswered", "target": 10, "current": 2, "earned": false, "earnedAt": null }
+// Dashboard
+{ "characterName": "Oum", "player": { "playerLevel": 2, "totalExp": 130, "coins": 10, "expForNextLevel": 250 },
+  "questsCompleted": 1, "questsAvailable": 2, "wordsLearned": 5, "wordsMastered": 0, "reviewsAnswered": 10,
+  "freeTalksCompleted": 1, "achievementsEarned": 5, "achievementsTotal": 6 }
+// QuestCompletion, ReviewResult and NpcChatResponse now also have:
+"newAchievements": [ { "code": "FIRST_QUEST", "name": "First Quest", "nameTh": "เควสต์แรก", "descriptionTh": "ทำเควสต์สำเร็จ 1 เควสต์", "rewardExp": 20 } ]
 ```

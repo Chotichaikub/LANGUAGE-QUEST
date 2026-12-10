@@ -86,7 +86,7 @@ public sealed class QuestClientContractTests : IDisposable
 
             var done = await Read<QuestCompletionData>(await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct));
             Assert.Equal(100, done.score);
-            Assert.Equal(50, done.player.totalExp);
+            Assert.Equal(80, done.player.totalExp); // 50 quest + FIRST_QUEST 20 + WORDS_5 10 (Phase 8)
             Assert.Contains("คะแนน 100/100", QuestFlow.ResultText(done), StringComparison.Ordinal);
 
             var me = await client.GetFromJsonAsync<JsonElement>("/api/v1/players/me", Ct);

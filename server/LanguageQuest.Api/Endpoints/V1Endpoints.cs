@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using LanguageQuest.Api.Auth;
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Ai;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
@@ -11,7 +12,7 @@ using LanguageQuest.Application.Quests;
 namespace LanguageQuest.Api.Endpoints;
 
 /// <summary>
-/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine, Phase 6 learning, Phase 7 AI and voice). Endpoints stay thin: bind → call one application service → map the result.
+/// /api/v1 endpoints (Phase 2 catalog/auth, Phase 4 NPCs and dialogues, Phase 5 quest engine, Phase 6 learning, Phase 7 AI and voice, Phase 8 achievements and dashboard). Endpoints stay thin: bind → call one application service → map the result.
 /// </summary>
 public static class V1Endpoints
 {
@@ -137,6 +138,17 @@ public static class V1Endpoints
             var result = await queries.GetDialogueAsync(dialogueCode, ct);
             return result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
         }).AllowAnonymous();
+
+        // ---- achievements & dashboard (Phase 8) ----
+        v1.MapGet("/achievements", async (ClaimsPrincipal user, IAchievementService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetAsync(userId, ct))
+                : Results.Unauthorized()).RequireAuthorization();
+
+        v1.MapGet("/players/me/dashboard", async (ClaimsPrincipal user, IAchievementService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetDashboardAsync(userId, ct))
+                : Results.Unauthorized()).RequireAuthorization();
 
         // ---- AI & voice gateway (Phase 7): keys stay on the server; Offline by default ----
         v1.MapGet("/ai/status", (IAiStatusProvider status) => Results.Ok(status.GetStatus())).AllowAnonymous();

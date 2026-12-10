@@ -123,7 +123,9 @@ namespace LanguageQuest.Client.Ai
                     view.PlayerAnswer = said;
                     view.FeedbackQuality = FreeTalkFlow.Quality(current);
                     view.FeedbackTitle = FreeTalkFlow.FeedbackTitle(current);
-                    view.FeedbackText = current.feedbackTh;
+                    var earned = LanguageQuest.Client.Achievements.AchievementFlow.EarnedText(current.newAchievements);
+                    view.FeedbackText = earned == null ? current.feedbackTh
+                        : string.IsNullOrEmpty(current.feedbackTh) ? earned : current.feedbackTh + "\n" + earned;
                 }
                 if (current.ended)
                 {

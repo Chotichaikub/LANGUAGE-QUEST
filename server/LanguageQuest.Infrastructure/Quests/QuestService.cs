@@ -1,3 +1,4 @@
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Common;
@@ -13,6 +14,7 @@ namespace LanguageQuest.Infrastructure.Quests;
 internal sealed partial class QuestService(
     LanguageQuestDbContext db,
     TimeProvider timeProvider,
+    IAchievementService achievements,
     ILogger<QuestService> logger) : IQuestService
 {
     private const int MaxConcurrencyRetries = 3;
@@ -232,6 +234,8 @@ internal sealed partial class QuestService(
             }
 
             LogQuestCompleted(logger, player.PlayerId, quest.QuestCode, score, quest.RewardExp, quest.RewardCoins);
+            var stats = Stats(player);
+            var earned = await achievements.EvaluateAsync(player.PlayerId, cancellationToken).ConfigureAwait(false);
             return new QuestCompletionDto(
                 quest.QuestCode,
                 QuestStatus.Completed.ToString(),
@@ -239,8 +243,11 @@ internal sealed partial class QuestService(
                 quest.RewardExp,
                 quest.RewardCoins,
                 AlreadyCompleted: false,
-                leveledUp,
-                Stats(player));
+                leveledUp || (earned.Player?.PlayerLevel ?? 0) > stats.PlayerLevel,
+                earned.Player ?? stats)
+            {
+                NewAchievements = earned.Earned,
+            };
         }
 
         return new Error(ErrorType.Conflict, "concurrent_update", "The quest is being updated by another request. Try again.");

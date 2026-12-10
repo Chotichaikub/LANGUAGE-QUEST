@@ -165,3 +165,13 @@ Content-Type: application/json
 
 { "text": "Hello", "languageCode": "en" }
 
+############ Phase 8 – achievements & dashboard ############
+
+### Achievements with progress (earns anything already reached)
+GET {{baseUrl}}/api/v1/achievements
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Learning dashboard
+GET {{baseUrl}}/api/v1/players/me/dashboard
+Authorization: Bearer {{login.response.body.$.accessToken}}
+

@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
+using Unity.Scripting.LifecycleManagement;
 
 namespace LanguageQuest.Client.Editor
 {
     /// <summary>Keeps Build Settings in the agreed order: Boot first, then the gameplay scenes we generate.</summary>
     internal static class BuildSceneList
     {
-        public static readonly string[] Ordered = { BootSceneCreator.ScenePath, HomeTestSceneCreator.ScenePath };
+        [NoAutoStaticsCleanup] public static readonly string[] Ordered = { BootSceneCreator.ScenePath, HomeTestSceneCreator.ScenePath };
 
         /// <summary>Adds <paramref name="scenePath"/> and re-orders known scenes; other scenes are kept after them.</summary>
         public static void Ensure(string scenePath)

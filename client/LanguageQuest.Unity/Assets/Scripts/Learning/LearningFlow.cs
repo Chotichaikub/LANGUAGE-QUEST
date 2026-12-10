@@ -135,6 +135,8 @@ namespace LanguageQuest.Client.Learning
             sb.Append(result.word).Append(" = ").Append(result.meaningTh);
             if (!string.IsNullOrEmpty(result.exampleSentence)) sb.Append("\nตัวอย่าง: \"").Append(result.exampleSentence).Append('"');
             sb.Append("\nความแม่นยำ ").Append(result.masteryScore).Append("% · ทบทวนอีกครั้ง ").Append(LocalTime(result.nextReviewAt));
+            var earned = LanguageQuest.Client.Achievements.AchievementFlow.EarnedText(result.newAchievements);
+            if (earned != null) sb.Append('\n').Append(earned);
             return sb.ToString();
         }
     }

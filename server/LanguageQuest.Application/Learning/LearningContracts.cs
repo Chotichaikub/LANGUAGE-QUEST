@@ -42,7 +42,11 @@ public sealed record ReviewResultDto(
     string? ExampleSentence,
     int Box,
     int MasteryScore,
-    DateTime NextReviewAt);
+    DateTime NextReviewAt)
+{
+    /// <summary>Achievements earned by this request (Phase 8); empty when none.</summary>
+    public IReadOnlyList<Achievements.AchievementEarnedDto> NewAchievements { get; init; } = [];
+}
 
 /// <param name="Score">0–100: average of the last attempts of this skill; 0 with Attempts = 0 means no data yet.</param>
 public sealed record SkillProgressDto(string Skill, int Score, int Attempts);

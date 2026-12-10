@@ -54,7 +54,12 @@ namespace LanguageQuest.Client.Quest
             return true;
         }
 
-        private void OnConversationEnded(NpcCharacter npc, DialogueRunner runner) => _conversation++;
+        private void OnConversationEnded(NpcCharacter npc, DialogueRunner runner)
+        {
+            _conversation++;
+            // Reviews and free talk can grant achievement EXP (Phase 8): keep the HUD badge current.
+            if (isActiveAndEnabled) StartCoroutine(RefreshStats());
+        }
 
         private bool Alive(int id) => id == _conversation && dialogue != null && dialogue.IsInConversation;
 
@@ -232,7 +237,7 @@ namespace LanguageQuest.Client.Quest
                             ShowTranslation = true,
                             TextInput = true,
                             TextPrompt = step.stepType == QuestFlow.Speaking
-                                ? "พิมพ์สิ่งที่จะพูด (การพูดด้วยไมโครโฟนจะมาในเฟสถัดไป)"
+                                ? "พิมพ์สิ่งที่จะพูด (โหมดพิมพ์: ไมโครโฟนจะใช้ได้เมื่อเปิดบริการเสียงที่เซิร์ฟเวอร์)"
                                 : "พิมพ์คำตอบเป็นภาษาอังกฤษ",
                             ContinueLabel = "ส่งคำตอบ",
                         }, wait.Handlers());

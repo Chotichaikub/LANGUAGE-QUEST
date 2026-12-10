@@ -6,6 +6,7 @@ using LanguageQuest.Client.Learning;
 using LanguageQuest.Client.NPC;
 using LanguageQuest.Client.Player;
 using LanguageQuest.Client.Quest;
+using LanguageQuest.Client.Settings;
 using LanguageQuest.Client.UI;
 using LanguageQuest.Client.World;
 using UnityEditor;
@@ -152,6 +153,11 @@ namespace LanguageQuest.Client.Editor
             SetReference(freeTalk, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
             SetReference(freeTalk, "dialogue", dialogue);
             SetReference(freeTalk, "interactor", interactor);
+
+            // Player settings (Phase 8): O = text size, Thai translation default.
+            var settingsController = dialogueGo.AddComponent<SettingsController>();
+            SetReference(settingsController, "dialogue", dialogue);
+            SetReference(settingsController, "panel", panel);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

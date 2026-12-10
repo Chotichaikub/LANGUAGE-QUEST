@@ -24,12 +24,17 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Core\BootDecision.cs" Link="Linked\BootDecision.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="Linked\ApiJson.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\AuthData.cs" Link="Linked\AuthData.cs" />
+    <Compile Include="..\Shared\UnityLifecycleShim.cs" Link="Linked\UnityLifecycleShim.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="Linked\QuestData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="Linked\QuestFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningData.cs" Link="Linked\LearningData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningFlow.cs" Link="Linked\LearningFlow.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkData.cs" Link="Linked\FreeTalkData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\FreeTalk\FreeTalkFlow.cs" Link="Linked\FreeTalkFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Achievements\AchievementData.cs" Link="Linked\AchievementData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Achievements\AchievementFlow.cs" Link="Linked\AchievementFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Settings\GameSettings.cs" Link="Linked\GameSettings.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiRetryPolicy.cs" Link="Linked\ApiRetryPolicy.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="Linked\DialogueData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="Linked\DialogueRunner.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\NPC\InteractionMath.cs" Link="Linked\InteractionMath.cs" />

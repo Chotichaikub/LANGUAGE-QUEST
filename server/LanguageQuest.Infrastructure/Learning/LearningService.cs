@@ -1,3 +1,4 @@
+using LanguageQuest.Application.Achievements;
 using LanguageQuest.Application.Common;
 using LanguageQuest.Application.Learning;
 using LanguageQuest.Domain.Common;
@@ -9,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LanguageQuest.Infrastructure.Learning;
 
-internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider timeProvider) : ILearningService
+internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider timeProvider, IAchievementService achievements) : ILearningService
 {
     private const int MaxRecommendedQuests = 3;
 
@@ -146,7 +147,9 @@ internal sealed class LearningService(LanguageQuestDbContext db, TimeProvider ti
         }
 
         await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
-        return new ReviewResultDto(word.VocabularyId, correct, word.Word, word.MeaningTh, word.ExampleSentence, entry.Box, entry.MasteryScore, entry.NextReviewAt);
+        var result = new ReviewResultDto(word.VocabularyId, correct, word.Word, word.MeaningTh, word.ExampleSentence, entry.Box, entry.MasteryScore, entry.NextReviewAt);
+        var earned = await achievements.EvaluateAsync(playerId.Value, cancellationToken).ConfigureAwait(false);
+        return result with { NewAchievements = earned.Earned };
     }
 
     public async Task<Result<LearningProgressDto>> GetProgressAsync(Guid userId, CancellationToken cancellationToken)

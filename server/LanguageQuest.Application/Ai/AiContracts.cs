@@ -127,7 +127,11 @@ public sealed record NpcChatResponse(
     IReadOnlyList<string> Suggestions,
     string Source,
     bool Fallback,
-    int RemainingToday);
+    int RemainingToday)
+{
+    /// <summary>Achievements earned by this request (Phase 8); empty when none.</summary>
+    public IReadOnlyList<Achievements.AchievementEarnedDto> NewAchievements { get; init; } = [];
+}
 
 public sealed record AiStatusDto(
     string ChatProvider,

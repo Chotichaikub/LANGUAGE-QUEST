@@ -19,6 +19,9 @@ public sealed class AiUsage
     /// <summary>Free-talk messages answered (scripted or AI).</summary>
     public int ChatMessages { get; private set; }
 
+    /// <summary>Free-talk conversations the player finished by answering to the end (Phase 8 achievements).</summary>
+    public int FreeTalksCompleted { get; private set; }
+
     public int SpeechToTextRequests { get; private set; }
 
     public int TextToSpeechCharacters { get; private set; }
@@ -31,6 +34,12 @@ public sealed class AiUsage
     public void AddChatMessage(DateTime nowUtc)
     {
         ChatMessages++;
+        UpdatedAt = nowUtc;
+    }
+
+    public void AddFreeTalkCompleted(DateTime nowUtc)
+    {
+        FreeTalksCompleted++;
         UpdatedAt = nowUtc;
     }
 

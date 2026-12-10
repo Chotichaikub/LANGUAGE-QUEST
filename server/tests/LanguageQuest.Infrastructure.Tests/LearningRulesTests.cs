@@ -32,15 +32,16 @@ public sealed class SpacedRepetitionTests
         word.Review(correct: true, Now);
         Assert.Equal((2, 25, Now.AddDays(2)), (word.Box, word.MasteryScore, word.NextReviewAt));
 
-        word.Review(correct: true, Now);
-        word.Review(correct: true, Now);
-        word.Review(correct: true, Now);
-        Assert.Equal((5, 100, Now.AddDays(16)), (word.Box, word.MasteryScore, word.NextReviewAt));
+        // Each review when it is due (early reviews do not promote: see EarlyReviewTests).
+        word.Review(correct: true, Now.AddDays(2));  // box 3, next +4
+        word.Review(correct: true, Now.AddDays(6));  // box 4, next +8
+        word.Review(correct: true, Now.AddDays(14)); // box 5, next +16
+        Assert.Equal((5, 100, Now.AddDays(30)), (word.Box, word.MasteryScore, word.NextReviewAt));
 
-        word.Review(correct: false, Now);
-        Assert.Equal((1, 0, Now.AddDays(1)), (word.Box, word.MasteryScore, word.NextReviewAt));
+        word.Review(correct: false, Now.AddDays(14));
+        Assert.Equal((1, 0, Now.AddDays(15)), (word.Box, word.MasteryScore, word.NextReviewAt));
         Assert.Equal((4, 1), (word.CorrectCount, word.IncorrectCount));
-        Assert.Equal(Now, word.LastReviewedAt);
+        Assert.Equal(Now.AddDays(14), word.LastReviewedAt);
     }
 
     [Fact]
