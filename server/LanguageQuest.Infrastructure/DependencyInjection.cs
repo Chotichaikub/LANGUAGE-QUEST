@@ -1,8 +1,16 @@
 using LanguageQuest.Application.Abstractions.Persistence;
+using LanguageQuest.Application.Auth;
+using LanguageQuest.Application.Catalog;
+using LanguageQuest.Application.Players;
+using LanguageQuest.Domain.Users;
+using LanguageQuest.Infrastructure.Auth;
 using LanguageQuest.Infrastructure.Persistence;
+using LanguageQuest.Infrastructure.Queries;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
 namespace LanguageQuest.Infrastructure;
@@ -36,6 +44,25 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IDatabaseConnectivity, DatabaseConnectivity>();
+
+        // Auth: password hashing (ASP.NET Core Identity's PBKDF2 hasher) + JWT access tokens.
+        services.AddOptions<JwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName))
+            .Validate(JwtOptions.HasValidKey,
+                $"'{JwtOptions.SectionName}:SigningKey' is missing or shorter than {JwtOptions.MinSigningKeyBytes} bytes. " +
+                "Set it with 'dotnet user-secrets set \"Jwt:SigningKey\" \"<random 32+ chars>\"' or the environment variable 'Jwt__SigningKey'.")
+            .Validate(o => o.AccessTokenMinutes is >= 1 and <= 1440, "Jwt:AccessTokenMinutes must be between 1 and 1440.")
+            .Validate(o => !string.IsNullOrWhiteSpace(o.Issuer) && !string.IsNullOrWhiteSpace(o.Audience),
+                "Jwt:Issuer and Jwt:Audience are required.")
+            .ValidateOnStart();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddSingleton<JwtTokenIssuer>();
+        services.AddScoped<IAuthService, AuthService>();
+
+        // Read models for the API.
+        services.AddScoped<IPlayerQueries, PlayerQueries>();
+        services.AddScoped<ICatalogQueries, CatalogQueries>();
         return services;
     }
 }

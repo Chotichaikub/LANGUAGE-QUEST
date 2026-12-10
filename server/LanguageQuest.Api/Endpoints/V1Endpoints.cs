@@ -1,0 +1,76 @@
+using System.Security.Claims;
+using LanguageQuest.Api.Auth;
+using LanguageQuest.Application.Auth;
+using LanguageQuest.Application.Catalog;
+using LanguageQuest.Application.Players;
+
+namespace LanguageQuest.Api.Endpoints;
+
+/// <summary>
+/// /api/v1 endpoints of Phase 2. Endpoints stay thin: bind → call one application service → map the result.
+/// </summary>
+public static class V1Endpoints
+{
+    public const string Prefix = "/api/v1";
+
+    public static IEndpointRouteBuilder MapV1Endpoints(this IEndpointRouteBuilder endpoints)
+    {
+        var v1 = endpoints.MapGroup(Prefix);
+
+        // ---- auth (anonymous, rate limited) ----
+        var auth = v1.MapGroup("/auth").AllowAnonymous().RequireRateLimiting(AuthSetup.AuthRateLimitPolicy);
+
+        auth.MapPost("/register", async (RegisterRequest request, IAuthService service, CancellationToken ct) =>
+        {
+            var result = await service.RegisterAsync(request, ct);
+            return result.IsSuccess
+                ? Results.Created($"{Prefix}/players/me", result.Value)
+                : ApiResults.Problem(result.Error!);
+        });
+
+        auth.MapPost("/login", async (LoginRequest request, IAuthService service, CancellationToken ct) =>
+        {
+            var result = await service.LoginAsync(request, ct);
+            return result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
+        });
+
+        // ---- player (authenticated) ----
+        v1.MapGet("/players/me", async (ClaimsPrincipal user, IPlayerQueries queries, CancellationToken ct) =>
+        {
+            if (user.GetUserId() is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var player = await queries.GetByUserIdAsync(userId, ct);
+            return player is null ? ApiResults.PlayerNotFound() : Results.Ok(player);
+        }).RequireAuthorization();
+
+        // ---- world catalog (public master data) ----
+        v1.MapGet("/languages", async (ICatalogQueries queries, CancellationToken ct) =>
+            Results.Ok(await queries.GetLanguagesAsync(ct))).AllowAnonymous();
+
+        v1.MapGet("/world/zones", async (ICatalogQueries queries, CancellationToken ct) =>
+            Results.Ok(await queries.GetZonesAsync(ct))).AllowAnonymous();
+
+        // ---- quests (authenticated: status is per player) ----
+        v1.MapGet("/quests", async (
+            ClaimsPrincipal user,
+            ICatalogQueries queries,
+            string? languageCode,
+            string? zoneCode,
+            string? levelCode,
+            CancellationToken ct) =>
+        {
+            if (user.GetUserId() is not { } userId)
+            {
+                return Results.Unauthorized();
+            }
+
+            var result = await queries.GetQuestsForUserAsync(userId, new QuestFilter(languageCode, zoneCode, levelCode), ct);
+            return result.IsSuccess ? Results.Ok(result.Value) : ApiResults.Problem(result.Error!);
+        }).RequireAuthorization();
+
+        return endpoints;
+    }
+}

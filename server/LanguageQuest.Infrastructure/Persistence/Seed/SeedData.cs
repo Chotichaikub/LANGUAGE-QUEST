@@ -1,0 +1,152 @@
+using LanguageQuest.Domain.Common;
+
+namespace LanguageQuest.Infrastructure.Persistence.Seed;
+
+/// <summary>
+/// Master data that ships with the schema (applied by EF Core migrations via HasData):
+/// languages, MVP zones/locations, the initial quest catalog (handoff §3) and the steps of
+/// the vertical-slice quest CITY-001 "Order Coffee".
+/// Rules: IDs are fixed and never reused; changing a row here produces a new migration.
+/// </summary>
+internal static class SeedData
+{
+    public const int English = 1;
+    public const int Japanese = 2;
+    public const int Korean = 3;
+
+    public const int ZoneHome = 1;
+    public const int ZoneSchool = 2;
+    public const int ZoneCity = 3;
+    public const int ZoneOffice = 4;
+
+    public const int LocHouse = 1;
+    public const int LocClassroom = 2;
+    public const int LocCoffeeShop = 3;
+    public const int LocStore = 4;
+    public const int LocStreet = 5;
+    public const int LocWorkspace = 6;
+    public const int LocMeetingRoom = 7;
+
+    public const int QuestOrderCoffee = 5;
+
+    public static readonly object[] Languages =
+    [
+        new { LanguageId = English, LanguageCode = "en", LanguageName = "English", IsActive = true },
+        new { LanguageId = Japanese, LanguageCode = "ja", LanguageName = "Japanese", IsActive = false },
+        new { LanguageId = Korean, LanguageCode = "ko", LanguageName = "Korean", IsActive = false },
+    ];
+
+    public static readonly object[] Zones =
+    [
+        Zone(ZoneHome, "HOME", "Home", "Your home: introduce yourself and talk about your day.", requiredLevel: 1, sort: 1),
+        Zone(ZoneSchool, "SCHOOL", "School", "Talk to teachers and classmates, ask for help.", requiredLevel: 1, sort: 2),
+        Zone(ZoneCity, "CITY", "City", "Order coffee, go shopping and ask for directions.", requiredLevel: 1, sort: 3),
+        Zone(ZoneOffice, "OFFICE", "Office", "Workplace English: introductions, problems and meetings.", requiredLevel: 3, sort: 4),
+    ];
+
+    public static readonly object[] Locations =
+    [
+        Location(LocHouse, ZoneHome, "HOME_HOUSE", "Player's House", "Locations/Home/House", 1),
+        Location(LocClassroom, ZoneSchool, "SCHOOL_CLASSROOM", "Classroom", "Locations/School/Classroom", 1),
+        Location(LocCoffeeShop, ZoneCity, "CITY_COFFEE_SHOP", "Coffee Shop", "Locations/City/CoffeeShop", 1),
+        Location(LocStore, ZoneCity, "CITY_STORE", "Convenience Store", "Locations/City/Store", 2),
+        Location(LocStreet, ZoneCity, "CITY_STREET", "Main Street", "Locations/City/Street", 3),
+        Location(LocWorkspace, ZoneOffice, "OFFICE_WORKSPACE", "Office Workspace", "Locations/Office/Workspace", 1),
+        Location(LocMeetingRoom, ZoneOffice, "OFFICE_MEETING_ROOM", "Meeting Room", "Locations/Office/MeetingRoom", 2),
+    ];
+
+    // Rewards by level: A1 = 50 EXP / 10 coins, A2 = 80 / 15, B1 = 120 / 25.
+    public static readonly object[] Quests =
+    [
+        Quest(1, LocHouse, "HOME-001", "Introduce Yourself", "Say hello and tell people your name, age and where you are from.", CefrLevel.A1, QuestType.Story, 1),
+        Quest(2, LocHouse, "HOME-002", "Daily Routine", "Learn words for your day and describe what you do every morning.", CefrLevel.A1, QuestType.Vocabulary, 2),
+        Quest(3, LocClassroom, "SCHOOL-001", "Talk to a Teacher", "Greet your teacher and answer simple questions in class.", CefrLevel.A1, QuestType.Story, 3),
+        Quest(4, LocClassroom, "SCHOOL-002", "Ask for Help", "Politely ask a teacher or classmate to help you.", CefrLevel.A2, QuestType.ProblemSolving, 4),
+        Quest(QuestOrderCoffee, LocCoffeeShop, "CITY-001", "Order Coffee", "Order a drink at the coffee shop: size, type and to go or for here.", CefrLevel.A1, QuestType.Story, 5),
+        Quest(6, LocStore, "CITY-002", "Shopping", "Find items, ask about prices and pay at the store.", CefrLevel.A2, QuestType.Vocabulary, 6),
+        Quest(7, LocStreet, "CITY-003", "Ask for Directions", "Ask how to get somewhere and understand the answer.", CefrLevel.A2, QuestType.Listening, 7),
+        Quest(8, LocWorkspace, "OFFICE-001", "Introduce Yourself at Work", "Introduce yourself and your role to new colleagues.", CefrLevel.A2, QuestType.Story, 8),
+        Quest(9, LocWorkspace, "OFFICE-002", "Report a Problem", "Explain a problem to your manager clearly and politely.", CefrLevel.B1, QuestType.ProblemSolving, 9),
+        Quest(10, LocMeetingRoom, "OFFICE-003", "Attend a Meeting", "Follow a short meeting and give your opinion.", CefrLevel.B1, QuestType.Speaking, 10),
+    ];
+
+    /// <summary>
+    /// CITY-001 vertical slice (handoff §3): dialogue → vocabulary → multiple choice → optional speaking.
+    /// ContentJson may contain answers (e.g. correctOptionId); it is never sent to the client as-is —
+    /// the quest engine (Phase 5) will evaluate answers on the server.
+    /// </summary>
+    public static readonly object[] QuestSteps =
+    [
+        Step(1, QuestOrderCoffee, 1, QuestStepType.Dialogue,
+            "Listen to the barista greet you.",
+            """{"npcCode":"BARISTA","lines":[{"speaker":"BARISTA","text":"Hi! Welcome to Bean There. What can I get for you?","translationTh":"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ"}]}"""),
+        Step(2, QuestOrderCoffee, 2, QuestStepType.Vocabulary,
+            "Learn the words you need to order a drink.",
+            """{"words":[{"word":"latte","meaningTh":"ลาเต้ (กาแฟใส่นม)","example":"Can I have a latte, please?"},{"word":"small","meaningTh":"เล็ก","example":"A small coffee, please."},{"word":"large","meaningTh":"ใหญ่","example":"I'd like a large tea."},{"word":"to go","meaningTh":"กลับบ้าน / ใส่แก้วกลับ","example":"Is that for here or to go?"},{"word":"please","meaningTh":"กรุณา (คำสุภาพ)","example":"One coffee, please."}]}"""),
+        Step(3, QuestOrderCoffee, 3, QuestStepType.MultipleChoice,
+            "Choose the most polite way to order.",
+            """{"question":"The barista asks: \"What can I get for you?\" How do you order a small latte politely?","options":[{"id":"a","text":"Give me latte."},{"id":"b","text":"Can I have a small latte, please?"},{"id":"c","text":"Latte small now."}],"correctOptionId":"b","hintTh":"ใช้ Can I have ... , please? เพื่อความสุภาพ"}"""),
+        Step(4, QuestOrderCoffee, 4, QuestStepType.Speaking,
+            "Say your order out loud (or type it).",
+            """{"prompt":"Order a large coffee to go.","expectedPhrases":["large coffee","to go","please"],"sampleAnswer":"Can I have a large coffee to go, please?","allowTextFallback":true}"""),
+    ];
+
+    private static object Zone(int id, string code, string name, string description, int requiredLevel, int sort) => new
+    {
+        ZoneId = id,
+        ZoneCode = code,
+        ZoneName = name,
+        Description = description,
+        RequiredLevel = requiredLevel,
+        SortOrder = sort,
+        IsActive = true,
+    };
+
+    private static object Location(int id, int zoneId, string code, string name, string assetKey, int sort) => new
+    {
+        LocationId = id,
+        ZoneId = zoneId,
+        LocationCode = code,
+        LocationName = name,
+        AssetKey = assetKey,
+        SortOrder = sort,
+        IsActive = true,
+    };
+
+    private static object Quest(int id, int locationId, string code, string title, string description,
+        CefrLevel level, QuestType type, int sort)
+    {
+        var (exp, coins) = level switch
+        {
+            CefrLevel.A1 => (50, 10),
+            CefrLevel.A2 => (80, 15),
+            _ => (120, 25),
+        };
+
+        return new
+        {
+            QuestId = id,
+            LocationId = locationId,
+            QuestCode = code,
+            LanguageId = English,
+            LevelCode = level,
+            QuestType = type,
+            Title = title,
+            Description = description,
+            RewardExp = exp,
+            RewardCoins = coins,
+            SortOrder = sort,
+            IsActive = true,
+        };
+    }
+
+    private static object Step(int id, int questId, int order, QuestStepType type, string instruction, string contentJson) => new
+    {
+        QuestStepId = id,
+        QuestId = questId,
+        StepOrder = order,
+        StepType = type,
+        Instruction = instruction,
+        ContentJson = contentJson,
+    };
+}

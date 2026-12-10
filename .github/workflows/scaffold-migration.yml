@@ -1,0 +1,34 @@
+# TEMPORARY helper for the phase-2 branch: generates the EF Core migration with the real
+# dotnet-ef tool and uploads it as an artifact. Deleted again before the PR is merged.
+name: scaffold-migration
+
+on:
+  push:
+    branches: [ phase-2 ]
+    paths: [ ".github/workflows/scaffold-migration.yml" ]
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: server/global.json
+      - run: dotnet tool restore
+      - run: dotnet build LanguageQuest.sln -c Debug
+      - name: Add migration AddCoreTables
+        run: dotnet ef migrations add AddCoreTables --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api --output-dir Persistence/Migrations --no-build
+      - name: Build + unit tests with the new migration
+        run: |
+          dotnet build LanguageQuest.sln -c Debug
+          dotnet ef migrations has-pending-model-changes --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api --no-build
+          dotnet test LanguageQuest.sln -c Debug --no-build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: migrations
+          path: server/LanguageQuest.Infrastructure/Persistence/Migrations

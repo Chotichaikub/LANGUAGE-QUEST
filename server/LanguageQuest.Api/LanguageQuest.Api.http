@@ -7,3 +7,39 @@ Accept: application/json
 ### Readiness (checks SQL Server)
 GET {{baseUrl}}/api/v1/health/ready
 Accept: application/json
+
+### Register (201 + accessToken). Change the email to register again.
+# @name register
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "oum@example.com",
+  "password": "Passw0rd!",
+  "displayName": "Oum",
+  "characterName": "Oum"
+}
+
+### Login (200 + accessToken)
+# @name login
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "oum@example.com",
+  "password": "Passw0rd!"
+}
+
+### Current player (needs the token from login)
+GET {{baseUrl}}/api/v1/players/me
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Languages (public)
+GET {{baseUrl}}/api/v1/languages
+
+### World zones + locations (public)
+GET {{baseUrl}}/api/v1/world/zones
+
+### Quests for the current player (filters optional: languageCode, zoneCode, levelCode)
+GET {{baseUrl}}/api/v1/quests?zoneCode=CITY
+Authorization: Bearer {{login.response.body.$.accessToken}}
