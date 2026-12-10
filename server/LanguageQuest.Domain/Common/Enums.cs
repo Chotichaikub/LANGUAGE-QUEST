@@ -46,3 +46,21 @@ public enum QuestStatus
     Completed = 4,
     Failed = 5,
 }
+
+/// <summary>NPC roles from handoff §5 "NPC Roles". The role shapes tone and, later, the AI persona.</summary>
+public enum NpcRole
+{
+    Teacher = 1,
+    Friend = 2,
+    Shopkeeper = 3,
+    Colleague = 4,
+    Manager = 5,
+    Customer = 6,
+}
+
+/// <summary>Interaction modes from handoff §5. Guided = player picks answers; Free = AI conversation (Phase 7).</summary>
+public enum ConversationMode
+{
+    Guided = 1,
+    Free = 2,
+}

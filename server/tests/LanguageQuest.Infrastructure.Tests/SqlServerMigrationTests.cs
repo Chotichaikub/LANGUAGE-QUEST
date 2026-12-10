@@ -1,6 +1,7 @@
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Common;
+using LanguageQuest.Application.Dialogues;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
@@ -52,6 +53,10 @@ public sealed class SqlServerMigrationTests
             Assert.Equal(7, await db.Locations.CountAsync(ct));
             Assert.Equal(10, await db.Quests.CountAsync(ct));
             Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
+
+            // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
+            Assert.Equal(2, await db.Npcs.CountAsync(ct));
+            Assert.Equal(2, await db.Dialogues.CountAsync(ct));
         }
         finally
         {
@@ -101,6 +106,14 @@ public sealed class SqlServerMigrationTests
                 .GetQuestsForUserAsync(registered.Value.UserId, new QuestFilter(null, "CITY", null), ct);
             Assert.True(quests.IsSuccess);
             Assert.Equal(new[] { "CITY-001", "CITY-002", "CITY-003" }, quests.Value!.Select(q => q.QuestCode));
+
+            var dialogues = scope.ServiceProvider.GetRequiredService<IDialogueQueries>();
+            var npcs = await dialogues.GetNpcsAsync(new NpcFilter("CITY_COFFEE_SHOP", null), ct);
+            Assert.Equal("DLG-CITY-001-ORDER", Assert.Single(npcs.Value!).DefaultDialogueCode);
+            var order = await dialogues.GetDialogueAsync("DLG-CITY-001-ORDER", ct);
+            Assert.True(order.IsSuccess, order.Error?.Message);
+            Assert.Equal("CITY-001", order.Value!.QuestCode);
+            Assert.Equal(5, order.Value.Nodes.Count);
         }
         finally
         {

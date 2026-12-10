@@ -19,7 +19,14 @@ namespace LanguageQuest.Client.Api
         }
 
         /// <summary>GET a JSON resource. Non-2xx responses are failures; the body is kept in RawBody.</summary>
-        public IEnumerator GetJson<T>(string relativePath, Action<ApiResult<T>> onComplete) where T : class
+        public IEnumerator GetJson<T>(string relativePath, Action<ApiResult<T>> onComplete) where T : class =>
+            GetJson(relativePath, onComplete, null);
+
+        /// <summary>GET a JSON array into a wrapper class with a public <c>items</c> array field (see <see cref="ApiJson"/>).</summary>
+        public IEnumerator GetJsonArray<TWrapper>(string relativePath, Action<ApiResult<TWrapper>> onComplete) where TWrapper : class =>
+            GetJson(relativePath, onComplete, ApiJson.WrapArray);
+
+        private IEnumerator GetJson<T>(string relativePath, Action<ApiResult<T>> onComplete, Func<string, string> transformBody) where T : class
         {
             if (onComplete == null) throw new ArgumentNullException(nameof(onComplete));
 
@@ -60,7 +67,7 @@ namespace LanguageQuest.Client.Api
                 string parseError = null;
                 try
                 {
-                    data = JsonUtility.FromJson<T>(body);
+                    data = JsonUtility.FromJson<T>(transformBody != null ? transformBody(body) : body);
                 }
                 catch (ArgumentException ex)
                 {

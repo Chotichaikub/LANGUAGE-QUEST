@@ -27,7 +27,11 @@ internal static class SeedData
     public const int LocWorkspace = 6;
     public const int LocMeetingRoom = 7;
 
+    public const int QuestIntroduceYourself = 1;
     public const int QuestOrderCoffee = 5;
+
+    public const int NpcFriendSam = 1;
+    public const int NpcBarista = 2;
 
     public static readonly object[] Languages =
     [
@@ -91,6 +95,55 @@ internal static class SeedData
             """{"prompt":"Order a large coffee to go.","expectedPhrases":["large coffee","to go","please"],"sampleAnswer":"Can I have a large coffee to go, please?","allowTextFallback":true}"""),
     ];
 
+    /// <summary>Phase 4 NPCs (handoff §5 roles). Barista = Shopkeeper role.</summary>
+    public static readonly object[] Npcs =
+    [
+        new { NpcId = NpcFriendSam, NpcCode = "FRIEND_SAM", DisplayName = "Sam", Role = NpcRole.Friend, LocationId = LocHouse, SortOrder = 1, IsActive = true },
+        new { NpcId = NpcBarista, NpcCode = "BARISTA", DisplayName = "Mia", Role = NpcRole.Shopkeeper, LocationId = LocCoffeeShop, SortOrder = 1, IsActive = true },
+    ];
+
+    /// <summary>
+    /// Guided conversations (Phase 4). ContentJson follows Application.Dialogues.DialogueContent and is
+    /// validated by a unit test. Poor answers loop back with Thai feedback so the player can try again.
+    /// </summary>
+    public static readonly object[] Dialogues =
+    [
+        Dialogue(1, "DLG-HOME-001-HELLO", NpcFriendSam, QuestIntroduceYourself, CefrLevel.A1, "Meet Your Neighbor",
+            """
+            {"startNodeId":"hello","nodes":[
+            {"id":"hello","text":"Hi! I'm Sam, your neighbor. Are you new here?","translationTh":"สวัสดี! ฉันชื่อแซม เป็นเพื่อนบ้านของคุณ คุณเพิ่งย้ายมาใหม่หรือเปล่า","hintTh":"แซมถามว่าคุณเพิ่งมาใหม่ไหม ตอบรับและทักทายกลับ","choices":[
+             {"id":"a","text":"Yes, I just moved in. Nice to meet you!","translationTh":"ใช่ ฉันเพิ่งย้ายเข้ามา ยินดีที่ได้รู้จัก!","quality":"best","feedbackTh":"เยี่ยม! ตอบคำถามและทักทายอย่างเป็นมิตร","next":"from"},
+             {"id":"b","text":"Yes.","translationTh":"ใช่","quality":"ok","feedbackTh":"ถูกต้อง แต่เพิ่ม Nice to meet you! จะฟังเป็นมิตรขึ้น","next":"from"},
+             {"id":"c","text":"I am fine, thank you.","translationTh":"ฉันสบายดี ขอบคุณ","quality":"poor","feedbackTh":"แซมถามว่าคุณมาใหม่ไหม ไม่ได้ถามว่าสบายดีไหม ลองอีกครั้ง","next":"hello"}]},
+            {"id":"from","text":"Nice to meet you too! Where are you from?","translationTh":"ยินดีที่ได้รู้จักเช่นกัน! คุณมาจากที่ไหน","hintTh":"ใช้ I'm from ... เพื่อบอกว่ามาจากที่ไหน","choices":[
+             {"id":"a","text":"I'm from Thailand.","translationTh":"ฉันมาจากประเทศไทย","quality":"best","feedbackTh":"ถูกต้อง! I'm from + ประเทศ/เมือง","next":"bye"},
+             {"id":"b","text":"From Thailand.","translationTh":"จากประเทศไทย","quality":"ok","feedbackTh":"เข้าใจได้ แต่ประโยคเต็มคือ I'm from Thailand.","next":"bye"},
+             {"id":"c","text":"I'm twenty years old.","translationTh":"ฉันอายุยี่สิบปี","quality":"poor","feedbackTh":"แซมถามว่ามาจากที่ไหน ไม่ได้ถามอายุ ลองอีกครั้ง","next":"from"}]},
+            {"id":"bye","text":"Welcome to the neighborhood! See you around.","translationTh":"ยินดีต้อนรับสู่ละแวกนี้! แล้วเจอกันนะ","end":true}]}
+            """),
+        Dialogue(2, "DLG-CITY-001-ORDER", NpcBarista, QuestOrderCoffee, CefrLevel.A1, "Order Coffee",
+            """
+            {"startNodeId":"greet","nodes":[
+            {"id":"greet","text":"Hi! Welcome to Bean There. What can I get for you?","translationTh":"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ","hintTh":"สั่งอย่างสุภาพด้วย Can I have ..., please? หรือ I'd like ..., please.","choices":[
+             {"id":"a","text":"Can I have a latte, please?","translationTh":"ขอลาเต้หนึ่งแก้วได้ไหมคะ/ครับ","quality":"best","feedbackTh":"สุภาพและเป็นธรรมชาติมาก!","next":"size"},
+             {"id":"b","text":"Give me latte.","translationTh":"เอาลาเต้มา","quality":"poor","feedbackTh":"ฟังดูห้วนไปหน่อย ลองใช้ Can I have ..., please?","next":"greet"},
+             {"id":"c","text":"I'd like a latte, please.","translationTh":"ฉันอยากได้ลาเต้หนึ่งแก้ว","quality":"best","feedbackTh":"ดีมาก! I'd like ... เป็นวิธีสั่งที่สุภาพ","next":"size"}]},
+            {"id":"size","text":"Sure! What size would you like? Small or large?","translationTh":"ได้เลยค่ะ รับขนาดไหนคะ เล็กหรือใหญ่","hintTh":"เลือกขนาด: small = เล็ก, large = ใหญ่","choices":[
+             {"id":"a","text":"Small, please.","translationTh":"เล็กค่ะ/ครับ","quality":"best","feedbackTh":"ถูกต้องและสุภาพ!","next":"place"},
+             {"id":"b","text":"Small.","translationTh":"เล็ก","quality":"ok","feedbackTh":"เข้าใจได้ เติม please จะสุภาพขึ้น","next":"place"},
+             {"id":"c","text":"Yes.","translationTh":"ใช่","quality":"poor","feedbackTh":"คำถามนี้ให้เลือกขนาด ตอบ Small หรือ Large","next":"size"}]},
+            {"id":"place","text":"Is that for here or to go?","translationTh":"ทานที่นี่หรือรับกลับคะ","hintTh":"for here = ทานที่ร้าน, to go = ใส่แก้วกลับ","choices":[
+             {"id":"a","text":"To go, please.","translationTh":"รับกลับค่ะ/ครับ","quality":"best","feedbackTh":"ถูกต้อง! to go = รับกลับ","next":"pay"},
+             {"id":"b","text":"For here, please.","translationTh":"ทานที่นี่ค่ะ/ครับ","quality":"best","feedbackTh":"ถูกต้อง! for here = ทานที่ร้าน","next":"pay"},
+             {"id":"c","text":"I go.","translationTh":"ฉันไป","quality":"poor","feedbackTh":"ใช้ To go, please. เมื่ออยากรับกลับ","next":"place"}]},
+            {"id":"pay","text":"That's three fifty, please.","translationTh":"ทั้งหมด 3.50 ค่ะ","hintTh":"ยื่นเงินพร้อมพูด Here you are.","choices":[
+             {"id":"a","text":"Here you are.","translationTh":"นี่ค่ะ/ครับ","quality":"best","feedbackTh":"สมบูรณ์แบบ! Here you are. ใช้ตอนยื่นของให้","next":"bye"},
+             {"id":"b","text":"Here.","translationTh":"นี่","quality":"ok","feedbackTh":"เข้าใจได้ แต่ Here you are. สุภาพกว่า","next":"bye"},
+             {"id":"c","text":"How much?","translationTh":"เท่าไหร่","quality":"poor","feedbackTh":"พนักงานบอกราคาแล้ว: three fifty = 3.50","next":"pay"}]},
+            {"id":"bye","text":"Thank you! Your latte will be ready in a minute. Have a nice day!","translationTh":"ขอบคุณค่ะ ลาเต้จะได้ในอีกสักครู่ ขอให้เป็นวันที่ดีนะคะ","end":true}]}
+            """),
+    ];
+
     private static object Zone(int id, string code, string name, string description, int requiredLevel, int sort) => new
     {
         ZoneId = id,
@@ -139,6 +192,21 @@ internal static class SeedData
             IsActive = true,
         };
     }
+
+    private static object Dialogue(int id, string code, int npcId, int? questId, CefrLevel level, string title, string contentJson) => new
+    {
+        DialogueId = id,
+        DialogueCode = code,
+        NpcId = npcId,
+        LanguageId = English,
+        QuestId = questId,
+        LevelCode = level,
+        Mode = ConversationMode.Guided,
+        Title = title,
+        ContentJson = contentJson.ReplaceLineEndings(string.Empty),
+        SortOrder = 1,
+        IsActive = true,
+    };
 
     private static object Step(int id, int questId, int order, QuestStepType type, string instruction, string contentJson) => new
     {

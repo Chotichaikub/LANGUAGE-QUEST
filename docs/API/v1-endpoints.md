@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2)
+# API v1 – endpoints (Phase 2 + Phase 4)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -13,6 +13,8 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/languages` | – | 200 `Language[]` | – |
 | GET | `/api/v1/world/zones` | – | 200 `Zone[]` (with `locations`) | – |
 | GET | `/api/v1/quests?languageCode=en&zoneCode=CITY&levelCode=A1` | Bearer | 200 `QuestSummary[]` | 400 (bad filter / inactive language), 401 |
+| GET | `/api/v1/npcs?locationCode=CITY_COFFEE_SHOP&languageCode=en` | – | 200 `Npc[]` (both filters optional) | 400 (inactive/unknown language), 404 `location_not_found` |
+| GET | `/api/v1/dialogues/{dialogueCode}` | – | 200 `Dialogue` | 404 `dialogue_not_found`, 503 `dialogue_unavailable` (stored content invalid) |
 
 Not yet (by design): `POST /quests/{id}/start` and `/complete` → Phase 5 (quest engine, idempotent rewards).
 
@@ -40,4 +42,18 @@ Not yet (by design): `POST /quests/{id}/start` and `/complete` → Phase 5 (ques
 { "questId": 5, "questCode": "CITY-001", "title": "Order Coffee", "description": "...", "languageCode": "en",
   "levelCode": "A1", "questType": "Story", "zoneCode": "CITY", "locationCode": "CITY_COFFEE_SHOP",
   "rewardExp": 50, "rewardCoins": 10, "status": "Available" }
+
+// Npc (Phase 4)
+{ "npcCode": "BARISTA", "displayName": "Mia", "role": "Shopkeeper", "locationCode": "CITY_COFFEE_SHOP",
+  "defaultDialogueCode": "DLG-CITY-001-ORDER" }
+
+// Dialogue (Phase 4) — guided conversation graph. quality: best | ok | poor (practice feedback only)
+{ "dialogueCode": "DLG-CITY-001-ORDER", "title": "Order Coffee", "npcCode": "BARISTA", "npcName": "Mia",
+  "languageCode": "en", "levelCode": "A1", "mode": "Guided", "questCode": "CITY-001", "startNodeId": "greet",
+  "nodes": [
+    { "id": "greet", "text": "Hi! Welcome to Bean There. What can I get for you?", "translationTh": "...", "hintTh": "...",
+      "next": null, "end": false,
+      "choices": [ { "id": "a", "text": "Can I have a latte, please?", "translationTh": "...", "quality": "best",
+                     "feedbackTh": "...", "next": "size" } ] },
+    { "id": "bye", "text": "Thank you! ...", "translationTh": "...", "hintTh": null, "next": null, "end": true, "choices": [] } ] }
 ```

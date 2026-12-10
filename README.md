@@ -1,7 +1,7 @@
-# LANGUAGE QUEST — Phase 1–3: Foundation, Core backend, Unity core
+# LANGUAGE QUEST — Phase 1–4: Foundation, Core backend, Unity core, NPC & Dialogue
 
 เกม 3D Life-Sim + RPG สำหรับเรียนภาษา (ดูขอบเขตเต็มใน *Language Quest Development Handoff v1.0*)
-Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7)
+Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7) + Phase 4 (NPC, การโต้ตอบ, หน้าต่างบทสนทนา, บทสนทนาแบบ guided จาก API — ดูข้อ 8)
 
 ```
 LANGUAGE-QUEST/
@@ -295,3 +295,63 @@ dotnet user-secrets set "Jwt:SigningKey" "<สุ่มอย่างน้อ�
 **เงื่อนไขเข้า Phase 4 (NPC & Dialogue):** ข้อ 1–8 ผ่าน
 
 ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-3-decisions.md`
+
+---
+
+## 8. Phase 4 — NPC & Dialogue
+
+### 8.1 Backend
+```powershell
+cd server
+git pull
+dotnet ef database update --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api
+dotnet test LanguageQuest.sln -c Release
+```
+ผลที่ต้องได้: migration `AddNpcsAndDialogues` ถูก apply (ตาราง `Npcs` 2 แถว, `Dialogues` 2 แถว), test ผ่านทั้งหมด (Skip 2 ได้เมื่อไม่ตั้ง `LQ_TEST_SQLSERVER`)
+
+รัน API (ข้อ 2.4) แล้วลองใน `LanguageQuest.Api.http` หรือเบราว์เซอร์:
+| Request | ผลที่ต้องได้ |
+|---|---|
+| `GET /api/v1/npcs` | 2 NPC: `FRIEND_SAM` (Sam), `BARISTA` (Mia) พร้อม `defaultDialogueCode` |
+| `GET /api/v1/npcs?locationCode=CITY_COFFEE_SHOP` | เฉพาะ Mia |
+| `GET /api/v1/npcs?locationCode=MOON_BASE` | **404** `location_not_found` |
+| `GET /api/v1/dialogues/DLG-CITY-001-ORDER` | 200, `startNodeId: "greet"`, 5 nodes, ทุก node มี `translationTh` |
+| `GET /api/v1/dialogues/DLG-NOPE` | **404** `dialogue_not_found` |
+
+### 8.2 Unity — สร้างฉากใหม่
+1. `git pull` → เปิด Unity → รอ compile, **Console ไม่มี error สีแดง**
+2. เมนู **Language Quest → Create Home Test Scene** (สร้างทับของเดิม) → ฉากมี `NPC_FRIEND_SAM`, `NPC_BARISTA`, `Dialogue` และไฟล์ใหม่ `Assets/UI/LanguageQuestPanelSettings.asset`, `Assets/UI/LanguageQuestTheme.tss`
+
+### 8.3 ทดสอบในเกม (รัน API ไว้, เปิด Home_Test → Play)
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| เดินไปหาแคปซูลสีเขียว (Sam) ในบ้าน หันหน้าเข้าหา ระยะ ~2 ม. | ด้านล่างจอขึ้น **`[E] คุยกับ Sam`**; หันหลังหรือเดินออกห่าง → ข้อความหาย |
+| กด **E** | กล่องบทสนทนาขึ้น: ชื่อ Sam, ประโยคภาษาอังกฤษ + **คำแปลไทยอ่านออก**, ตัวเลือก 3 ข้อ; ตัวละครหยุดเดิน, เมาส์ปรากฏ |
+| เลือกข้อที่ผิด (เช่น "I am fine, thank you.") ด้วยการคลิกหรือกดเลข | กรอบ feedback สีแดง "ลองอีกครั้งนะ" + คำอธิบายไทย → กด Space/ลองใหม่ → กลับมาคำถามเดิม |
+| เลือกข้อที่ดีที่สุด | feedback สีเขียว "ยอดเยี่ยม!" → ต่อไป → จบด้วย "Welcome to the neighborhood!" → **จบบทสนทนา** → เดินต่อได้, เมาส์ถูกจับอีกครั้ง |
+| T / H | ซ่อน-แสดงคำแปล / คำใบ้ |
+| Esc ระหว่างคุย | ปิดกล่องทันที เดินต่อได้ |
+| เดินไปร้านกาแฟ คุยกับ Mia (แคปซูลชมพูหลังเคาน์เตอร์) | บทสนทนา Order Coffee ครบ 5 ช่วง: สั่ง → ขนาด → ทานที่นี่/กลับบ้าน → จ่ายเงิน → ขอบคุณ |
+| หยุด API แล้ว Play ใหม่ → คุยกับ NPC | ขึ้น "Sorry, I can't talk right now." + คำอธิบายไทย, กดปิดได้, เกมไม่ค้าง |
+
+> ถ้าสระ/วรรณยุกต์ไทยลอยหรือซ้อนกัน: *Edit → Project Settings → UI Toolkit* → เปลี่ยน **Text Generator** (หรือ *Enable Advanced Text*) เป็น **Advanced** แล้ว Play ใหม่
+
+### 8.4 Unity tests
+- **EditMode → Run All**: ผ่านทั้งหมด (9 tests)
+- **PlayMode → Run All**: ผ่านทั้งหมด (10 tests)
+
+### 8.5 Phase 4 Acceptance Checklist
+| # | เกณฑ์ | วิธีตรวจ | ผ่าน? |
+|---|---|---|---|
+| 1 | Migration + seed NPC/Dialogue, test .NET ผ่าน | ข้อ 8.1 | ☐ |
+| 2 | API npcs / dialogues ตอบตามตาราง | ข้อ 8.1 | ☐ |
+| 3 | เดินเข้าใกล้ + หันหา NPC แล้วขึ้น prompt, กด E เริ่มคุย | ข้อ 8.3 | ☐ |
+| 4 | กล่องบทสนทนาแสดงภาษาอังกฤษ + ไทยถูกต้อง, เลือกตอบด้วยเมาส์/คีย์บอร์ดได้, feedback ถูกสี | ข้อ 8.3 | ☐ |
+| 5 | Order Coffee กับ Mia เล่นจนจบได้, ตอบผิดได้ลองใหม่ | ข้อ 8.3 | ☐ |
+| 6 | API ปิด → NPC พูด fallback, เกมไม่ค้าง | ข้อ 8.3 | ☐ |
+| 7 | Unity EditMode + PlayMode tests ผ่าน | ข้อ 8.4 | ☐ |
+| 8 | CI `server-ci` เขียว | PR | ☐ |
+
+**เงื่อนไขเข้า Phase 5 (Quest engine):** ข้อ 1–8 ผ่าน
+
+ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-4-decisions.md`

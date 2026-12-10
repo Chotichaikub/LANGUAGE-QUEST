@@ -22,5 +22,9 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\MovementMath.cs" Link="Linked\MovementMath.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\CameraMath.cs" Link="Linked\CameraMath.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Core\BootDecision.cs" Link="Linked\BootDecision.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="Linked\ApiJson.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="Linked\DialogueData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="Linked\DialogueRunner.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\NPC\InteractionMath.cs" Link="Linked\InteractionMath.cs" />
   </ItemGroup>
 </Project>

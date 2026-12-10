@@ -8,7 +8,7 @@ namespace LanguageQuest.Client.Player
     /// Mouse look is used only while the cursor is locked: click the Game view to lock, Esc to release.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class InputSystemPlayerInput : MonoBehaviour, IPlayerInput
+    public sealed class InputSystemPlayerInput : MonoBehaviour, IPlayerInput, IInputModeSwitch
     {
         [Tooltip("Mouse look: degrees per pixel of mouse movement.")]
         [Range(0.01f, 1f)]
@@ -26,6 +26,14 @@ namespace LanguageQuest.Client.Player
         private PlayerInputActions _actions;
 
         public bool CursorLocked => Cursor.lockState == CursorLockMode.Locked;
+
+        public bool UiMode { get; private set; }
+
+        public void SetUiMode(bool uiMode)
+        {
+            UiMode = uiMode;
+            if (lockCursor) SetCursorLocked(!uiMode);
+        }
 
         private void Awake() => _actions = PlayerInputActions.Create();
 
@@ -49,7 +57,7 @@ namespace LanguageQuest.Client.Player
 
         private void Update()
         {
-            if (!lockCursor) return;
+            if (!lockCursor || UiMode) return;
 
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
@@ -65,7 +73,7 @@ namespace LanguageQuest.Client.Player
 
         public PlayerInputState Read()
         {
-            if (_actions == null || !_actions.Map.enabled) return default;
+            if (_actions == null || !_actions.Map.enabled || UiMode) return default;
 
             Vector2 move = Vector2.ClampMagnitude(_actions.Move.ReadValue<Vector2>(), 1f);
 

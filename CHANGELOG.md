@@ -1,5 +1,18 @@
 # Changelog / Implementation status
 
+## Phase 4 – NPC & Dialogue (2026-12-10) — *in PR; pending verification in Unity on developer machine*
+
+### Added
+- Backend: tables `Npcs`, `Dialogues` (migration `AddNpcsAndDialogues`), seed NPCs Sam (HOME_HOUSE) and Mia the barista (CITY_COFFEE_SHOP) with guided dialogues `DLG-HOME-001-HELLO` and `DLG-CITY-001-ORDER`; `DialogueContent` parser/validator; `GET /api/v1/npcs`, `GET /api/v1/dialogues/{code}`; `ErrorType.Unavailable` → 503.
+- Unity: `NpcCharacter`, `PlayerInteractor` + `InteractionMath` (interaction detection, `[E] คุยกับ ...` prompt), `DialogueRunner` (guided conversation state machine), `DialogueController` (API loading, caching, fallback line, keyboard/mouse/gamepad), `DialoguePanel` (UI Toolkit, Thai translation/hint toggles, coloured feedback), `IInputModeSwitch` (mute gameplay input while talking), `ApiClient.GetJsonArray`.
+- Home_Test: NPCs Sam (in the house) and Mia (behind a counter at the Coffee Shop), dialogue UI object, PanelSettings/theme in `Assets/UI`, Sarabun font (OFL) in `Assets/Art/Fonts`.
+- Tests: dialogue content validation, NPC/dialogue endpoints, SQL Server seed + queries, Unity-client contract test (Api.Tests plays every seeded dialogue with the client runner), `DialogueRunner`/`InteractionMath`/`ApiJson` under .NET; Unity EditMode (JsonUtility parsing) and PlayMode (interaction targeting).
+- Docs: `docs/Architecture/phase-4-decisions.md`, API doc, README §8.
+
+### Remaining
+- Phase 5: quest engine (start/complete, step state, idempotent EXP/coins) using the dialogue result.
+- Touch "tap to talk" and on-screen buttons → Phase 8.
+
 ## Phase 3 – Unity core (2026-12-10) — *in PR; pending verification in Unity on developer machine*
 
 ### Added

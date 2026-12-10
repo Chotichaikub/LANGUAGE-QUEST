@@ -71,6 +71,165 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LanguageQuest.Domain.Npcs.Dialogue", b =>
+                {
+                    b.Property<int>("DialogueId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DialogueCode")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LevelCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("NpcId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("DialogueId");
+
+                    b.HasIndex("DialogueCode")
+                        .IsUnique();
+
+                    b.HasIndex("LanguageId");
+
+                    b.HasIndex("QuestId");
+
+                    b.HasIndex("NpcId", "LanguageId", "SortOrder");
+
+                    b.ToTable("Dialogues", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Dialogues_ContentJson", "ISJSON([ContentJson]) = 1");
+
+                            t.HasCheckConstraint("CK_Dialogues_LevelCode", "[LevelCode] IN (N'A1', N'A2', N'B1', N'B2', N'C1')");
+
+                            t.HasCheckConstraint("CK_Dialogues_Mode", "[Mode] IN (N'Guided', N'Free')");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            DialogueId = 1,
+                            ContentJson = "{\"startNodeId\":\"hello\",\"nodes\":[{\"id\":\"hello\",\"text\":\"Hi! I'm Sam, your neighbor. Are you new here?\",\"translationTh\":\"สวัสดี! ฉันชื่อแซม เป็นเพื่อนบ้านของคุณ คุณเพิ่งย้ายมาใหม่หรือเปล่า\",\"hintTh\":\"แซมถามว่าคุณเพิ่งมาใหม่ไหม ตอบรับและทักทายกลับ\",\"choices\":[ {\"id\":\"a\",\"text\":\"Yes, I just moved in. Nice to meet you!\",\"translationTh\":\"ใช่ ฉันเพิ่งย้ายเข้ามา ยินดีที่ได้รู้จัก!\",\"quality\":\"best\",\"feedbackTh\":\"เยี่ยม! ตอบคำถามและทักทายอย่างเป็นมิตร\",\"next\":\"from\"}, {\"id\":\"b\",\"text\":\"Yes.\",\"translationTh\":\"ใช่\",\"quality\":\"ok\",\"feedbackTh\":\"ถูกต้อง แต่เพิ่ม Nice to meet you! จะฟังเป็นมิตรขึ้น\",\"next\":\"from\"}, {\"id\":\"c\",\"text\":\"I am fine, thank you.\",\"translationTh\":\"ฉันสบายดี ขอบคุณ\",\"quality\":\"poor\",\"feedbackTh\":\"แซมถามว่าคุณมาใหม่ไหม ไม่ได้ถามว่าสบายดีไหม ลองอีกครั้ง\",\"next\":\"hello\"}]},{\"id\":\"from\",\"text\":\"Nice to meet you too! Where are you from?\",\"translationTh\":\"ยินดีที่ได้รู้จักเช่นกัน! คุณมาจากที่ไหน\",\"hintTh\":\"ใช้ I'm from ... เพื่อบอกว่ามาจากที่ไหน\",\"choices\":[ {\"id\":\"a\",\"text\":\"I'm from Thailand.\",\"translationTh\":\"ฉันมาจากประเทศไทย\",\"quality\":\"best\",\"feedbackTh\":\"ถูกต้อง! I'm from + ประเทศ/เมือง\",\"next\":\"bye\"}, {\"id\":\"b\",\"text\":\"From Thailand.\",\"translationTh\":\"จากประเทศไทย\",\"quality\":\"ok\",\"feedbackTh\":\"เข้าใจได้ แต่ประโยคเต็มคือ I'm from Thailand.\",\"next\":\"bye\"}, {\"id\":\"c\",\"text\":\"I'm twenty years old.\",\"translationTh\":\"ฉันอายุยี่สิบปี\",\"quality\":\"poor\",\"feedbackTh\":\"แซมถามว่ามาจากที่ไหน ไม่ได้ถามอายุ ลองอีกครั้ง\",\"next\":\"from\"}]},{\"id\":\"bye\",\"text\":\"Welcome to the neighborhood! See you around.\",\"translationTh\":\"ยินดีต้อนรับสู่ละแวกนี้! แล้วเจอกันนะ\",\"end\":true}]}",
+                            DialogueCode = "DLG-HOME-001-HELLO",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            Mode = "Guided",
+                            NpcId = 1,
+                            QuestId = 1,
+                            SortOrder = 1,
+                            Title = "Meet Your Neighbor"
+                        },
+                        new
+                        {
+                            DialogueId = 2,
+                            ContentJson = "{\"startNodeId\":\"greet\",\"nodes\":[{\"id\":\"greet\",\"text\":\"Hi! Welcome to Bean There. What can I get for you?\",\"translationTh\":\"สวัสดีค่ะ ยินดีต้อนรับสู่ Bean There รับอะไรดีคะ\",\"hintTh\":\"สั่งอย่างสุภาพด้วย Can I have ..., please? หรือ I'd like ..., please.\",\"choices\":[ {\"id\":\"a\",\"text\":\"Can I have a latte, please?\",\"translationTh\":\"ขอลาเต้หนึ่งแก้วได้ไหมคะ/ครับ\",\"quality\":\"best\",\"feedbackTh\":\"สุภาพและเป็นธรรมชาติมาก!\",\"next\":\"size\"}, {\"id\":\"b\",\"text\":\"Give me latte.\",\"translationTh\":\"เอาลาเต้มา\",\"quality\":\"poor\",\"feedbackTh\":\"ฟังดูห้วนไปหน่อย ลองใช้ Can I have ..., please?\",\"next\":\"greet\"}, {\"id\":\"c\",\"text\":\"I'd like a latte, please.\",\"translationTh\":\"ฉันอยากได้ลาเต้หนึ่งแก้ว\",\"quality\":\"best\",\"feedbackTh\":\"ดีมาก! I'd like ... เป็นวิธีสั่งที่สุภาพ\",\"next\":\"size\"}]},{\"id\":\"size\",\"text\":\"Sure! What size would you like? Small or large?\",\"translationTh\":\"ได้เลยค่ะ รับขนาดไหนคะ เล็กหรือใหญ่\",\"hintTh\":\"เลือกขนาด: small = เล็ก, large = ใหญ่\",\"choices\":[ {\"id\":\"a\",\"text\":\"Small, please.\",\"translationTh\":\"เล็กค่ะ/ครับ\",\"quality\":\"best\",\"feedbackTh\":\"ถูกต้องและสุภาพ!\",\"next\":\"place\"}, {\"id\":\"b\",\"text\":\"Small.\",\"translationTh\":\"เล็ก\",\"quality\":\"ok\",\"feedbackTh\":\"เข้าใจได้ เติม please จะสุภาพขึ้น\",\"next\":\"place\"}, {\"id\":\"c\",\"text\":\"Yes.\",\"translationTh\":\"ใช่\",\"quality\":\"poor\",\"feedbackTh\":\"คำถามนี้ให้เลือกขนาด ตอบ Small หรือ Large\",\"next\":\"size\"}]},{\"id\":\"place\",\"text\":\"Is that for here or to go?\",\"translationTh\":\"ทานที่นี่หรือรับกลับคะ\",\"hintTh\":\"for here = ทานที่ร้าน, to go = ใส่แก้วกลับ\",\"choices\":[ {\"id\":\"a\",\"text\":\"To go, please.\",\"translationTh\":\"รับกลับค่ะ/ครับ\",\"quality\":\"best\",\"feedbackTh\":\"ถูกต้อง! to go = รับกลับ\",\"next\":\"pay\"}, {\"id\":\"b\",\"text\":\"For here, please.\",\"translationTh\":\"ทานที่นี่ค่ะ/ครับ\",\"quality\":\"best\",\"feedbackTh\":\"ถูกต้อง! for here = ทานที่ร้าน\",\"next\":\"pay\"}, {\"id\":\"c\",\"text\":\"I go.\",\"translationTh\":\"ฉันไป\",\"quality\":\"poor\",\"feedbackTh\":\"ใช้ To go, please. เมื่ออยากรับกลับ\",\"next\":\"place\"}]},{\"id\":\"pay\",\"text\":\"That's three fifty, please.\",\"translationTh\":\"ทั้งหมด 3.50 ค่ะ\",\"hintTh\":\"ยื่นเงินพร้อมพูด Here you are.\",\"choices\":[ {\"id\":\"a\",\"text\":\"Here you are.\",\"translationTh\":\"นี่ค่ะ/ครับ\",\"quality\":\"best\",\"feedbackTh\":\"สมบูรณ์แบบ! Here you are. ใช้ตอนยื่นของให้\",\"next\":\"bye\"}, {\"id\":\"b\",\"text\":\"Here.\",\"translationTh\":\"นี่\",\"quality\":\"ok\",\"feedbackTh\":\"เข้าใจได้ แต่ Here you are. สุภาพกว่า\",\"next\":\"bye\"}, {\"id\":\"c\",\"text\":\"How much?\",\"translationTh\":\"เท่าไหร่\",\"quality\":\"poor\",\"feedbackTh\":\"พนักงานบอกราคาแล้ว: three fifty = 3.50\",\"next\":\"pay\"}]},{\"id\":\"bye\",\"text\":\"Thank you! Your latte will be ready in a minute. Have a nice day!\",\"translationTh\":\"ขอบคุณค่ะ ลาเต้จะได้ในอีกสักครู่ ขอให้เป็นวันที่ดีนะคะ\",\"end\":true}]}",
+                            DialogueCode = "DLG-CITY-001-ORDER",
+                            IsActive = true,
+                            LanguageId = 1,
+                            LevelCode = "A1",
+                            Mode = "Guided",
+                            NpcId = 2,
+                            QuestId = 5,
+                            SortOrder = 1,
+                            Title = "Order Coffee"
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Npcs.Npc", b =>
+                {
+                    b.Property<int>("NpcId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("NpcCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("NpcId");
+
+                    b.HasIndex("NpcCode")
+                        .IsUnique();
+
+                    b.HasIndex("LocationId", "SortOrder");
+
+                    b.ToTable("Npcs", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer')");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            NpcId = 1,
+                            DisplayName = "Sam",
+                            IsActive = true,
+                            LocationId = 1,
+                            NpcCode = "FRIEND_SAM",
+                            Role = "Friend",
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            NpcId = 2,
+                            DisplayName = "Mia",
+                            IsActive = true,
+                            LocationId = 3,
+                            NpcCode = "BARISTA",
+                            Role = "Shopkeeper",
+                            SortOrder = 1
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Players.Player", b =>
                 {
                     b.Property<Guid>("PlayerId")
@@ -719,6 +878,39 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             ZoneCode = "OFFICE",
                             ZoneName = "Office"
                         });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Npcs.Dialogue", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Languages.Language", null)
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Npcs.Npc", "Npc")
+                        .WithMany()
+                        .HasForeignKey("NpcId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Quests.Quest", null)
+                        .WithMany()
+                        .HasForeignKey("QuestId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Npc");
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Npcs.Npc", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.World.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Players.Player", b =>

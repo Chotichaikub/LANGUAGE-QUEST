@@ -23,4 +23,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\LanguageQuest.Api\LanguageQuest.Api.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Contract test: the Unity client's DTOs + runner must read and play what the API serves. -->
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="UnityClient\DialogueData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="UnityClient\DialogueRunner.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="UnityClient\ApiJson.cs" />
+  </ItemGroup>
 </Project>
