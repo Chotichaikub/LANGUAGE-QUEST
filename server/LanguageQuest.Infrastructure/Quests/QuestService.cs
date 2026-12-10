@@ -226,6 +226,7 @@ internal sealed partial class QuestService(
                 q.LevelCode,
                 q.Location!.Zone!.ZoneCode,
                 ZoneRequiredLevel = q.Location.Zone.RequiredLevel,
+                ZoneSort = q.Location.Zone.SortOrder,
                 q.ScenarioJson,
                 q.SkillsJson,
                 q.EstimatedMinutes,
@@ -246,7 +247,8 @@ internal sealed partial class QuestService(
         var codeById = quests.ToDictionary(q => q.QuestId, q => q.QuestCode);
 
         var items = quests
-            .OrderBy(q => q.LevelCode).ThenBy(q => q.SortOrder).ThenBy(q => q.QuestCode, StringComparer.Ordinal)
+            // Within a level: the world order (HOME → SCHOOL → CITY → OFFICE …), then the quest's order in its zone.
+            .OrderBy(q => q.LevelCode).ThenBy(q => q.ZoneSort).ThenBy(q => q.SortOrder).ThenBy(q => q.QuestCode, StringComparer.Ordinal)
             .Select(q =>
             {
                 var required = prerequisites.Where(p => p.QuestId == q.QuestId).Select(p => p.RequiredQuestId).ToList();

@@ -97,6 +97,8 @@ namespace LanguageQuest.Client.Quest
                 case "vocabulary": return "คำศัพท์";
                 case "grammar": return "ไวยากรณ์";
                 case "pragmatics": return "ความเหมาะสม";
+                case "listening": return "การฟัง";
+                case "reading": return "การอ่าน";
                 default: return name;
             }
         }

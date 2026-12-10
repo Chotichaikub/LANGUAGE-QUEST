@@ -141,6 +141,7 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Equal((0, 0), (path.Levels[4].Completed, path.Levels[4].Total));
             var a1 = path.Levels[0];
             Assert.Equal((0, 5), (a1.Completed, a1.Total));
+            Assert.Equal(["A1-HOME-001", "A1-HOME-003", "A1-SCHOOL-001", "A1-SCHOOL-002", "A1-CITY-001"], a1.Quests.Select(q => q.QuestCode)); // world order, then zone order
             var hello = a1.Quests.Single(q => q.QuestCode == Hello);
             Assert.Equal(("Available", true, 5), (hello.Status, hello.Playable, hello.StepCount));
             var routine = a1.Quests.Single(q => q.QuestCode == Routine);

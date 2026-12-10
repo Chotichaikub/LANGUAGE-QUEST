@@ -91,6 +91,8 @@ public sealed class QuestBoardAndSessionTests
 
         Assert.Equal("คะแนน 67 · ทำภารกิจ 67 · ความหมาย 67 · ความเหมาะสม 0", QuestFlow.ScoreText(result));
         Assert.Null(QuestFlow.ScoreText(new StepResultData()));
+        Assert.Equal("การฟัง", QuestFlow.DimensionName("listening")); // every name the server sends has a Thai label
+        Assert.Equal("การอ่าน", QuestFlow.DimensionName("reading"));
     }
 
     [Theory]
