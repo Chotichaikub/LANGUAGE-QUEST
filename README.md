@@ -1,7 +1,7 @@
-# LANGUAGE QUEST — Phase 1: Foundation
+# LANGUAGE QUEST — Phase 1–2: Foundation + Core backend
 
 เกม 3D Life-Sim + RPG สำหรับเรียนภาษา (ดูขอบเขตเต็มใน *Language Quest Development Handoff v1.0*)
-Repository นี้อยู่ที่ **Phase 1 เท่านั้น**: โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint และ Unity เรียก API ผ่าน HTTPS ได้
+Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6)
 
 ```
 LANGUAGE-QUEST/
@@ -54,7 +54,7 @@ dotnet build LanguageQuest.sln -c Release --no-restore
 dotnet test  LanguageQuest.sln -c Release --no-build
 ```
 
-**ผลที่ต้องได้:** build สำเร็จ, test ผ่านทั้งหมด **ยกเว้น 1 test ที่ถูก Skip** (`Migrations_create_the_database...` — จะรันเมื่อมี SQL Server, ข้อ 2.3)
+**ผลที่ต้องได้:** build สำเร็จ, test ผ่านทั้งหมด **ยกเว้น 2 tests ที่ถูก Skip** (`SqlServerMigrationTests` — จะรันเมื่อมี SQL Server, ข้อ 2.3)
 
 หรือรันสคริปต์เดียวจบ: `./scripts/verify-phase1.ps1`
 
@@ -71,8 +71,7 @@ dotnet ef migrations has-pending-model-changes --project LanguageQuest.Infrastru
 ```powershell
 dotnet ef database update --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api
 ```
-ผลที่ต้องได้: สร้าง DB `LanguageQuest_Dev` และตาราง `__EFMigrationsHistory` มี 1 แถว `20261209000000_InitialCreate`
-(migration นี้ตั้งใจให้ว่าง — ตารางจริงเริ่ม Phase 2)
+ผลที่ต้องได้: สร้าง DB `LanguageQuest_Dev`, ตาราง `__EFMigrationsHistory` มี 2 แถว (`..._InitialCreate`, `..._AddCoreTables`) และมีตาราง Core + seed data (ดูข้อ 6.1)
 
 **SQL Server ตัวอื่น / Docker:** อย่าแก้ appsettings — ใช้ User Secrets (ไม่เข้า git):
 ```powershell
@@ -164,7 +163,7 @@ git commit -m "Unity project settings and Boot scene"
 |---|---|---|---|
 | 1 | มี Git repository + commit แรก | `git log` | ☐ |
 | 2 | `dotnet build` สำเร็จ | ข้อ 2.1 | ☐ |
-| 3 | `dotnet test` ผ่าน (Skip 1 ได้เมื่อไม่มี SQL) | ข้อ 2.1 | ☐ |
+| 3 | `dotnet test` ผ่าน (Skip 2 ได้เมื่อไม่มี SQL) | ข้อ 2.1 | ☐ |
 | 4 | Migration snapshot ตรงกับ model | ข้อ 2.2 | ☐ |
 | 5 | สร้าง DB ด้วย migration ได้ | ข้อ 2.3 + SQL test Skip = 0 | ☐ |
 | 6 | API รันได้, health endpoint ตอบ | ข้อ 2.4 | ☐ |
@@ -183,4 +182,64 @@ git commit -m "Unity project settings and Boot scene"
 - Health response ไม่เปิดเผย exception/connection detail (log ฝั่ง server เท่านั้น)
 - รหัสผ่านใน `.github/workflows/server-ci.yml` ใช้กับ container ชั่วคราวใน CI เท่านั้น
 
-ดูเหตุผลการตัดสินใจทางเทคนิคทั้งหมดที่ `docs/Architecture/phase-1-decisions.md` และสถานะงานที่ `CHANGELOG.md`
+---
+
+## 6. Phase 2 — Core backend
+
+### 6.1 อัปเดตฐานข้อมูล
+```powershell
+cd server
+git pull
+dotnet ef database update --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api
+```
+ผลที่ต้องได้: migration `AddCoreTables` ถูก apply และใน DB มี
+
+| ตาราง | แถว seed |
+|---|---|
+| `Languages` | 3 (en ใช้งาน, ja/ko ยังปิด) |
+| `Zones` | 4 (HOME, SCHOOL, CITY, OFFICE — Office ต้อง Level 3) |
+| `Locations` | 7 (เช่น `CITY_COFFEE_SHOP`) |
+| `Quests` | 10 (HOME-001 … OFFICE-003) |
+| `QuestSteps` | 4 (ของ CITY-001 Order Coffee) |
+| `Users`, `Players`, `PlayerLanguages`, `PlayerQuests` | 0 (สร้างตอนสมัคร/เล่น) |
+
+ตรวจเร็ว ๆ: `sqlcmd -S "(localdb)\MSSQLLocalDB" -d LanguageQuest_Dev -Q "SELECT QuestCode, LevelCode, RewardExp FROM Quests ORDER BY SortOrder"`
+
+### 6.2 JWT signing key
+- **Development:** ไม่ต้องตั้งอะไร — API สุ่ม key ให้ทุกครั้งที่ start (token เก่าใช้ไม่ได้หลัง restart → login ใหม่)
+- **เครื่องอื่น/Production:** ต้องตั้ง ไม่งั้น API ไม่ start (`Jwt:SigningKey ... is missing`):
+```powershell
+cd LanguageQuest.Api
+dotnet user-secrets set "Jwt:SigningKey" "<สุ่มอย่างน้อย 32 ตัวอักษร>"
+```
+
+### 6.3 ลองเรียก API
+รัน API (ข้อ 2.4) แล้วเปิด `server/LanguageQuest.Api/LanguageQuest.Api.http` กดรันทีละ request ตามลำดับ: **Register → Login → players/me → languages → world/zones → quests**
+
+| Request | ผลที่ต้องได้ |
+|---|---|
+| Register | **201** มี `accessToken` (ครั้งที่ 2 ด้วย email เดิม → **409**) |
+| Login | **200** มี `accessToken`; รหัสผิด → **401** `Invalid email or password.` |
+| players/me (ไม่มี token) | **401** |
+| players/me | **200** `playerLevel 1`, `totalExp 0`, `coins 0`, languages = `en / A1` |
+| languages | 3 ภาษา, `en` เป็น `isActive: true` |
+| world/zones | 4 zones เรียง HOME, SCHOOL, CITY, OFFICE |
+| quests?zoneCode=CITY | 3 เควสต์ (CITY-001..003) `status: Available`; ไม่ใส่ filter = 10 เควสต์ และ OFFICE-* เป็น `Locked` |
+
+รายละเอียด endpoint ทั้งหมด: `docs/API/v1-endpoints.md`
+
+### 6.4 Phase 2 Acceptance Checklist
+
+| # | เกณฑ์ | วิธีตรวจ | ผ่าน? |
+|---|---|---|---|
+| 1 | `dotnet build` + `dotnet test` ผ่าน (Skip 2 ได้เมื่อไม่มี SQL) | ข้อ 2.1 | ☐ |
+| 2 | Migration snapshot ตรงกับ model | ข้อ 2.2 | ☐ |
+| 3 | `database update` สร้างตาราง + seed ครบตามข้อ 6.1 | ข้อ 6.1 | ☐ |
+| 4 | SQL Server tests ผ่าน (Skip = 0) | ข้อ 2.3 `-WithDatabase` | ☐ |
+| 5 | Register / Login / players/me ทำงานตามตาราง 6.3 | ข้อ 6.3 | ☐ |
+| 6 | languages / world/zones / quests ทำงานตามตาราง 6.3 | ข้อ 6.3 | ☐ |
+| 7 | CI `server-ci` เขียว | แท็บ Actions / PR | ☐ |
+
+**เงื่อนไขเข้า Phase 3 (Unity core):** Phase 1 ข้อ 6–9 และ Phase 2 ข้อ 1–7 ผ่าน
+
+ดูเหตุผลการตัดสินใจทางเทคนิคที่ `docs/Architecture/phase-1-decisions.md`, `docs/Architecture/phase-2-decisions.md` และสถานะงานที่ `CHANGELOG.md`

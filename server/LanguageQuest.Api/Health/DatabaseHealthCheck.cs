@@ -13,7 +13,10 @@ internal sealed partial class DatabaseHealthCheck(
     {
         try
         {
-            return await connectivity.CanConnectAsync(cancellationToken).ConfigureAwait(false)
+            // WaitAsync enforces the 5 s check timeout even when the driver ignores the token
+            // (e.g. LocalDB auto-starting after idle), so callers get 503 instead of hanging.
+            return await connectivity.CanConnectAsync(cancellationToken)
+                    .WaitAsync(cancellationToken).ConfigureAwait(false)
                 ? HealthCheckResult.Healthy("Database is reachable.")
                 : new HealthCheckResult(context.Registration.FailureStatus, "Database is unreachable.");
         }

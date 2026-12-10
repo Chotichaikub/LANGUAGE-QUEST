@@ -1,3 +1,5 @@
+using LanguageQuest.Api.Auth;
+using LanguageQuest.Api.Endpoints;
 using LanguageQuest.Api.Health;
 using LanguageQuest.Infrastructure;
 
@@ -8,6 +10,7 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApiHealthChecks();
+builder.Services.AddApiAuth(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 
@@ -20,7 +23,12 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
+
 app.MapApiHealthEndpoints();
+app.MapV1Endpoints();
 
 app.Run();
 

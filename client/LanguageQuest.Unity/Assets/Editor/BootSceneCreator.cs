@@ -23,15 +23,30 @@ namespace LanguageQuest.Client.Editor
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
-            var settings = LoadOrCreateSettings();
-
+            // Create the scene FIRST: NewScene(Single) unloads unused assets, which can leave a
+            // settings reference loaded before it stale (the field then saves as None).
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+
+            LoadOrCreateSettings();
+            var settings = AssetDatabase.LoadAssetAtPath<ApiClientSettings>(SettingsPath);
+            if (settings == null)
+            {
+                Debug.LogError("[Language Quest] Could not load " + SettingsPath + ". Boot scene not created.");
+                return;
+            }
+
             var boot = new GameObject("Boot");
             var check = boot.AddComponent<BootHealthCheck>();
 
             var so = new SerializedObject(check);
             so.FindProperty("settings").objectReferenceValue = settings;
             so.ApplyModifiedPropertiesWithoutUndo();
+
+            if (new SerializedObject(check).FindProperty("settings").objectReferenceValue == null)
+            {
+                Debug.LogError("[Language Quest] ApiClientSettings was not assigned to Boot. Drag "
+                               + SettingsPath + " onto the Boot object's Settings field and save the scene.");
+            }
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -44,16 +59,15 @@ namespace LanguageQuest.Client.Editor
             Debug.Log("[Language Quest] Created " + ScenePath + " and set it as the first scene in Build Settings.");
         }
 
-        private static ApiClientSettings LoadOrCreateSettings()
+        private static void LoadOrCreateSettings()
         {
-            var existing = AssetDatabase.LoadAssetAtPath<ApiClientSettings>(SettingsPath);
-            if (existing != null) return existing;
+            if (AssetDatabase.LoadAssetAtPath<ApiClientSettings>(SettingsPath) != null) return;
 
             Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath));
             var created = ScriptableObject.CreateInstance<ApiClientSettings>();
             AssetDatabase.CreateAsset(created, SettingsPath);
             AssetDatabase.SaveAssets();
-            return created;
+            AssetDatabase.ImportAsset(SettingsPath, ImportAssetOptions.ForceSynchronousImport);
         }
     }
 }
