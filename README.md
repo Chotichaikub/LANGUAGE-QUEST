@@ -1,7 +1,7 @@
-# LANGUAGE QUEST — Phase 1–4: Foundation, Core backend, Unity core, NPC & Dialogue
+# LANGUAGE QUEST — Phase 1–5: Foundation, Core backend, Unity core, NPC & Dialogue, Quest engine
 
 เกม 3D Life-Sim + RPG สำหรับเรียนภาษา (ดูขอบเขตเต็มใน *Language Quest Development Handoff v1.0*)
-Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7) + Phase 4 (NPC, การโต้ตอบ, หน้าต่างบทสนทนา, บทสนทนาแบบ guided จาก API — ดูข้อ 8)
+Repository นี้อยู่ที่ **Phase 2**: Phase 1 (โครง repo, .NET solution แบบ layered, EF Core + SQL Server, Health endpoint, Unity เรียก API ผ่าน HTTPS) + Phase 2 (Core tables, seed data, Auth และ API ผู้เล่น/ภาษา/โลก/เควสต์ — ดูข้อ 6) + Phase 3 (Input, Player controller, Camera, ฉากทดสอบ Home_Test — ดูข้อ 7) + Phase 4 (NPC, การโต้ตอบ, หน้าต่างบทสนทนา, บทสนทนาแบบ guided จาก API — ดูข้อ 8) + Phase 5 (Quest engine: เข้าสู่ระบบ, ทำเควสต์ Order Coffee ครบทุกขั้น, EXP/Coins แบบไม่ซ้ำ — ดูข้อ 9)
 
 ```
 LANGUAGE-QUEST/
@@ -355,3 +355,64 @@ dotnet test LanguageQuest.sln -c Release
 **เงื่อนไขเข้า Phase 5 (Quest engine):** ข้อ 1–8 ผ่าน
 
 ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-4-decisions.md`
+
+---
+
+## 9. Phase 5 — Quest engine
+
+### 9.1 รอบที่ 1: Backend
+```powershell
+cd server
+git pull
+dotnet ef database update --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api
+dotnet run --project LanguageQuest.Api --launch-profile https
+```
+migration `AddQuestProgressAndRewards` ต้องถูก apply แล้วใช้ `LanguageQuest.Api.http`: Register (email ใหม่) → Login → ส่วน **Phase 5** ทีละ request
+| Request | ผลที่ต้องได้ |
+|---|---|
+| Quest detail | 200, 4 steps, ใน JSON **ไม่มี** `correctOptionId` / `expectedPhrases` / `sampleAnswer` |
+| Start | `InProgress`, `currentStepOrder: 1` |
+| Step 1, 2 | `passed: true` |
+| Step 3 WRONG / right | `passed: false` + `mistakeCount: 1` + `feedbackTh` / `passed: true` |
+| Step 4 | `passed: true`, `canComplete: true`, มี `sampleAnswer` |
+| Complete ×2 | ครั้งแรก `score: 90`, +50 EXP +10 Coins; ครั้งที่สอง `alreadyCompleted: true`, `totalExp` ยัง 50 |
+| Locked quest | **409** `quest_locked` |
+
+### 9.2 รอบที่ 2: Unity
+1. `git pull` → เปิด Unity → Console ไม่มี error สีแดง
+2. เมนู **Language Quest → Create Boot Scene** แล้ว **Language Quest → Create Home Test Scene** (สร้างทับทั้งสองฉาก)
+3. รัน API → เปิด `Boot.unity` → Play
+
+| ทดสอบ | ผลที่ต้องได้ |
+|---|---|
+| Boot | health OK แล้วขึ้นหน้า **เข้าสู่ระบบ** (ไทยอ่านออก) |
+| ใส่รหัสผิด | ข้อความแดง "อีเมลหรือรหัสผ่านไม่ถูกต้อง" |
+| สมัครสมาชิก (email ใหม่) | เข้า Home_Test อัตโนมัติ, มุมขวาบน `ชื่อ   Lv 1   EXP 0/100   Coins 0` |
+| คุยกับ Mia | หน้า "เควสต์ใหม่: Order Coffee" + รางวัล → เลือก **รับเควสต์** |
+| ขั้นที่ 1 | บทสนทนา Order Coffee เดิม → จบแล้วไปขั้นต่อไปเอง |
+| ขั้นที่ 2 | รายการคำศัพท์ 5 คำ + ความหมายไทย → "จำแล้ว ไปต่อ" |
+| ขั้นที่ 3 | คำถามเลือกตอบ: ผิด → feedback แดง + คำใบ้ → ลองใหม่; ถูก → เขียว |
+| ขั้นที่ 4 | ช่องพิมพ์: พิมพ์ `A large coffee to go` → "ยังขาดคำว่า: please"; พิมพ์ `Can I have a large coffee to go, please?` → ผ่าน + Model answer |
+| ผลลัพธ์ | "เควสต์สำเร็จ!" คะแนน (100 − 10 ต่อข้อผิด) +50 EXP +10 Coins; HUD อัปเดตเป็น EXP 50/100 Coins 10 |
+| คุยกับ Mia อีกครั้ง | ไม่เสนอเควสต์แล้ว คุยเล่นได้ตามปกติ |
+| ปิดกล่อง (Esc) กลางเควสต์ แล้วคุยใหม่ | "เควสต์ค้างอยู่" → ทำต่อจากขั้นเดิม |
+| หยุด API ระหว่างเควสต์แล้วส่งคำตอบ | หน้า "ส่งคำตอบไม่สำเร็จ" + ลองอีกครั้ง/ปิด (เปิด API แล้วกดลองอีกครั้งได้) |
+| เปิด Home_Test ตรง ๆ (ไม่ผ่าน Boot) | HUD บอกว่ายังไม่ได้เข้าสู่ระบบ, คุยกับ Mia ได้แบบไม่มีเควสต์ |
+
+### 9.3 Unity tests
+EditMode → Run All: **12** ผ่าน · PlayMode → Run All: **10** ผ่าน
+
+### 9.4 Phase 5 Acceptance Checklist
+| # | เกณฑ์ | วิธีตรวจ | ผ่าน? |
+|---|---|---|---|
+| 1 | Migration + test .NET ผ่าน, CI เขียว (รวม test ยิง complete พร้อมกันบน SQL Server) | ข้อ 9.1 / PR | ☐ |
+| 2 | API ไม่ส่งเฉลย, ตรวจคำตอบฝั่ง server, ทำขั้นตอนตามลำดับ | ข้อ 9.1 | ☐ |
+| 3 | Complete ซ้ำไม่ได้รางวัลซ้ำ | ข้อ 9.1 | ☐ |
+| 4 | Unity: สมัคร/เข้าสู่ระบบได้, ข้อความผิดพลาดเป็นไทย | ข้อ 9.2 | ☐ |
+| 5 | Unity: รับและทำ Order Coffee ครบ 4 ขั้นจนได้ EXP/Coins, HUD อัปเดต | ข้อ 9.2 | ☐ |
+| 6 | ทำต่อจากขั้นเดิมได้หลังปิดกล่อง, เน็ตหลุดแล้วลองใหม่ได้ | ข้อ 9.2 | ☐ |
+| 7 | Unity EditMode + PlayMode tests ผ่าน | ข้อ 9.3 | ☐ |
+
+**เงื่อนไขเข้า Phase 6 (Learning engine):** ข้อ 1–7 ผ่าน
+
+ดูเหตุผลการตัดสินใจที่ `docs/Architecture/phase-5-decisions.md`

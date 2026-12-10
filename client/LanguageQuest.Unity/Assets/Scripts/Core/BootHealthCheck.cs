@@ -1,5 +1,6 @@
 using System.Collections;
 using LanguageQuest.Client.Api;
+using LanguageQuest.Client.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -25,6 +26,9 @@ namespace LanguageQuest.Client.Core
         [SerializeField] private bool autoContinueWhenHealthy = true;
 
         [Min(0f)] [SerializeField] private float autoContinueDelaySeconds = 0.75f;
+
+        [Tooltip("Optional login screen shown before the next scene when the backend is healthy (Phase 5).")]
+        [SerializeField] private LoginPanel loginPanel = null;
 
         private string _liveStatus = "Not checked";
         private string _readyStatus = "Not checked";
@@ -70,7 +74,7 @@ namespace LanguageQuest.Client.Core
             if (NextStep == BootNextStep.ContinueAutomatically && autoContinueWhenHealthy)
             {
                 yield return new WaitForSeconds(autoContinueDelaySeconds);
-                LoadNextScene();
+                ContinueOnline();
             }
         }
 
@@ -91,6 +95,13 @@ namespace LanguageQuest.Client.Core
             return text;
         }
 
+        /// <summary>Backend is ready: sign in first (unless already signed in), then load the next scene.</summary>
+        public void ContinueOnline()
+        {
+            if (loginPanel != null && !AuthSession.IsLoggedIn) loginPanel.Show(LoadNextScene);
+            else LoadNextScene();
+        }
+
         public void LoadNextScene()
         {
             if (string.IsNullOrWhiteSpace(nextScene))
@@ -109,6 +120,8 @@ namespace LanguageQuest.Client.Core
 
         private void OnGUI()
         {
+            if (loginPanel != null && loginPanel.IsVisible) return; // the login screen replaces this overlay
+
             const int width = 560;
             GUILayout.BeginArea(new Rect(16, 16, width, 190), GUI.skin.box);
             GUILayout.Label("Language Quest - Boot");
@@ -131,7 +144,11 @@ namespace LanguageQuest.Client.Core
             GUI.enabled = !_running;
             if (GUILayout.Button("Retry")) Run();
             GUI.enabled = _finished;
-            if (GUILayout.Button(NextStep == BootNextStep.ContinueAutomatically ? "Continue" : "Continue offline")) LoadNextScene();
+            if (GUILayout.Button(NextStep == BootNextStep.ContinueAutomatically ? "Continue" : "Continue offline"))
+            {
+                if (NextStep == BootNextStep.ContinueAutomatically) ContinueOnline();
+                else LoadNextScene();
+            }
             GUI.enabled = true;
             GUILayout.EndHorizontal();
             GUILayout.EndArea();

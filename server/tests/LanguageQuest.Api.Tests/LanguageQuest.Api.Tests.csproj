@@ -28,5 +28,8 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueData.cs" Link="UnityClient\DialogueData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Dialogue\DialogueRunner.cs" Link="UnityClient\DialogueRunner.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiJson.cs" Link="UnityClient\ApiJson.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\AuthData.cs" Link="UnityClient\AuthData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="UnityClient\QuestData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="UnityClient\QuestFlow.cs" />
   </ItemGroup>
 </Project>

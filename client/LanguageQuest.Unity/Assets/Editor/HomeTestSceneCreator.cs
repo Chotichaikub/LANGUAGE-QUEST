@@ -3,6 +3,7 @@ using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Dialogue;
 using LanguageQuest.Client.NPC;
 using LanguageQuest.Client.Player;
+using LanguageQuest.Client.Quest;
 using LanguageQuest.Client.UI;
 using LanguageQuest.Client.World;
 using UnityEditor;
@@ -25,10 +26,6 @@ namespace LanguageQuest.Client.Editor
     {
         public const string ScenePath = "Assets/Scenes/Home_Test.unity";
         public const string MaterialFolder = "Assets/Art/Materials/Placeholder";
-        public const string UiFolder = "Assets/UI";
-        public const string ThemePath = UiFolder + "/LanguageQuestTheme.tss";
-        public const string PanelSettingsPath = UiFolder + "/LanguageQuestPanelSettings.asset";
-        public const string FontPath = "Assets/Art/Fonts/Sarabun-Regular.ttf";
 
         [MenuItem("Language Quest/Create Home Test Scene", priority = 2)]
         public static void CreateHomeTestScene()
@@ -125,11 +122,9 @@ namespace LanguageQuest.Client.Editor
             // Dialogue UI (UI Toolkit) + controller.
             var dialogueGo = new GameObject("Dialogue");
             var document = dialogueGo.AddComponent<UIDocument>();
-            document.panelSettings = GetOrCreatePanelSettings();
+            document.panelSettings = UiAssets.GetOrCreatePanelSettings();
             var panel = dialogueGo.AddComponent<DialoguePanel>();
-            var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
-            if (font == null) Debug.LogWarning("[Language Quest] Thai font not found at " + FontPath + "; Thai text may not render.");
-            SetReference(panel, "font", font);
+            SetReference(panel, "font", UiAssets.LoadFont());
             var dialogue = dialogueGo.AddComponent<DialogueController>();
             SetReference(dialogue, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
             SetReference(dialogue, "panel", panel);
@@ -137,6 +132,13 @@ namespace LanguageQuest.Client.Editor
             SetReference(dialogue, "interactor", interactor);
             SetReference(interactor, "inputSource", input);
             SetReference(interactor, "conversationStarter", dialogue);
+
+            // Quest engine (Phase 5): takes over conversations that belong to a quest when signed in.
+            var quest = dialogueGo.AddComponent<QuestController>();
+            SetReference(quest, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
+            SetReference(quest, "dialogue", dialogue);
+            SetReference(quest, "panel", panel);
+            SetReference(dialogue, "extensionSource", quest);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -158,27 +160,6 @@ namespace LanguageQuest.Client.Editor
             root.AddComponent<NpcCharacter>().Configure(code, fallbackName);
         }
 
-        private static PanelSettings GetOrCreatePanelSettings()
-        {
-            var existing = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
-            if (existing != null) return existing;
-
-            EnsureFolder(UiFolder);
-            if (!File.Exists(ThemePath))
-            {
-                // Same content as the theme Unity generates for new runtime UI: the built-in default theme.
-                File.WriteAllText(ThemePath, "@import url(\"unity-theme://default\");\n");
-                AssetDatabase.ImportAsset(ThemePath, ImportAssetOptions.ForceSynchronousImport);
-            }
-
-            var settings = ScriptableObject.CreateInstance<PanelSettings>();
-            settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
-            settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
-            settings.referenceResolution = new Vector2Int(1920, 1080);
-            settings.match = 0.5f;
-            AssetDatabase.CreateAsset(settings, PanelSettingsPath);
-            return AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
-        }
 
         private static GameObject Block(string name, Transform parent, Vector3 position, Vector3 scale, Material material)
         {
@@ -225,18 +206,7 @@ namespace LanguageQuest.Client.Editor
             return go.AddComponent<Camera>();
         }
 
-        private static void SetReference(Object component, string field, Object value)
-        {
-            var so = new SerializedObject(component);
-            var property = so.FindProperty(field);
-            if (property == null)
-            {
-                Debug.LogError("[Language Quest] Field '" + field + "' not found on " + component.GetType().Name);
-                return;
-            }
-            property.objectReferenceValue = value;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
+        private static void SetReference(Object component, string field, Object value) => UiAssets.SetReference(component, field, value);
 
         private static Material GetOrCreateMaterial(string name, Color color)
         {
@@ -253,12 +223,6 @@ namespace LanguageQuest.Client.Editor
             return AssetDatabase.LoadAssetAtPath<Material>(path);
         }
 
-        private static void EnsureFolder(string folder)
-        {
-            if (AssetDatabase.IsValidFolder(folder)) return;
-            string parent = Path.GetDirectoryName(folder).Replace('\\', '/');
-            EnsureFolder(parent);
-            AssetDatabase.CreateFolder(parent, Path.GetFileName(folder));
-        }
+        private static void EnsureFolder(string folder) => UiAssets.EnsureFolder(folder);
     }
 }

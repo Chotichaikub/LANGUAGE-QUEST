@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -8,6 +9,7 @@ namespace LanguageQuest.Client.Api
     /// <summary>
     /// Minimal HTTPS JSON client for the Language Quest backend (coroutine based).
     /// Unity talks to the backend only through this REST API, never to SQL Server.
+    /// When <see cref="AuthSession"/> holds a valid token it is sent as "Authorization: Bearer ...".
     /// </summary>
     public sealed class ApiClient
     {
@@ -20,13 +22,18 @@ namespace LanguageQuest.Client.Api
 
         /// <summary>GET a JSON resource. Non-2xx responses are failures; the body is kept in RawBody.</summary>
         public IEnumerator GetJson<T>(string relativePath, Action<ApiResult<T>> onComplete) where T : class =>
-            GetJson(relativePath, onComplete, null);
+            Send("GET", relativePath, null, onComplete, null);
 
         /// <summary>GET a JSON array into a wrapper class with a public <c>items</c> array field (see <see cref="ApiJson"/>).</summary>
         public IEnumerator GetJsonArray<TWrapper>(string relativePath, Action<ApiResult<TWrapper>> onComplete) where TWrapper : class =>
-            GetJson(relativePath, onComplete, ApiJson.WrapArray);
+            Send("GET", relativePath, null, onComplete, ApiJson.WrapArray);
 
-        private IEnumerator GetJson<T>(string relativePath, Action<ApiResult<T>> onComplete, Func<string, string> transformBody) where T : class
+        /// <summary>POST <paramref name="body"/> (serialized with JsonUtility; null = empty body) and read a JSON response.</summary>
+        public IEnumerator PostJson<T>(string relativePath, object body, Action<ApiResult<T>> onComplete) where T : class =>
+            Send("POST", relativePath, body == null ? null : JsonUtility.ToJson(body), onComplete, null);
+
+        private IEnumerator Send<T>(string method, string relativePath, string jsonBody,
+            Action<ApiResult<T>> onComplete, Func<string, string> transformBody) where T : class
         {
             if (onComplete == null) throw new ArgumentNullException(nameof(onComplete));
 
@@ -47,10 +54,17 @@ namespace LanguageQuest.Client.Api
                 yield break;
             }
 
-            using (var request = UnityWebRequest.Get(url))
+            using (var request = new UnityWebRequest(url, method))
             {
+                request.downloadHandler = new DownloadHandlerBuffer();
+                if (jsonBody != null)
+                {
+                    request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(jsonBody));
+                    request.SetRequestHeader("Content-Type", "application/json");
+                }
                 request.timeout = _settings.TimeoutSeconds;
                 request.SetRequestHeader("Accept", "application/json");
+                if (AuthSession.IsLoggedIn) request.SetRequestHeader("Authorization", "Bearer " + AuthSession.AccessToken);
 
                 yield return request.SendWebRequest();
 
@@ -77,6 +91,20 @@ namespace LanguageQuest.Client.Api
                 onComplete(parseError == null
                     ? ApiResult<T>.Ok(status, data, body)
                     : ApiResult<T>.Fail(status, parseError, body));
+            }
+        }
+
+        /// <summary>Reads the RFC 7807 problem (title/code/status) from a failed response body, or null.</summary>
+        public static ProblemData ReadProblem(string body)
+        {
+            if (string.IsNullOrEmpty(body) || body.TrimStart().Length == 0 || body.TrimStart()[0] != '{') return null;
+            try
+            {
+                return JsonUtility.FromJson<ProblemData>(body);
+            }
+            catch (ArgumentException)
+            {
+                return null;
             }
         }
     }
