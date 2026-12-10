@@ -1,3 +1,6 @@
+// Unity code (no nullable annotations). Also compiled by the .NET test projects, which enable nullable.
+#nullable disable
+
 namespace LanguageQuest.Client.Player
 {
     /// <summary>Engine-independent orbit-camera angle helpers (tested under .NET in CI).</summary>

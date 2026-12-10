@@ -31,5 +31,7 @@
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\AuthData.cs" Link="UnityClient\AuthData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestData.cs" Link="UnityClient\QuestData.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Quest\QuestFlow.cs" Link="UnityClient\QuestFlow.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningData.cs" Link="UnityClient\LearningData.cs" />
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Learning\LearningFlow.cs" Link="UnityClient\LearningFlow.cs" />
   </ItemGroup>
 </Project>

@@ -2,6 +2,8 @@ using LanguageQuest.Api.Auth;
 using LanguageQuest.Api.Endpoints;
 using LanguageQuest.Api.Health;
 using LanguageQuest.Infrastructure;
+using LanguageQuest.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,20 @@ builder.Services.AddApiHealthChecks();
 builder.Services.AddApiAuth(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
+
+// Development convenience: apply pending EF Core migrations at startup (Database:MigrateOnStartup).
+// Never enabled outside Development; production uses the reviewed migration pipeline.
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Database:MigrateOnStartup", false))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+    var pending = (await db.Database.GetPendingMigrationsAsync()).ToList();
+    if (pending.Count > 0)
+    {
+        app.Logger.LogInformation("Applying {Count} pending migration(s): {Migrations}", pending.Count, string.Join(", ", pending));
+        await db.Database.MigrateAsync();
+    }
+}
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
@@ -30,7 +46,7 @@ app.UseRateLimiter();
 app.MapApiHealthEndpoints();
 app.MapV1Endpoints();
 
-app.Run();
+await app.RunAsync();
 
 /// <summary>Entry point; public so integration tests can use WebApplicationFactory&lt;Program&gt;.</summary>
 public partial class Program;

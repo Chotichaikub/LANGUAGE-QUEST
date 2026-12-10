@@ -105,3 +105,28 @@ Authorization: Bearer {{login.response.body.$.accessToken}}
 ### Locked quest (409 quest_locked until level 3)
 POST {{baseUrl}}/api/v1/quests/OFFICE-001/start
 Authorization: Bearer {{login.response.body.$.accessToken}}
+
+############ Phase 6 – learning engine ############
+
+### Vocabulary bank (public; filters optional: languageCode, levelCode, category)
+GET {{baseUrl}}/api/v1/vocabulary?category=Cafe
+
+### Learning progress: 5 skills, vocabulary summary, mistakes in the last 30 days
+GET {{baseUrl}}/api/v1/learning/progress
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Review queue (words due now, with 4 meaning options each)
+# @name review
+GET {{baseUrl}}/api/v1/learning/review?limit=5
+Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### Answer the first card correctly (chosen = the word itself) → box 2, next review in 2 days
+POST {{baseUrl}}/api/v1/learning/review
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "vocabularyId": {{review.response.body.$.items[0].vocabularyId}}, "chosenVocabularyId": {{review.response.body.$.items[0].vocabularyId}} }
+
+### Recommendations (review due words / quests for weak skills)
+GET {{baseUrl}}/api/v1/learning/recommendations
+Authorization: Bearer {{login.response.body.$.accessToken}}

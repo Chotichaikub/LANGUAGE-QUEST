@@ -15,10 +15,11 @@ namespace LanguageQuest.Client.UI
 
         private void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(16, 16, 360, 150), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 380, 170), GUI.skin.box);
             GUILayout.Label("Language Quest - Phase 3 test environment");
             GUILayout.Label("WASD / arrows: move    Shift: run    Mouse: look");
             GUILayout.Label("Click: capture mouse    Esc: release mouse    Gamepad supported");
+            GUILayout.Label("E: talk    R: review words    P: learning progress");
             if (player != null)
             {
                 Vector3 p = player.transform.position;

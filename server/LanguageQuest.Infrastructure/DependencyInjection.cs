@@ -2,10 +2,12 @@ using LanguageQuest.Application.Abstractions.Persistence;
 using LanguageQuest.Application.Auth;
 using LanguageQuest.Application.Catalog;
 using LanguageQuest.Application.Dialogues;
+using LanguageQuest.Application.Learning;
 using LanguageQuest.Application.Players;
 using LanguageQuest.Application.Quests;
 using LanguageQuest.Domain.Users;
 using LanguageQuest.Infrastructure.Auth;
+using LanguageQuest.Infrastructure.Learning;
 using LanguageQuest.Infrastructure.Persistence;
 using LanguageQuest.Infrastructure.Queries;
 using LanguageQuest.Infrastructure.Quests;
@@ -70,6 +72,9 @@ public static class DependencyInjection
 
         // Quest engine (Phase 5).
         services.AddScoped<IQuestService, QuestService>();
+
+        // Learning engine (Phase 6).
+        services.AddScoped<ILearningService, LearningService>();
         return services;
     }
 }

@@ -1,6 +1,7 @@
 using System.IO;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Dialogue;
+using LanguageQuest.Client.Learning;
 using LanguageQuest.Client.NPC;
 using LanguageQuest.Client.Player;
 using LanguageQuest.Client.Quest;
@@ -139,6 +140,11 @@ namespace LanguageQuest.Client.Editor
             SetReference(quest, "dialogue", dialogue);
             SetReference(quest, "panel", panel);
             SetReference(dialogue, "extensionSource", quest);
+
+            // Learning engine (Phase 6): R = vocabulary review, P = progress.
+            var learning = dialogueGo.AddComponent<LearningController>();
+            SetReference(learning, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
+            SetReference(learning, "dialogue", dialogue);
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
