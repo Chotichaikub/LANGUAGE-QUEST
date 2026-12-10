@@ -33,7 +33,7 @@ namespace LanguageQuest.Client.Player
         {
             var map = new InputActionMap(MapName);
 
-            var move = map.AddAction("Move", InputActionType.Value, expectedControlType: "Vector2");
+            var move = map.AddAction("Move", InputActionType.Value);
             move.AddCompositeBinding("2DVector")
                 .With("Up", "<Keyboard>/w")
                 .With("Down", "<Keyboard>/s")
@@ -47,10 +47,10 @@ namespace LanguageQuest.Client.Player
             move.AddBinding("<Gamepad>/leftStick");
 
             // Mouse delta (pixels per frame) and right stick (-1..1) are scaled differently, so keep them apart.
-            var lookPointer = map.AddAction("LookPointer", InputActionType.Value, expectedControlType: "Vector2");
+            var lookPointer = map.AddAction("LookPointer", InputActionType.Value);
             lookPointer.AddBinding("<Mouse>/delta");
 
-            var lookStick = map.AddAction("LookStick", InputActionType.Value, expectedControlType: "Vector2");
+            var lookStick = map.AddAction("LookStick", InputActionType.Value);
             lookStick.AddBinding("<Gamepad>/rightStick");
 
             var sprint = map.AddAction("Sprint", InputActionType.Button);
