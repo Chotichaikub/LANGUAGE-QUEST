@@ -121,6 +121,43 @@ public sealed class DialogueRunnerTests
     }
 
     [Fact]
+    public void Empty_next_from_JsonUtility_means_no_next_node()
+    {
+        // JsonUtility reads "next": null as "" — must not be treated as a reference to a node called "".
+        var runner = new DialogueRunner(new DialogueData
+        {
+            startNodeId = "q",
+            nodes =
+            [
+                new DialogueNodeData
+                {
+                    id = "q", text = "Hi", next = string.Empty,
+                    choices = [new DialogueChoiceData { id = "a", text = "Hello", quality = "best", next = "bye" }],
+                },
+                new DialogueNodeData { id = "bye", text = "Bye", next = string.Empty, end = true, choices = [] },
+            ],
+        });
+
+        runner.Start();
+        runner.Choose("a");
+        runner.Continue();
+        Assert.Equal(DialogueRunner.Phase.AtEnd, runner.State);
+    }
+
+    [Fact]
+    public void Choice_with_empty_next_is_rejected()
+    {
+        Assert.Throws<ArgumentException>(() => new DialogueRunner(new DialogueData
+        {
+            startNodeId = "a",
+            nodes =
+            [
+                new DialogueNodeData { id = "a", text = "Hi", choices = [new DialogueChoiceData { id = "1", quality = "best", next = string.Empty }] },
+            ],
+        }));
+    }
+
+    [Fact]
     public void Leaf_without_end_flag_is_treated_as_the_end()
     {
         var runner = new DialogueRunner(new DialogueData { startNodeId = "a", nodes = [new DialogueNodeData { id = "a", text = "Hi" }] });

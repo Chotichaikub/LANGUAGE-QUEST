@@ -35,6 +35,11 @@ namespace LanguageQuest.Client.Dialogue
 
         private readonly Dictionary<string, DialogueNodeData> _nodes = new Dictionary<string, DialogueNodeData>(StringComparer.Ordinal);
 
+        /// <summary>
+        /// JsonUtility turns JSON null strings into "" — so "no next node" may arrive as null or empty.
+        /// </summary>
+        private static bool HasValue(string value) => !string.IsNullOrEmpty(value);
+
         public DialogueRunner(DialogueData data)
         {
             Data = data ?? throw new ArgumentNullException(nameof(data));
@@ -52,12 +57,12 @@ namespace LanguageQuest.Client.Dialogue
 
             foreach (var node in data.nodes)
             {
-                if (node.next != null && !_nodes.ContainsKey(node.next))
+                if (HasValue(node.next) && !_nodes.ContainsKey(node.next))
                     throw new ArgumentException("Node '" + node.id + "' points to unknown node '" + node.next + "'.", nameof(data));
                 if (!node.HasChoices) continue;
                 foreach (var choice in node.choices)
                 {
-                    if (choice == null || choice.next == null || !_nodes.ContainsKey(choice.next))
+                    if (choice == null || !HasValue(choice.next) || !_nodes.ContainsKey(choice.next))
                         throw new ArgumentException("A choice of node '" + node.id + "' points to an unknown node.", nameof(data));
                 }
             }
@@ -147,7 +152,7 @@ namespace LanguageQuest.Client.Dialogue
             Current = _nodes[nodeId];
             if (Current.HasChoices) State = Phase.AwaitingChoice;
             else if (Current.end) State = Phase.AtEnd;
-            else if (Current.next != null) State = Phase.AwaitingContinue;
+            else if (HasValue(Current.next)) State = Phase.AwaitingContinue;
             else State = Phase.AtEnd; // malformed leaf: treat as the end rather than getting stuck
         }
     }
