@@ -1,5 +1,24 @@
 # Changelog / Implementation status
 
+## Phase 3 – Unity core (2026-12-10) — *in PR; pending verification in Unity on developer machine*
+
+### Added
+- Unity project baseline (Unity 6.7 LTS, URP, Input System) with template samples removed; URP settings in `Assets/Settings`.
+- Input abstraction: `IPlayerInput` / `PlayerInputState`, `InputSystemPlayerInput` (keyboard/mouse + gamepad, cursor lock), `PlayerInputActions` (code-built action map), `ScriptedPlayerInput`.
+- `PlayerController` (CharacterController: camera-relative walk/run, turning, gravity, steps/slopes, respawn).
+- `ThirdPersonCamera` (orbit, pitch clamp, sphere-cast wall collision).
+- Test environment: menu **Language Quest > Create Home Test Scene** → `Assets/Scenes/Home_Test.unity` (house, path, Coffee Shop block, ramp, stairs, pillars, `LocationMarker` zones `HOME_HOUSE` / `CITY_COFFEE_SHOP`), placeholder materials, IMGUI controls HUD.
+- Boot flow: auto-continue to `Home_Test` when healthy, Retry / Continue offline otherwise; Build Settings order Boot → Home_Test.
+- Tests: Unity EditMode (input map, boot decision, math smoke) and PlayMode (walk, land, sprint, camera-relative movement, respawn, camera collision, pitch clamp); .NET tests for `MovementMath`, `CameraMath`, `BootDecision` in CI.
+- Docs: `docs/Architecture/phase-3-decisions.md`, README §7.
+
+### Fixed
+- Boot scene creator saved the `ApiClientSettings` reference as None; readiness check now enforces its 5 s timeout (LocalDB cold start); `Microsoft.Bcl.Cryptography` pinned to 10.0.16 (NU1903).
+
+### Remaining
+- Phase 4: NPC prefab, interaction detection (uses `LocationMarker`), dialogue UI, data-driven guided conversation.
+- Touch controls for Android → Phase 8 (attach to the same input actions).
+
 ## Phase 2 – Core backend (2026-12-10) — *in PR, CI green; pending verification on developer machine*
 
 ### Added

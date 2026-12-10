@@ -1,5 +1,4 @@
 using System.IO;
-using System.Linq;
 using LanguageQuest.Client.Api;
 using LanguageQuest.Client.Core;
 using UnityEditor;
@@ -18,7 +17,7 @@ namespace LanguageQuest.Client.Editor
         public const string ScenePath = "Assets/Scenes/Boot.unity";
         public const string SettingsPath = "Assets/ScriptableObjects/Config/ApiClientSettings.asset";
 
-        [MenuItem("Language Quest/Create Boot Scene")]
+        [MenuItem("Language Quest/Create Boot Scene", priority = 1)]
         public static void CreateBootScene()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
@@ -51,12 +50,10 @@ namespace LanguageQuest.Client.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
 
-            var others = EditorBuildSettings.scenes.Where(s => s.path != ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
-                .Concat(others).ToArray();
+            BuildSceneList.Ensure(ScenePath);
 
             AssetDatabase.SaveAssets();
-            Debug.Log("[Language Quest] Created " + ScenePath + " and set it as the first scene in Build Settings.");
+            Debug.Log("[Language Quest] Created " + ScenePath + " (first scene in Build Settings). Next: Language Quest > Create Home Test Scene.");
         }
 
         private static void LoadOrCreateSettings()
