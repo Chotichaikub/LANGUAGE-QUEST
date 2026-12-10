@@ -1,4 +1,7 @@
 using System.IO;
+using LanguageQuest.Client.Api;
+using LanguageQuest.Client.Dialogue;
+using LanguageQuest.Client.NPC;
 using LanguageQuest.Client.Player;
 using LanguageQuest.Client.UI;
 using LanguageQuest.Client.World;
@@ -6,6 +9,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 namespace LanguageQuest.Client.Editor
 {
@@ -13,13 +17,18 @@ namespace LanguageQuest.Client.Editor
     /// Menu: Language Quest > Create Home Test Scene.
     /// Generates Assets/Scenes/Home_Test.unity — a grey-box test environment for Phase 3:
     /// house with a doorway, path to a Coffee Shop block, a 15° ramp, stairs, pillars for camera collision,
-    /// a capsule player (CharacterController + Input System) and the third-person camera.
+    /// a capsule player (CharacterController + Input System), the third-person camera, NPCs Sam (house) and
+    /// Mia the barista (coffee shop counter), and the dialogue UI.
     /// Placeholder primitives only (no imported art), so nothing binary is added to Git.
     /// </summary>
     public static class HomeTestSceneCreator
     {
         public const string ScenePath = "Assets/Scenes/Home_Test.unity";
         public const string MaterialFolder = "Assets/Art/Materials/Placeholder";
+        public const string UiFolder = "Assets/UI";
+        public const string ThemePath = UiFolder + "/LanguageQuestTheme.tss";
+        public const string PanelSettingsPath = UiFolder + "/LanguageQuestPanelSettings.asset";
+        public const string FontPath = "Assets/Art/Fonts/Sarabun-Regular.ttf";
 
         [MenuItem("Language Quest/Create Home Test Scene", priority = 2)]
         public static void CreateHomeTestScene()
@@ -35,6 +44,8 @@ namespace LanguageQuest.Client.Editor
             var stone = GetOrCreateMaterial("Stone", new Color(0.62f, 0.64f, 0.68f));
             var accent = GetOrCreateMaterial("Accent", new Color(0.95f, 0.55f, 0.2f));
             var player = GetOrCreateMaterial("Player", new Color(0.25f, 0.5f, 0.95f));
+            var npcFriend = GetOrCreateMaterial("NpcFriend", new Color(0.35f, 0.75f, 0.45f));
+            var npcBarista = GetOrCreateMaterial("NpcBarista", new Color(0.85f, 0.35f, 0.55f));
 
             var environment = new GameObject("Environment").transform;
 
@@ -57,6 +68,7 @@ namespace LanguageQuest.Client.Editor
             Block("Building", shop, new Vector3(0f, 1.5f, 25f), new Vector3(8f, 3f, 5f), wood);
             Block("Sign", shop, new Vector3(0f, 3.4f, 22.4f), new Vector3(3f, 0.8f, 0.2f), accent);
             Block("Path", environment, new Vector3(0f, 0.01f, 13.5f), new Vector3(2f, 0.02f, 17f), stone);
+            Block("Counter", shop, new Vector3(0f, 0.5f, 21.5f), new Vector3(3f, 1f, 0.6f), wall);
             Marker("Location_CITY_COFFEE_SHOP", shop, "CITY_COFFEE_SHOP", "Coffee Shop", new Vector3(0f, 1f, 20.5f), new Vector3(6f, 2f, 3f));
 
             // Movement tests: 15° ramp (east) and 8 steps of 0.25 m (west), each to a platform.
@@ -91,6 +103,11 @@ namespace LanguageQuest.Client.Editor
             Visual(PrimitiveType.Cube, "FacingIndicator", playerRoot.transform, new Vector3(0f, 1.45f, 0.32f), new Vector3(0.15f, 0.15f, 0.3f), accent);
             var input = playerRoot.AddComponent<InputSystemPlayerInput>();
             var playerController = playerRoot.AddComponent<PlayerController>();
+            var interactor = playerRoot.AddComponent<PlayerInteractor>();
+
+            // NPCs (Phase 4): only the backend code is stored in the scene; names and dialogues come from the API.
+            Npc("NPC_FRIEND_SAM", "FRIEND_SAM", "Sam", new Vector3(2.5f, 0f, 2f), 225f, npcFriend, accent);
+            Npc("NPC_BARISTA", "BARISTA", "Mia", new Vector3(0f, 0f, 22.15f), 180f, npcBarista, accent);
 
             Camera camera = FindMainCamera(scene);
             camera.transform.SetPositionAndRotation(new Vector3(0f, 2.8f, -6.5f), Quaternion.Euler(15f, 0f, 0f));
@@ -105,11 +122,62 @@ namespace LanguageQuest.Client.Editor
             var hud = new GameObject("HUD").AddComponent<ControlsHud>();
             SetReference(hud, "player", playerController);
 
+            // Dialogue UI (UI Toolkit) + controller.
+            var dialogueGo = new GameObject("Dialogue");
+            var document = dialogueGo.AddComponent<UIDocument>();
+            document.panelSettings = GetOrCreatePanelSettings();
+            var panel = dialogueGo.AddComponent<DialoguePanel>();
+            var font = AssetDatabase.LoadAssetAtPath<Font>(FontPath);
+            if (font == null) Debug.LogWarning("[Language Quest] Thai font not found at " + FontPath + "; Thai text may not render.");
+            SetReference(panel, "font", font);
+            var dialogue = dialogueGo.AddComponent<DialogueController>();
+            SetReference(dialogue, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath));
+            SetReference(dialogue, "panel", panel);
+            SetReference(dialogue, "inputSource", input);
+            SetReference(dialogue, "interactor", interactor);
+            SetReference(interactor, "inputSource", input);
+            SetReference(interactor, "conversationStarter", dialogue);
+
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
             BuildSceneList.Ensure(ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log("[Language Quest] Created " + ScenePath + " and added it to Build Settings after Boot.");
+        }
+
+        private static void Npc(string name, string code, string fallbackName, Vector3 position, float yaw, Material body, Material accent)
+        {
+            var root = new GameObject(name);
+            root.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            var collider = root.AddComponent<CapsuleCollider>();
+            collider.center = new Vector3(0f, 0.9f, 0f);
+            collider.height = 1.8f;
+            collider.radius = 0.35f;
+            Visual(PrimitiveType.Capsule, "Body", root.transform, new Vector3(0f, 0.9f, 0f), new Vector3(0.7f, 0.9f, 0.7f), body);
+            Visual(PrimitiveType.Cube, "FacingIndicator", root.transform, new Vector3(0f, 1.45f, 0.32f), new Vector3(0.15f, 0.15f, 0.3f), accent);
+            root.AddComponent<NpcCharacter>().Configure(code, fallbackName);
+        }
+
+        private static PanelSettings GetOrCreatePanelSettings()
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
+            if (existing != null) return existing;
+
+            EnsureFolder(UiFolder);
+            if (!File.Exists(ThemePath))
+            {
+                // Same content as the theme Unity generates for new runtime UI: the built-in default theme.
+                File.WriteAllText(ThemePath, "@import url(\"unity-theme://default\");\n");
+                AssetDatabase.ImportAsset(ThemePath, ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            settings.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
+            settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+            settings.referenceResolution = new Vector2Int(1920, 1080);
+            settings.match = 0.5f;
+            AssetDatabase.CreateAsset(settings, PanelSettingsPath);
+            return AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelSettingsPath);
         }
 
         private static GameObject Block(string name, Transform parent, Vector3 position, Vector3 scale, Material material)

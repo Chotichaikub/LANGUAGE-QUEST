@@ -38,6 +38,17 @@ namespace LanguageQuest.Client.Player
         PlayerInputState Read();
     }
 
+    /// <summary>
+    /// Implemented by input sources that can hand the pointer to UI: in UI mode gameplay input is muted
+    /// (no movement, look or interact) and the cursor is free for clicking (e.g. while a dialogue is open).
+    /// </summary>
+    public interface IInputModeSwitch
+    {
+        bool UiMode { get; }
+
+        void SetUiMode(bool uiMode);
+    }
+
     /// <summary>Input source whose state is set from code: PlayMode tests, demos, cut-scenes.</summary>
     public sealed class ScriptedPlayerInput : IPlayerInput
     {

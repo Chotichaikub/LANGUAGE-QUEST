@@ -1,0 +1,343 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using LanguageQuest.Client.Api;
+using LanguageQuest.Client.NPC;
+using LanguageQuest.Client.Player;
+using LanguageQuest.Client.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace LanguageQuest.Client.Dialogue
+{
+    /// <summary>
+    /// Runs guided conversations: loads the NPC's dialogue from the backend (GET /api/v1/npcs, /dialogues/{code}),
+    /// plays it with <see cref="DialogueRunner"/> and renders it through <see cref="DialoguePanel"/>.
+    /// While open, gameplay input is muted and the cursor is free. If the backend is unreachable the NPC
+    /// says a short fallback line instead (handoff §5: fallback dialogue).
+    /// Keys: 1-4 choose, Space/Enter/E continue, T translation, H hint, Esc close. Gamepad: A continue, B close.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class DialogueController : MonoBehaviour, IConversationStarter
+    {
+        [SerializeField] private ApiClientSettings settings = null;
+        [SerializeField] private DialoguePanel panel = null;
+
+        [Tooltip("Player input (InputSystemPlayerInput): muted while a conversation is open.")]
+        [SerializeField] private MonoBehaviour inputSource = null;
+
+        [Tooltip("Used to show the [E] Talk prompt for the NPC in front of the player.")]
+        [SerializeField] private PlayerInteractor interactor = null;
+
+        [SerializeField] private bool showTranslationByDefault = true;
+
+        private readonly Dictionary<string, NpcData> _npcs = new Dictionary<string, NpcData>(StringComparer.Ordinal);
+        private readonly Dictionary<string, DialogueData> _dialogues = new Dictionary<string, DialogueData>(StringComparer.Ordinal);
+        private ApiClient _client;
+        private bool _npcsLoaded;
+        private bool _npcsLoading;
+        private NpcCharacter _npc;
+        private DialogueRunner _runner;
+        private bool _fallback;
+        private bool _showTranslation;
+        private bool _showHint;
+        private int _openedFrame = -1;
+
+        public bool IsInConversation => _npc != null;
+
+        /// <summary>Raised when a conversation closes (finished or cancelled). Runner is null for fallback lines.</summary>
+        public event Action<NpcCharacter, DialogueRunner> ConversationEnded;
+
+        private void Awake()
+        {
+            _showTranslation = showTranslationByDefault;
+            if (settings != null) _client = new ApiClient(settings);
+            else Debug.LogWarning("[Dialogue] ApiClientSettings not assigned: NPCs will use the offline fallback line.", this);
+        }
+
+        private void OnEnable()
+        {
+            if (panel == null) return;
+            panel.ChoiceClicked += Choose;
+            panel.ContinueClicked += Continue;
+            panel.CloseClicked += Close;
+            panel.TranslationToggled += ToggleTranslation;
+            panel.HintToggled += ToggleHint;
+        }
+
+        private void OnDisable()
+        {
+            if (panel == null) return;
+            panel.ChoiceClicked -= Choose;
+            panel.ContinueClicked -= Continue;
+            panel.CloseClicked -= Close;
+            panel.TranslationToggled -= ToggleTranslation;
+            panel.HintToggled -= ToggleHint;
+        }
+
+        private void Start()
+        {
+            if (_client != null) StartCoroutine(LoadNpcs());
+        }
+
+        public void StartConversation(NpcCharacter npc, Transform player)
+        {
+            if (npc == null || IsInConversation) return;
+
+            _npc = npc;
+            _runner = null;
+            _fallback = false;
+            _showHint = false;
+            _openedFrame = Time.frameCount;
+            if (player != null) npc.FaceTowards(player.position);
+            SetGameplayInput(false);
+            if (panel != null)
+            {
+                panel.SetPrompt(null);
+                panel.ShowLoading(npc.DisplayName);
+            }
+            StartCoroutine(Load(npc));
+        }
+
+        public void Close()
+        {
+            if (!IsInConversation) return;
+            if (_runner != null && _runner.State != DialogueRunner.Phase.Finished) _runner.Cancel();
+            End();
+        }
+
+        private void Update()
+        {
+            if (!IsInConversation)
+            {
+                if (panel != null)
+                {
+                    var target = interactor != null ? interactor.CurrentTarget : null;
+                    panel.SetPrompt(target != null ? "[E] คุยกับ " + target.DisplayName : null);
+                }
+                return;
+            }
+
+            if (Time.frameCount == _openedFrame) return; // the key that opened the dialogue must not also answer it
+
+            var keyboard = Keyboard.current;
+            var gamepad = Gamepad.current;
+            if ((keyboard != null && keyboard.escapeKey.wasPressedThisFrame) || (gamepad != null && gamepad.buttonEast.wasPressedThisFrame))
+            {
+                Close();
+                return;
+            }
+
+            if (keyboard != null)
+            {
+                if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) Choose(0);
+                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) Choose(1);
+                else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame) Choose(2);
+                else if (keyboard.digit4Key.wasPressedThisFrame || keyboard.numpad4Key.wasPressedThisFrame) Choose(3);
+                else if (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame
+                         || keyboard.numpadEnterKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame) Continue();
+                else if (keyboard.tKey.wasPressedThisFrame) ToggleTranslation();
+                else if (keyboard.hKey.wasPressedThisFrame) ToggleHint();
+            }
+
+            if (gamepad != null && gamepad.buttonSouth.wasPressedThisFrame) Continue();
+        }
+
+        private IEnumerator LoadNpcs()
+        {
+            if (_npcsLoaded || _npcsLoading || _client == null) yield break;
+            _npcsLoading = true;
+            yield return _client.GetJsonArray<NpcListData>("api/v1/npcs", result =>
+            {
+                if (!result.Success || result.Data == null || result.Data.items == null)
+                {
+                    Debug.LogWarning("[Dialogue] Could not load NPCs: " + result.StatusCode + " " + result.Error, this);
+                    return;
+                }
+                foreach (var npc in result.Data.items)
+                {
+                    if (npc != null && !string.IsNullOrEmpty(npc.npcCode)) _npcs[npc.npcCode] = npc;
+                }
+                _npcsLoaded = true;
+            });
+            _npcsLoading = false;
+
+            foreach (var character in NpcCharacter.Active)
+            {
+                if (character != null && _npcs.TryGetValue(character.NpcCode, out var data)) character.SetDisplayName(data.displayName);
+            }
+        }
+
+        private IEnumerator Load(NpcCharacter npc)
+        {
+            if (_client == null)
+            {
+                ShowFallback(npc);
+                yield break;
+            }
+
+            if (!_npcsLoaded)
+            {
+                while (_npcsLoading) yield return null;
+                if (!_npcsLoaded) yield return LoadNpcs();
+            }
+
+            string code = npc.DialogueCodeOverride;
+            if (string.IsNullOrEmpty(code) && _npcs.TryGetValue(npc.NpcCode, out var npcData)) code = npcData.defaultDialogueCode;
+            if (string.IsNullOrEmpty(code))
+            {
+                if (_npc == npc) ShowFallback(npc);
+                yield break;
+            }
+
+            if (!_dialogues.TryGetValue(code, out var dialogue))
+            {
+                yield return _client.GetJson<DialogueData>("api/v1/dialogues/" + Uri.EscapeDataString(code), result =>
+                {
+                    if (result.Success && result.Data != null) dialogue = result.Data;
+                    else Debug.LogWarning("[Dialogue] Could not load " + code + ": " + result.StatusCode + " " + result.Error, this);
+                });
+                if (dialogue != null) _dialogues[code] = dialogue;
+            }
+
+            if (_npc != npc) yield break; // closed while loading
+
+            if (dialogue == null)
+            {
+                ShowFallback(npc);
+                yield break;
+            }
+
+            try
+            {
+                _runner = new DialogueRunner(dialogue);
+                _runner.Start();
+            }
+            catch (ArgumentException ex)
+            {
+                Debug.LogError("[Dialogue] Invalid dialogue " + code + ": " + ex.Message, this);
+                _runner = null;
+                ShowFallback(npc);
+                yield break;
+            }
+
+            if (!string.IsNullOrEmpty(dialogue.npcName)) npc.SetDisplayName(dialogue.npcName);
+            Render();
+        }
+
+        private void ShowFallback(NpcCharacter npc)
+        {
+            _fallback = true;
+            _runner = null;
+            if (panel == null) return;
+            panel.Show(new DialogueView
+            {
+                Speaker = npc.DisplayName,
+                Line = "Sorry, I can't talk right now.",
+                Translation = "ขอโทษนะ ตอนนี้คุยไม่ได้ (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่ภายหลัง)",
+                ShowTranslation = true,
+                ContinueLabel = "ปิด",
+            });
+        }
+
+        private void Choose(int index)
+        {
+            if (_runner == null || _runner.State != DialogueRunner.Phase.AwaitingChoice) return;
+            if (index < 0 || index >= _runner.Current.choices.Length) return;
+            _runner.ChooseIndex(index);
+            Render();
+        }
+
+        private void Continue()
+        {
+            if (!IsInConversation) return;
+            if (_fallback)
+            {
+                Close();
+                return;
+            }
+            if (_runner == null) return; // still loading
+            var state = _runner.State;
+            if (state != DialogueRunner.Phase.ShowingFeedback && state != DialogueRunner.Phase.AwaitingContinue && state != DialogueRunner.Phase.AtEnd) return;
+
+            _runner.Continue();
+            if (_runner.State == DialogueRunner.Phase.Finished) End();
+            else Render();
+        }
+
+        private void ToggleTranslation()
+        {
+            _showTranslation = !_showTranslation;
+            if (_runner != null) Render();
+        }
+
+        private void ToggleHint()
+        {
+            _showHint = !_showHint;
+            if (_runner != null) Render();
+        }
+
+        private void Render()
+        {
+            if (panel == null || _runner == null || _runner.Current == null) return;
+
+            var node = _runner.Current;
+            var view = new DialogueView
+            {
+                Speaker = string.IsNullOrEmpty(_runner.Data.npcName) ? _npc.DisplayName : _runner.Data.npcName,
+                Line = node.text,
+                Translation = node.translationTh,
+                Hint = node.hintTh,
+                ShowTranslation = _showTranslation,
+                ShowHint = _showHint,
+            };
+
+            switch (_runner.State)
+            {
+                case DialogueRunner.Phase.AwaitingChoice:
+                    view.Choices = new string[node.choices.Length];
+                    view.ChoiceTranslations = new string[node.choices.Length];
+                    for (int i = 0; i < node.choices.Length; i++)
+                    {
+                        view.Choices[i] = node.choices[i].text;
+                        view.ChoiceTranslations[i] = node.choices[i].translationTh;
+                    }
+                    break;
+                case DialogueRunner.Phase.ShowingFeedback:
+                    var choice = _runner.LastChoice;
+                    view.PlayerAnswer = choice.text;
+                    view.FeedbackQuality = choice.quality;
+                    view.FeedbackTitle = choice.quality == DialogueRunner.Best ? "ยอดเยี่ยม!"
+                        : choice.quality == DialogueRunner.Ok ? "ใช้ได้" : "ลองอีกครั้งนะ";
+                    view.FeedbackText = choice.feedbackTh;
+                    view.ContinueLabel = _runner.LastChoiceIsRetry ? "ลองใหม่" : "ต่อไป";
+                    break;
+                case DialogueRunner.Phase.AwaitingContinue:
+                    view.ContinueLabel = "ต่อไป";
+                    break;
+                case DialogueRunner.Phase.AtEnd:
+                    view.ContinueLabel = "จบบทสนทนา";
+                    break;
+            }
+
+            panel.Show(view);
+        }
+
+        private void End()
+        {
+            var npc = _npc;
+            var runner = _runner;
+            _npc = null;
+            _runner = null;
+            _fallback = false;
+            if (panel != null) panel.Hide();
+            SetGameplayInput(true);
+            ConversationEnded?.Invoke(npc, runner);
+        }
+
+        private void SetGameplayInput(bool enabled)
+        {
+            if (inputSource is IInputModeSwitch modeSwitch) modeSwitch.SetUiMode(!enabled);
+        }
+    }
+}

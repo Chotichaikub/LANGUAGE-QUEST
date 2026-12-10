@@ -43,3 +43,12 @@ GET {{baseUrl}}/api/v1/world/zones
 ### Quests for the current player (filters optional: languageCode, zoneCode, levelCode)
 GET {{baseUrl}}/api/v1/quests?zoneCode=CITY
 Authorization: Bearer {{login.response.body.$.accessToken}}
+
+### NPCs (public). Optional: locationCode, languageCode
+GET {{baseUrl}}/api/v1/npcs?locationCode=CITY_COFFEE_SHOP
+
+### Guided dialogue (public)
+GET {{baseUrl}}/api/v1/dialogues/DLG-CITY-001-ORDER
+
+### Unknown dialogue (404)
+GET {{baseUrl}}/api/v1/dialogues/DLG-NOPE
