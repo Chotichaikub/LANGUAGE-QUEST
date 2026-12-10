@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Errors are returned as RFC 7807 ProblemDetails (application/problem+json).
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<LanguageQuest.Api.Errors.TransientFailureExceptionHandler>(); // DB down / timeout → 503 (Phase 8B)
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApiHealthChecks();

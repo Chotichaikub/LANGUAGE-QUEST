@@ -98,6 +98,7 @@ namespace LanguageQuest.Client.Ai
             if (status == 429) return "ส่งข้อความเร็วเกินไป รอสักครู่แล้วลองใหม่";
             if (status == 401) return "เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่";
             if (status == 0) return "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบว่า API ทำงานอยู่";
+            if (status == 503 || code == "service_unavailable") return "เซิร์ฟเวอร์ไม่พร้อมชั่วคราว ลองใหม่อีกครั้งในไม่กี่วินาที";
             if (status >= 500) return "เซิร์ฟเวอร์มีปัญหา กรุณาลองใหม่ภายหลัง";
             return "เกิดข้อผิดพลาด (" + status + ")";
         }

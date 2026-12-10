@@ -67,7 +67,8 @@ public sealed class FreeTalkFlowTests
     [InlineData(429, null, "ส่งข้อความเร็วเกินไป")]
     [InlineData(404, "npc_not_found", "ยังไม่มีบท")]
     [InlineData(0, null, "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้")]
-    [InlineData(503, "dialogue_unavailable", "เซิร์ฟเวอร์มีปัญหา")]
+    [InlineData(503, "dialogue_unavailable", "เซิร์ฟเวอร์ไม่พร้อมชั่วคราว")]
+    [InlineData(500, null, "เซิร์ฟเวอร์มีปัญหา")]
     public void Errors_are_explained_in_thai(long status, string? code, string expected) =>
         Assert.Contains(expected, FreeTalkFlow.ErrorText(status, code), StringComparison.Ordinal);
 }
