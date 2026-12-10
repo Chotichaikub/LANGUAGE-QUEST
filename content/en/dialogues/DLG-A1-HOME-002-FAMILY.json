@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-HOME-002-FAMILY",
+  "npcCode": "FAMILY_ANNA",
+  "questCode": "A1-HOME-002",
+  "levelCode": "A1",
+  "title": "Family Photo",
+  "sortOrder": 3,
+  "startNodeId": "photo",
+  "nodes": [
+    {
+      "id": "photo",
+      "text": "Look at this old photo! This is my mom. Who is this in your photo?",
+      "translationTh": "ดูรูปเก่านี่สิ! นี่คือแม่ของฉัน แล้วคนในรูปของเธอคือใคร",
+      "hintTh": "แนะนำคนในรูปด้วย This is my ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "This is my sister. Her name is Ploy.",
+          "translationTh": "นี่คือพี่สาว/น้องสาวของฉัน เธอชื่อพลอย",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! This is my + คน แล้วบอกชื่อด้วย Her/His name is ...",
+          "next": "how-many"
+        },
+        {
+          "id": "b",
+          "text": "My sister.",
+          "translationTh": "พี่สาว/น้องสาวของฉัน",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ This is my sister.",
+          "next": "how-many"
+        },
+        {
+          "id": "c",
+          "text": "She my sister.",
+          "translationTh": "เธอ พี่สาว",
+          "quality": "poor",
+          "feedbackTh": "ขาดกริยา is ลองพูดว่า She is my sister.",
+          "next": "photo"
+        }
+      ]
+    },
+    {
+      "id": "how-many",
+      "text": "How many people are in your family?",
+      "translationTh": "ครอบครัวของเธอมีกี่คน",
+      "hintTh": "ใช้ There are + จำนวน + people in my family.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "There are four people in my family.",
+          "translationTh": "ครอบครัวของฉันมีสี่คน",
+          "quality": "best",
+          "feedbackTh": "ถูกต้องและครบประโยค!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Four.",
+          "translationTh": "สี่",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ There are four people in my family.",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I am four.",
+          "translationTh": "ฉันสี่ขวบ",
+          "quality": "poor",
+          "feedbackTh": "Anna ถามจำนวนคนในครอบครัว ไม่ได้ถามอายุ ลองอีกครั้ง",
+          "next": "how-many"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "What a nice family! Thanks for showing me.",
+      "translationTh": "ครอบครัวน่ารักจัง ขอบคุณที่ให้ดูนะ",
+      "end": true
+    }
+  ]
+}

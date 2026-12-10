@@ -21,7 +21,8 @@ public sealed class LearningEndpointTests : IDisposable
         var all = await client.GetFromJsonAsync<List<VocabularyDto>>("/api/v1/vocabulary", Ct);
         var cafe = await client.GetFromJsonAsync<List<VocabularyDto>>("/api/v1/vocabulary?category=cafe&levelCode=A1", Ct);
 
-        Assert.Equal(12, all!.Count);
+        Assert.True(all!.Count > 100, $"{all.Count} words"); // 12 seeded + the words taught by A1–A2 quests (M2.2)
+        Assert.Contains(all, v => v.Word == "passport" && v.MeaningTh == "หนังสือเดินทาง" && v.Category == "Travel" && v.LevelCode == "A1");
         Assert.Equal("ลาเต้ (กาแฟใส่นม)", all[0].MeaningTh);
         Assert.Equal("ลา-เต้", all[0].Pronunciation);
         Assert.All(cafe!, v => Assert.Equal("Cafe", v.Category));

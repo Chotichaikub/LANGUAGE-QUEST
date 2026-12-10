@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-CITY-003-PRICE",
+  "npcCode": "CASHIER_NINA",
+  "questCode": "A1-CITY-003",
+  "levelCode": "A1",
+  "title": "At the Counter",
+  "sortOrder": 4,
+  "startNodeId": "price",
+  "nodes": [
+    {
+      "id": "price",
+      "text": "Hi! Can I help you?",
+      "translationTh": "สวัสดีค่ะ ให้ช่วยอะไรไหมคะ",
+      "hintTh": "ถามราคาด้วย How much is ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes. How much is this water?",
+          "translationTh": "ค่ะ/ครับ น้ำขวดนี้ราคาเท่าไร",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! How much is + สิ่งของ (เอกพจน์)",
+          "next": "how-many"
+        },
+        {
+          "id": "b",
+          "text": "How much are this water?",
+          "translationTh": "น้ำขวดนี้ราคาเท่าไร",
+          "quality": "ok",
+          "feedbackTh": "เกือบถูก ของชิ้นเดียวใช้ is: How much is this water?",
+          "next": "how-many"
+        },
+        {
+          "id": "c",
+          "text": "I am water.",
+          "translationTh": "ฉันคือน้ำ",
+          "quality": "poor",
+          "feedbackTh": "ลองถามราคา: How much is this water?",
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "how-many",
+      "text": "It's fifteen baht. How many do you want?",
+      "translationTh": "ขวดละสิบห้าบาทค่ะ เอากี่ขวดคะ",
+      "hintTh": "บอกจำนวน เช่น Two, please.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two bottles, please.",
+          "translationTh": "สองขวดค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! จำนวน + bottles",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Fifteen.",
+          "translationTh": "สิบห้า",
+          "quality": "poor",
+          "feedbackTh": "15 คือราคา Nina ถามจำนวนขวดที่ต้องการ",
+          "next": "how-many"
+        },
+        {
+          "id": "c",
+          "text": "Two, please.",
+          "translationTh": "สองค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ถูกต้องและสุภาพ",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's thirty baht, please. Thank you!",
+      "translationTh": "ทั้งหมดสามสิบบาทค่ะ ขอบคุณค่ะ",
+      "end": true
+    }
+  ]
+}

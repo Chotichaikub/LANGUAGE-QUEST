@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-SCHOOL-001-EXPLAIN",
+  "npcCode": "TEACHER_KIM",
+  "questCode": "A2-SCHOOL-001",
+  "levelCode": "A2",
+  "title": "After Class",
+  "sortOrder": 4,
+  "startNodeId": "homework",
+  "nodes": [
+    {
+      "id": "homework",
+      "text": "For homework, write a summary of chapter three by Friday.",
+      "translationTh": "การบ้าน ให้เขียนสรุปบทที่สามส่งภายในวันศุกร์",
+      "hintTh": "ไม่เข้าใจคำ ถามได้ว่า What does ... mean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sorry, what does 'summary' mean?",
+          "translationTh": "ขอโทษค่ะ/ครับ summary แปลว่าอะไร",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! What does ... mean? ใช้ถามความหมาย",
+          "next": "deadline"
+        },
+        {
+          "id": "b",
+          "text": "Could you speak more slowly, please?",
+          "translationTh": "พูดช้าลงหน่อยได้ไหมคะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "สุภาพมาก!",
+          "next": "deadline"
+        },
+        {
+          "id": "c",
+          "text": "What? Again!",
+          "translationTh": "อะไรนะ อีกที!",
+          "quality": "poor",
+          "feedbackTh": "ห้วนไปสำหรับครู ลอง Could you say that again, please?",
+          "next": "homework"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "text": "A summary is a short text with the main ideas. Any other questions?",
+      "translationTh": "summary คือข้อความสั้น ๆ ที่มีใจความสำคัญ มีคำถามอื่นไหม",
+      "hintTh": "เช็กวันส่ง: Is it due on Friday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Is it due this Friday or next Friday?",
+          "translationTh": "ส่งศุกร์นี้หรือศุกร์หน้าคะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ถามให้ชัดเรื่องวันส่ง: ดีมาก!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No. Thank you, Ms. Kim.",
+          "translationTh": "ไม่มีค่ะ/ครับ ขอบคุณค่ะ/ครับ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพ ลองถามวันส่งให้ชัดเจนด้วยก็ได้",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Friday is bad.",
+          "translationTh": "วันศุกร์แย่",
+          "quality": "poor",
+          "feedbackTh": "ถ้ามีปัญหาเรื่องวันส่ง ลองถามอย่างสุภาพ",
+          "next": "deadline"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "This Friday. Good question!",
+      "translationTh": "ศุกร์นี้จ้ะ ถามได้ดีมาก!",
+      "end": true
+    }
+  ]
+}

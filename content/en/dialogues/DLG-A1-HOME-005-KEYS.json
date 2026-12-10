@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-HOME-005-KEYS",
+  "npcCode": "ROOMMATE_KEN",
+  "questCode": "A1-HOME-005",
+  "levelCode": "A1",
+  "title": "Lost Keys",
+  "sortOrder": 6,
+  "startNodeId": "keys",
+  "nodes": [
+    {
+      "id": "keys",
+      "text": "Have you seen my keys? I can't find them!",
+      "translationTh": "เห็นกุญแจของฉันไหม หาไม่เจอเลย",
+      "hintTh": "บอกตำแหน่งด้วย They're on/in/under ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, they're on the table.",
+          "translationTh": "เห็น อยู่บนโต๊ะ",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! on the table = บนโต๊ะ",
+          "next": "phone"
+        },
+        {
+          "id": "b",
+          "text": "Table.",
+          "translationTh": "โต๊ะ",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ They're on the table.",
+          "next": "phone"
+        },
+        {
+          "id": "c",
+          "text": "Yes, I have keys.",
+          "translationTh": "ใช่ ฉันมีกุญแจ",
+          "quality": "poor",
+          "feedbackTh": "Ken ถามว่ากุญแจของเขาอยู่ไหน ลองบอกตำแหน่ง",
+          "next": "keys"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "text": "Thanks! And where is my phone?",
+      "translationTh": "ขอบคุณ! แล้วโทรศัพท์ของฉันล่ะ",
+      "hintTh": "ใช้ It's under/next to ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's under the sofa.",
+          "translationTh": "อยู่ใต้โซฟา",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! under = ใต้",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "It's next to the TV.",
+          "translationTh": "อยู่ข้างทีวี",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! next to = ข้าง ๆ",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "It is a phone.",
+          "translationTh": "มันคือโทรศัพท์",
+          "quality": "poor",
+          "feedbackTh": "Ken ถามว่าอยู่ที่ไหน ไม่ได้ถามว่าคืออะไร",
+          "next": "phone"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Got it! You're the best roommate.",
+      "translationTh": "เจอแล้ว! เธอเป็นรูมเมตที่ดีที่สุด",
+      "end": true
+    }
+  ]
+}

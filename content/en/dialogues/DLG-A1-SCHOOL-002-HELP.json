@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-SCHOOL-002-HELP",
+  "npcCode": "CLASSMATE_TOM",
+  "questCode": "A1-SCHOOL-002",
+  "levelCode": "A1",
+  "title": "Borrow a Pen",
+  "sortOrder": 3,
+  "startNodeId": "pen",
+  "nodes": [
+    {
+      "id": "pen",
+      "text": "Hi! You look worried. What's wrong?",
+      "translationTh": "หวัดดี ดูกังวลนะ มีอะไรเหรอ",
+      "hintTh": "ขอยืมของด้วย Can I borrow ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I forgot my pen. Can I borrow one, please?",
+          "translationTh": "ฉันลืมปากกา ขอยืมสักด้ามได้ไหม",
+          "quality": "best",
+          "feedbackTh": "สุภาพและชัดเจน!",
+          "next": "homework"
+        },
+        {
+          "id": "b",
+          "text": "Give me your pen.",
+          "translationTh": "เอาปากกาเธอมา",
+          "quality": "poor",
+          "feedbackTh": "ฟังดูห้วนไป ลองใช้ Can I borrow ..., please?",
+          "next": "pen"
+        },
+        {
+          "id": "c",
+          "text": "Pen, please.",
+          "translationTh": "ปากกาหน่อย",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองพูดเต็ม: Can I borrow a pen, please?",
+          "next": "homework"
+        }
+      ]
+    },
+    {
+      "id": "homework",
+      "text": "Sure, here you are. Anything else?",
+      "translationTh": "ได้สิ นี่จ้ะ มีอะไรอีกไหม",
+      "hintTh": "ขอให้ช่วยด้วย Can you help me with ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Can you help me with the homework?",
+          "translationTh": "ช่วยฉันทำการบ้านได้ไหม",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! Can you help me with + เรื่อง",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thank you so much!",
+          "translationTh": "ขอบคุณมาก!",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี แต่ยังไม่ได้ขอให้ช่วยเรื่องการบ้าน",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "You help me.",
+          "translationTh": "เธอช่วยฉัน",
+          "quality": "poor",
+          "feedbackTh": "ใช้รูปคำถาม Can you help me ...?",
+          "next": "homework"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "No problem! Let's look at it together.",
+      "translationTh": "ไม่มีปัญหา มาดูด้วยกันนะ",
+      "end": true
+    }
+  ]
+}

@@ -3,24 +3,36 @@
   "questId": 8,
   "questCode": "A2-OFFICE-001",
   "legacyCode": "OFFICE-001",
-  "contentVersion": 1,
-  "status": "planned",
+  "contentVersion": 2,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
   "zoneCode": "OFFICE",
   "locationCode": "OFFICE_WORKSPACE",
   "questType": "Story",
   "title": "My First Day at Work",
-  "description": "Introduce yourself to colleagues and ask about basic procedures.",
+  "description": "Introduce yourself at work and ask about basic steps.",
   "scenario": {
-    "npcRole": "Colleague"
+    "location": "Office",
+    "npcRole": "Colleague",
+    "npcCode": "COLLEAGUE_DAN",
+    "context": "It is your first day in a new team. Dan shows you around."
   },
-  "objectives": [],
+  "objectives": [
+    "Introduce yourself and your role",
+    "Ask Who should I ask about ...? / Where can I find ...?",
+    "Understand simple office instructions"
+  ],
   "skills": [
     "Speaking",
-    "Listening"
+    "Listening",
+    "Pragmatics",
+    "Vocabulary"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A2-SCHOOL-002",
+    "A2-HOME-002"
+  ],
   "estimatedMinutes": 8,
   "isCheckpoint": false,
   "rewards": {
@@ -28,5 +40,160 @@
     "coins": 15
   },
   "sortOrder": 1,
-  "steps": []
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dan.",
+      "npcCode": "COLLEAGUE_DAN",
+      "dialogueCode": "DLG-A2-OFFICE-001-FIRSTDAY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for your first day at work.",
+      "words": [
+        {
+          "word": "colleague",
+          "meaningTh": "เพื่อนร่วมงาน",
+          "example": "My colleagues are very kind."
+        },
+        {
+          "word": "team",
+          "meaningTh": "ทีม",
+          "example": "Welcome to the team!"
+        },
+        {
+          "word": "manager",
+          "meaningTh": "ผู้จัดการ",
+          "example": "My manager is Grace."
+        },
+        {
+          "word": "desk",
+          "meaningTh": "โต๊ะทำงาน",
+          "example": "This is your desk."
+        },
+        {
+          "word": "meeting room",
+          "meaningTh": "ห้องประชุม",
+          "example": "The meeting room is on the second floor."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "colleague",
+          "right": "เพื่อนร่วมงาน"
+        },
+        {
+          "id": "p2",
+          "left": "team",
+          "right": "ทีม"
+        },
+        {
+          "id": "p3",
+          "left": "manager",
+          "right": "ผู้จัดการ"
+        },
+        {
+          "id": "p4",
+          "left": "desk",
+          "right": "โต๊ะทำงาน"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-dan",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Dan says (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/office-001-dan-first-day",
+      "transcript": "First, set up your email. Then meet Grace at ten, and lunch is at twelve.",
+      "question": "What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Meet the manager"
+        },
+        {
+          "id": "b",
+          "text": "Set up your email"
+        },
+        {
+          "id": "c",
+          "text": "Go to lunch"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "first = อย่างแรก"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Where can I find the meeting room?",
+      "hintTh": "Where can I + find + the + สถานที่ ?"
+    },
+    {
+      "order": 6,
+      "id": "introduce-work",
+      "type": "SpeakResponse",
+      "instruction": "Introduce yourself to a new colleague and say your role (say it or type it).",
+      "prompt": "Say your name, your job and that you are new.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกชื่อ",
+          "any": [
+            "i'm",
+            "i am",
+            "my name is"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "บอกตำแหน่ง/ทีม",
+          "any": [
+            "designer",
+            "engineer",
+            "developer",
+            "assistant",
+            "marketing",
+            "sales",
+            "team",
+            "new",
+            "work as",
+            "job"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ทักทาย",
+          "any": [
+            "hi",
+            "hello",
+            "nice to meet you",
+            "good morning"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi, I'm Oum. I'm the new designer. Nice to meet you.",
+        "Hello, my name is Oum and I work in the marketing team."
+      ],
+      "sampleAnswer": "Hi, I'm Oum. I'm the new designer in the marketing team. Nice to meet you!",
+      "hintTh": "ใช้ Hi, I'm ... I'm the new ... Nice to meet you."
+    }
+  ]
 }

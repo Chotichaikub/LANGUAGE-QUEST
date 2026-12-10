@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "questId": 16,
+  "questCode": "A1-TRAVEL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_AIRPORT",
+  "questType": "Story",
+  "title": "At the Airport",
+  "description": "Read airport signs and give basic information.",
+  "scenario": {
+    "location": "Airport",
+    "npcRole": "AirportStaff",
+    "npcCode": "AIRPORT_RAJ",
+    "context": "You are checking in for your first trip abroad."
+  },
+  "objectives": [
+    "Read airport signs (gate, check-in, departures)",
+    "Show your passport and say where you are going",
+    "Answer simple questions about your bag"
+  ],
+  "skills": [
+    "Reading",
+    "Listening",
+    "Vocabulary",
+    "Speaking"
+  ],
+  "prerequisites": [
+    "A1-CITY-003"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Raj.",
+      "npcCode": "AIRPORT_RAJ",
+      "dialogueCode": "DLG-A1-TRAVEL-001-CHECKIN"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn airport words.",
+      "words": [
+        {
+          "word": "passport",
+          "meaningTh": "หนังสือเดินทาง",
+          "example": "Please show your passport."
+        },
+        {
+          "word": "boarding pass",
+          "meaningTh": "บัตรขึ้นเครื่อง",
+          "example": "Here is your boarding pass."
+        },
+        {
+          "word": "gate",
+          "meaningTh": "ประตูขึ้นเครื่อง",
+          "example": "Go to gate B12."
+        },
+        {
+          "word": "departures",
+          "meaningTh": "ผู้โดยสารขาออก",
+          "example": "Follow the Departures sign."
+        },
+        {
+          "word": "check in",
+          "meaningTh": "เช็กอิน / โหลดกระเป๋า",
+          "example": "I want to check in this bag."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "passport",
+          "right": "หนังสือเดินทาง"
+        },
+        {
+          "id": "p2",
+          "left": "boarding pass",
+          "right": "บัตรขึ้นเครื่อง"
+        },
+        {
+          "id": "p3",
+          "left": "gate",
+          "right": "ประตูขึ้นเครื่อง"
+        },
+        {
+          "id": "p4",
+          "left": "departures",
+          "right": "ผู้โดยสารขาออก"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-sign",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the screen and answer.",
+      "question": "Screen: \"Flight TG640 to Tokyo — Gate B12 — Boarding 09:40\". What time does boarding start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 9:40"
+        },
+        {
+          "id": "b",
+          "text": "At 6:40"
+        },
+        {
+          "id": "c",
+          "text": "At 12:00"
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Comprehension",
+      "hintTh": "Boarding 09:40 = เริ่มขึ้นเครื่อง 9:40"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "My flight leaves from gate B12.",
+      "hintTh": "My flight + leaves from + gate + หมายเลข"
+    },
+    {
+      "order": 6,
+      "id": "tell-staff",
+      "type": "SpeakResponse",
+      "instruction": "Tell the staff where you are going and how many bags you have (say it or type it).",
+      "prompt": "Where are you flying to? Do you have bags?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ปลายทาง",
+          "any": [
+            "flying to",
+            "going to",
+            "fly to",
+            "travel to"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "กระเป๋า",
+          "any": [
+            "bag",
+            "bags",
+            "suitcase",
+            "suitcases",
+            "luggage"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm flying to Tokyo. I have one bag.",
+        "I'm going to Singapore and I have two suitcases."
+      ],
+      "sampleAnswer": "I'm flying to Tokyo and I have one bag to check in.",
+      "hintTh": "ใช้ I'm flying to + เมือง แล้วบอก I have + จำนวน + bag(s)."
+    }
+  ]
+}

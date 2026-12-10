@@ -25,8 +25,10 @@ public sealed class DialogueEndpointTests : IDisposable
         var npcs = await _anonymous.GetFromJsonAsync<List<NpcDto>>("/api/v1/npcs", Ct);
 
         Assert.NotNull(npcs);
-        Assert.Equal(new[] { "FRIEND_SAM", "BARISTA" }, npcs.Select(n => n.NpcCode));
-        var barista = npcs[1];
+        // M2.2: NPCs come from content/en/npcs.json too; ordered by world (zone, location, NPC order).
+        Assert.Equal(16, npcs.Count);
+        Assert.Equal(new[] { "FRIEND_SAM", "FAMILY_ANNA", "ROOMMATE_KEN", "TEACHER_KIM" }, npcs.Take(4).Select(n => n.NpcCode));
+        var barista = npcs.Single(n => n.NpcCode == "BARISTA");
         Assert.Equal("Mia", barista.DisplayName);
         Assert.Equal("Shopkeeper", barista.Role);
         Assert.Equal("CITY_COFFEE_SHOP", barista.LocationCode);
@@ -44,7 +46,7 @@ public sealed class DialogueEndpointTests : IDisposable
     [Fact]
     public async Task Location_without_npcs_returns_an_empty_list()
     {
-        var npcs = await _anonymous.GetFromJsonAsync<List<NpcDto>>("/api/v1/npcs?locationCode=OFFICE_WORKSPACE", Ct);
+        var npcs = await _anonymous.GetFromJsonAsync<List<NpcDto>>("/api/v1/npcs?locationCode=OFFICE_MEETING_ROOM", Ct);
 
         Assert.Empty(npcs!);
     }

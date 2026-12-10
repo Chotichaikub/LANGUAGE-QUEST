@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "questId": 15,
+  "questCode": "A1-CITY-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_STORE",
+  "questType": "Listening",
+  "title": "How Much Is It?",
+  "description": "Ask prices and say how many you want.",
+  "scenario": {
+    "location": "Store",
+    "npcRole": "Cashier",
+    "npcCode": "CASHIER_NINA",
+    "context": "You are buying snacks at a convenience store."
+  },
+  "objectives": [
+    "Ask How much is / are ...?",
+    "Understand prices",
+    "Say how many you want"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-CITY-002"
+  ],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Nina.",
+      "npcCode": "CASHIER_NINA",
+      "dialogueCode": "DLG-A1-CITY-003-PRICE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for shopping and prices.",
+      "words": [
+        {
+          "word": "how much",
+          "meaningTh": "ราคาเท่าไร",
+          "example": "How much is this?"
+        },
+        {
+          "word": "price",
+          "meaningTh": "ราคา",
+          "example": "The price is 20 baht."
+        },
+        {
+          "word": "cheap",
+          "meaningTh": "ถูก",
+          "example": "This pen is cheap."
+        },
+        {
+          "word": "expensive",
+          "meaningTh": "แพง",
+          "example": "That bag is expensive."
+        },
+        {
+          "word": "bottle",
+          "meaningTh": "ขวด",
+          "example": "Two bottles of water, please."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "how much",
+          "right": "ราคาเท่าไร"
+        },
+        {
+          "id": "p2",
+          "left": "cheap",
+          "right": "ถูก"
+        },
+        {
+          "id": "p3",
+          "left": "expensive",
+          "right": "แพง"
+        },
+        {
+          "id": "p4",
+          "left": "bottle",
+          "right": "ขวด"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-price",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Nina says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/city-003-nina-price",
+      "transcript": "The sandwiches are forty-five baht each. Two sandwiches are ninety baht.",
+      "question": "How much are the two sandwiches?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forty baht"
+        },
+        {
+          "id": "b",
+          "text": "Fifty baht"
+        },
+        {
+          "id": "c",
+          "text": "Ninety baht"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "อันละ 45 บาท สองอัน = 90 บาท"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "How much are these apples?",
+      "hintTh": "How much + are + these + ของหลายชิ้น ?"
+    },
+    {
+      "order": 6,
+      "id": "buy-snack",
+      "type": "SpeakResponse",
+      "instruction": "Ask the price of something and say how many you want (say it or type it).",
+      "prompt": "You want to buy some snacks. Ask the price and the number.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ถามราคา",
+          "any": [
+            "how much"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "บอกจำนวน",
+          "any": [
+            "one",
+            "two",
+            "three",
+            "four",
+            "five",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "How much is this bread? I'd like two, please.",
+        "How much are the apples? Three, please."
+      ],
+      "sampleAnswer": "How much are these cookies? I'd like two bags, please.",
+      "hintTh": "ใช้ How much is/are ...? แล้วบอกจำนวน เช่น Two, please."
+    }
+  ]
+}

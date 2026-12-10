@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-CITY-002-DINNER",
+  "npcCode": "WAITER_LEO",
+  "questCode": "A1-CITY-002",
+  "levelCode": "A1",
+  "title": "Dinner Order",
+  "sortOrder": 3,
+  "startNodeId": "menu",
+  "nodes": [
+    {
+      "id": "menu",
+      "text": "Good evening! Here is the menu. Are you ready to order?",
+      "translationTh": "สวัสดีตอนเย็นครับ นี่เมนูครับ พร้อมสั่งหรือยังครับ",
+      "hintTh": "สั่งด้วย I'd like ..., please.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, I'd like the chicken salad, please.",
+          "translationTh": "ค่ะ/ครับ ขอสลัดไก่",
+          "quality": "best",
+          "feedbackTh": "สุภาพและชัดเจน!",
+          "next": "drink"
+        },
+        {
+          "id": "b",
+          "text": "Chicken salad.",
+          "translationTh": "สลัดไก่",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ เติม I'd like ... please จะสุภาพขึ้น",
+          "next": "drink"
+        },
+        {
+          "id": "c",
+          "text": "I want eat.",
+          "translationTh": "ฉันอยากกิน",
+          "quality": "poor",
+          "feedbackTh": "ลองบอกอาหารที่ต้องการ: I'd like the ..., please.",
+          "next": "menu"
+        }
+      ]
+    },
+    {
+      "id": "drink",
+      "text": "And anything to drink?",
+      "translationTh": "รับเครื่องดื่มอะไรไหมครับ",
+      "hintTh": "บอกเครื่องดื่ม หรือ No, thank you.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A glass of water, please.",
+          "translationTh": "ขอน้ำเปล่าหนึ่งแก้ว",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! a glass of ... = หนึ่งแก้ว",
+          "next": "bill"
+        },
+        {
+          "id": "b",
+          "text": "No, thank you.",
+          "translationTh": "ไม่เป็นไร ขอบคุณ",
+          "quality": "best",
+          "feedbackTh": "ปฏิเสธอย่างสุภาพ",
+          "next": "bill"
+        },
+        {
+          "id": "c",
+          "text": "Drink.",
+          "translationTh": "ดื่ม",
+          "quality": "poor",
+          "feedbackTh": "บอกชื่อเครื่องดื่ม เช่น A glass of water, please.",
+          "next": "drink"
+        }
+      ]
+    },
+    {
+      "id": "bill",
+      "text": "Here is your food. Enjoy your meal!",
+      "translationTh": "อาหารมาแล้วครับ ทานให้อร่อยนะครับ",
+      "hintTh": "ตอนจะจ่ายเงิน ขอบิลด้วย Can I have the bill, please?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thank you! Can I have the bill, please?",
+          "translationTh": "ขอบคุณ! ขอบิลด้วยค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! the bill = ใบเสร็จ/บิล",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Money, please.",
+          "translationTh": "เงิน",
+          "quality": "poor",
+          "feedbackTh": "ใช้ Can I have the bill, please? เมื่อต้องการจ่ายเงิน",
+          "next": "bill"
+        },
+        {
+          "id": "c",
+          "text": "Thank you.",
+          "translationTh": "ขอบคุณ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี ลองขอบิลด้วย Can I have the bill, please?",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Of course. Thank you for coming!",
+      "translationTh": "ได้เลยครับ ขอบคุณที่มาทานนะครับ",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "questId": 14,
+  "questCode": "A1-CITY-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_RESTAURANT",
+  "questType": "Story",
+  "title": "At the Restaurant",
+  "description": "Ask for the menu, order food and ask for the bill.",
+  "scenario": {
+    "location": "Restaurant",
+    "npcRole": "Waiter",
+    "npcCode": "WAITER_LEO",
+    "context": "You are hungry and sit down at a small restaurant."
+  },
+  "objectives": [
+    "Ask for the menu and the bill",
+    "Order with I'd like ...",
+    "Read a simple menu"
+  ],
+  "skills": [
+    "Reading",
+    "Speaking",
+    "Vocabulary",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "A1-CITY-001"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Leo.",
+      "npcCode": "WAITER_LEO",
+      "dialogueCode": "DLG-A1-CITY-002-DINNER"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn restaurant words.",
+      "words": [
+        {
+          "word": "menu",
+          "meaningTh": "เมนู",
+          "example": "Can I see the menu, please?"
+        },
+        {
+          "word": "order",
+          "meaningTh": "สั่ง (อาหาร)",
+          "example": "Are you ready to order?"
+        },
+        {
+          "word": "the bill",
+          "meaningTh": "บิล / ใบเสร็จ",
+          "example": "Can I have the bill, please?"
+        },
+        {
+          "word": "waiter",
+          "meaningTh": "พนักงานเสิร์ฟ",
+          "example": "The waiter is very kind."
+        },
+        {
+          "word": "delicious",
+          "meaningTh": "อร่อย",
+          "example": "This soup is delicious."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "menu",
+          "right": "เมนู"
+        },
+        {
+          "id": "p2",
+          "left": "order",
+          "right": "สั่ง (อาหาร)"
+        },
+        {
+          "id": "p3",
+          "left": "the bill",
+          "right": "บิล / ใบเสร็จ"
+        },
+        {
+          "id": "p4",
+          "left": "delicious",
+          "right": "อร่อย"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-menu",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the menu and answer.",
+      "question": "Menu: \"Chicken salad 120 baht · Fried rice 80 baht · Tomato soup 90 baht\". Which dish is the cheapest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chicken salad"
+        },
+        {
+          "id": "b",
+          "text": "Fried rice"
+        },
+        {
+          "id": "c",
+          "text": "Tomato soup"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "cheapest = ถูกที่สุด เทียบราคาทั้งสามอย่าง"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'd like the tomato soup, please.",
+      "hintTh": "I'd like + the + อาหาร + , please."
+    },
+    {
+      "order": 6,
+      "id": "order-food",
+      "type": "SpeakResponse",
+      "instruction": "Order a dish and a drink (say it or type it).",
+      "prompt": "The waiter asks: What would you like?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "สั่งอาหาร",
+          "any": [
+            "i'd like",
+            "i would like",
+            "can i have",
+            "could i have",
+            "i'll have"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "อาหาร/เครื่องดื่ม",
+          "any": [
+            "salad",
+            "rice",
+            "soup",
+            "water",
+            "juice",
+            "tea",
+            "coffee",
+            "noodles",
+            "chicken",
+            "pizza",
+            "steak",
+            "fish"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'd like the fried rice and a glass of water, please.",
+        "Can I have the tomato soup and an orange juice, please?"
+      ],
+      "sampleAnswer": "I'd like the chicken salad and a glass of water, please.",
+      "hintTh": "ใช้ I'd like + อาหาร + and + เครื่องดื่ม, please."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-HOME-001-YESTERDAY",
+  "npcCode": "FRIEND_SAM",
+  "questCode": "A2-HOME-001",
+  "levelCode": "A2",
+  "title": "Busy Day",
+  "sortOrder": 8,
+  "startNodeId": "day",
+  "nodes": [
+    {
+      "id": "day",
+      "text": "Hey! I called you yesterday. What did you do?",
+      "translationTh": "เฮ้ เมื่อวานโทรหาเธอนะ เธอทำอะไรอยู่",
+      "hintTh": "เล่าเรื่องที่ผ่านมาด้วย past simple เช่น I went ..., I had ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sorry! I went to the dentist and then I had a long meeting.",
+          "translationTh": "ขอโทษนะ ฉันไปหาหมอฟันแล้วก็มีประชุมยาว",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! went, had และ then เรียงเหตุการณ์ได้ดี",
+          "next": "evening"
+        },
+        {
+          "id": "b",
+          "text": "I go to the dentist.",
+          "translationTh": "ฉันไปหาหมอฟัน",
+          "quality": "ok",
+          "feedbackTh": "เรื่องเมื่อวานใช้ went (อดีตของ go): I went to the dentist.",
+          "next": "evening"
+        },
+        {
+          "id": "c",
+          "text": "Tomorrow I will study.",
+          "translationTh": "พรุ่งนี้ฉันจะเรียน",
+          "quality": "poor",
+          "feedbackTh": "Sam ถามเรื่องเมื่อวาน ไม่ใช่พรุ่งนี้ ลองใช้ past simple",
+          "next": "day"
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "text": "Oh no, busy day! Did you do anything fun in the evening?",
+      "translationTh": "โอ้ วันยุ่งเลยนะ ตอนเย็นได้ทำอะไรสนุก ๆ ไหม",
+      "hintTh": "ตอบ Did you ...? ด้วย Yes, I did. / No, I didn't.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, I did. I watched a movie with my sister.",
+          "translationTh": "ทำสิ ฉันดูหนังกับน้องสาว",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! Yes, I did. + watched",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, I didn't. I was very tired.",
+          "translationTh": "ไม่ได้ทำ ฉันเหนื่อยมาก",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! didn't และ was ใช้ถูก",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "No, I don't.",
+          "translationTh": "ไม่",
+          "quality": "poor",
+          "feedbackTh": "คำถามอดีต Did you ...? ตอบด้วย No, I didn't.",
+          "next": "evening"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Sounds like you need a rest. Talk to you tomorrow!",
+      "translationTh": "ฟังดูต้องพักผ่อนแล้วนะ คุยกันพรุ่งนี้!",
+      "end": true
+    }
+  ]
+}

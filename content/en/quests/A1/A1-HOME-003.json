@@ -3,7 +3,7 @@
   "questId": 2,
   "questCode": "A1-HOME-003",
   "legacyCode": "HOME-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -31,7 +31,7 @@
     "Grammar"
   ],
   "prerequisites": [
-    "A1-HOME-001"
+    "A1-HOME-002"
   ],
   "estimatedMinutes": 7,
   "isCheckpoint": false,

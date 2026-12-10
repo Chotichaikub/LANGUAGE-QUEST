@@ -35,7 +35,8 @@ public sealed class CatalogEndpointTests : IDisposable
         var zones = await _anonymous.GetFromJsonAsync<List<ZoneDto>>("/api/v1/world/zones", Ct);
 
         Assert.NotNull(zones);
-        Assert.Equal(new[] { "HOME", "SCHOOL", "CITY", "OFFICE" }, zones.Select(z => z.ZoneCode));
+        Assert.Equal(new[] { "HOME", "SCHOOL", "CITY", "TRAVEL", "OFFICE" }, zones.Select(z => z.ZoneCode)); // M2.2: TRAVEL
+        Assert.Equal(new[] { "TRAVEL_AIRPORT", "TRAVEL_HOTEL", "TRAVEL_TOUR_DESK" }, zones.Single(z => z.ZoneCode == "TRAVEL").Locations.Select(l => l.LocationCode));
         var city = zones.Single(z => z.ZoneCode == "CITY");
         Assert.Equal("CITY_COFFEE_SHOP", city.Locations[0].LocationCode);
         Assert.Equal("Locations/City/CoffeeShop", city.Locations[0].AssetKey);
@@ -59,22 +60,23 @@ public sealed class CatalogEndpointTests : IDisposable
             var quests = await client.GetFromJsonAsync<List<QuestSummaryDto>>("/api/v1/quests", Ct);
 
             Assert.NotNull(quests);
-            Assert.Equal(10, quests.Count);
+            Assert.Equal(25, quests.Count); // M2.2: 23 A1–A2 quests + 2 planned B1 quests
             Assert.Equal("A1-HOME-001", quests[0].QuestCode); // MVP2 codes (renamed from HOME-001 …)
             var coffee = quests.Single(q => q.QuestCode == "A1-CITY-001");
             Assert.Equal(("Available", "A1", "CITY_COFFEE_SHOP", 50, 10),
                 (coffee.Status, coffee.LevelCode, coffee.LocationCode, coffee.RewardExp, coffee.RewardCoins));
+            // A new player starts at the two entry points; everything else waits for its prerequisites (or level).
+            Assert.Equal(["A1-CITY-001", "A1-HOME-001"], quests.Where(q => q.Status == "Available").Select(q => q.QuestCode).Order());
             Assert.All(quests.Where(q => q.ZoneCode == "OFFICE"), q => Assert.Equal("Locked", q.Status));
-            Assert.Equal("Locked", quests.Single(q => q.QuestCode == "A1-HOME-003").Status); // prerequisite A1-HOME-001
-            Assert.All(quests.Where(q => q.ZoneCode != "OFFICE" && q.QuestCode != "A1-HOME-003"), q => Assert.Equal("Available", q.Status));
         }
     }
 
     [Theory]
-    [InlineData("?levelCode=a1", 5)]
-    [InlineData("?zoneCode=city", 3)]
-    [InlineData("?zoneCode=CITY&levelCode=A2", 2)]
-    [InlineData("?languageCode=EN", 10)]
+    [InlineData("?levelCode=a1", 12)]
+    [InlineData("?zoneCode=city", 6)]
+    [InlineData("?zoneCode=CITY&levelCode=A2", 3)]
+    [InlineData("?zoneCode=travel", 4)]
+    [InlineData("?languageCode=EN", 25)]
     [InlineData("?zoneCode=nowhere", 0)]
     public async Task Quests_can_be_filtered(string query, int expectedCount)
     {

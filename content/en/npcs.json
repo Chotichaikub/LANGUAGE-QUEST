@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "npcs": [
+    {
+      "npcCode": "FRIEND_SAM",
+      "displayName": "Sam",
+      "role": "Friend",
+      "locationCode": "HOME_HOUSE",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "BARISTA",
+      "displayName": "Mia",
+      "role": "Shopkeeper",
+      "locationCode": "CITY_COFFEE_SHOP",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "FAMILY_ANNA",
+      "displayName": "Anna",
+      "role": "Family",
+      "locationCode": "HOME_HOUSE",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "ROOMMATE_KEN",
+      "displayName": "Ken",
+      "role": "Roommate",
+      "locationCode": "HOME_HOUSE",
+      "sortOrder": 3
+    },
+    {
+      "npcCode": "TEACHER_KIM",
+      "displayName": "Ms. Kim",
+      "role": "Teacher",
+      "locationCode": "SCHOOL_CLASSROOM",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "CLASSMATE_TOM",
+      "displayName": "Tom",
+      "role": "Classmate",
+      "locationCode": "SCHOOL_CLASSROOM",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "WAITER_LEO",
+      "displayName": "Leo",
+      "role": "Waiter",
+      "locationCode": "CITY_RESTAURANT",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "CASHIER_NINA",
+      "displayName": "Nina",
+      "role": "Cashier",
+      "locationCode": "CITY_STORE",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "SHOP_LINDA",
+      "displayName": "Linda",
+      "role": "Shopkeeper",
+      "locationCode": "CITY_STORE",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "SERVICE_MAX",
+      "displayName": "Max",
+      "role": "ServiceStaff",
+      "locationCode": "CITY_STORE",
+      "sortOrder": 3
+    },
+    {
+      "npcCode": "LOCAL_JOE",
+      "displayName": "Joe",
+      "role": "Local",
+      "locationCode": "CITY_STREET",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "AIRPORT_RAJ",
+      "displayName": "Raj",
+      "role": "AirportStaff",
+      "locationCode": "TRAVEL_AIRPORT",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "RECEPTION_EMMA",
+      "displayName": "Emma",
+      "role": "Receptionist",
+      "locationCode": "TRAVEL_HOTEL",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "GUIDE_SOFIA",
+      "displayName": "Sofia",
+      "role": "TourGuide",
+      "locationCode": "TRAVEL_TOUR_DESK",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "COLLEAGUE_DAN",
+      "displayName": "Dan",
+      "role": "Colleague",
+      "locationCode": "OFFICE_WORKSPACE",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "MANAGER_GRACE",
+      "displayName": "Grace",
+      "role": "Manager",
+      "locationCode": "OFFICE_WORKSPACE",
+      "sortOrder": 2
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "questId": 19,
+  "questCode": "A2-HOME-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Speaking",
+  "title": "Weekend Plans",
+  "description": "Talk about plans and make an appointment with a friend.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam wants to meet you this weekend."
+  },
+  "objectives": [
+    "Talk about plans with going to",
+    "Suggest a time with How about ...?",
+    "Accept or say no politely"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Grammar",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "A2-HOME-001"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 7,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sam.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-A2-HOME-002-WEEKEND"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for plans.",
+      "words": [
+        {
+          "word": "weekend",
+          "meaningTh": "สุดสัปดาห์",
+          "example": "What are you doing this weekend?"
+        },
+        {
+          "word": "plan",
+          "meaningTh": "แผน",
+          "example": "Do you have any plans?"
+        },
+        {
+          "word": "free",
+          "meaningTh": "ว่าง",
+          "example": "Are you free on Sunday?"
+        },
+        {
+          "word": "how about",
+          "meaningTh": "แล้ว ... ดีไหม (ใช้ชวน)",
+          "example": "How about pizza?"
+        },
+        {
+          "word": "sounds great",
+          "meaningTh": "ฟังดูดีมาก",
+          "example": "A movie? Sounds great!"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "weekend",
+          "right": "สุดสัปดาห์"
+        },
+        {
+          "id": "p2",
+          "left": "plan",
+          "right": "แผน"
+        },
+        {
+          "id": "p3",
+          "left": "free",
+          "right": "ว่าง"
+        },
+        {
+          "id": "p4",
+          "left": "sounds great",
+          "right": "ฟังดูดีมาก"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "polite-no",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most polite answer.",
+      "question": "Sam asks: \"Do you want to play tennis on Saturday?\" You are busy. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. I'm busy."
+        },
+        {
+          "id": "b",
+          "text": "Sorry, I can't on Saturday. How about Sunday?"
+        },
+        {
+          "id": "c",
+          "text": "I don't want tennis."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "ปฏิเสธสุภาพ: Sorry, I can't ... แล้วเสนอเวลาอื่น"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'm going to visit my aunt tomorrow.",
+      "hintTh": "I'm going to + กริยา + ... + เวลา"
+    },
+    {
+      "order": 6,
+      "id": "write-plans",
+      "type": "WriteResponse",
+      "instruction": "Write a message to Sam about your plans and suggest a time to meet.",
+      "prompt": "Tell Sam what you are going to do this weekend and suggest a time to meet.",
+      "requiredConcepts": [
+        {
+          "labelTh": "แผน (going to)",
+          "any": [
+            "going to",
+            "i will",
+            "i'll",
+            "i'm meeting",
+            "i plan to"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "เสนอเวลา/นัด",
+          "any": [
+            "how about",
+            "are you free",
+            "let's meet",
+            "let's",
+            "at"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm going to clean my room on Saturday. How about lunch on Sunday?",
+        "This weekend I'm going to visit my parents. Are you free on Sunday at four?"
+      ],
+      "sampleAnswer": "On Saturday I'm going to visit my grandparents. Are you free on Sunday? How about lunch at twelve?",
+      "hintTh": "ใช้ I'm going to ... แล้วชวนด้วย How about ...? หรือ Are you free ...?"
+    }
+  ]
+}

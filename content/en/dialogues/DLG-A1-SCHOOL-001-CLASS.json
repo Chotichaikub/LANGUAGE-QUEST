@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-SCHOOL-001-CLASS",
+  "npcCode": "TEACHER_KIM",
+  "questCode": "A1-SCHOOL-001",
+  "levelCode": "A1",
+  "title": "First Class",
+  "sortOrder": 2,
+  "startNodeId": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "text": "Good morning, class! Please open your books to page ten.",
+      "translationTh": "อรุณสวัสดิ์นักเรียน เปิดหนังสือหน้าสิบนะ",
+      "hintTh": "ครูให้เปิดหนังสือหน้าสิบ ถ้าไม่เข้าใจให้ขอให้พูดอีกครั้ง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Okay. Page ten.",
+          "translationTh": "ค่ะ/ครับ หน้าสิบ",
+          "quality": "best",
+          "feedbackTh": "ดี! ทวนเลขหน้าช่วยให้แน่ใจ",
+          "next": "repeat"
+        },
+        {
+          "id": "b",
+          "text": "Sorry, can you say that again, please?",
+          "translationTh": "ขอโทษค่ะ/ครับ พูดอีกครั้งได้ไหม",
+          "quality": "best",
+          "feedbackTh": "สุภาพมาก! ประโยคนี้ใช้ได้ทุกครั้งที่ฟังไม่ทัน",
+          "next": "repeat"
+        },
+        {
+          "id": "c",
+          "text": "I don't like books.",
+          "translationTh": "ฉันไม่ชอบหนังสือ",
+          "quality": "poor",
+          "feedbackTh": "ครูให้เปิดหนังสือ ตอบรับคำสั่งก่อนนะ",
+          "next": "open"
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "text": "Great. Now listen and repeat: 'Nice to meet you.'",
+      "translationTh": "ดีมาก ตอนนี้ฟังแล้วพูดตาม: Nice to meet you.",
+      "hintTh": "repeat = พูดตาม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nice to meet you.",
+          "translationTh": "ยินดีที่ได้รู้จัก",
+          "quality": "best",
+          "feedbackTh": "เยี่ยม! พูดตามได้ถูกต้อง",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Repeat.",
+          "translationTh": "พูดตาม",
+          "quality": "poor",
+          "feedbackTh": "ครูให้พูดประโยคตาม ไม่ใช่พูดคำว่า repeat",
+          "next": "repeat"
+        },
+        {
+          "id": "c",
+          "text": "Meet you nice.",
+          "translationTh": "พบเธอ ดี",
+          "quality": "poor",
+          "feedbackTh": "เรียงคำใหม่: Nice to meet you.",
+          "next": "repeat"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Well done! Close your books, please. See you tomorrow.",
+      "translationTh": "เก่งมาก ปิดหนังสือได้ แล้วเจอกันพรุ่งนี้",
+      "end": true
+    }
+  ]
+}

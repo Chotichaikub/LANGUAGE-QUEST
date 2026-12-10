@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-HOME-002-WEEKEND",
+  "npcCode": "FRIEND_SAM",
+  "questCode": "A2-HOME-002",
+  "levelCode": "A2",
+  "title": "Weekend Plans",
+  "sortOrder": 9,
+  "startNodeId": "plans",
+  "nodes": [
+    {
+      "id": "plans",
+      "text": "What are you going to do this weekend?",
+      "translationTh": "สุดสัปดาห์นี้เธอจะทำอะไร",
+      "hintTh": "บอกแผนด้วย I'm going to + กริยา",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm going to visit my grandparents on Saturday.",
+          "translationTh": "วันเสาร์ฉันจะไปเยี่ยมปู่ย่าตายาย",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! I'm going to + กริยา + วัน",
+          "next": "meet"
+        },
+        {
+          "id": "b",
+          "text": "I visit my grandparents.",
+          "translationTh": "ฉันไปเยี่ยมปู่ย่าตายาย",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ แผนในอนาคตใช้ I'm going to visit ...",
+          "next": "meet"
+        },
+        {
+          "id": "c",
+          "text": "I visited my grandparents.",
+          "translationTh": "ฉันไปเยี่ยมปู่ย่าตายายมาแล้ว",
+          "quality": "poor",
+          "feedbackTh": "visited เป็นอดีต แต่ Sam ถามแผนสุดสัปดาห์นี้",
+          "next": "plans"
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "text": "Nice! Are you free on Sunday? How about a movie?",
+      "translationTh": "ดีจัง วันอาทิตย์ว่างไหม ไปดูหนังกันไหม",
+      "hintTh": "ตอบรับ: Sounds great! หรือปฏิเสธสุภาพ: Sorry, I can't. How about ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sounds great! What time?",
+          "translationTh": "ฟังดูดีมาก! กี่โมงดี",
+          "quality": "best",
+          "feedbackTh": "ตอบรับเป็นธรรมชาติและถามต่อ",
+          "next": "time"
+        },
+        {
+          "id": "b",
+          "text": "Sorry, I can't on Sunday. How about next Saturday?",
+          "translationTh": "ขอโทษนะ วันอาทิตย์ไม่ได้ เสาร์หน้าดีไหม",
+          "quality": "best",
+          "feedbackTh": "ปฏิเสธสุภาพและเสนอวันใหม่!",
+          "next": "time"
+        },
+        {
+          "id": "c",
+          "text": "No.",
+          "translationTh": "ไม่",
+          "quality": "poor",
+          "feedbackTh": "ห้วนไป ลอง Sorry, I can't. How about ...?",
+          "next": "meet"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "text": "How about three o'clock at the mall?",
+      "translationTh": "บ่ายสามโมงที่ห้างดีไหม",
+      "hintTh": "ยืนยันนัดด้วย Okay, see you at ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Perfect. See you at three!",
+          "translationTh": "ได้เลย เจอกันบ่ายสาม!",
+          "quality": "best",
+          "feedbackTh": "ยืนยันเวลาชัดเจน",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Okay.",
+          "translationTh": "โอเค",
+          "quality": "ok",
+          "feedbackTh": "ได้ ลองทวนเวลาเพื่อความชัดเจน: See you at three!",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Three o'clock is a clock.",
+          "translationTh": "สามโมงคือนาฬิกา",
+          "quality": "poor",
+          "feedbackTh": "ตอบรับหรือขอเปลี่ยนเวลา เช่น See you at three!",
+          "next": "time"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Great, it's a plan!",
+      "translationTh": "เยี่ยม ตกลงตามนี้นะ!",
+      "end": true
+    }
+  ]
+}

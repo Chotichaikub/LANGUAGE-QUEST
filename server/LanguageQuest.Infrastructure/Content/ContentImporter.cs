@@ -3,6 +3,8 @@ using System.Text;
 using System.Text.Json;
 using LanguageQuest.Application.Content;
 using LanguageQuest.Domain.Common;
+using LanguageQuest.Domain.Learning;
+using LanguageQuest.Domain.Npcs;
 using LanguageQuest.Domain.Quests;
 using LanguageQuest.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -36,6 +38,8 @@ public sealed record ContentImportReport(int Files, int Created, int Updated, in
 /// file is invalid) → upsert quests by questId (renaming MVP1 rows via legacyCode) → sync steps by order →
 /// replace prerequisites. A quest whose content changed must have a higher contentVersion. Idempotent:
 /// importing the same files again changes nothing. One transaction.
+/// M2.2: also NPCs (<c>&lt;lang&gt;/npcs.json</c>) and guided dialogues (<c>&lt;lang&gt;/dialogues/*.json</c>), upserted by
+/// code, and the words of LearnVocabulary steps, added to the Vocabulary bank so they enter the review deck.
 /// </summary>
 public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<ContentImporter> logger)
 {
@@ -88,6 +92,46 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
         return (files, errors);
     }
 
+    /// <summary>Reads <c>&lt;lang&gt;/npcs.json</c> (optional) and <c>&lt;lang&gt;/dialogues/*.json</c> under <paramref name="root"/>.</summary>
+    public static ((string Source, NpcContentFile File)? Npcs, List<(string Source, DialogueContentFile File)> Dialogues, List<string> Errors) ReadWorldFiles(string root)
+    {
+        (string, NpcContentFile)? npcs = null;
+        var dialogues = new List<(string, DialogueContentFile)>();
+        var errors = new List<string>();
+        if (!Directory.Exists(root)) return (npcs, dialogues, errors);
+
+        foreach (var path in Directory.EnumerateFiles(root, "npcs.json", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+        {
+            var source = System.IO.Path.GetRelativePath(root, path).Replace('\\', '/');
+            var (file, error) = NpcContentFile.Parse(File.ReadAllText(path, Encoding.UTF8));
+            if (file is null) errors.Add($"{source}: {error}");
+            else if (npcs is not null) errors.Add($"{source}: only one npcs.json is supported.");
+            else npcs = (source, file);
+        }
+
+        foreach (var path in Directory.EnumerateFiles(root, "*.json", SearchOption.AllDirectories)
+                     .Where(p => p.Replace('\\', '/').Contains("/dialogues/", StringComparison.Ordinal))
+                     .Order(StringComparer.Ordinal))
+        {
+            var source = System.IO.Path.GetRelativePath(root, path).Replace('\\', '/');
+            var (file, error) = DialogueContentFile.Parse(File.ReadAllText(path, Encoding.UTF8));
+            if (file is null)
+            {
+                errors.Add($"{source}: {error}");
+                continue;
+            }
+
+            if (!string.Equals(System.IO.Path.GetFileNameWithoutExtension(path), file.DialogueCode, StringComparison.Ordinal))
+            {
+                errors.Add($"{source}: file name must be {file.DialogueCode}.json");
+            }
+
+            dialogues.Add((source, file));
+        }
+
+        return (npcs, dialogues, errors);
+    }
+
     public async Task<ContentCatalog> CatalogAsync(CancellationToken cancellationToken) => new(
         (await db.Languages.AsNoTracking().Where(l => l.IsActive).Select(l => l.LanguageCode).ToListAsync(cancellationToken).ConfigureAwait(false))
             .ToHashSet(StringComparer.Ordinal),
@@ -99,8 +143,14 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
     public async Task<ContentImportReport> ImportAsync(string root, CancellationToken cancellationToken)
     {
         var (files, errors) = ReadFiles(root);
-        var catalog = await CatalogAsync(cancellationToken).ConfigureAwait(false);
-        errors.AddRange(QuestContentValidator.Validate([.. files.Select(f => (f.Source, f.File))], catalog).Select(i => i.ToString()));
+        var (npcFile, dialogueFiles, worldErrors) = ReadWorldFiles(root);
+        errors.AddRange(worldErrors);
+        var questList = files.Select(f => (f.Source, f.File)).ToList();
+        var (worldIssues, catalog) = WorldContentValidator.Validate(npcFile, dialogueFiles, questList, await CatalogAsync(cancellationToken).ConfigureAwait(false));
+        errors.AddRange(worldIssues.Select(i => i.ToString()));
+        errors.AddRange(QuestContentValidator.Validate(questList, catalog).Select(i => i.ToString()));
+        var (words, wordIssues) = QuestVocabulary.Collect(questList);
+        errors.AddRange(wordIssues.Select(i => i.ToString()));
         if (errors.Count > 0) return Fail(files.Count, errors);
 
         var languages = await db.Languages.AsNoTracking().ToDictionaryAsync(l => l.LanguageCode, l => l.LanguageId, StringComparer.Ordinal, cancellationToken).ConfigureAwait(false);
@@ -112,6 +162,29 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
         {
             db.ChangeTracker.Clear();
             await using var tx = await db.Database.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+            // SQL Server generates ids (identity). The in-memory test provider does not continue after seeded rows,
+            // so there the importer numbers new rows itself.
+            bool explicitIds = !db.Database.IsRelational();
+
+            // NPCs first: dialogues and quests reference them.
+            if (npcFile is { } npcContent)
+            {
+                var existingNpcs = await db.Npcs.ToDictionaryAsync(n => n.NpcCode, StringComparer.Ordinal, cancellationToken).ConfigureAwait(false);
+                int nextNpcId = existingNpcs.Count == 0 ? 1 : existingNpcs.Values.Max(n => n.NpcId) + 1;
+                foreach (var entry in npcContent.File.Npcs)
+                {
+                    if (!existingNpcs.TryGetValue(entry.NpcCode, out var npc))
+                    {
+                        npc = Npc.Create(entry.NpcCode, explicitIds ? nextNpcId++ : 0);
+                        db.Npcs.Add(npc);
+                    }
+
+                    npc.ApplyContent(entry.DisplayName, Enum.Parse<NpcRole>(entry.Role), locations[entry.LocationCode], entry.SortOrder);
+                }
+
+                await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+            }
+
             var quests = await db.Quests.Include(q => q.Steps).ToDictionaryAsync(q => q.QuestId, cancellationToken).ConfigureAwait(false);
             int created = 0, updated = 0, unchanged = 0;
             var problems = new List<string>();
@@ -179,6 +252,37 @@ public sealed partial class ContentImporter(LanguageQuestDbContext db, ILogger<C
             foreach (var (questId, required) in wanted.Where(w => !existing.Any(p => p.QuestId == w.QuestId && p.RequiredQuestId == w.Required)))
             {
                 db.QuestPrerequisites.Add(QuestPrerequisite.Create(questId, required));
+            }
+
+            await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+
+            // Dialogues (M2.2): linked to their quest and NPC by code.
+            if (dialogueFiles.Count > 0)
+            {
+                var npcIds = await db.Npcs.AsNoTracking().ToDictionaryAsync(n => n.NpcCode, n => n.NpcId, StringComparer.Ordinal, cancellationToken).ConfigureAwait(false);
+                var existingDialogues = await db.Dialogues.ToDictionaryAsync(d => d.DialogueCode, StringComparer.Ordinal, cancellationToken).ConfigureAwait(false);
+                int nextDialogueId = existingDialogues.Count == 0 ? 1 : existingDialogues.Values.Max(d => d.DialogueId) + 1;
+                foreach (var (_, d) in dialogueFiles)
+                {
+                    if (!existingDialogues.TryGetValue(d.DialogueCode, out var dialogue))
+                    {
+                        dialogue = Dialogue.Create(d.DialogueCode, explicitIds ? nextDialogueId++ : 0);
+                        db.Dialogues.Add(dialogue);
+                    }
+
+                    int? questId = d.QuestCode is null ? null : idByCode[d.QuestCode];
+                    dialogue.ApplyContent(npcIds[d.NpcCode], languages["en"], questId, Enum.Parse<CefrLevel>(d.LevelCode), d.Title, d.GraphJson(), d.SortOrder);
+                }
+            }
+
+            // Vocabulary bank (M2.2): words taught by quests; existing words are kept as they are.
+            var bank = await db.VocabularyEntries.AsNoTracking().Select(v => new { v.Word, v.VocabularyId }).ToListAsync(cancellationToken).ConfigureAwait(false);
+            var known = bank.Select(v => v.Word).ToHashSet(StringComparer.Ordinal);
+            int nextWordId = bank.Count == 0 ? 1 : bank.Max(v => v.VocabularyId) + 1;
+            foreach (var w in words.Where(w => !known.Contains(w.Word)))
+            {
+                db.VocabularyEntries.Add(Vocabulary.Create(languages[w.LanguageCode], w.Word, w.MeaningTh, w.Example, Enum.Parse<CefrLevel>(w.Level), w.Category,
+                    explicitIds ? nextWordId++ : 0));
             }
 
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);

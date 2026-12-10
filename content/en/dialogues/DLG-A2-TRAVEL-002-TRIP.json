@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-TRAVEL-002-TRIP",
+  "npcCode": "GUIDE_SOFIA",
+  "questCode": "A2-TRAVEL-002",
+  "levelCode": "A2",
+  "title": "Tour Desk",
+  "sortOrder": 5,
+  "startNodeId": "ideas",
+  "nodes": [
+    {
+      "id": "ideas",
+      "text": "Hi! Are you looking for a day trip?",
+      "translationTh": "สวัสดีค่ะ กำลังหาทริปไปเช้าเย็นกลับอยู่ไหมคะ",
+      "hintTh": "ถามสถานที่น่าเที่ยว: What can I see around here?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes! What can I see around here?",
+          "translationTh": "ใช่ แถวนี้มีอะไรน่าดูบ้าง",
+          "quality": "best",
+          "feedbackTh": "ถามได้เป็นธรรมชาติ!",
+          "next": "times"
+        },
+        {
+          "id": "b",
+          "text": "Trip.",
+          "translationTh": "ทริป",
+          "quality": "ok",
+          "feedbackTh": "ลองถามเต็ม: What can I see around here?",
+          "next": "times"
+        },
+        {
+          "id": "c",
+          "text": "I'm tired of trips.",
+          "translationTh": "ฉันเบื่อทริปแล้ว",
+          "quality": "poor",
+          "feedbackTh": "คุณอยากได้ไอเดียเที่ยว ลองถามสถานที่น่าเที่ยว",
+          "next": "ideas"
+        }
+      ]
+    },
+    {
+      "id": "times",
+      "text": "The old temple and the night market are very popular.",
+      "translationTh": "วัดเก่าและตลาดกลางคืนเป็นที่นิยมมากค่ะ",
+      "hintTh": "ถามเวลาเปิด: What time does it open?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What time does the temple open?",
+          "translationTh": "วัดเปิดกี่โมง",
+          "quality": "best",
+          "feedbackTh": "ถูกต้อง! What time does ... open?",
+          "next": "ticket"
+        },
+        {
+          "id": "b",
+          "text": "When temple open?",
+          "translationTh": "วัดเปิดเมื่อไหร่",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคที่ถูกคือ When does the temple open?",
+          "next": "ticket"
+        },
+        {
+          "id": "c",
+          "text": "I like markets.",
+          "translationTh": "ฉันชอบตลาด",
+          "quality": "ok",
+          "feedbackTh": "ดี! ลองถามเวลาเปิดด้วย",
+          "next": "ticket"
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "text": "It opens at eight and closes at five. Tickets are 100 baht.",
+      "translationTh": "เปิดแปดโมงเช้า ปิดห้าโมงเย็น ตั๋ว 100 บาทค่ะ",
+      "hintTh": "ถามเพิ่ม เช่น Can I buy tickets here?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Great. Can I buy tickets here?",
+          "translationTh": "ดีมาก ซื้อตั๋วที่นี่ได้ไหม",
+          "quality": "best",
+          "feedbackTh": "คำถามที่ใช้ได้จริง!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thank you for the information.",
+          "translationTh": "ขอบคุณสำหรับข้อมูล",
+          "quality": "best",
+          "feedbackTh": "สุภาพมาก",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Five baht.",
+          "translationTh": "ห้าบาท",
+          "quality": "poor",
+          "feedbackTh": "ตั๋วราคา 100 บาท ห้าโมงคือเวลาปิด",
+          "next": "ticket"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Yes, you can. Have a wonderful day!",
+      "translationTh": "ได้ค่ะ ขอให้เที่ยวสนุกนะคะ",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-CITY-003-RETURN",
+  "npcCode": "SERVICE_MAX",
+  "questCode": "A2-CITY-003",
+  "levelCode": "A2",
+  "title": "Return Headphones",
+  "sortOrder": 7,
+  "startNodeId": "problem",
+  "nodes": [
+    {
+      "id": "problem",
+      "text": "Hello, how can I help you today?",
+      "translationTh": "สวัสดีครับ วันนี้ให้ช่วยอะไรครับ",
+      "hintTh": "อธิบายปัญหา: I bought ... but it doesn't work.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I bought these headphones yesterday, but they don't work.",
+          "translationTh": "ฉันซื้อหูฟังนี้เมื่อวาน แต่มันใช้ไม่ได้",
+          "quality": "best",
+          "feedbackTh": "ชัดเจนมาก! บอกว่าซื้ออะไร เมื่อไร และปัญหาคืออะไร",
+          "next": "receipt"
+        },
+        {
+          "id": "b",
+          "text": "Your headphones are terrible!",
+          "translationTh": "หูฟังของคุณแย่มาก!",
+          "quality": "poor",
+          "feedbackTh": "ฟังดูโกรธเกินไป ลองอธิบายปัญหาอย่างสุภาพ",
+          "next": "problem"
+        },
+        {
+          "id": "c",
+          "text": "Headphones broken.",
+          "translationTh": "หูฟังเสีย",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ These headphones are broken.",
+          "next": "receipt"
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "text": "I'm sorry about that. Do you have the receipt?",
+      "translationTh": "ขออภัยด้วยครับ มีใบเสร็จไหมครับ",
+      "hintTh": "ยื่นใบเสร็จ แล้วบอกว่าต้องการอะไร: a refund / an exchange",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, here it is. Can I get a refund, please?",
+          "translationTh": "มีค่ะ/ครับ นี่ค่ะ ขอคืนเงินได้ไหม",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! refund = คืนเงิน",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes. I'd like to exchange them, please.",
+          "translationTh": "มี ขอเปลี่ยนอันใหม่ค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ดีมาก! exchange = เปลี่ยนสินค้า",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "No receipt. Give me money.",
+          "translationTh": "ไม่มีใบเสร็จ เอาเงินมา",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป ลองขออย่างสุภาพ: Can I get a refund, please?",
+          "next": "receipt"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "No problem. I'll do that for you right now.",
+      "translationTh": "ได้เลยครับ จะดำเนินการให้เดี๋ยวนี้",
+      "end": true
+    }
+  ]
+}

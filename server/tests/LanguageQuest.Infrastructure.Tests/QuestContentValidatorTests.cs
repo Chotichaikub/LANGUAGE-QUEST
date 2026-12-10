@@ -22,6 +22,10 @@ public sealed class QuestContentValidatorTests
             ["CITY_STREET"] = "CITY",
             ["OFFICE_WORKSPACE"] = "OFFICE",
             ["OFFICE_MEETING_ROOM"] = "OFFICE",
+            ["CITY_RESTAURANT"] = "CITY",
+            ["TRAVEL_AIRPORT"] = "TRAVEL",
+            ["TRAVEL_HOTEL"] = "TRAVEL",
+            ["TRAVEL_TOUR_DESK"] = "TRAVEL",
         },
         new HashSet<string>(StringComparer.Ordinal) { "FRIEND_SAM", "BARISTA" },
         new HashSet<string>(StringComparer.Ordinal) { "DLG-HOME-001-HELLO", "DLG-CITY-001-ORDER" });
@@ -32,12 +36,62 @@ public sealed class QuestContentValidatorTests
     public void Repository_content_is_valid()
     {
         var (files, errors) = ContentImporter.ReadFiles(Root);
+        var (npcs, dialogues, worldErrors) = ContentImporter.ReadWorldFiles(Root);
 
         Assert.Empty(errors);
-        Assert.Equal(10, files.Count);
-        var issues = QuestContentValidator.Validate([.. files.Select(f => (f.Source, f.File))], Catalog);
+        Assert.Empty(worldErrors);
+        var quests = files.Select(f => (f.Source, f.File)).ToList();
+        var (worldIssues, catalog) = WorldContentValidator.Validate(npcs, dialogues, quests, Catalog);
+        var issues = worldIssues.Concat(QuestContentValidator.Validate(quests, catalog)).Concat(QuestVocabulary.Collect(quests).Issues).ToList();
         Assert.True(issues.Count == 0, string.Join(Environment.NewLine, issues));
-        Assert.Equal(3, files.Count(f => !f.File.IsPlanned));
+
+        // M2.2: the 23 A1–A2 quests of the MVP2 catalogue are playable; B1 stubs wait for M2.4.
+        Assert.Equal(25, files.Count);
+        Assert.Equal(23, files.Count(f => !f.File.IsPlanned));
+        Assert.All(files.Where(f => f.File.CefrReference is "A1" or "A2"), f => Assert.False(f.File.IsPlanned, f.File.QuestCode));
+        Assert.Equal(16, npcs!.Value.File.Npcs.Count);
+        Assert.Equal(20, dialogues.Count);
+        Assert.True(QuestVocabulary.Collect(quests).Words.Count >= 100);
+    }
+
+    [Fact]
+    public void Every_a1_a2_quest_is_reachable_from_the_start()
+    {
+        var (files, _) = ContentImporter.ReadFiles(Root);
+        var byCode = files.ToDictionary(f => f.File.QuestCode, f => f.File);
+        var done = new HashSet<string>();
+        bool progress = true;
+        while (progress)
+        {
+            progress = false;
+            foreach (var q in byCode.Values.Where(q => !q.IsPlanned && !done.Contains(q.QuestCode) && q.Prerequisites.All(done.Contains)))
+            {
+                done.Add(q.QuestCode);
+                progress = true;
+            }
+        }
+
+        // Playing quests in prerequisite order unlocks every ready quest (no dead ends behind planned quests).
+        Assert.Equal(byCode.Values.Where(q => !q.IsPlanned).Select(q => q.QuestCode).Order(), done.Order());
+    }
+
+    [Fact]
+    public void Dialogues_must_reference_known_npcs_and_their_own_quest()
+    {
+        var (files, _) = ContentImporter.ReadFiles(Root);
+        var quests = files.Select(f => (f.Source, f.File)).ToList();
+        var bad = DialogueContentFile.Parse("""
+            {"schemaVersion":1,"dialogueCode":"DLG-A1-HOME-002-FAMILY","npcCode":"NOBODY","questCode":"A1-HOME-001","levelCode":"Z9",
+             "title":"x","sortOrder":1,"startNodeId":"a","nodes":[{"id":"a","text":"Hi","choices":[{"id":"a","text":"Hi","quality":"great","next":"zz"}]}]}
+            """).File!;
+
+        var (issues, _) = WorldContentValidator.Validate(null, [("d.json", bad)], quests, Catalog);
+        var text = string.Join(Environment.NewLine, issues);
+
+        Assert.Contains("npcCode 'NOBODY' does not exist", text, StringComparison.Ordinal);
+        Assert.Contains("levelCode 'Z9'", text, StringComparison.Ordinal);
+        Assert.Contains("graph:", text, StringComparison.Ordinal);
+        Assert.Contains("belongs to A1-HOME-001", text, StringComparison.Ordinal); // A1-HOME-002 uses this code
     }
 
     [Fact]

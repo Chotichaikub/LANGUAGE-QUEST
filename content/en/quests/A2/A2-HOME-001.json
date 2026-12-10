@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "questId": 18,
+  "questCode": "A2-HOME-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Speaking",
+  "title": "Yesterday Was Busy",
+  "description": "Tell a friend what you did yesterday.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam calls you in the evening and asks about your day."
+  },
+  "objectives": [
+    "Use the past simple (went, had, did, was)",
+    "Put events in order with first, then, after that",
+    "Ask What did you do?"
+  ],
+  "skills": [
+    "Grammar",
+    "Speaking",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-HOME-005"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sam.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-A2-HOME-001-YESTERDAY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn past simple verbs.",
+      "words": [
+        {
+          "word": "went",
+          "meaningTh": "ไป (อดีต)",
+          "example": "I went to the market yesterday."
+        },
+        {
+          "word": "had",
+          "meaningTh": "มี / กิน (อดีต)",
+          "example": "I had lunch at noon."
+        },
+        {
+          "word": "was",
+          "meaningTh": "เป็น / อยู่ (อดีต)",
+          "example": "I was very tired."
+        },
+        {
+          "word": "yesterday",
+          "meaningTh": "เมื่อวาน",
+          "example": "Yesterday was busy."
+        },
+        {
+          "word": "after that",
+          "meaningTh": "หลังจากนั้น",
+          "example": "I had dinner. After that, I watched TV."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "go → went",
+          "right": "ไป"
+        },
+        {
+          "id": "p2",
+          "left": "have → had",
+          "right": "มี / กิน"
+        },
+        {
+          "id": "p3",
+          "left": "do → did",
+          "right": "ทำ"
+        },
+        {
+          "id": "p4",
+          "left": "see → saw",
+          "right": "เห็น"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-sam",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Sam says (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/home-001-sam-yesterday",
+      "transcript": "In the morning I cleaned my room. After lunch I went shopping, and in the evening I played football.",
+      "question": "What did Sam do after lunch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "He cleaned his room"
+        },
+        {
+          "id": "b",
+          "text": "He went shopping"
+        },
+        {
+          "id": "c",
+          "text": "He played football"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "after lunch = หลังอาหารกลางวัน ฟังประโยคที่สอง"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I watched a movie after dinner.",
+      "hintTh": "I + กริยาช่องที่ 2 + ... + after dinner"
+    },
+    {
+      "order": 6,
+      "id": "tell-yesterday",
+      "type": "SpeakResponse",
+      "instruction": "Tell Sam two things you did yesterday (say it or type it).",
+      "prompt": "What did you do yesterday?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "กริยาอดีต (past simple)",
+          "any": [
+            "went",
+            "had",
+            "did",
+            "was",
+            "watched",
+            "played",
+            "cleaned",
+            "visited",
+            "cooked",
+            "studied",
+            "worked",
+            "met",
+            "bought",
+            "saw",
+            "read",
+            "ate",
+            "slept",
+            "stayed"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "บอกเวลาในอดีต / ลำดับ",
+          "any": [
+            "yesterday",
+            "then",
+            "after that",
+            "in the morning",
+            "in the evening",
+            "last night",
+            "after"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Yesterday I went to work and then I cooked dinner.",
+        "In the morning I studied English. After that, I played football."
+      ],
+      "sampleAnswer": "Yesterday I went to the market in the morning. After that, I cooked dinner and watched a movie.",
+      "hintTh": "ใช้ past simple เช่น I went ..., I had ... และ then / after that"
+    }
+  ]
+}

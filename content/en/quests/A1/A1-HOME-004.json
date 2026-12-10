@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "questId": 12,
+  "questCode": "A1-HOME-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Speaking",
+  "title": "What Do You Like?",
+  "description": "Ask and answer about hobbies and things you like.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam wants to know what you do in your free time."
+  },
+  "objectives": [
+    "Say what you like and don't like",
+    "Ask Do you like ...?",
+    "Talk about a hobby"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Vocabulary",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A1-HOME-003"
+  ],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sam.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-A1-HOME-004-LIKES"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for hobbies.",
+      "words": [
+        {
+          "word": "hobby",
+          "meaningTh": "งานอดิเรก",
+          "example": "My hobby is drawing."
+        },
+        {
+          "word": "free time",
+          "meaningTh": "เวลาว่าง",
+          "example": "I read in my free time."
+        },
+        {
+          "word": "play games",
+          "meaningTh": "เล่นเกม",
+          "example": "I play games with my friends."
+        },
+        {
+          "word": "listen to music",
+          "meaningTh": "ฟังเพลง",
+          "example": "I listen to music every day."
+        },
+        {
+          "word": "cooking",
+          "meaningTh": "การทำอาหาร",
+          "example": "Cooking is fun."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "hobby",
+          "right": "งานอดิเรก"
+        },
+        {
+          "id": "p2",
+          "left": "free time",
+          "right": "เวลาว่าง"
+        },
+        {
+          "id": "p3",
+          "left": "play games",
+          "right": "เล่นเกม"
+        },
+        {
+          "id": "p4",
+          "left": "listen to music",
+          "right": "ฟังเพลง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-like",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the correct answer.",
+      "question": "Sam asks: \"Do you like football?\" You don't like it. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No, I don't."
+        },
+        {
+          "id": "b",
+          "text": "No, I am not."
+        },
+        {
+          "id": "c",
+          "text": "No, I like."
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Grammar",
+      "hintTh": "คำถาม Do you ...? ตอบด้วย Yes, I do. / No, I don't."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I like listening to music.",
+      "hintTh": "I + like + กริยา -ing + ..."
+    },
+    {
+      "order": 6,
+      "id": "say-hobby",
+      "type": "SpeakResponse",
+      "instruction": "Tell Sam about your hobby (say it or type it).",
+      "prompt": "What do you like doing? What don't you like?",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกสิ่งที่ชอบ",
+          "any": [
+            "i like",
+            "i love",
+            "i enjoy",
+            "my hobby is",
+            "my favorite"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "กิจกรรม",
+          "any": [
+            "reading",
+            "games",
+            "music",
+            "cooking",
+            "football",
+            "drawing",
+            "swimming",
+            "movies",
+            "dancing",
+            "running",
+            "singing",
+            "shopping",
+            "watching"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "I like reading and playing games.",
+        "My hobby is drawing. I don't like running."
+      ],
+      "sampleAnswer": "I like playing games and listening to music. I don't like running.",
+      "hintTh": "ใช้ I like + กิจกรรม และ I don't like + กิจกรรม"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-SCHOOL-002-PROJECT",
+  "npcCode": "CLASSMATE_TOM",
+  "questCode": "A2-SCHOOL-002",
+  "levelCode": "A2",
+  "title": "Splitting the Work",
+  "sortOrder": 5,
+  "startNodeId": "tasks",
+  "nodes": [
+    {
+      "id": "tasks",
+      "text": "We need slides, research and a script. What do you want to do?",
+      "translationTh": "เราต้องทำสไลด์ หาข้อมูล และเขียนบท เธออยากทำส่วนไหน",
+      "hintTh": "เสนอตัวทำงาน: I can do ... / I'll do ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I can do the research. Can you make the slides?",
+          "translationTh": "ฉันหาข้อมูลเอง เธอทำสไลด์ได้ไหม",
+          "quality": "best",
+          "feedbackTh": "เสนอตัวและแบ่งงานชัดเจน!",
+          "next": "deadline"
+        },
+        {
+          "id": "b",
+          "text": "You do everything.",
+          "translationTh": "เธอทำทั้งหมด",
+          "quality": "poor",
+          "feedbackTh": "งานกลุ่มควรแบ่งกัน ลองเสนอทำส่วนหนึ่ง",
+          "next": "tasks"
+        },
+        {
+          "id": "c",
+          "text": "Slides.",
+          "translationTh": "สไลด์",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ I'll do the slides.",
+          "next": "deadline"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "text": "Okay! When should we finish our parts?",
+      "translationTh": "โอเค เราควรทำส่วนของตัวเองเสร็จเมื่อไหร่ดี",
+      "hintTh": "เสนอกำหนดส่ง: Let's finish by ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Let's finish by Wednesday, so we can practise on Thursday.",
+          "translationTh": "ทำให้เสร็จภายในวันพุธ จะได้ซ้อมวันพฤหัส",
+          "quality": "best",
+          "feedbackTh": "ยอดเยี่ยม! by + วัน และให้เหตุผล",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Maybe next month.",
+          "translationTh": "อาจจะเดือนหน้า",
+          "quality": "poor",
+          "feedbackTh": "งานต้องส่งศุกร์นี้ ลองเสนอวันก่อนหน้า",
+          "next": "deadline"
+        },
+        {
+          "id": "c",
+          "text": "Wednesday?",
+          "translationTh": "วันพุธ?",
+          "quality": "ok",
+          "feedbackTh": "ได้ ลองพูดเต็ม: Let's finish by Wednesday.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Deal! I'll send you my slides on Wednesday.",
+      "translationTh": "ตกลง! เดี๋ยวส่งสไลด์ให้วันพุธนะ",
+      "end": true
+    }
+  ]
+}
