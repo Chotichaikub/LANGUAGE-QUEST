@@ -1,6 +1,6 @@
 # Changelog / Implementation status
 
-## Phase 8A – Gamification & polish (2026-12-10) — *in PR; pending verification on developer machine*
+## Phase 8A – Gamification & polish (2026-12-10)
 
 ### Added
 - Backend: tables `Achievements` (6 seeded) and `PlayerAchievements`, `AiUsage.FreeTalksCompleted` (migration `AddAchievements`); `AchievementService` (server-side, granted once, cascades to LEVEL_2); `GET /achievements`, `GET /players/me/dashboard`; `newAchievements` in quest completion, review and free-chat responses.
