@@ -39,3 +39,6 @@ client/LanguageQuest.Unity/.vsconfig
 client/LanguageQuest.Unity/*.apk
 client/LanguageQuest.Unity/*.aab
 client/LanguageQuest.Unity/crashlytics-build.properties
+
+# Player builds (Phase 8B: Language Quest → Build Windows)
+Builds/

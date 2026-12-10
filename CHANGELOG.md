@@ -1,5 +1,16 @@
 # Changelog / Implementation status
 
+## Phase 8B – QA & release v1.0.0 (2026-12-10)
+
+### Added
+- API failure handling: `TransientFailureExceptionHandler` — database errors / timeouts → `503 service_unavailable` + `Retry-After: 5`, nothing internal in the body; Unity shows "เซิร์ฟเวอร์ไม่พร้อมชั่วคราว…".
+- QA scenario tests (handoff §15): save/restore over three sessions, every action repeated after a lost response, duplicate registration, API failure (503 + wrapped exceptions).
+- Unity: menu **Language Quest → Build Windows (x64)** → `Builds/Windows/LanguageQuest.exe` (git-ignored), product "Language Quest" 1.0.0, windowed 1280×720; HUD shows the version.
+- Release notes: `docs/Release/v1.0.0-mvp.md` (MVP acceptance §14, quality §15, how to run, known issues); README §13.
+
+### Not in this release (decided)
+- Android build, daily quests, real AI / speech vendors, character appearance editor.
+
 ## Phase 8A – Gamification & polish (2026-12-10)
 
 ### Added

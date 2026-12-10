@@ -69,7 +69,8 @@ public sealed class AuthMessagesTests
     [InlineData(429, null, "ลองบ่อยเกินไป")]
     [InlineData(401, null, "เซสชันหมดอายุ")]
     [InlineData(0, null, "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้")]
-    [InlineData(503, null, "เซิร์ฟเวอร์มีปัญหา")]
+    [InlineData(503, null, "เซิร์ฟเวอร์ไม่พร้อมชั่วคราว")]
+    [InlineData(500, null, "เซิร์ฟเวอร์มีปัญหา")]
     [InlineData(418, null, "(418)")]
     public void Maps_problems_to_thai(long status, string? code, string expected) =>
         Assert.Contains(expected, AuthMessages.ForProblem(status, code), StringComparison.Ordinal);
