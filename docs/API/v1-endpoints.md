@@ -1,4 +1,4 @@
-# API v1 – endpoints (Phase 2, 4, 5, 6)
+# API v1 – endpoints (Phase 2, 4, 5, 6, 7)
 
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
@@ -24,6 +24,10 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/learning/recommendations` | Bearer | 200 `Recommendation[]` | 401 |
 | GET | `/api/v1/npcs?locationCode=CITY_COFFEE_SHOP&languageCode=en` | – | 200 `Npc[]` (both filters optional) | 400 (inactive/unknown language), 404 `location_not_found` |
 | GET | `/api/v1/dialogues/{dialogueCode}` | – | 200 `Dialogue` | 404 `dialogue_not_found`, 503 `dialogue_unavailable` (stored content invalid) |
+| GET | `/api/v1/ai/status` | – | 200 `AiStatus` | – |
+| POST | `/api/v1/npcs/{npcCode}/chat` | Bearer (rate limited `Ai:PermitPerMinute`) | 200 `NpcChatResponse` | 400 `validation_failed`, 401, 404 `npc_not_found` / `dialogue_not_found`, 429 `ai_daily_limit`, 503 `dialogue_unavailable` |
+| POST | `/api/v1/speech/transcribe?languageCode=en` (body = raw audio, `Content-Type: audio/wav` / `audio/ogg` / `audio/webm` / `audio/mpeg`, max `Ai:MaxAudioBytes`) | Bearer (rate limited) | 200 `Transcription` | 400, 401, 429 `speech_daily_limit`, **503 `speech_unavailable`** (offline) |
+| POST | `/api/v1/speech/synthesize` | Bearer (rate limited) | 200 audio file | 400, 401, 429 `speech_daily_limit`, **503 `speech_unavailable`** (offline) |
 
 
 ## Shapes
@@ -105,4 +109,22 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
   "recentMistakes": [ { "mistakeType": "Politeness", "count": 1 }, { "mistakeType": "Grammar", "count": 0 }, ... ] }
 // Recommendation — kind: Review | Quest
 { "kind": "Quest", "questCode": "CITY-001", "title": "Order Coffee", "reasonTh": "ทำเควสต์ที่ค้างไว้ให้จบ", "skill": null }
+
+// Phase 7 – AI & voice (offline by default)
+// AiStatus
+{ "chatProvider": "offline", "chatMode": "scripted", "speechToTextAvailable": false, "textToSpeechAvailable": false,
+  "dailyChatLimit": 200, "maxMessageLength": 200 }
+// POST /npcs/BARISTA/chat — start (greeting, free): no nodeId (null or "")
+{ "message": "", "nodeId": "", "dialogueCode": "" }
+// then answer the node you got back
+{ "message": "Can I have a latte, please?", "nodeId": "greet" }
+// NpcChatResponse — quality null + understood false = not understood (the NPC repeats the question)
+{ "npcCode": "BARISTA", "npcName": "Mia", "dialogueCode": "DLG-CITY-001-ORDER",
+  "reply": "Sure! What size would you like? Small or large?", "replyTh": "ได้เลยค่ะ ...", "nodeId": "size",
+  "ended": false, "understood": true, "quality": "best", "feedbackTh": "สุภาพและเป็นธรรมชาติมาก!",
+  "hintTh": "เลือกขนาด: ...", "suggestions": [ "Small, please." ], "source": "offline", "fallback": false, "remainingToday": 199 }
+// POST /speech/synthesize
+{ "text": "Hello", "languageCode": "en" }
+// Transcription
+{ "text": "can i have a latte", "source": "<provider>", "remainingToday": 99 }
 ```

@@ -9,6 +9,9 @@ public enum ErrorType
 
     /// <summary>The resource exists but cannot be served right now (e.g. invalid content). HTTP 503.</summary>
     Unavailable = 5,
+
+    /// <summary>A quota was used up (e.g. the daily AI limit). HTTP 429.</summary>
+    TooManyRequests = 6,
 }
 
 /// <summary>An expected failure of a use case. The API maps it to ProblemDetails.</summary>

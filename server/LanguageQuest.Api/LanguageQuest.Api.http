@@ -130,3 +130,38 @@ Content-Type: application/json
 ### Recommendations (review due words / quests for weak skills)
 GET {{baseUrl}}/api/v1/learning/recommendations
 Authorization: Bearer {{login.response.body.$.accessToken}}
+
+############ Phase 7 – AI & voice (offline by default) ############
+
+### Which AI / voice features are on (public)
+GET {{baseUrl}}/api/v1/ai/status
+
+### Free talk with Mia: start (greeting, not counted)
+# @name chatStart
+POST {{baseUrl}}/api/v1/npcs/BARISTA/chat
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "message": "", "nodeId": "" }
+
+### Something off-topic → understood false, Mia asks again (counted: remainingToday 199)
+POST {{baseUrl}}/api/v1/npcs/BARISTA/chat
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "message": "what time is it?", "nodeId": "{{chatStart.response.body.$.nodeId}}" }
+
+### A polite order in your own words → quality best, nodeId "size"
+POST {{baseUrl}}/api/v1/npcs/BARISTA/chat
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "message": "I would like a latte please", "nodeId": "greet" }
+
+### Speech is off until a provider is configured → 503 speech_unavailable
+POST {{baseUrl}}/api/v1/speech/synthesize
+Authorization: Bearer {{login.response.body.$.accessToken}}
+Content-Type: application/json
+
+{ "text": "Hello", "languageCode": "en" }
+

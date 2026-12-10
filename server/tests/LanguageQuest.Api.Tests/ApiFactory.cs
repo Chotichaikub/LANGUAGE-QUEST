@@ -22,7 +22,7 @@ namespace LanguageQuest.Api.Tests;
 /// Constraints that only SQL Server enforces (unique indexes, CHECKs) are covered by
 /// the SQL Server tests in LanguageQuest.Infrastructure.Tests.
 /// </summary>
-public sealed class ApiFactory : WebApplicationFactory<Program>
+public sealed class ApiFactory(Action<IWebHostBuilder>? configure = null) : WebApplicationFactory<Program>
 {
     private readonly string _databaseName = $"lq-api-tests-{Guid.NewGuid():N}";
 
@@ -45,6 +45,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
                 .UseInMemoryDatabase(_databaseName)
                 .ConfigureWarnings(w => w.Ignore(InMemoryEventId.TransactionIgnoredWarning)));
         });
+        configure?.Invoke(builder); // per-test settings / fake providers (applied last)
     }
 
     protected override IHost CreateHost(IHostBuilder builder)
