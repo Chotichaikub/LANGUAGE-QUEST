@@ -531,3 +531,21 @@ EditMode → Run All: **17** ผ่าน · PlayMode → Run All: **10** ผ่
 ### 12.3 Unity tests
 EditMode → Run All: **20** ผ่าน · PlayMode → Run All: **10** ผ่าน
 
+## 13. Phase 8B — QA & Release v1.0.0
+
+### 13.1 Build Windows
+1. เปิด API: ดับเบิลคลิก `scripts/start-api.cmd`
+2. Unity → เมนู **Language Quest → Build Windows (x64)** (ครั้งแรกใช้ ~7 นาทีเพราะ compile shader) → Explorer เปิด `Builds\Windows`
+3. ดับเบิลคลิก `LanguageQuest.exe` → เข้าสู่ระบบ → เล่นได้เหมือนใน Unity (HUD มุมซ้ายบนแสดง `Language Quest 1.0.0 (MVP)`)
+
+> `Builds/` ไม่อยู่ใน git — สร้างใหม่ได้ทุกเมื่อด้วยเมนูเดิม
+
+### 13.2 QA (handoff §15) — อยู่ใน test อัตโนมัติ
+| เรื่อง | Test |
+|---|---|
+| Save/restore | `QaScenarioTests.Progress_is_saved_on_the_server_and_restored_after_signing_in_again` |
+| Duplicate requests / เน็ตหลุดแล้วส่งซ้ำ | `QaScenarioTests.Requests_repeated_after_a_lost_response_change_nothing_twice`, `ApiRetryPolicyTests` |
+| API failure | `QaScenarioTests.Database_failures_return_503_…`, `HealthEndpointTests` |
+
+รายละเอียด release, MVP checklist และ known issues: `docs/Release/v1.0.0-mvp.md`
+

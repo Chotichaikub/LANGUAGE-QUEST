@@ -3,6 +3,8 @@
 Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807 `application/problem+json`
 (validation errors: `400` with an `errors` object keyed by field name; every problem has a `code` extension).
 
+**Any endpoint** may answer `503` with `code: "service_unavailable"` and a `Retry-After` header when the database or another dependency is temporarily down (Phase 8B). The request can be retried; the Unity client retries GETs once automatically.
+
 | Method | Path | Auth | Success | Errors |
 |---|---|---|---|---|
 | GET | `/api/v1/health/live` | – | 200 | – |
