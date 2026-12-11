@@ -176,7 +176,43 @@ internal sealed partial class QuestService(
             return new Error(ErrorType.Unavailable, "quest_unavailable", "This quest step is temporarily unavailable.");
         }
 
-        var (evaluation, validationError) = content.Evaluate(step.StepType, request, ShuffleSeed(quest.QuestCode, stepOrder));
+        StepEvaluation? evaluation;
+        string? validationError = null;
+        if (step.StepType == nameof(QuestStepType.RolePlay))
+        {
+            // M2.5: the step is passed with a finished conversation (scored turn by turn by the role-play service).
+            if (!Guid.TryParse(request.ConversationId, out var conversationId))
+            {
+                return Error.Validation("conversationId", "conversationId of a finished conversation is required (POST /api/v1/ai/conversations).");
+            }
+
+            var conversation = await db.AiConversations
+                .FirstOrDefaultAsync(c => c.AiConversationId == conversationId && c.PlayerId == player.PlayerId
+                    && c.PlayerQuestId == progress.PlayerQuestId && c.StepOrder == stepOrder, cancellationToken)
+                .ConfigureAwait(false);
+            if (conversation is null)
+            {
+                return new Error(ErrorType.NotFound, "conversation_not_found", "No conversation of this quest step has this id.");
+            }
+
+            if (conversation.Status != Domain.Ai.ConversationStatus.Completed)
+            {
+                return new Error(ErrorType.Conflict, "conversation_not_finished", "Finish the conversation before submitting it.");
+            }
+
+            if (conversation.Submitted)
+            {
+                return new Error(ErrorType.Conflict, "conversation_used", "This conversation was already submitted. Start a new one.");
+            }
+
+            evaluation = Application.Ai.RolePlayRules.Summarize(Application.Ai.RolePlayRules.Deserialize(conversation.ResultsJson), conversation.TurnCount);
+            conversation.MarkSubmitted(Now());
+        }
+        else
+        {
+            (evaluation, validationError) = content.Evaluate(step.StepType, request, ShuffleSeed(quest.QuestCode, stepOrder));
+        }
+
         if (evaluation is null)
         {
             return Error.Validation("answer", validationError ?? "Invalid answer.");

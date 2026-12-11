@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 48,
   "questCode": "B2-BIZ-004",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -225,6 +225,146 @@
       ],
       "sampleAnswer": "Dear Aria,\nThank you for today's review. As agreed, the loyalty program will be added in phase two, with a 10% discount on the phase two quote. I'll send the full proposal by Friday.\nBest regards,\nOum",
       "hintTh": "As agreed, ... + เงื่อนไข + I'll send ... by ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Aria: choose a reply or type your own.",
+      "npcCode": "CLIENT_ARIA",
+      "scenario": "After the review, Aria questions the value of the project and asks for extra work.",
+      "goalTh": "ยอมรับความกังวล ใช้ตัวเลขโน้มน้าว ยืนยันขอบเขตพร้อมข้อเสนอ และสรุปขั้นตอนต่อไป",
+      "turns": [
+        {
+          "id": "value",
+          "npcLine": "The website looks great, but I'm not sure it was worth the price. Convince me.",
+          "npcLineTh": "เว็บไซต์ดูดีมาก แต่ไม่แน่ใจว่าคุ้มราคาไหม ลองโน้มน้าวหน่อย",
+          "hintTh": "ยอมรับก่อน แล้วใช้ตัวเลข: I understand. But orders rose by ...",
+          "choices": [
+            "I understand. But online orders rose by 35% in six months, so it has already paid for itself.",
+            "It was cheap, trust me.",
+            "Sorry, I don't know."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับความกังวล",
+              "any": [
+                "i understand",
+                "i see",
+                "that's fair",
+                "fair point",
+                "i appreciate",
+                "good question"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "หลักฐาน/ตัวเลข",
+              "any": [
+                "orders",
+                "sales",
+                "rose",
+                "increased",
+                "grew",
+                "doubled",
+                "customers",
+                "revenue"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "That's a fair point, but sales increased by 30% and more customers order on mobile."
+          ],
+          "sampleAnswer": "I understand. But online orders rose by 35% in six months, so it has already paid for itself."
+        },
+        {
+          "id": "scope",
+          "npcLine": "Fine. Could you add a loyalty program for free?",
+          "npcLineTh": "โอเค เพิ่มระบบสะสมแต้มให้ฟรีได้ไหม",
+          "hintTh": "ยืนยันขอบเขต + ข้อเสนอแบบมีเงื่อนไข: It's outside the scope, but if ..., we can ...",
+          "choices": [
+            "It's outside the current scope, but if we add it to phase two, we can offer a 10% discount.",
+            "Sure, no problem, it's free.",
+            "No."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยืนยันขอบเขต",
+              "any": [
+                "outside",
+                "not included",
+                "not part",
+                "separate",
+                "extra cost",
+                "phase two",
+                "phase 2"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "if",
+                "could",
+                "can offer",
+                "discount",
+                "we can"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "That isn't included in this project, but we can offer a discount if we add it to phase 2."
+          ],
+          "sampleAnswer": "It's outside the current scope, but if we add it to phase two, we can offer a 10% discount."
+        },
+        {
+          "id": "next",
+          "npcLine": "OK, that's fair. What are the next steps?",
+          "npcLineTh": "โอเค ยุติธรรมดี ขั้นต่อไปคืออะไร",
+          "hintTh": "บอกว่าจะทำอะไรและเมื่อไร: I'll send ... by ...",
+          "choices": [
+            "I'll send you the phase two proposal by Friday.",
+            "Let's see what happens.",
+            "Next steps are important."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สิ่งที่จะทำ",
+              "any": [
+                "i'll send",
+                "i will send",
+                "we'll send",
+                "i'll prepare",
+                "i will prepare",
+                "we'll prepare",
+                "i'll share"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "กำหนดเวลา",
+              "any": [
+                "by",
+                "friday",
+                "monday",
+                "tomorrow",
+                "next week",
+                "end of"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I will prepare a quote by Monday.",
+            "We'll send the proposal next week."
+          ],
+          "sampleAnswer": "I'll send you the phase two proposal by Friday."
+        }
+      ],
+      "closingLine": "Sounds good. Thanks for being so clear.",
+      "closingLineTh": "ฟังดูดี ขอบคุณที่อธิบายชัดเจน"
     }
   ]
 }

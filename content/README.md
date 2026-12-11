@@ -7,7 +7,7 @@
 - `status: "planned"` = listed on the Quest Board, no steps yet; `"ready"` = playable.
 - Validated by unit tests and CI; imported at API start-up in Development (`Content:ImportOnStartup`).
 - Step types: `GuidedDialogue`/`DialogueChoice`, `LearnVocabulary`, `ReadAndAnswer`, `ListenAndSelect`, `SpeakResponse`,
-  `WriteResponse`, `MatchVocabulary`, `ArrangeSentence` (`RolePlay`, `Reflection`, `Review` come in later phases).
+  `WriteResponse`, `MatchVocabulary`, `ArrangeSentence`, `RolePlay` (M2.5: `npcCode`, `scenario`, `goalTh`, `turns[]` each with `npcLine`, `npcLineTh`, `hintTh`, `choices` (2–4, at least one passes and one does not), `requiredConcepts`, `acceptedAnswers`, `sampleAnswer`; `closingLine`). `Reflection` and `Review` come later.
 
 ## NPCs and dialogues (M2.2)
 

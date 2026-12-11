@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 11,
   "questCode": "A1-HOME-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -192,6 +192,151 @@
       ],
       "sampleAnswer": "There are four people in my family. I have a mother, a father and one sister.",
       "hintTh": "บอกจำนวนคน แล้วบอกว่ามีใครบ้าง เช่น There are four people in my family."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Anna: choose a reply or type your own.",
+      "npcCode": "FAMILY_ANNA",
+      "scenario": "Anna is looking at more family photos with you.",
+      "goalTh": "ตอบคำถามของแอนนาเกี่ยวกับครอบครัวของคุณให้ครบ 3 ข้อ",
+      "turns": [
+        {
+          "id": "who",
+          "npcLine": "Who is this man in the photo?",
+          "npcLineTh": "ผู้ชายในรูปนี้คือใคร",
+          "hintTh": "ใช้ He is my ... เช่น He is my father.",
+          "choices": [
+            "He is my father.",
+            "Yes, I am.",
+            "I like photos."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกว่าเป็นใคร",
+              "any": [
+                "father",
+                "dad",
+                "uncle",
+                "brother",
+                "grandfather",
+                "grandpa",
+                "cousin"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "รูปประโยค He is ...",
+              "any": [
+                "he is",
+                "he's",
+                "this is",
+                "that is",
+                "that's"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "He's my dad.",
+            "This is my uncle."
+          ],
+          "sampleAnswer": "He is my father."
+        },
+        {
+          "id": "siblings",
+          "npcLine": "How many brothers and sisters do you have?",
+          "npcLineTh": "คุณมีพี่น้องกี่คน",
+          "hintTh": "ใช้ I have + จำนวน + brother(s)/sister(s)",
+          "choices": [
+            "I have one brother and one sister.",
+            "I am ten years old.",
+            "Yes, I do."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "จำนวน",
+              "any": [
+                "one",
+                "two",
+                "three",
+                "four",
+                "five",
+                "a",
+                "no",
+                "any"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "พี่น้อง",
+              "any": [
+                "brother",
+                "brothers",
+                "sister",
+                "sisters",
+                "siblings"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I have two sisters.",
+            "I don't have any brothers or sisters."
+          ],
+          "sampleAnswer": "I have one brother and one sister."
+        },
+        {
+          "id": "job",
+          "npcLine": "What does your mother do?",
+          "npcLineTh": "แม่ของคุณทำงานอะไร",
+          "hintTh": "ใช้ She is a ... หรือ She works ...",
+          "choices": [
+            "She is a teacher.",
+            "She is fine, thanks.",
+            "He is my mother."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "อาชีพ/ที่ทำงาน",
+              "any": [
+                "teacher",
+                "doctor",
+                "nurse",
+                "cook",
+                "driver",
+                "farmer",
+                "engineer",
+                "office",
+                "shop",
+                "hospital",
+                "school",
+                "home",
+                "seller",
+                "manager"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "รูปประโยค She ...",
+              "any": [
+                "she is",
+                "she's",
+                "she works"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "She's a nurse.",
+            "She works in an office."
+          ],
+          "sampleAnswer": "She is a teacher."
+        }
+      ],
+      "closingLine": "What a lovely family! Thanks for showing me.",
+      "closingLineTh": "ครอบครัวน่ารักมาก ขอบคุณที่ให้ดูนะ"
     }
   ]
 }

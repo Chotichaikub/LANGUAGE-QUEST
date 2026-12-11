@@ -61,6 +61,7 @@ namespace LanguageQuest.Client.Quest
             _renderers[QuestFlow.Writing] = PlayFreeText;
             _renderers[QuestFlow.MatchVocabulary] = PlayMatch;
             _renderers[QuestFlow.ArrangeSentence] = PlayArrange;
+            _renderers[QuestFlow.RolePlay] = PlayRolePlay;
         }
 
         /// <summary>
@@ -389,13 +390,138 @@ namespace LanguageQuest.Client.Quest
                 ShowTranslation = true,
                 TextInput = true,
                 TextPrompt = c.Step.stepType == QuestFlow.Speaking
-                    ? "พิมพ์สิ่งที่จะพูด (โหมดพิมพ์: ไมโครโฟนจะใช้ได้เมื่อเปิดบริการเสียงที่เซิร์ฟเวอร์)"
+                    ? "พิมพ์สิ่งที่จะพูดเป็นภาษาอังกฤษ"
                     : "พิมพ์คำตอบเป็นภาษาอังกฤษ",
                 ContinueLabel = "ส่งคำตอบ",
             }, wait.Handlers());
             yield return wait.Until(() => !Alive(c.Id));
             c.Answer.text = wait.Text;
             c.PlayerAnswer = wait.Text;
+        }
+
+        /// <summary>
+        /// RolePlay (M2.5): a conversation with the NPC, one line at a time. The player picks a reply or types one;
+        /// the server scores it and answers as the NPC. When the conversation ends the step is submitted with it.
+        /// </summary>
+        private IEnumerator PlayRolePlay(StepContext c)
+        {
+            // Intro: scenario and goal.
+            var intro = new ScreenWait();
+            ShowView(new DialogueView
+            {
+                Speaker = c.Label,
+                Line = c.Step.prompt,
+                Translation = "เป้าหมาย: " + c.Step.hintTh + "\n" + c.Step.instruction,
+                ShowTranslation = true,
+                ContinueLabel = "เริ่มคุย",
+            }, intro.Handlers());
+            yield return intro.Until(() => !Alive(c.Id));
+            if (!Alive(c.Id)) yield break;
+
+            ConversationTurnData turn = null;
+            var start = new StartConversationData { questCode = c.Quest.questCode, stepKey = c.Step.stepKey };
+            yield return Retrying(c.Id, c.Label, "เริ่มบทสนทนาไม่สำเร็จ", done => _client.PostJson<ConversationTurnData>("api/v1/ai/conversations", start, r =>
+            {
+                if (r.Success) turn = r.Data;
+                done(r.Success, r.StatusCode, r.RawBody);
+            }));
+            if (!Alive(c.Id) || turn == null)
+            {
+                c.Cancelled = true;
+                yield break;
+            }
+
+            string path = "api/v1/ai/conversations/" + Uri.EscapeDataString(turn.conversationId) + "/messages";
+            string speaker = string.IsNullOrEmpty(turn.npcName) ? c.Label : turn.npcName;
+            int sent = 0;
+            while (!turn.ended && Alive(c.Id))
+            {
+                // Choose a reply (or "type my own"); free mode without choices goes straight to typing.
+                string reply = null;
+                if (!RolePlayFlow.TypeOnly(turn))
+                {
+                    var options = RolePlayFlow.ChoiceTexts(turn);
+                    var pick = new ScreenWait();
+                    ShowView(new DialogueView
+                    {
+                        Speaker = RolePlayFlow.Title(speaker, turn),
+                        Line = turn.npcText,
+                        Translation = RolePlayFlow.HelpText(turn),
+                        ShowTranslation = true,
+                        Hint = turn.hintTh,
+                        Choices = options,
+                    }, pick.Handlers());
+                    yield return pick.Until(() => !Alive(c.Id));
+                    if (!Alive(c.Id) || pick.Choice < 0) yield break;
+                    if (pick.Choice < options.Length - 1) reply = options[pick.Choice];
+                }
+
+                if (reply == null)
+                {
+                    var typed = new ScreenWait();
+                    ShowView(new DialogueView
+                    {
+                        Speaker = RolePlayFlow.Title(speaker, turn),
+                        Line = turn.npcText,
+                        Translation = RolePlayFlow.HelpText(turn),
+                        ShowTranslation = true,
+                        Hint = turn.hintTh,
+                        TextInput = true,
+                        TextPrompt = "พิมพ์คำตอบเป็นภาษาอังกฤษ",
+                        ContinueLabel = "ส่ง",
+                    }, typed.Handlers());
+                    yield return typed.Until(() => !Alive(c.Id));
+                    if (!Alive(c.Id) || string.IsNullOrEmpty(typed.Text)) yield break;
+                    reply = typed.Text;
+                }
+
+                sent++;
+                var message = new ConversationMessageData { text = reply, clientMessageId = turn.conversationId + "-" + sent };
+                ConversationTurnData next = null;
+                yield return Retrying(c.Id, c.Label, "ส่งข้อความไม่สำเร็จ", done => _client.PostJson<ConversationTurnData>(path, message, r =>
+                {
+                    if (r.Success) next = r.Data;
+                    done(r.Success, r.StatusCode, r.RawBody);
+                }));
+                if (!Alive(c.Id) || next == null)
+                {
+                    c.Cancelled = true;
+                    yield break;
+                }
+
+                if (RolePlayFlow.ShowFeedback(next))
+                {
+                    var seen = new ScreenWait();
+                    ShowView(new DialogueView
+                    {
+                        Speaker = RolePlayFlow.Title(speaker, turn),
+                        Line = turn.npcText,
+                        PlayerAnswer = reply,
+                        FeedbackQuality = RolePlayFlow.FeedbackQuality(next),
+                        FeedbackTitle = RolePlayFlow.FeedbackTitle(next),
+                        FeedbackText = RolePlayFlow.FeedbackText(next),
+                        ContinueLabel = "ต่อไป",
+                    }, seen.Handlers());
+                    yield return seen.Until(() => !Alive(c.Id));
+                    if (!Alive(c.Id)) yield break;
+                }
+
+                turn = next;
+            }
+
+            // The NPC's closing line, then the step is submitted with the conversation.
+            var end = new ScreenWait();
+            ShowView(new DialogueView
+            {
+                Speaker = speaker,
+                Line = turn.npcText,
+                Translation = (string.IsNullOrEmpty(turn.npcTextTh) ? "" : turn.npcTextTh + "\n") + RolePlayFlow.EndText(turn),
+                ShowTranslation = true,
+                ContinueLabel = "ส่งผล",
+            }, end.Handlers());
+            yield return end.Until(() => !Alive(c.Id));
+            c.Answer.conversationId = turn.conversationId;
+            c.PlayerAnswer = "(บทสนทนากับ " + speaker + ")";
         }
 
         private IEnumerator PlayMatch(StepContext c)

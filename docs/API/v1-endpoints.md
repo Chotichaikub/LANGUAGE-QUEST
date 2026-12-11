@@ -32,11 +32,29 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | GET | `/api/v1/players/me/dashboard` | Bearer | 200 `Dashboard` | 401, 404 `player_not_found` |
 | GET | `/api/v1/ai/status` | – | 200 `AiStatus` | – |
 | POST | `/api/v1/npcs/{npcCode}/chat` | Bearer (rate limited `Ai:PermitPerMinute`) | 200 `NpcChatResponse` | 400 `validation_failed`, 401, 404 `npc_not_found` / `dialogue_not_found`, 429 `ai_daily_limit`, 503 `dialogue_unavailable` |
+| POST | `/api/v1/ai/conversations` (M2.5) body `{ questCode, stepKey? }` | Bearer (rate limited) | 200 `ConversationTurn` (first NPC line; an unfinished conversation of the step is replaced) | 400, 401, 404 `quest_not_found`, 409 `quest_not_started` / `not_a_roleplay_step` / `step_out_of_order` |
+| POST | `/api/v1/ai/conversations/{id}/messages` (M2.5) body `{ text, clientMessageId? }` | Bearer (rate limited) | 200 `ConversationTurn` (same `clientMessageId` again = same answer, counted once) | 400 `validation_failed`, 401, 404 `conversation_not_found`, 409 `conversation_ended` / `conversation_closed` / `concurrent_update`, 429 `conversation_limit` / `ai_daily_limit` |
 | POST | `/api/v1/speech/transcribe?languageCode=en` (body = raw audio, `Content-Type: audio/wav` / `audio/ogg` / `audio/webm` / `audio/mpeg`, max `Ai:MaxAudioBytes`) | Bearer (rate limited) | 200 `Transcription` | 400, 401, 429 `speech_daily_limit`, **503 `speech_unavailable`** (offline) |
 | POST | `/api/v1/speech/synthesize` | Bearer (rate limited) | 200 audio file | 400, 401, 429 `speech_daily_limit`, **503 `speech_unavailable`** (offline) |
 
 
 ## Shapes
+
+### MVP2 M2.5 role-play (RolePlay step)
+
+```jsonc
+// QuestStep of type "RolePlay": prompt = scenario, hintTh = goal, turnCount = number of NPC lines (answers stay on the server)
+// ConversationTurn — the structured NPC response
+{ "conversationId": "…", "questCode": "A1-HOME-002", "stepOrder": 7, "npcCode": "FAMILY_ANNA", "npcName": "Anna",
+  "mode": "guided",            // guided (A1–A2: choices shown) | mixed (B1: choices after a miss) | free (B2–C1: typing; help after misses)
+  "turn": 2, "turnCount": 3, "npcText": "How many brothers and sisters do you have?", "npcTextTh": "…", "hintTh": "…",
+  "choices": ["…", "…", "…"], "outcome": "passed",   // start | passed | retry | missed (3 tries: modelAnswer shown) | flagged (safety)
+  "turnPassed": true, "correctionTh": null, "modelAnswer": null, "scoreDimensions": [ { "name": "vocabulary", "score": 100 } ],
+  "nextStepTh": "…", "safetyFlags": [],      // personal_info | contact_or_meeting | prompt_injection | unsafe_language | off_topic
+  "ended": false, "passed": false, "source": "offline", "fallback": false, "remainingToday": 197 }
+// When ended: POST /quests/{quest}/steps/{n}/submit with { "conversationId": "…" } → StepResult
+// (passed when every line passed; score = average first try). 409 conversation_not_finished / conversation_used.
+```
 
 ### MVP2 M2.3 assessment (additive)
 
