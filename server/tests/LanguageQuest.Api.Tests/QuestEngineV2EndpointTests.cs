@@ -143,7 +143,7 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             var path = await client.GetFromJsonAsync<QuestPathDto>("/api/v1/quests/path", Ct);
 
             Assert.Equal(["A1", "A2", "B1", "B2", "C1"], path!.Levels.Select(l => l.LevelCode)); // the whole path, even before content exists
-            Assert.Equal((0, 0), (path.Levels[4].Completed, path.Levels[4].Total));
+            Assert.Equal((0, 10), (path.Levels[4].Completed, path.Levels[4].Total)); // C1 (M2.6)
             var a1 = path.Levels[0];
             Assert.Equal((0, 13), (a1.Completed, a1.Total));
             Assert.Equal(["A1-HOME-001", "A1-HOME-002", "A1-HOME-003", "A1-HOME-004", "A1-HOME-005", "A1-SCHOOL-001", "A1-SCHOOL-002",

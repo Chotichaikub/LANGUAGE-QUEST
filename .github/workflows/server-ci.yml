@@ -37,6 +37,9 @@ jobs:
       - run: dotnet tool restore
       - run: dotnet restore LanguageQuest.sln
       - run: dotnet build LanguageQuest.sln -c Release --no-restore
+      - name: Editorial content QA (MVP2 §11)
+        working-directory: .
+        run: python3 tools/content_qa.py
       - name: Migrations snapshot matches the model
         run: dotnet ef migrations has-pending-model-changes --project LanguageQuest.Infrastructure --startup-project LanguageQuest.Api --no-build --configuration Release
       - name: Test (incl. SQL Server migration test)

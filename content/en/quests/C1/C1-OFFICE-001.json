@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "questId": 49,
+  "questCode": "C1-OFFICE-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Speaking",
+  "title": "Executive Briefing",
+  "description": "Summarise a complex issue for a busy executive and recommend a decision.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Executive",
+    "npcCode": "EXEC_MAYA",
+    "context": "Maya, the COO, has five minutes before a board call and needs your view on a delayed supplier."
+  },
+  "objectives": [
+    "Lead with the bottom line",
+    "Give only the facts that matter",
+    "Recommend one option and name the risk"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "B2-BIZ-004"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 11,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Maya.",
+      "npcCode": "EXEC_MAYA",
+      "dialogueCode": "DLG-C1-OFFICE-001-BRIEFING"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for briefing executives.",
+      "words": [
+        {
+          "word": "bottom line",
+          "meaningTh": "ข้อสรุปสำคัญ",
+          "example": "The bottom line is that we need a decision today."
+        },
+        {
+          "word": "in short",
+          "meaningTh": "สรุปสั้น ๆ",
+          "example": "In short, the project is on track."
+        },
+        {
+          "word": "at risk",
+          "meaningTh": "มีความเสี่ยง",
+          "example": "The deadline is at risk."
+        },
+        {
+          "word": "mitigate",
+          "meaningTh": "ลดผลกระทบ / บรรเทา",
+          "example": "We can mitigate the risk with a backup plan."
+        },
+        {
+          "word": "trade-off",
+          "meaningTh": "การได้อย่างเสียอย่าง",
+          "example": "The trade-off is a higher cost."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "bottom line",
+          "right": "ข้อสรุปสำคัญ"
+        },
+        {
+          "id": "p2",
+          "left": "at risk",
+          "right": "มีความเสี่ยง"
+        },
+        {
+          "id": "p3",
+          "left": "mitigate",
+          "right": "ลดผลกระทบ / บรรเทา"
+        },
+        {
+          "id": "p4",
+          "left": "trade-off",
+          "right": "การได้อย่างเสียอย่าง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-memo",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the memo and answer.",
+      "question": "Memo: \"Option A keeps the launch date but raises costs by 5%. Option B saves money but delays the launch by a month, and two retail partners have said they would not wait.\" Why is Option B risky?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is more expensive"
+        },
+        {
+          "id": "b",
+          "text": "Partners might leave"
+        },
+        {
+          "id": "c",
+          "text": "It needs a new supplier"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ดูประโยคหลังคำว่า and two retail partners"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "In short, the launch is at risk unless we act today.",
+      "hintTh": "In short, + ข้อสรุป + unless + เงื่อนไข"
+    },
+    {
+      "order": 6,
+      "id": "write-brief",
+      "type": "WriteResponse",
+      "instruction": "Write a two-sentence briefing for the board: the issue and your recommendation.",
+      "prompt": "Your app's sign-ups dropped 20% after a price change. Brief the board.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ข้อสรุป/ประเด็น",
+          "any": [
+            "in short",
+            "the bottom line",
+            "the key issue",
+            "sign-ups",
+            "dropped",
+            "fell",
+            "decreased"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ตัวเลข",
+          "any": [
+            "20",
+            "twenty",
+            "percent"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ข้อเสนอแนะ",
+          "any": [
+            "i recommend",
+            "i'd recommend",
+            "we recommend",
+            "i suggest",
+            "i propose",
+            "we should"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความเสี่ยง/เงื่อนไข",
+          "any": [
+            "risk",
+            "although",
+            "however",
+            "trade-off",
+            "cost",
+            "unless",
+            "while"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "In short, sign-ups fell 20% after the price change. I recommend a cheaper starter plan, although it may lower revenue per user.",
+        "The key issue is a 20 percent drop in sign-ups. We should test a lower price for one month; the risk is a short-term loss in revenue."
+      ],
+      "sampleAnswer": "In short, sign-ups dropped 20% after the price change. I recommend testing a cheaper starter plan for a month; the main risk is lower revenue per user.",
+      "hintTh": "ข้อสรุป + ตัวเลข + I recommend ... + ความเสี่ยง"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Maya: choose a reply or type your own.",
+      "npcCode": "EXEC_MAYA",
+      "scenario": "Maya calls you from the airport between meetings about the supplier delay.",
+      "goalTh": "ตอบผู้บริหารแบบกระชับ: ข้อสรุป ความมั่นใจ และข้อเสนอพร้อมความเสี่ยง",
+      "turns": [
+        {
+          "id": "headline",
+          "npcLine": "I've only got a minute. Where are we with the supplier?",
+          "npcLineTh": "มีเวลาแค่นาทีเดียว เรื่องผู้ขายถึงไหนแล้ว",
+          "hintTh": "ขึ้นต้นด้วยข้อสรุป: In short, ... which means ...",
+          "choices": [
+            "In short, they're three weeks late, which puts the launch at risk.",
+            "Let me start from the beginning of the contract.",
+            "Everything is fine, don't worry."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อสรุป",
+              "any": [
+                "in short",
+                "basically",
+                "the bottom line",
+                "to summarise",
+                "headline"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ผลกระทบ",
+              "any": [
+                "late",
+                "delay",
+                "delayed",
+                "at risk",
+                "behind",
+                "risk"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "The bottom line is that the delay puts our launch at risk."
+          ],
+          "sampleAnswer": "In short, they're three weeks late, which puts the launch at risk."
+        },
+        {
+          "id": "confidence",
+          "npcLine": "Are you sure about three weeks?",
+          "npcLineTh": "แน่ใจเรื่องสามสัปดาห์ไหม",
+          "hintTh": "บอกความมั่นใจอย่างมีเงื่อนไข: fairly confident, although ...",
+          "choices": [
+            "Fairly confident, although shipping could add a few days.",
+            "Absolutely, there's no chance it changes.",
+            "I don't know."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ระดับความมั่นใจ",
+              "any": [
+                "fairly",
+                "quite",
+                "reasonably",
+                "mostly",
+                "likely",
+                "probably",
+                "confident"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เงื่อนไข/ข้อยกเว้น",
+              "any": [
+                "although",
+                "though",
+                "but",
+                "however",
+                "unless",
+                "could",
+                "might"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "Reasonably confident, but it might slip if customs is slow."
+          ],
+          "sampleAnswer": "Fairly confident, although shipping could add a few days."
+        },
+        {
+          "id": "decision",
+          "npcLine": "Give me one recommendation.",
+          "npcLineTh": "ขอข้อเสนอเดียว",
+          "hintTh": "เสนอทางเดียว + ความเสี่ยง: I'd recommend ...; the risk is ...",
+          "choices": [
+            "I'd recommend moving part of the order to the backup supplier; the risk is a small cost increase.",
+            "There are many options.",
+            "You decide."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "i'd recommend",
+                "i would recommend",
+                "i recommend",
+                "i suggest",
+                "i propose",
+                "we should"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ความเสี่ยง/ต้นทุน",
+              "any": [
+                "risk",
+                "cost",
+                "trade-off",
+                "downside",
+                "price"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I suggest switching some orders to our backup supplier, with the downside of a higher price."
+          ],
+          "sampleAnswer": "I'd recommend moving part of the order to the backup supplier; the risk is a small cost increase."
+        }
+      ],
+      "closingLine": "Perfect. That's exactly what I needed.",
+      "closingLineTh": "เยี่ยม นี่แหละที่ต้องการ"
+    }
+  ]
+}

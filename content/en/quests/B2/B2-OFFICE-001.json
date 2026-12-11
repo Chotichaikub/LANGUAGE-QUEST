@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 38,
   "questCode": "B2-OFFICE-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -140,7 +140,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "Could we come back to that point at the end?",
-      "hintTh": "Could we + come back to + that point + at the end?"
+      "hintTh": "รูปประโยค: Could we + come back to + that point + at the end?"
     },
     {
       "order": 6,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 48,
   "questCode": "B2-BIZ-004",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -99,7 +99,7 @@
       ],
       "correctOptionId": "b",
       "mistakeType": "Comprehension",
-      "hintTh": "Phase 2 (optional) ... separate quote"
+      "hintTh": "รูปประโยค: Phase 2 (optional) ... separate quote"
     },
     {
       "order": 4,
@@ -107,7 +107,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "If we add it to phase two, we can offer a discount.",
-      "hintTh": "If we + ..., we can + ..."
+      "hintTh": "รูปประโยค: If we + ..., we can + ..."
     },
     {
       "order": 5,

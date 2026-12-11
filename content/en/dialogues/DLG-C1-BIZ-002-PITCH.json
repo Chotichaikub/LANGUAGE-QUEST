@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-BIZ-002-PITCH",
+  "npcCode": "BOARD_HUGO",
+  "questCode": "C1-BIZ-002",
+  "levelCode": "C1",
+  "title": "Board Pitch",
+  "sortOrder": 7,
+  "startNodeId": "pitch",
+  "nodes": [
+    {
+      "id": "pitch",
+      "text": "You have the floor. Why should we enter Vietnam now?",
+      "translationTh": "เชิญเลย ทำไมเราควรเข้าตลาดเวียดนามตอนนี้",
+      "hintTh": "โครงสร้าง: โอกาส + หลักฐาน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because demand there grew 30% last year and none of our competitors has a local partner yet.",
+          "translationTh": "เพราะความต้องการโต 30% เมื่อปีที่แล้ว และยังไม่มีคู่แข่งรายไหนมีพันธมิตรท้องถิ่น",
+          "quality": "best",
+          "feedbackTh": "เหตุผลพร้อมหลักฐานและข้อได้เปรียบ",
+          "next": "tough"
+        },
+        {
+          "id": "b",
+          "text": "Because it's a nice country.",
+          "translationTh": "เพราะเป็นประเทศที่ดี",
+          "quality": "poor",
+          "feedbackTh": "ไม่ใช่เหตุผลทางธุรกิจ",
+          "next": "pitch"
+        },
+        {
+          "id": "c",
+          "text": "The market is growing.",
+          "translationTh": "ตลาดกำลังโต",
+          "quality": "ok",
+          "feedbackTh": "ถูกทาง ลองเพิ่มตัวเลขหรือข้อได้เปรียบ",
+          "next": "tough"
+        }
+      ]
+    },
+    {
+      "id": "tough",
+      "text": "Frankly, our last expansion failed. Why would this be different?",
+      "translationTh": "พูดตรง ๆ การขยายครั้งก่อนล้มเหลว ครั้งนี้จะต่างยังไง",
+      "hintTh": "ยอมรับและตอบด้วยบทเรียน ไม่ตั้งรับ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a fair challenge. Last time we went alone; this time we'd start with a local partner and a small pilot.",
+          "translationTh": "เป็นคำถามที่สมเหตุสมผล ครั้งก่อนเราทำเอง ครั้งนี้จะเริ่มกับพันธมิตรท้องถิ่นและโครงการนำร่อง",
+          "quality": "best",
+          "feedbackTh": "ยอมรับและแสดงบทเรียนที่ได้ ยอดเยี่ยม",
+          "next": "ask"
+        },
+        {
+          "id": "b",
+          "text": "That wasn't my fault.",
+          "translationTh": "นั่นไม่ใช่ความผิดฉัน",
+          "quality": "poor",
+          "feedbackTh": "ตั้งรับ ไม่ตอบคำถาม",
+          "next": "tough"
+        },
+        {
+          "id": "c",
+          "text": "It will be different.",
+          "translationTh": "ครั้งนี้จะต่าง",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกว่าต่างอย่างไร",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "text": "And what exactly do you need from us?",
+      "translationTh": "แล้วต้องการอะไรจากเรา",
+      "hintTh": "ปิดด้วยคำขอที่ชัดเจน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Approval for a six-month pilot with a budget of two million baht, reviewed against clear targets.",
+          "translationTh": "อนุมัติโครงการนำร่องหกเดือน งบสองล้านบาท โดยประเมินจากเป้าหมายชัดเจน",
+          "quality": "best",
+          "feedbackTh": "คำขอชัด มีขอบเขตและการวัดผล",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Your support.",
+          "translationTh": "การสนับสนุนของคุณ",
+          "quality": "ok",
+          "feedbackTh": "กว้างไป ลองระบุงบและระยะเวลา",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Everything.",
+          "translationTh": "ทุกอย่าง",
+          "quality": "poor",
+          "feedbackTh": "คำขอไม่ชัดเจน",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "A measured plan. We'll vote on it next week.",
+      "translationTh": "แผนที่รอบคอบ จะลงมติสัปดาห์หน้า",
+      "end": true
+    }
+  ]
+}

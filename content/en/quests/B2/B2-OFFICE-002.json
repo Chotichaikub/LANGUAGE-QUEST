@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 39,
   "questCode": "B2-OFFICE-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -190,7 +190,7 @@
         "That's a fair point about costs. However, I'm worried we will lose good staff. Could we do online training instead?"
       ],
       "sampleAnswer": "I understand we need to cut costs, but I'm concerned that cancelling training will hurt quality. What if we reduce the budget by half instead?",
-      "hintTh": "I understand ... but ... + What if we ...?"
+      "hintTh": "รูปประโยค: I understand ... but ... + What if we ...?"
     }
   ]
 }

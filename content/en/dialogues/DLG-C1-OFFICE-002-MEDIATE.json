@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-OFFICE-002-MEDIATE",
+  "npcCode": "COLLEAGUE_DAN",
+  "questCode": "C1-OFFICE-002",
+  "levelCode": "C1",
+  "title": "Mediation",
+  "sortOrder": 13,
+  "startNodeId": "vent",
+  "nodes": [
+    {
+      "id": "vent",
+      "text": "Honestly, the designers keep missing deadlines and I'm tired of covering for them.",
+      "translationTh": "พูดตรง ๆ ทีมออกแบบส่งงานช้าตลอด ฉันเหนื่อยที่ต้องคอยตามแก้",
+      "hintTh": "รับฟังและสะท้อนความรู้สึกโดยไม่ตัดสิน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It sounds like the delays are putting a lot of pressure on you.",
+          "translationTh": "ฟังดูเหมือนความล่าช้าทำให้คุณกดดันมาก",
+          "quality": "best",
+          "feedbackTh": "สะท้อนความรู้สึกโดยไม่ตำหนิใคร",
+          "next": "reframe"
+        },
+        {
+          "id": "b",
+          "text": "Yes, the designers are terrible.",
+          "translationTh": "ใช่ ทีมออกแบบแย่มาก",
+          "quality": "poor",
+          "feedbackTh": "เข้าข้างฝ่ายเดียวทำให้ความขัดแย้งแรงขึ้น",
+          "next": "vent"
+        },
+        {
+          "id": "c",
+          "text": "Calm down, Dan.",
+          "translationTh": "ใจเย็น ๆ แดน",
+          "quality": "poor",
+          "feedbackTh": "การบอกให้ใจเย็นมักทำให้รู้สึกไม่ได้รับการรับฟัง",
+          "next": "vent"
+        }
+      ]
+    },
+    {
+      "id": "reframe",
+      "text": "Exactly. So what are we going to do about it?",
+      "translationTh": "ใช่เลย แล้วเราจะทำยังไงกับเรื่องนี้",
+      "hintTh": "เปลี่ยนเป็นเป้าหมายร่วม: We both want ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "We all want the release to be on time, so let's find out where the work gets stuck.",
+          "translationTh": "เราทุกคนอยากให้ออกตรงเวลา งั้นมาหาว่างานติดขัดตรงไหน",
+          "quality": "best",
+          "feedbackTh": "เปลี่ยนจากโทษกันเป็นเป้าหมายร่วม ยอดเยี่ยม",
+          "next": "next"
+        },
+        {
+          "id": "b",
+          "text": "Let's report them to the manager.",
+          "translationTh": "ไปฟ้องผู้จัดการกัน",
+          "quality": "ok",
+          "feedbackTh": "อาจจำเป็นภายหลัง แต่ลองแก้ร่วมกันก่อน",
+          "next": "next"
+        },
+        {
+          "id": "c",
+          "text": "Nothing. It's not my problem.",
+          "translationTh": "ไม่ทำอะไร ไม่ใช่ปัญหาของฉัน",
+          "quality": "poor",
+          "feedbackTh": "ผู้ไกล่เกลี่ยต้องช่วยหาทางออก",
+          "next": "reframe"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "text": "Fine. What would you propose?",
+      "translationTh": "ก็ได้ แล้วเสนออะไร",
+      "hintTh": "เสนอขั้นตอนที่เป็นรูปธรรมและยุติธรรม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "How about a short weekly check-in with both teams, and we agree on hand-off dates together?",
+          "translationTh": "ประชุมสั้น ๆ ทุกสัปดาห์กับทั้งสองทีม แล้วตกลงวันส่งต่องานร่วมกันดีไหม",
+          "quality": "best",
+          "feedbackTh": "ข้อเสนอที่ทั้งสองฝ่ายมีส่วนร่วม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Designers should work weekends.",
+          "translationTh": "ทีมออกแบบควรทำงานวันหยุด",
+          "quality": "poor",
+          "feedbackTh": "ไม่ยุติธรรมและไม่แก้ต้นเหตุ",
+          "next": "next"
+        },
+        {
+          "id": "c",
+          "text": "Maybe more meetings.",
+          "translationTh": "อาจประชุมมากขึ้น",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกให้ชัดว่าประชุมแบบไหน เพื่ออะไร",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "OK, that sounds fair. I'll give it a try.",
+      "translationTh": "โอเค ฟังดูยุติธรรม จะลองดู",
+      "end": true
+    }
+  ]
+}

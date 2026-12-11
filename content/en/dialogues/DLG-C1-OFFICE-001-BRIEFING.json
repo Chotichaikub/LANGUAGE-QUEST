@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-OFFICE-001-BRIEFING",
+  "npcCode": "EXEC_MAYA",
+  "questCode": "C1-OFFICE-001",
+  "levelCode": "C1",
+  "title": "Five-Minute Briefing",
+  "sortOrder": 12,
+  "startNodeId": "bottom",
+  "nodes": [
+    {
+      "id": "bottom",
+      "text": "I've got five minutes. What's the headline?",
+      "translationTh": "ฉันมีเวลาห้านาที ใจความสำคัญคืออะไร",
+      "hintTh": "เริ่มด้วยข้อสรุป (bottom line) ก่อนรายละเอียด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In short, our main supplier is three weeks late, which puts the March launch at risk.",
+          "translationTh": "สรุปสั้น ๆ ผู้ขายหลักช้าไปสามสัปดาห์ ทำให้การเปิดตัวเดือนมีนาคมมีความเสี่ยง",
+          "quality": "best",
+          "feedbackTh": "ขึ้นต้นด้วยข้อสรุปและผลกระทบ เหมาะกับผู้บริหาร",
+          "next": "detail"
+        },
+        {
+          "id": "b",
+          "text": "Well, it started last October when we signed the contract...",
+          "translationTh": "คือ เริ่มจากเดือนตุลาคมที่เราเซ็นสัญญา...",
+          "quality": "poor",
+          "feedbackTh": "เล่ายาวตามลำดับเวลา ผู้บริหารต้องการข้อสรุปก่อน",
+          "next": "bottom"
+        },
+        {
+          "id": "c",
+          "text": "There's a supplier problem.",
+          "translationTh": "มีปัญหาเรื่องผู้ขาย",
+          "quality": "ok",
+          "feedbackTh": "ถูกทาง แต่ควรบอกผลกระทบด้วย",
+          "next": "detail"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "text": "How confident are you in that estimate?",
+      "translationTh": "มั่นใจตัวเลขนั้นแค่ไหน",
+      "hintTh": "บอกระดับความมั่นใจพร้อมเหตุผล (hedging)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fairly confident: they've confirmed the delay in writing, though shipping could add a few days.",
+          "translationTh": "ค่อนข้างมั่นใจ เขายืนยันเป็นลายลักษณ์อักษร แต่การขนส่งอาจเพิ่มอีกไม่กี่วัน",
+          "quality": "best",
+          "feedbackTh": "บอกความมั่นใจอย่างมีเงื่อนไข ชัดเจนและซื่อตรง",
+          "next": "recommend"
+        },
+        {
+          "id": "b",
+          "text": "100% sure. Nothing can go wrong.",
+          "translationTh": "มั่นใจ 100% ไม่มีอะไรผิดพลาดได้",
+          "quality": "poor",
+          "feedbackTh": "มั่นใจเกินจริง ผู้บริหารจะไม่เชื่อ",
+          "next": "detail"
+        },
+        {
+          "id": "c",
+          "text": "I think so.",
+          "translationTh": "คิดว่าใช่",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกเหตุผลที่มั่นใจด้วย",
+          "next": "recommend"
+        }
+      ]
+    },
+    {
+      "id": "recommend",
+      "text": "So what do you recommend?",
+      "translationTh": "แล้วแนะนำอะไร",
+      "hintTh": "เสนอทางเดียว + ความเสี่ยง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd recommend switching 40% of the order to our backup supplier; the main risk is a 5% cost increase.",
+          "translationTh": "แนะนำให้ย้าย 40% ของคำสั่งซื้อไปผู้ขายสำรอง ความเสี่ยงหลักคือต้นทุนเพิ่ม 5%",
+          "quality": "best",
+          "feedbackTh": "ข้อเสนอชัดพร้อมความเสี่ยง ตัดสินใจได้ทันที",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "We could do many things. What do you think?",
+          "translationTh": "เราทำได้หลายอย่าง คุณคิดว่าไง",
+          "quality": "poor",
+          "feedbackTh": "ผู้บริหารต้องการคำแนะนำจากคุณ",
+          "next": "recommend"
+        },
+        {
+          "id": "c",
+          "text": "Maybe use the backup supplier.",
+          "translationTh": "อาจใช้ผู้ขายสำรอง",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกขอบเขตและความเสี่ยงด้วย",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Clear. Send me two lines in writing and I'll take it to the board.",
+      "translationTh": "ชัดเจน ส่งสรุปสองบรรทัดมา แล้วฉันจะนำเข้าบอร์ด",
+      "end": true
+    }
+  ]
+}

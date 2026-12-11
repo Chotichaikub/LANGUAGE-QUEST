@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-CAREER-001-LEADER",
+  "npcCode": "RECRUITER_PRIYA",
+  "questCode": "C1-CAREER-001",
+  "levelCode": "C1",
+  "title": "Leadership Interview",
+  "sortOrder": 6,
+  "startNodeId": "style",
+  "nodes": [
+    {
+      "id": "style",
+      "text": "How would you describe your leadership style?",
+      "translationTh": "คุณจะอธิบายสไตล์การเป็นผู้นำของคุณว่าอย่างไร",
+      "hintTh": "บอกสไตล์ + ตัวอย่างสั้น ๆ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd say I lead by coaching: I set clear goals and then give people room to solve problems their way.",
+          "translationTh": "คิดว่าเป็นแบบโค้ช ตั้งเป้าหมายชัดแล้วให้อิสระในการแก้ปัญหา",
+          "quality": "best",
+          "feedbackTh": "บอกสไตล์และวิธีปฏิบัติชัดเจน",
+          "next": "decision"
+        },
+        {
+          "id": "b",
+          "text": "I'm the boss, so people do what I say.",
+          "translationTh": "ฉันเป็นหัวหน้า ทุกคนต้องทำตาม",
+          "quality": "poor",
+          "feedbackTh": "ฟังดูเผด็จการ ไม่เหมาะกับการสัมภาษณ์",
+          "next": "style"
+        },
+        {
+          "id": "c",
+          "text": "I'm friendly.",
+          "translationTh": "ฉันเป็นมิตร",
+          "quality": "ok",
+          "feedbackTh": "ลองอธิบายเพิ่มว่าเป็นผู้นำอย่างไร",
+          "next": "decision"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "text": "Tell me about a difficult decision you had to make.",
+      "translationTh": "เล่าถึงการตัดสินใจที่ยาก",
+      "hintTh": "สถานการณ์ + ทางเลือก + เหตุผล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I once had to cancel a project my team loved, because the data showed customers didn't need it. I explained the numbers openly.",
+          "translationTh": "ครั้งหนึ่งต้องยกเลิกโปรเจกต์ที่ทีมชอบ เพราะข้อมูลบอกว่าลูกค้าไม่ต้องการ และอธิบายตัวเลขอย่างเปิดเผย",
+          "quality": "best",
+          "feedbackTh": "เหตุผลจากข้อมูลและการสื่อสารอย่างโปร่งใส",
+          "next": "reflect"
+        },
+        {
+          "id": "b",
+          "text": "I never have difficult decisions.",
+          "translationTh": "ไม่เคยมีการตัดสินใจที่ยาก",
+          "quality": "poor",
+          "feedbackTh": "ฟังดูไม่จริงหรือไม่มีประสบการณ์",
+          "next": "decision"
+        },
+        {
+          "id": "c",
+          "text": "I chose a new supplier.",
+          "translationTh": "ฉันเลือกผู้ขายใหม่",
+          "quality": "ok",
+          "feedbackTh": "ลองเล่าเหตุผลและผลลัพธ์",
+          "next": "reflect"
+        }
+      ]
+    },
+    {
+      "id": "reflect",
+      "text": "Looking back, would you do anything differently?",
+      "translationTh": "มองย้อนกลับไป จะทำอะไรต่างไปไหม",
+      "hintTh": "สะท้อนคิดด้วย I would have ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I would have involved the team earlier, so the decision felt less like a surprise.",
+          "translationTh": "น่าจะให้ทีมมีส่วนร่วมเร็วกว่านี้ จะได้ไม่รู้สึกว่าเป็นเรื่องกะทันหัน",
+          "quality": "best",
+          "feedbackTh": "ใช้ would have ได้ถูกต้องและสะท้อนคิดอย่างจริงใจ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, I was perfect.",
+          "translationTh": "ไม่ ฉันทำได้สมบูรณ์แบบ",
+          "quality": "poor",
+          "feedbackTh": "ไม่แสดงการเรียนรู้",
+          "next": "reflect"
+        },
+        {
+          "id": "c",
+          "text": "Maybe talk more.",
+          "translationTh": "อาจคุยมากขึ้น",
+          "quality": "ok",
+          "feedbackTh": "ลองใช้ I would have ... ให้ชัด",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Thoughtful answers. I'll pass them to the hiring panel.",
+      "translationTh": "คำตอบรอบคอบ จะส่งต่อให้คณะกรรมการ",
+      "end": true
+    }
+  ]
+}

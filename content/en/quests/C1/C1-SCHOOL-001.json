@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "questId": 56,
+  "questCode": "C1-SCHOOL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Writing",
+  "title": "Evaluate Complex Arguments",
+  "description": "Analyse a claim: evidence, assumptions and bias.",
+  "scenario": {
+    "location": "Classroom",
+    "npcRole": "Professor",
+    "npcCode": "PROFESSOR_ADA",
+    "context": "Prof. Ada's seminar examines an article claiming that social media makes teenagers less happy."
+  },
+  "objectives": [
+    "Separate claim from evidence",
+    "Spot an assumption or bias",
+    "Write a balanced evaluation"
+  ],
+  "skills": [
+    "Reading",
+    "Writing",
+    "Grammar",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "B2-BIZ-004"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 7,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Prof. Ada.",
+      "npcCode": "PROFESSOR_ADA",
+      "dialogueCode": "DLG-C1-SCHOOL-001-SEMINAR"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for critical thinking.",
+      "words": [
+        {
+          "word": "claim",
+          "meaningTh": "ข้ออ้าง",
+          "example": "The claim is not supported."
+        },
+        {
+          "word": "correlation",
+          "meaningTh": "ความสัมพันธ์ (ทางสถิติ)",
+          "example": "A correlation is not proof of cause."
+        },
+        {
+          "word": "assumption",
+          "meaningTh": "สมมติฐาน / สิ่งที่ถือว่าจริงไปก่อน",
+          "example": "The argument rests on an assumption."
+        },
+        {
+          "word": "bias",
+          "meaningTh": "อคติ",
+          "example": "Funding can create bias."
+        },
+        {
+          "word": "on balance",
+          "meaningTh": "เมื่อพิจารณาโดยรวม",
+          "example": "On balance, the argument is weak."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "claim",
+          "right": "ข้ออ้าง"
+        },
+        {
+          "id": "p2",
+          "left": "correlation",
+          "right": "ความสัมพันธ์ (ทางสถิติ)"
+        },
+        {
+          "id": "p3",
+          "left": "assumption",
+          "right": "สมมติฐาน / สิ่งที่ถือว่าจริงไปก่อน"
+        },
+        {
+          "id": "p4",
+          "left": "bias",
+          "right": "อคติ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-argument",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the argument and answer.",
+      "question": "Argument: \"Students who eat breakfast get better grades. Therefore, schools should give every student breakfast to raise grades.\" What is the hidden assumption?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Breakfast is cheap"
+        },
+        {
+          "id": "b",
+          "text": "Eating breakfast causes the better grades"
+        },
+        {
+          "id": "c",
+          "text": "All students like breakfast"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Therefore ... สมมติว่าอะไรเป็นสาเหตุ?"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "On balance, the evidence does not support the claim.",
+      "hintTh": "รูปประโยค: On balance, + the evidence + does not support + ..."
+    },
+    {
+      "order": 6,
+      "id": "evaluate",
+      "type": "WriteResponse",
+      "instruction": "Evaluate this claim in 3–4 sentences: 'Cities with more cafes are richer, so opening cafes makes cities rich.'",
+      "prompt": "State the claim, evaluate the evidence, point out an assumption, and conclude.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ระบุข้ออ้าง",
+          "any": [
+            "claims",
+            "the claim",
+            "argues",
+            "suggests",
+            "the author"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสัมพันธ์ ≠ เหตุผล",
+          "any": [
+            "correlation",
+            "doesn't prove",
+            "does not prove",
+            "cause",
+            "causation",
+            "the other way"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "สมมติฐาน/ปัจจัยอื่น",
+          "any": [
+            "assumption",
+            "assumes",
+            "other factors",
+            "instead",
+            "income",
+            "because people"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สรุป",
+          "any": [
+            "on balance",
+            "overall",
+            "therefore",
+            "in conclusion",
+            "weak",
+            "not convincing"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "The claim is that cafes make cities rich. However, this is only a correlation and doesn't prove cause; it assumes the cafes come first, when richer people may simply buy more coffee. On balance, the argument is weak.",
+        "The author argues that opening cafes creates wealth. This confuses correlation with causation, and other factors like income explain both. Overall, the claim is not convincing."
+      ],
+      "sampleAnswer": "The claim is that opening cafes makes cities rich. However, the evidence shows only a correlation, and it assumes cafes cause wealth, when richer residents may simply spend more. On balance, the argument is weak.",
+      "hintTh": "รูปประโยค: claim + correlation ≠ cause + assumption + On balance, ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Prof. Ada: choose a reply or type your own.",
+      "npcCode": "PROFESSOR_ADA",
+      "scenario": "Prof. Ada tests your reasoning one-on-one after the seminar.",
+      "goalTh": "วิเคราะห์ข้อโต้แย้ง: แยกเหตุผล หาสมมติฐาน และสรุปอย่างสมดุล",
+      "turns": [
+        {
+          "id": "correlation",
+          "npcLine": "A study finds that people who own dogs live longer. So should everyone buy a dog?",
+          "npcLineTh": "งานวิจัยพบว่าคนเลี้ยงสุนัขอายุยืนกว่า ทุกคนควรซื้อสุนัขไหม",
+          "hintTh": "ชี้ว่าเป็นความสัมพันธ์ ไม่ใช่เหตุ",
+          "choices": [
+            "Not necessarily; it's a correlation, and dog owners may simply be more active.",
+            "Yes, dogs make you live longer.",
+            "I prefer cats."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ไม่จำเป็น/ตั้งคำถาม",
+              "any": [
+                "not necessarily",
+                "not always",
+                "doesn't prove",
+                "does not prove",
+                "be careful",
+                "not so fast"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ความสัมพันธ์/ปัจจัยอื่น",
+              "any": [
+                "correlation",
+                "cause",
+                "other factors",
+                "more active",
+                "healthier",
+                "may",
+                "might"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "That doesn't prove dogs are the cause; healthier people might be more likely to own one."
+          ],
+          "sampleAnswer": "Not necessarily; it's a correlation, and dog owners may simply be more active."
+        },
+        {
+          "id": "source",
+          "npcLine": "The study was paid for by a pet food company. Does that matter?",
+          "npcLineTh": "งานวิจัยได้ทุนจากบริษัทอาหารสัตว์ มีผลไหม",
+          "hintTh": "ตั้งข้อสังเกตเรื่องอคติอย่างรอบคอบ (ไม่ด่วนสรุป)",
+          "choices": [
+            "It doesn't make it false, but it suggests possible bias, so I'd look for independent studies.",
+            "No, money never matters.",
+            "Yes, so it's definitely a lie."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ไม่ด่วนสรุป",
+              "any": [
+                "doesn't make it false",
+                "not necessarily",
+                "doesn't mean",
+                "possible",
+                "might",
+                "could"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "อคติ/ตรวจสอบเพิ่ม",
+              "any": [
+                "bias",
+                "independent",
+                "other studies",
+                "check",
+                "conflict of interest"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "It could create a conflict of interest, so I'd check independent research before trusting it."
+          ],
+          "sampleAnswer": "It doesn't make it false, but it suggests possible bias, so I'd look for independent studies."
+        },
+        {
+          "id": "conclusion",
+          "npcLine": "So what's your overall judgement?",
+          "npcLineTh": "สรุปแล้วตัดสินโดยรวมว่าอย่างไร",
+          "hintTh": "สรุปอย่างสมดุล: On balance, ...",
+          "choices": [
+            "On balance, the claim is interesting but not proven without independent, controlled research.",
+            "Buy dogs.",
+            "No idea."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สรุปโดยรวม",
+              "any": [
+                "on balance",
+                "overall",
+                "in conclusion",
+                "all things considered"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ข้อสรุปที่สมดุล",
+              "any": [
+                "not proven",
+                "weak",
+                "interesting but",
+                "more research",
+                "independent",
+                "needs"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Overall, it's an interesting finding, but it needs more research before we accept it."
+          ],
+          "sampleAnswer": "On balance, the claim is interesting but not proven without independent, controlled research."
+        }
+      ],
+      "closingLine": "A careful, balanced answer. Well done.",
+      "closingLineTh": "คำตอบรอบคอบและสมดุล ทำได้ดีมาก"
+    }
+  ]
+}
