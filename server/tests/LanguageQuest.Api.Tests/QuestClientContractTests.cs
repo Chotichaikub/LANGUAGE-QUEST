@@ -201,6 +201,20 @@ public sealed class QuestClientContractTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task Account_can_be_deleted_with_the_unity_body()
+    {
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            var wrong = await client.PostAsync("/api/v1/players/me/delete", JsonUtilityBody(new DeleteAccountRequestData { password = "nope" }), Ct);
+            Assert.Equal(401, (int)wrong.StatusCode);
+            var ok = await client.PostAsync("/api/v1/players/me/delete", JsonUtilityBody(new DeleteAccountRequestData { password = "Passw0rd!" }), Ct);
+            Assert.Equal(204, (int)ok.StatusCode);
+            Assert.Equal("ลบบัญชีและข้อมูลทั้งหมดแล้ว", LanguageQuest.Client.Settings.GameSettings.DeleteResultTh((long)ok.StatusCode));
+        }
+    }
+
     private static async Task<T> Read<T>(HttpResponseMessage response)
     {
         var text = await response.Content.ReadAsStringAsync(Ct);

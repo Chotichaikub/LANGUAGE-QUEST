@@ -164,6 +164,7 @@ namespace LanguageQuest.Client.Editor
             var settingsController = dialogueGo.AddComponent<SettingsController>();
             SetReference(settingsController, "dialogue", dialogue);
             SetReference(settingsController, "panel", panel);
+            SetReference(settingsController, "settings", AssetDatabase.LoadAssetAtPath<ApiClientSettings>(BootSceneCreator.SettingsPath)); // M2.7 delete account
 
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

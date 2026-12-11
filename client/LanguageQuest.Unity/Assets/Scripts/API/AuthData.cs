@@ -16,6 +16,13 @@ namespace LanguageQuest.Client.Api
         public string password;
     }
 
+    /// <summary>Body of POST /players/me/delete (M2.7 privacy): the password confirms deleting everything.</summary>
+    [Serializable]
+    public sealed class DeleteAccountRequestData
+    {
+        public string password;
+    }
+
     [Serializable]
     public sealed class RegisterRequestData
     {
