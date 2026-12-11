@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "questId": 35,
+  "questCode": "B1-CAREER-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_CENTER",
+  "questType": "Speaking",
+  "title": "Describe Your Skills",
+  "description": "Describe your skills with real examples.",
+  "scenario": {
+    "location": "Career center",
+    "npcRole": "Recruiter",
+    "npcCode": "RECRUITER_PRIYA",
+    "context": "Priya at the career center helps you prepare for job applications."
+  },
+  "objectives": [
+    "Name your strengths",
+    "Support each skill with an example",
+    "Say what you want to improve"
+  ],
+  "skills": [
+    "Speaking",
+    "Vocabulary",
+    "Grammar",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B1-SCHOOL-002"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Priya.",
+      "npcCode": "RECRUITER_PRIYA",
+      "dialogueCode": "DLG-B1-CAREER-001-SKILLS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for skills.",
+      "words": [
+        {
+          "word": "strength",
+          "meaningTh": "จุดแข็ง",
+          "example": "Teamwork is one of my strengths."
+        },
+        {
+          "word": "organised",
+          "meaningTh": "มีระเบียบ / จัดการเป็นระบบ",
+          "example": "She is very organised."
+        },
+        {
+          "word": "reliable",
+          "meaningTh": "ไว้ใจได้",
+          "example": "My manager says I'm reliable."
+        },
+        {
+          "word": "for example",
+          "meaningTh": "ตัวอย่างเช่น",
+          "example": "For example, I led a project."
+        },
+        {
+          "word": "improve",
+          "meaningTh": "พัฒนา / ปรับปรุง",
+          "example": "I want to improve my writing."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "strength",
+          "right": "จุดแข็ง"
+        },
+        {
+          "id": "p2",
+          "left": "organised",
+          "right": "มีระเบียบ / จัดการเป็นระบบ"
+        },
+        {
+          "id": "p3",
+          "left": "reliable",
+          "right": "ไว้ใจได้"
+        },
+        {
+          "id": "p4",
+          "left": "improve",
+          "right": "พัฒนา / ปรับปรุง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-ad",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the job ad and answer.",
+      "question": "Job ad: \"Junior Event Assistant. You are organised, friendly and good with numbers. Experience with social media is a plus.\" Which skill is NOT required but helpful?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Being organised"
+        },
+        {
+          "id": "b",
+          "text": "Being good with numbers"
+        },
+        {
+          "id": "c",
+          "text": "Social media experience"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "a plus = ถ้ามีจะดี (ไม่บังคับ)"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "For example, I managed the budget for our school festival.",
+      "hintTh": "For example, + I + กริยาอดีต + ..."
+    },
+    {
+      "order": 6,
+      "id": "describe-skill",
+      "type": "SpeakResponse",
+      "instruction": "Describe one of your skills and give a real example (say it or type it).",
+      "prompt": "What is one of your strengths? Give an example.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกทักษะ",
+          "any": [
+            "i'm good at",
+            "i am good at",
+            "good at",
+            "my strength",
+            "one of my strengths",
+            "i can",
+            "skill",
+            "i'm organised",
+            "i'm reliable"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ยกตัวอย่าง",
+          "any": [
+            "for example",
+            "for instance",
+            "once",
+            "last year",
+            "when i"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เหตุการณ์จริง (อดีต)",
+          "any": [
+            "organised",
+            "managed",
+            "led",
+            "helped",
+            "worked",
+            "created",
+            "planned",
+            "solved",
+            "made",
+            "taught",
+            "fixed",
+            "built",
+            "ran"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm good at solving problems. For example, last year I fixed our club's website when it crashed.",
+        "One of my strengths is teamwork. For instance, I led a group project and we got the best grade."
+      ],
+      "sampleAnswer": "One of my strengths is organisation. For example, last year I planned our class trip for 40 students and managed the budget.",
+      "hintTh": "ทักษะ + For example, + สิ่งที่เคยทำ (past simple)"
+    }
+  ]
+}

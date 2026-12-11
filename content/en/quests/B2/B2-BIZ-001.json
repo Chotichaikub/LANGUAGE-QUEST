@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "questId": 42,
+  "questCode": "B2-BIZ-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "Listening",
+  "title": "Understand a Client Brief",
+  "description": "Ask the right questions and confirm the scope of a project.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Client",
+    "npcCode": "CLIENT_ARIA",
+    "context": "Aria, a new client, wants a website for her bakery chain."
+  },
+  "objectives": [
+    "Ask about goals, audience, budget and deadline",
+    "Paraphrase to check understanding",
+    "Confirm what is in and out of scope"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-004"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Aria.",
+      "npcCode": "CLIENT_ARIA",
+      "dialogueCode": "DLG-B2-BIZ-001-BRIEF"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for client briefs.",
+      "words": [
+        {
+          "word": "brief",
+          "meaningTh": "รายละเอียดความต้องการงาน",
+          "example": "Let's go through the brief."
+        },
+        {
+          "word": "scope",
+          "meaningTh": "ขอบเขตงาน",
+          "example": "That's outside the scope."
+        },
+        {
+          "word": "target audience",
+          "meaningTh": "กลุ่มเป้าหมาย",
+          "example": "Who is the target audience?"
+        },
+        {
+          "word": "requirement",
+          "meaningTh": "ข้อกำหนด / ความต้องการ",
+          "example": "What are the main requirements?"
+        },
+        {
+          "word": "quote",
+          "meaningTh": "ใบเสนอราคา / เสนอราคา",
+          "example": "We'll send a quote tomorrow."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "brief",
+          "right": "รายละเอียดความต้องการงาน"
+        },
+        {
+          "id": "p2",
+          "left": "scope",
+          "right": "ขอบเขตงาน"
+        },
+        {
+          "id": "p3",
+          "left": "target audience",
+          "right": "กลุ่มเป้าหมาย"
+        },
+        {
+          "id": "p4",
+          "left": "quote",
+          "right": "ใบเสนอราคา / เสนอราคา"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-aria",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Aria says (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/biz-001-aria-priority",
+      "transcript": "The budget is flexible, and we only need five pages. What matters most is that it's live before the holiday season in November.",
+      "question": "What is Aria's biggest priority?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A low price"
+        },
+        {
+          "id": "b",
+          "text": "Launching before the holiday season"
+        },
+        {
+          "id": "c",
+          "text": "Many pages"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า most important"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "So if I understand correctly, the deadline is November.",
+      "hintTh": "So if I understand correctly, + สิ่งที่เข้าใจ"
+    },
+    {
+      "order": 6,
+      "id": "clarify-brief",
+      "type": "SpeakResponse",
+      "instruction": "A client says: 'We want a better social media presence.' Ask two clarifying questions (say it or type it).",
+      "prompt": "Ask about the goal and one other detail (audience, budget or deadline).",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ถามเป้าหมาย",
+          "any": [
+            "goal",
+            "achieve",
+            "aim",
+            "what would you like",
+            "what do you want",
+            "success"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ถามรายละเอียดอื่น",
+          "any": [
+            "audience",
+            "budget",
+            "deadline",
+            "when",
+            "who",
+            "how much",
+            "which platform",
+            "platforms"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ/มืออาชีพ",
+          "any": [
+            "could you",
+            "can i ask",
+            "would you",
+            "may i",
+            "just to",
+            "please"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Could you tell me what you'd like to achieve? And who is your target audience?",
+        "Can I ask what success looks like for you? Also, what's the budget and the deadline?"
+      ],
+      "sampleAnswer": "Could you tell me what you'd like to achieve with social media? And who is the main target audience?",
+      "hintTh": "ถามเป้าหมาย + ถามอีกหนึ่งเรื่อง (audience / budget / deadline)"
+    }
+  ]
+}

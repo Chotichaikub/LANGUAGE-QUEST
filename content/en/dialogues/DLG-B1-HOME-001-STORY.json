@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-HOME-001-STORY",
+  "npcCode": "FRIEND_SAM",
+  "questCode": "B1-HOME-001",
+  "levelCode": "B1",
+  "title": "Memorable Trip",
+  "sortOrder": 10,
+  "startNodeId": "story",
+  "nodes": [
+    {
+      "id": "story",
+      "text": "What's the most memorable trip you've ever taken?",
+      "translationTh": "ทริปที่น่าจดจำที่สุดที่เคยไปคืออะไร",
+      "hintTh": "เริ่มเล่า: บอกที่ไหน เมื่อไร กับใคร",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Two years ago I went to Chiang Rai with my cousins. It was amazing.",
+          "translationTh": "สองปีก่อนฉันไปเชียงรายกับลูกพี่ลูกน้อง ดีมากเลย",
+          "quality": "best",
+          "feedbackTh": "เปิดเรื่องได้ดี: เมื่อไร ที่ไหน กับใคร",
+          "next": "happened"
+        },
+        {
+          "id": "b",
+          "text": "Chiang Rai.",
+          "translationTh": "เชียงราย",
+          "quality": "ok",
+          "feedbackTh": "ลองเล่าเป็นประโยค: I went to Chiang Rai ...",
+          "next": "happened"
+        },
+        {
+          "id": "c",
+          "text": "I go to Chiang Rai every year.",
+          "translationTh": "ฉันไปเชียงรายทุกปี",
+          "quality": "poor",
+          "feedbackTh": "Sam ถามถึงทริปหนึ่งในอดีต ลองใช้ past simple",
+          "next": "story"
+        }
+      ]
+    },
+    {
+      "id": "happened",
+      "text": "Nice! What happened there?",
+      "translationTh": "ดีจัง แล้วเกิดอะไรขึ้นบ้าง",
+      "hintTh": "ใช้ past continuous สำหรับฉากหลัง: While we were ..., ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "While we were driving to the mountains, our car broke down in the rain!",
+          "translationTh": "ระหว่างที่ขับขึ้นเขา รถเราก็เสียกลางฝน!",
+          "quality": "best",
+          "feedbackTh": "past continuous + past simple ใช้ถูกต้อง เยี่ยม!",
+          "next": "feel"
+        },
+        {
+          "id": "b",
+          "text": "Our car broke down.",
+          "translationTh": "รถเราเสีย",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองเพิ่มฉากหลังด้วย While we were ...",
+          "next": "feel"
+        },
+        {
+          "id": "c",
+          "text": "We are driving and the car breaks.",
+          "translationTh": "เรากำลังขับและรถเสีย",
+          "quality": "poor",
+          "feedbackTh": "เล่าเรื่องอดีตใช้ were driving / broke down",
+          "next": "happened"
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "text": "Oh no! How did you feel?",
+      "translationTh": "แย่จัง แล้วรู้สึกยังไง",
+      "hintTh": "บอกความรู้สึกและเหตุผล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At first I was scared, but in the end it was the best part, because a farmer helped us.",
+          "translationTh": "ตอนแรกกลัว แต่สุดท้ายกลายเป็นช่วงที่ดีที่สุด เพราะชาวนาช่วยเราไว้",
+          "quality": "best",
+          "feedbackTh": "ใช้ at first / in the end / because ได้ครบ!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "I was scared.",
+          "translationTh": "ฉันกลัว",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกเหตุผลหรือตอนจบด้วย",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I feel happy now.",
+          "translationTh": "ตอนนี้ฉันมีความสุข",
+          "quality": "poor",
+          "feedbackTh": "Sam ถามความรู้สึกตอนนั้น ใช้ I was/felt ...",
+          "next": "feel"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "What a story! I'd love to go there one day.",
+      "translationTh": "เรื่องเด็ดมาก วันหนึ่งฉันอยากไปบ้าง",
+      "end": true
+    }
+  ]
+}

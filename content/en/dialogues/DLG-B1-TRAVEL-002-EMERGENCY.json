@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-TRAVEL-002-EMERGENCY",
+  "npcCode": "HOTEL_KAI",
+  "questCode": "B1-TRAVEL-002",
+  "levelCode": "B1",
+  "title": "Night Emergency",
+  "sortOrder": 8,
+  "startNodeId": "what",
+  "nodes": [
+    {
+      "id": "what",
+      "text": "Front desk, Kai speaking. How can I help?",
+      "translationTh": "แผนกต้อนรับ ไคพูดครับ ให้ช่วยอะไรครับ",
+      "hintTh": "บอกปัญหา + ห้อง + ความเร่งด่วนก่อน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's urgent. My friend in room 512 is very sick and has a high fever.",
+          "translationTh": "เรื่องด่วน เพื่อนฉันห้อง 512 ป่วยหนัก มีไข้สูง",
+          "quality": "best",
+          "feedbackTh": "บอกความเร่งด่วน ห้อง และอาการชัดเจน!",
+          "next": "help"
+        },
+        {
+          "id": "b",
+          "text": "My friend is sick.",
+          "translationTh": "เพื่อนฉันป่วย",
+          "quality": "ok",
+          "feedbackTh": "บอกเลขห้องและอาการด้วย เจ้าหน้าที่จะช่วยได้เร็วขึ้น",
+          "next": "help"
+        },
+        {
+          "id": "c",
+          "text": "Is the pool open?",
+          "translationTh": "สระว่ายน้ำเปิดไหม",
+          "quality": "poor",
+          "feedbackTh": "เพื่อนกำลังป่วย บอกปัญหาเร่งด่วนก่อน",
+          "next": "what"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "text": "I understand. Do you need a doctor or an ambulance?",
+      "translationTh": "เข้าใจแล้วครับ ต้องการหมอหรือรถพยาบาลครับ",
+      "hintTh": "บอกสิ่งที่ต้องการ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Please call a doctor. She can walk, but she feels very weak.",
+          "translationTh": "ช่วยเรียกหมอให้หน่อย เธอเดินได้แต่รู้สึกอ่อนแรงมาก",
+          "quality": "best",
+          "feedbackTh": "บอกความต้องการพร้อมข้อมูลที่ช่วยตัดสินใจ",
+          "next": "wait"
+        },
+        {
+          "id": "b",
+          "text": "An ambulance, please. She can't breathe well.",
+          "translationTh": "เรียกรถพยาบาลด้วย เธอหายใจไม่ค่อยออก",
+          "quality": "best",
+          "feedbackTh": "อาการรุนแรงต้องบอกให้ชัดแบบนี้",
+          "next": "wait"
+        },
+        {
+          "id": "c",
+          "text": "I don't know. Maybe tomorrow.",
+          "translationTh": "ไม่รู้ อาจจะพรุ่งนี้",
+          "quality": "poor",
+          "feedbackTh": "อาการไข้สูงตอนกลางคืนควรขอความช่วยเหลือเลย",
+          "next": "help"
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "text": "Help is on the way. Please stay in the room and keep the door unlocked.",
+      "translationTh": "กำลังส่งคนไปช่วยครับ กรุณาอยู่ในห้องและไม่ต้องล็อกประตู",
+      "hintTh": "ทวนคำแนะนำ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "OK, we'll stay here and keep the door open. Thank you.",
+          "translationTh": "โอเค เราจะอยู่ที่นี่และเปิดประตูไว้ ขอบคุณ",
+          "quality": "best",
+          "feedbackTh": "ทวนคำแนะนำได้ดี",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thanks.",
+          "translationTh": "ขอบคุณ",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองทวนสิ่งที่ต้องทำเพื่อความแน่ใจ",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "We'll go to the lobby.",
+          "translationTh": "เราจะไปที่ล็อบบี้",
+          "quality": "poor",
+          "feedbackTh": "Kai บอกให้อยู่ในห้อง ฟังคำแนะนำอีกครั้ง",
+          "next": "wait"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "A doctor will be there in ten minutes.",
+      "translationTh": "หมอจะไปถึงภายในสิบนาทีครับ",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-TRAVEL-001-CULTURE",
+  "npcCode": "HOST_KENJI",
+  "questCode": "B2-TRAVEL-001",
+  "levelCode": "B2",
+  "title": "Dinner with Kenji",
+  "sortOrder": 9,
+  "startNodeId": "notice",
+  "nodes": [
+    {
+      "id": "notice",
+      "text": "...",
+      "translationTh": "...(เงียบ ดูไม่สบายใจ)",
+      "hintTh": "สังเกตและถามอย่างนุ่มนวล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Kenji, I hope I didn't say anything inappropriate just now.",
+          "translationTh": "เคนจิ หวังว่าเมื่อกี้ฉันไม่ได้พูดอะไรที่ไม่เหมาะสมนะ",
+          "quality": "best",
+          "feedbackTh": "สังเกตและถามอย่างสุภาพ เยี่ยม",
+          "next": "explain"
+        },
+        {
+          "id": "b",
+          "text": "Why are you so quiet?",
+          "translationTh": "ทำไมเงียบจัง",
+          "quality": "ok",
+          "feedbackTh": "ถามได้ แต่ตรงไปหน่อย",
+          "next": "explain"
+        },
+        {
+          "id": "c",
+          "text": "(Keep telling more jokes.)",
+          "translationTh": "(เล่าตลกต่อไป)",
+          "quality": "poor",
+          "feedbackTh": "ไม่สังเกตความรู้สึกของอีกฝ่าย",
+          "next": "notice"
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "text": "Well... in our culture, joking about someone's boss at dinner can be a little uncomfortable.",
+      "translationTh": "คือ... ในวัฒนธรรมเรา การล้อเรื่องหัวหน้าของใครตอนทานข้าวอาจทำให้อึดอัดนิดหน่อย",
+      "hintTh": "ขอโทษและอธิบายเจตนา โดยไม่แก้ตัว",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm sorry, I didn't realise. I meant it as a friendly joke, but I understand now.",
+          "translationTh": "ขอโทษนะ ฉันไม่รู้ ตั้งใจล้อเล่นแบบเป็นมิตร แต่ตอนนี้เข้าใจแล้ว",
+          "quality": "best",
+          "feedbackTh": "ขอโทษ + อธิบายเจตนา + ยอมรับ",
+          "next": "custom"
+        },
+        {
+          "id": "b",
+          "text": "It was just a joke. Relax.",
+          "translationTh": "แค่ล้อเล่น ผ่อนคลายหน่อย",
+          "quality": "poor",
+          "feedbackTh": "ลดทอนความรู้สึกของอีกฝ่าย ลองขอโทษอย่างจริงใจ",
+          "next": "explain"
+        },
+        {
+          "id": "c",
+          "text": "Oh, sorry.",
+          "translationTh": "อ๋อ ขอโทษ",
+          "quality": "ok",
+          "feedbackTh": "ขอโทษแล้ว ลองแสดงว่าเข้าใจด้วย",
+          "next": "custom"
+        }
+      ]
+    },
+    {
+      "id": "custom",
+      "text": "Thank you, I appreciate that.",
+      "translationTh": "ขอบคุณ ผมซาบซึ้งนะ",
+      "hintTh": "แสดงความสนใจเรียนรู้ธรรมเนียม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Is there anything else I should know about business dinners here?",
+          "translationTh": "มีอะไรอีกไหมที่ควรรู้เกี่ยวกับการทานอาหารเชิงธุรกิจที่นี่",
+          "quality": "best",
+          "feedbackTh": "แสดงความเคารพและอยากเรียนรู้",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "OK, let's eat.",
+          "translationTh": "โอเค ทานกันเถอะ",
+          "quality": "ok",
+          "feedbackTh": "ได้ แต่การถามธรรมเนียมจะช่วยความสัมพันธ์",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Your culture is too serious.",
+          "translationTh": "วัฒนธรรมคุณจริงจังเกินไป",
+          "quality": "poor",
+          "feedbackTh": "ตัดสินวัฒนธรรมอื่นทำให้เสียความสัมพันธ์",
+          "next": "custom"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Good question! For example, it's polite to wait until the host starts eating.",
+      "translationTh": "คำถามดีมาก เช่น ควรรอให้เจ้าภาพเริ่มทานก่อน",
+      "end": true
+    }
+  ]
+}

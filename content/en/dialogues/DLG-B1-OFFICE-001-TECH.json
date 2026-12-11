@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-OFFICE-001-TECH",
+  "npcCode": "COLLEAGUE_DAN",
+  "questCode": "B1-OFFICE-001",
+  "levelCode": "B1",
+  "title": "IT Help",
+  "sortOrder": 4,
+  "startNodeId": "symptom",
+  "nodes": [
+    {
+      "id": "symptom",
+      "text": "Hi, I heard you have a computer problem. What's happening?",
+      "translationTh": "สวัสดี ได้ยินว่าคอมมีปัญหา เกิดอะไรขึ้น",
+      "hintTh": "บอกอาการ: It keeps ... / It won't ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "My laptop keeps freezing when I open large files.",
+          "translationTh": "แล็ปท็อปค้างทุกครั้งที่เปิดไฟล์ใหญ่",
+          "quality": "best",
+          "feedbackTh": "อธิบายอาการและเงื่อนไขได้ชัด",
+          "next": "impact"
+        },
+        {
+          "id": "b",
+          "text": "It's broken.",
+          "translationTh": "มันเสีย",
+          "quality": "ok",
+          "feedbackTh": "กว้างไป ลองบอกว่าเกิดอะไรขึ้น เมื่อไร",
+          "next": "impact"
+        },
+        {
+          "id": "c",
+          "text": "I need a new phone.",
+          "translationTh": "ฉันต้องการโทรศัพท์ใหม่",
+          "quality": "poor",
+          "feedbackTh": "Dan ถามเรื่องปัญหาคอมพิวเตอร์",
+          "next": "symptom"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "text": "How is it affecting your work?",
+      "translationTh": "มันกระทบงานยังไงบ้าง",
+      "hintTh": "บอกผลกระทบ: I can't ..., so ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I can't finish the client report, and it's due tomorrow.",
+          "translationTh": "ฉันทำรายงานลูกค้าไม่เสร็จ และต้องส่งพรุ่งนี้",
+          "quality": "best",
+          "feedbackTh": "บอกผลกระทบและความเร่งด่วน",
+          "next": "tried"
+        },
+        {
+          "id": "b",
+          "text": "It's annoying.",
+          "translationTh": "มันน่ารำคาญ",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกผลกระทบต่องานให้ชัด",
+          "next": "tried"
+        },
+        {
+          "id": "c",
+          "text": "Fine.",
+          "translationTh": "ปกติดี",
+          "quality": "poor",
+          "feedbackTh": "ถ้าไม่บอกผลกระทบ IT อาจไม่จัดลำดับความสำคัญให้",
+          "next": "impact"
+        }
+      ]
+    },
+    {
+      "id": "tried",
+      "text": "What have you tried so far?",
+      "translationTh": "ลองทำอะไรไปแล้วบ้าง",
+      "hintTh": "ใช้ present perfect: I've already restarted ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I've already restarted it twice and closed the other programs.",
+          "translationTh": "รีสตาร์ตไปสองครั้งแล้ว และปิดโปรแกรมอื่นแล้ว",
+          "quality": "best",
+          "feedbackTh": "present perfect ใช้ถูก!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "I restarted.",
+          "translationTh": "รีสตาร์ตแล้ว",
+          "quality": "ok",
+          "feedbackTh": "ดี ใช้ I've restarted it ... จะเป็นธรรมชาติกว่า",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I try tomorrow.",
+          "translationTh": "พรุ่งนี้จะลอง",
+          "quality": "poor",
+          "feedbackTh": "Dan ถามสิ่งที่ทำไปแล้ว ใช้ I've ...",
+          "next": "tried"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Thanks, that helps. I'll check the memory and lend you a spare laptop today.",
+      "translationTh": "ขอบคุณ ข้อมูลนี้ช่วยได้มาก จะตรวจหน่วยความจำและให้ยืมเครื่องสำรองวันนี้",
+      "end": true
+    }
+  ]
+}

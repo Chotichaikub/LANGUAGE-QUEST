@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "questId": 41,
+  "questCode": "B2-OFFICE-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_WORKSPACE",
+  "questType": "Listening",
+  "title": "Handle Difficult Feedback",
+  "description": "Receive critical feedback calmly and agree on a plan.",
+  "scenario": {
+    "location": "Office",
+    "npcRole": "Manager",
+    "npcCode": "MANAGER_GRACE",
+    "context": "In your review, Grace says your reports are often late."
+  },
+  "objectives": [
+    "Listen and acknowledge without being defensive",
+    "Explain the situation briefly",
+    "Agree on concrete next steps"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B2-OFFICE-003"
+  ],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 10,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Grace.",
+      "npcCode": "MANAGER_GRACE",
+      "dialogueCode": "DLG-B2-OFFICE-004-FEEDBACK"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for feedback.",
+      "words": [
+        {
+          "word": "feedback",
+          "meaningTh": "ความคิดเห็น / ข้อเสนอแนะ",
+          "example": "Thanks for the feedback."
+        },
+        {
+          "word": "defensive",
+          "meaningTh": "ตั้งป้องกันตัว",
+          "example": "Try not to be defensive."
+        },
+        {
+          "word": "check-in",
+          "meaningTh": "การพูดคุยติดตามงานสั้น ๆ",
+          "example": "Let's have a weekly check-in."
+        },
+        {
+          "word": "on time",
+          "meaningTh": "ตรงเวลา",
+          "example": "I want to deliver on time."
+        },
+        {
+          "word": "improve",
+          "meaningTh": "พัฒนา / ปรับปรุง",
+          "example": "How can I improve?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "feedback",
+          "right": "ความคิดเห็น / ข้อเสนอแนะ"
+        },
+        {
+          "id": "p2",
+          "left": "defensive",
+          "right": "ตั้งป้องกันตัว"
+        },
+        {
+          "id": "p3",
+          "left": "check-in",
+          "right": "การพูดคุยติดตามงานสั้น ๆ"
+        },
+        {
+          "id": "p4",
+          "left": "on time",
+          "right": "ตรงเวลา"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-grace",
+      "type": "ListenAndSelect",
+      "instruction": "Read Grace's feedback (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/office-004-grace-feedback",
+      "transcript": "Your analysis is always clear and the clients love it. However, the formatting needs more care, and please share drafts earlier.",
+      "question": "What does Grace like most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reports are short"
+        },
+        {
+          "id": "b",
+          "text": "The analysis is clear"
+        },
+        {
+          "id": "c",
+          "text": "The reports are always early"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำชมก่อนคำว่า however"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Thanks for the feedback. I'll share drafts earlier from now on.",
+      "hintTh": "Thanks for ... + I'll + การกระทำ + from now on"
+    },
+    {
+      "order": 6,
+      "id": "respond-feedback",
+      "type": "SpeakResponse",
+      "instruction": "Your manager says your emails are too long. Respond and suggest a plan (say it or type it).",
+      "prompt": "Acknowledge the feedback and say what you will change.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "รับฟัง/ขอบคุณ",
+          "any": [
+            "thank you",
+            "thanks",
+            "you're right",
+            "i understand",
+            "fair point",
+            "i appreciate"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "สิ่งที่จะเปลี่ยน",
+          "any": [
+            "i'll",
+            "i will",
+            "from now on",
+            "i'm going to",
+            "i plan to"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "วิธีที่เป็นรูปธรรม",
+          "any": [
+            "shorter",
+            "bullet",
+            "summary",
+            "check",
+            "template",
+            "first",
+            "short"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Thanks for the feedback, you're right. From now on, I'll start with a short summary and use bullet points.",
+        "I understand. I will keep my emails shorter and put the main request first."
+      ],
+      "sampleAnswer": "Thank you, I appreciate the feedback. From now on, I'll put a short summary at the top and use bullet points for the details.",
+      "hintTh": "Thanks ... + From now on, I'll ..."
+    }
+  ]
+}

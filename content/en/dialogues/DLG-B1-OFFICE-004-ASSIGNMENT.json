@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-OFFICE-004-ASSIGNMENT",
+  "npcCode": "MANAGER_GRACE",
+  "questCode": "B1-OFFICE-004",
+  "levelCode": "B1",
+  "title": "Launch Event Problem",
+  "sortOrder": 7,
+  "startNodeId": "report",
+  "nodes": [
+    {
+      "id": "report",
+      "text": "Oum, you look worried. What's going on with the launch event?",
+      "translationTh": "อุ้ม ดูกังวลนะ งานเปิดตัวเป็นยังไงบ้าง",
+      "hintTh": "รายงานปัญหา: เกิดอะไรขึ้น + ผลกระทบ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The venue cancelled this morning, so we have no place for Friday's event.",
+          "translationTh": "สถานที่ยกเลิกเมื่อเช้า เลยไม่มีที่จัดงานวันศุกร์",
+          "quality": "best",
+          "feedbackTh": "บอกปัญหาและผลกระทบชัดเจน",
+          "next": "done"
+        },
+        {
+          "id": "b",
+          "text": "Big problem.",
+          "translationTh": "ปัญหาใหญ่",
+          "quality": "ok",
+          "feedbackTh": "บอกรายละเอียดด้วยว่าเกิดอะไรขึ้น",
+          "next": "done"
+        },
+        {
+          "id": "c",
+          "text": "Nothing.",
+          "translationTh": "ไม่มีอะไร",
+          "quality": "poor",
+          "feedbackTh": "ปัญหาสำคัญควรรายงานผู้จัดการทันที",
+          "next": "report"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "text": "That's serious. What have you done so far?",
+      "translationTh": "ร้ายแรงนะ แล้วทำอะไรไปแล้วบ้าง",
+      "hintTh": "present perfect: I've already ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I've already called two other venues, and one is free on Friday.",
+          "translationTh": "โทรหาสถานที่อื่นไปสองแห่งแล้ว และมีหนึ่งแห่งว่างวันศุกร์",
+          "quality": "best",
+          "feedbackTh": "แสดงการลงมือแก้ปัญหา!",
+          "next": "clarify"
+        },
+        {
+          "id": "b",
+          "text": "I waited.",
+          "translationTh": "ฉันรอ",
+          "quality": "poor",
+          "feedbackTh": "ลองบอกสิ่งที่ทำเพื่อแก้ปัญหา",
+          "next": "done"
+        },
+        {
+          "id": "c",
+          "text": "I emailed the venue.",
+          "translationTh": "อีเมลหาสถานที่แล้ว",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองบอกผลหรือขั้นต่อไปด้วย",
+          "next": "clarify"
+        }
+      ]
+    },
+    {
+      "id": "clarify",
+      "text": "Good. Can you confirm with the client and update the team tomorrow?",
+      "translationTh": "ดี ยืนยันกับลูกค้าและอัปเดตทีมพรุ่งนี้ได้ไหม",
+      "hintTh": "ถามให้ชัดก่อนรับงาน: Just to clarify, ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sure. Just to clarify, should I also change the invitations?",
+          "translationTh": "ได้ค่ะ ขอยืนยัน ต้องแก้คำเชิญด้วยไหม",
+          "quality": "best",
+          "feedbackTh": "ถามให้ชัดเรื่องขอบเขตงาน เยี่ยม!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes.",
+          "translationTh": "ได้",
+          "quality": "ok",
+          "feedbackTh": "รับงานได้ ลองถามรายละเอียดที่ยังไม่ชัด",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "That's not my job.",
+          "translationTh": "นั่นไม่ใช่งานของฉัน",
+          "quality": "poor",
+          "feedbackTh": "ไม่เหมาะ ลองถามขอบเขตงานอย่างสุภาพ",
+          "next": "clarify"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Yes, please. Great job handling this so calmly.",
+      "translationTh": "ใช่ ช่วยด้วยนะ จัดการได้ดีและใจเย็นมาก",
+      "end": true
+    }
+  ]
+}

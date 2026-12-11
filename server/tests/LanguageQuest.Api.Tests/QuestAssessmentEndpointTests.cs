@@ -113,6 +113,40 @@ public sealed class QuestAssessmentEndpointTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task The_b1_and_b2_checkpoints_gate_the_next_level()
+    {
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            var path = await client.GetFromJsonAsync<QuestPathDto>("/api/v1/quests/path", Ct);
+            var b1 = path!.Levels.Single(l => l.LevelCode == "B1");
+            var b2 = path.Levels.Single(l => l.LevelCode == "B2");
+            Assert.Equal((0, 12, 0, 11), (b1.Completed, b1.Total, b2.Completed, b2.Total));
+            Assert.All(b1.Quests.Concat(b2.Quests), q => Assert.Equal(("Locked", true), (q.Status, q.Playable)));
+
+            // B1 checkpoint closes every B1 branch; its pass score is 75 like the A-level checkpoints.
+            var b1Checkpoint = b1.Quests.Single(q => q.IsCheckpoint);
+            Assert.Equal("B1-OFFICE-004", b1Checkpoint.QuestCode);
+            var b1Detail = await client.GetFromJsonAsync<QuestDetailDto>("/api/v1/quests/B1-OFFICE-004", Ct);
+            Assert.Equal(75, b1Detail!.PassScore);
+            Assert.Equal(["B1-CAREER-002", "B1-HOME-001", "B1-OFFICE-003", "B1-TRAVEL-002"], b1Detail.Prerequisites.Order());
+
+            foreach (var entry in new[] { "B1-HOME-001", "B1-SCHOOL-001", "B1-CITY-001", "B1-OFFICE-001" })
+                Assert.Equal(["A2-TRAVEL-003"], (await client.GetFromJsonAsync<QuestDetailDto>($"/api/v1/quests/{entry}", Ct))!.Prerequisites);
+            foreach (var entry in new[] { "B2-OFFICE-001", "B2-BIZ-001", "B2-CAREER-001", "B2-TRAVEL-001" })
+                Assert.Equal(["B1-OFFICE-004"], (await client.GetFromJsonAsync<QuestDetailDto>($"/api/v1/quests/{entry}", Ct))!.Prerequisites);
+
+            var b2Detail = await client.GetFromJsonAsync<QuestDetailDto>("/api/v1/quests/B2-BIZ-004", Ct);
+            Assert.True(b2Detail!.IsCheckpoint);
+            Assert.Equal(75, b2Detail.PassScore);
+            Assert.Equal(["B2-BIZ-003", "B2-CAREER-002", "B2-OFFICE-004", "B2-TRAVEL-001"], b2Detail.Prerequisites.Order());
+
+            // Locked quests cannot be started early.
+            await AssertProblem(client, "/api/v1/quests/B2-BIZ-002/start", null, HttpStatusCode.Conflict, "quest_locked");
+        }
+    }
+
     private static async Task<StepResultDto> Submit(HttpClient client, int step, SubmitStepRequest request)
     {
         var response = await client.PostAsJsonAsync($"/api/v1/quests/{Coffee}/steps/{step}/submit", request, Ct);

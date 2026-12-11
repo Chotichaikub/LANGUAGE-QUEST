@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-OFFICE-003-EMAIL",
+  "npcCode": "COLLEAGUE_DAN",
+  "questCode": "B1-OFFICE-003",
+  "levelCode": "B1",
+  "title": "Email Advice",
+  "sortOrder": 6,
+  "startNodeId": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "text": "How will you start the email to the data team?",
+      "translationTh": "จะเริ่มอีเมลถึงทีมข้อมูลยังไง",
+      "hintTh": "เปิดอีเมลอย่างสุภาพ เช่น Dear ... / Hi ..., I hope you're well.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hi Mark, I hope you're well.",
+          "translationTh": "สวัสดีมาร์ก หวังว่าคุณสบายดี",
+          "quality": "best",
+          "feedbackTh": "เปิดอย่างสุภาพและเป็นมืออาชีพ",
+          "next": "purpose"
+        },
+        {
+          "id": "b",
+          "text": "Hey! Where is my data???",
+          "translationTh": "เฮ้! ข้อมูลฉันอยู่ไหน???",
+          "quality": "poor",
+          "feedbackTh": "ห้วนและดูโกรธ ลองเปิดอย่างสุภาพก่อน",
+          "next": "open"
+        },
+        {
+          "id": "c",
+          "text": "Dear Sir or Madam,",
+          "translationTh": "เรียนท่านผู้เกี่ยวข้อง",
+          "quality": "ok",
+          "feedbackTh": "สุภาพ แต่ถ้ารู้จักชื่อ ใช้ชื่อจะเป็นกันเองกว่า",
+          "next": "purpose"
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "text": "Good. Now the main message?",
+      "translationTh": "ดี แล้วเนื้อหาหลักล่ะ",
+      "hintTh": "บอกจุดประสงค์ + คำขอ: I'm writing to follow up on ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm writing to follow up on the sales data we requested last week.",
+          "translationTh": "เขียนมาเพื่อติดตามข้อมูลยอดขายที่ขอไปสัปดาห์ที่แล้ว",
+          "quality": "best",
+          "feedbackTh": "ระบุจุดประสงค์ชัดเจน!",
+          "next": "deadline"
+        },
+        {
+          "id": "b",
+          "text": "Send data.",
+          "translationTh": "ส่งข้อมูลมา",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป ลองใช้ I'm writing to ...",
+          "next": "purpose"
+        },
+        {
+          "id": "c",
+          "text": "Could you send me the data?",
+          "translationTh": "ช่วยส่งข้อมูลให้หน่อยได้ไหม",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี ลองบอกว่าเป็นข้อมูลอะไรและขอเมื่อไรด้วย",
+          "next": "deadline"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "text": "And how will you ask for a date?",
+      "translationTh": "แล้วจะขอกำหนดเวลายังไง",
+      "hintTh": "ขอกำหนดเวลาอย่างสุภาพพร้อมเหตุผล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Could you send it by Thursday? We need it for the client report.",
+          "translationTh": "ช่วยส่งภายในวันพฤหัสได้ไหม เราต้องใช้ทำรายงานลูกค้า",
+          "quality": "best",
+          "feedbackTh": "ขอเวลาพร้อมเหตุผล ดีมาก",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Send it now or else.",
+          "translationTh": "ส่งเดี๋ยวนี้ ไม่งั้น...",
+          "quality": "poor",
+          "feedbackTh": "เป็นการขู่ ไม่เหมาะในที่ทำงาน",
+          "next": "deadline"
+        },
+        {
+          "id": "c",
+          "text": "Please send it soon.",
+          "translationTh": "กรุณาส่งเร็ว ๆ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพ แต่บอกวันที่ชัดเจนจะดีกว่า",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Perfect. End with 'Thanks in advance' and your name.",
+      "translationTh": "เยี่ยม ปิดท้ายด้วย Thanks in advance และชื่อ",
+      "end": true
+    }
+  ]
+}

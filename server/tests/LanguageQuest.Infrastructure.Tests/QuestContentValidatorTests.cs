@@ -26,6 +26,10 @@ public sealed class QuestContentValidatorTests
             ["TRAVEL_AIRPORT"] = "TRAVEL",
             ["TRAVEL_HOTEL"] = "TRAVEL",
             ["TRAVEL_TOUR_DESK"] = "TRAVEL",
+            ["CAREER_CENTER"] = "CAREER",
+            ["CAREER_INTERVIEW_ROOM"] = "CAREER",
+            ["BUSINESS_CLIENT_OFFICE"] = "BUSINESS",
+            ["BUSINESS_VENDOR_OFFICE"] = "BUSINESS",
         },
         new HashSet<string>(StringComparer.Ordinal) { "FRIEND_SAM", "BARISTA" },
         new HashSet<string>(StringComparer.Ordinal) { "DLG-HOME-001-HELLO", "DLG-CITY-001-ORDER" });
@@ -45,19 +49,22 @@ public sealed class QuestContentValidatorTests
         var issues = worldIssues.Concat(QuestContentValidator.Validate(quests, catalog)).Concat(QuestVocabulary.Collect(quests).Issues).ToList();
         Assert.True(issues.Count == 0, string.Join(Environment.NewLine, issues));
 
-        // The A1–A2 quests of the MVP2 catalogue are playable; B1 stubs wait for M2.4.
-        Assert.Equal(27, files.Count);
-        Assert.Equal(25, files.Count(f => !f.File.IsPlanned)); // 23 A1–A2 quests + 2 checkpoints (M2.3)
-        Assert.Equal(["A1-CITY-004", "A2-TRAVEL-003"], files.Where(f => f.File.IsCheckpoint).Select(f => f.File.QuestCode).Order());
+        // A1–B2 of the MVP2 catalogue are playable (M2.4): 44 quests + 4 checkpoints; C1 comes in M2.6.
+        Assert.Equal(48, files.Count);
+        Assert.All(files, f => Assert.False(f.File.IsPlanned, f.File.QuestCode));
+        Assert.Equal(["A1-CITY-004", "A2-TRAVEL-003", "B1-OFFICE-004", "B2-BIZ-004"], files.Where(f => f.File.IsCheckpoint).Select(f => f.File.QuestCode).Order());
         Assert.All(files.Where(f => f.File.IsCheckpoint), f => Assert.Equal(75, f.File.EffectivePassScore));
-        Assert.All(files.Where(f => f.File.CefrReference is "A1" or "A2"), f => Assert.False(f.File.IsPlanned, f.File.QuestCode));
-        Assert.Equal(17, npcs!.Value.File.Npcs.Count);
-        Assert.Equal(22, dialogues.Count);
-        Assert.True(QuestVocabulary.Collect(quests).Words.Count >= 100);
+        Assert.Equal(13, files.Count(f => f.File.CefrReference == "A1"));
+        Assert.Equal(12, files.Count(f => f.File.CefrReference == "A2"));
+        Assert.Equal(12, files.Count(f => f.File.CefrReference == "B1"));
+        Assert.Equal(11, files.Count(f => f.File.CefrReference == "B2"));
+        Assert.Equal(28, npcs!.Value.File.Npcs.Count);
+        Assert.Equal(45, dialogues.Count);
+        Assert.True(QuestVocabulary.Collect(quests).Words.Count >= 200);
     }
 
     [Fact]
-    public void Every_a1_a2_quest_is_reachable_from_the_start()
+    public void Every_ready_quest_is_reachable_from_the_start()
     {
         var (files, _) = ContentImporter.ReadFiles(Root);
         var byCode = files.ToDictionary(f => f.File.QuestCode, f => f.File);

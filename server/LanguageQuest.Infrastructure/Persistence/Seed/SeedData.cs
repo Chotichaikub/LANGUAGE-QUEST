@@ -20,6 +20,8 @@ internal static class SeedData
     public const int ZoneCity = 3;
     public const int ZoneOffice = 4;
     public const int ZoneTravel = 5; // MVP2 M2.2
+    public const int ZoneCareer = 6; // MVP2 M2.4
+    public const int ZoneBusiness = 7;
 
     public const int LocHouse = 1;
     public const int LocClassroom = 2;
@@ -32,6 +34,10 @@ internal static class SeedData
     public const int LocAirport = 9;
     public const int LocHotel = 10;
     public const int LocTourDesk = 11;
+    public const int LocCareerCenter = 12; // MVP2 M2.4
+    public const int LocInterviewRoom = 13;
+    public const int LocClientOffice = 14;
+    public const int LocVendorOffice = 15;
 
     public const int QuestIntroduceYourself = 1;
     public const int QuestOrderCoffee = 5;
@@ -54,6 +60,9 @@ internal static class SeedData
         Zone(ZoneOffice, "OFFICE", "Office", "Workplace English: introductions, problems and meetings.", requiredLevel: 3, sort: 5),
         // MVP2 M2.2: world order HOME → SCHOOL → CITY → TRAVEL → OFFICE (MVP2 doc §2). Quests here are gated by prerequisites.
         Zone(ZoneTravel, "TRAVEL", "Travel", "Airports, hotels and day trips: polite requests and travel problems.", requiredLevel: 1, sort: 4),
+        // MVP2 M2.4: B1–B2 zones. Quests here are gated by the B1/B2 checkpoints (prerequisites), not by level.
+        Zone(ZoneCareer, "CAREER", "Career Center", "Skills, interviews and proposals for your career.", requiredLevel: 1, sort: 6),
+        Zone(ZoneBusiness, "BUSINESS", "Business District", "Clients, vendors and customers: briefs, negotiation and complaints.", requiredLevel: 1, sort: 7),
     ];
 
     public static readonly object[] Locations =
@@ -69,6 +78,10 @@ internal static class SeedData
         Location(LocAirport, ZoneTravel, "TRAVEL_AIRPORT", "Airport", "Locations/Travel/Airport", 1),
         Location(LocHotel, ZoneTravel, "TRAVEL_HOTEL", "Hotel", "Locations/Travel/Hotel", 2),
         Location(LocTourDesk, ZoneTravel, "TRAVEL_TOUR_DESK", "Tour Desk", "Locations/Travel/TourDesk", 3),
+        Location(LocCareerCenter, ZoneCareer, "CAREER_CENTER", "Career Center", "Locations/Career/Center", 1),
+        Location(LocInterviewRoom, ZoneCareer, "CAREER_INTERVIEW_ROOM", "Interview Room", "Locations/Career/InterviewRoom", 2),
+        Location(LocClientOffice, ZoneBusiness, "BUSINESS_CLIENT_OFFICE", "Client Office", "Locations/Business/ClientOffice", 1),
+        Location(LocVendorOffice, ZoneBusiness, "BUSINESS_VENDOR_OFFICE", "Vendor Office", "Locations/Business/VendorOffice", 2),
     ];
 
     // Rewards by level: A1 = 50 EXP / 10 coins, A2 = 80 / 15, B1 = 120 / 25.

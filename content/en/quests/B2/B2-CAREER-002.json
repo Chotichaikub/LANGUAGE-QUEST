@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "questId": 46,
+  "questCode": "B2-CAREER-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_CENTER",
+  "questType": "Writing",
+  "title": "Write a Proposal",
+  "description": "Write a short, well-structured proposal with a clear benefit.",
+  "scenario": {
+    "location": "Career center",
+    "npcRole": "Interviewer",
+    "npcCode": "HIRING_HELEN",
+    "context": "As the last step of a job application, Helen asks you to write a short proposal for a new team idea."
+  },
+  "objectives": [
+    "Structure: problem, proposal, benefits, next steps",
+    "Use formal, persuasive language",
+    "Support the idea with a number or example"
+  ],
+  "skills": [
+    "Writing",
+    "Reading",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B2-CAREER-001"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Helen.",
+      "npcCode": "HIRING_HELEN",
+      "dialogueCode": "DLG-B2-CAREER-002-PROPOSAL"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for proposals.",
+      "words": [
+        {
+          "word": "propose",
+          "meaningTh": "เสนอ",
+          "example": "I propose a new training plan."
+        },
+        {
+          "word": "benefit",
+          "meaningTh": "ประโยชน์",
+          "example": "The main benefit is lower costs."
+        },
+        {
+          "word": "implement",
+          "meaningTh": "นำไปใช้ / ดำเนินการ",
+          "example": "We can implement it next quarter."
+        },
+        {
+          "word": "objective",
+          "meaningTh": "วัตถุประสงค์",
+          "example": "The objective is to reduce errors."
+        },
+        {
+          "word": "next steps",
+          "meaningTh": "ขั้นตอนต่อไป",
+          "example": "Here are the next steps."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "propose",
+          "right": "เสนอ"
+        },
+        {
+          "id": "p2",
+          "left": "benefit",
+          "right": "ประโยชน์"
+        },
+        {
+          "id": "p3",
+          "left": "implement",
+          "right": "นำไปใช้ / ดำเนินการ"
+        },
+        {
+          "id": "p4",
+          "left": "objective",
+          "right": "วัตถุประสงค์"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-proposal",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the proposal summary and answer.",
+      "question": "Summary: \"Problem: 30% of new staff leave in the first 3 months. Proposal: a buddy system. Cost: 2 hours per week per buddy. Expected benefit: 20% fewer early resignations.\" What is the cost of the proposal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30% of new staff"
+        },
+        {
+          "id": "b",
+          "text": "2 hours per week per buddy"
+        },
+        {
+          "id": "c",
+          "text": "3 months"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "หาคำว่า Cost"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I propose a three-month pilot in the sales team.",
+      "hintTh": "I propose + a + ระยะเวลา + pilot + in + ที่"
+    },
+    {
+      "order": 6,
+      "id": "write-proposal",
+      "type": "WriteResponse",
+      "instruction": "Write a short proposal (4–6 sentences) to introduce a 'no-meeting Friday'.",
+      "prompt": "Include the problem, your proposal, a benefit and the next step.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ปัญหา",
+          "any": [
+            "problem",
+            "currently",
+            "too many",
+            "at the moment",
+            "issue",
+            "spend"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ข้อเสนอ",
+          "any": [
+            "i propose",
+            "i suggest",
+            "i recommend",
+            "we could",
+            "i would like to propose"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ประโยชน์",
+          "any": [
+            "benefit",
+            "this would",
+            "this will",
+            "help",
+            "improve",
+            "save",
+            "more time",
+            "productivity",
+            "focus"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ขั้นต่อไป",
+          "any": [
+            "next step",
+            "pilot",
+            "trial",
+            "start",
+            "review",
+            "first month",
+            "test"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Currently, staff spend too many hours in meetings. I propose a no-meeting Friday. This would give people more time to focus. As a next step, we could try it for one month and review the results.",
+        "The problem is that we have meetings every day. I suggest keeping Fridays free. The main benefit is higher productivity. We could start with a two-month pilot."
+      ],
+      "sampleAnswer": "Currently, our team spends around 12 hours a week in meetings. I propose a no-meeting Friday. This would give everyone a full day to focus and should improve productivity. As a next step, we could run a one-month pilot and then review the results.",
+      "hintTh": "Problem → I propose ... → This would ... → Next step: pilot"
+    }
+  ]
+}

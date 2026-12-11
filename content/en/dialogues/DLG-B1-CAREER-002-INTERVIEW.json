@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-CAREER-002-INTERVIEW",
+  "npcCode": "INTERVIEWER_OWEN",
+  "questCode": "B1-CAREER-002",
+  "levelCode": "B1",
+  "title": "Interview",
+  "sortOrder": 3,
+  "startNodeId": "about",
+  "nodes": [
+    {
+      "id": "about",
+      "text": "Thanks for coming in. Could you tell me a little about yourself?",
+      "translationTh": "ขอบคุณที่มานะครับ เล่าเกี่ยวกับตัวคุณสักหน่อยได้ไหม",
+      "hintTh": "แนะนำตัวสั้น ๆ: เรียน/ทำอะไร + ทักษะที่เกี่ยวข้อง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sure. I'm a third-year marketing student, and I've worked part-time in a cafe for a year.",
+          "translationTh": "ได้ค่ะ ฉันเรียนการตลาดปีสาม และทำงานพาร์ตไทม์ที่คาเฟ่มาหนึ่งปี",
+          "quality": "best",
+          "feedbackTh": "สั้น ตรง และเกี่ยวข้องกับงาน",
+          "next": "why"
+        },
+        {
+          "id": "b",
+          "text": "I was born in 2003 and I like cats.",
+          "translationTh": "ฉันเกิดปี 2003 และชอบแมว",
+          "quality": "poor",
+          "feedbackTh": "เลือกข้อมูลที่เกี่ยวกับงาน เช่น การเรียนหรือประสบการณ์",
+          "next": "about"
+        },
+        {
+          "id": "c",
+          "text": "I'm Oum.",
+          "translationTh": "ฉันอุ้ม",
+          "quality": "ok",
+          "feedbackTh": "ลองเพิ่มการเรียนหรือประสบการณ์ด้วย",
+          "next": "why"
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "text": "Why do you want to work here?",
+      "translationTh": "ทำไมถึงอยากทำงานที่นี่",
+      "hintTh": "เชื่อมความสนใจกับงาน: I'm interested in ... because ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm interested in events, and I'd like to use my customer service experience.",
+          "translationTh": "ฉันสนใจงานอีเวนต์ และอยากใช้ประสบการณ์บริการลูกค้า",
+          "quality": "best",
+          "feedbackTh": "เชื่อมโยงกับงานได้ดี",
+          "next": "question"
+        },
+        {
+          "id": "b",
+          "text": "For the money.",
+          "translationTh": "เพื่อเงิน",
+          "quality": "poor",
+          "feedbackTh": "ตรงไป ลองบอกความสนใจในงานด้วย",
+          "next": "why"
+        },
+        {
+          "id": "c",
+          "text": "Because it's near my house.",
+          "translationTh": "เพราะใกล้บ้าน",
+          "quality": "ok",
+          "feedbackTh": "เป็นเหตุผลจริง แต่ควรบอกความสนใจในงานด้วย",
+          "next": "question"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "text": "Do you have any questions for us?",
+      "translationTh": "มีคำถามจะถามเราไหม",
+      "hintTh": "ถามคำถามที่ดี เช่น เกี่ยวกับงานหรือการเรียนรู้",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes. What would a typical day look like in this role?",
+          "translationTh": "มีค่ะ งานในแต่ละวันของตำแหน่งนี้เป็นอย่างไร",
+          "quality": "best",
+          "feedbackTh": "คำถามที่ดีมาก แสดงความสนใจในงาน",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No.",
+          "translationTh": "ไม่มี",
+          "quality": "ok",
+          "feedbackTh": "ได้ แต่การถามคำถามจะแสดงความสนใจ",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Can I leave early every day?",
+          "translationTh": "ฉันขอกลับก่อนทุกวันได้ไหม",
+          "quality": "poor",
+          "feedbackTh": "ไม่เหมาะเป็นคำถามแรกในการสัมภาษณ์",
+          "next": "question"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Good question! Thank you, we'll be in touch by Friday.",
+      "translationTh": "คำถามดีมาก ขอบคุณครับ จะติดต่อกลับภายในวันศุกร์",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "questId": 48,
+  "questCode": "B2-BIZ-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "Client Project Review",
+  "description": "B2 checkpoint: lead a review meeting, present results and negotiate terms.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Client",
+    "npcCode": "CLIENT_ARIA",
+    "context": "Six months later: you lead the project review with Aria. Results are good, but she wants extra work for free. Show what you learned in B2."
+  },
+  "objectives": [
+    "Open and lead the review meeting",
+    "Present results with data",
+    "Negotiate extra work and agree on terms"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Writing",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B2-OFFICE-004",
+    "B2-BIZ-003",
+    "B2-CAREER-002",
+    "B2-TRAVEL-001"
+  ],
+  "estimatedMinutes": 14,
+  "isCheckpoint": true,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 4,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Aria.",
+      "npcCode": "CLIENT_ARIA",
+      "dialogueCode": "DLG-B2-BIZ-004-REVIEW"
+    },
+    {
+      "order": 2,
+      "id": "listen-aria",
+      "type": "ListenAndSelect",
+      "instruction": "Read Aria's concern (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/biz-004-aria-concern",
+      "transcript": "The results are great. My only concern is that the site loads slowly on older phones, and many of our customers use them.",
+      "question": "What is Aria worried about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The price of phase two"
+        },
+        {
+          "id": "b",
+          "text": "Slow loading on older phones"
+        },
+        {
+          "id": "c",
+          "text": "The colour of the logo"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า worried / concern"
+    },
+    {
+      "order": 3,
+      "id": "read-scope",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the contract summary and answer.",
+      "question": "Contract: \"Phase 1: website and online ordering (delivered). Phase 2 (optional): loyalty program and app — separate quote. Support: 3 months free bug fixes.\" Is the loyalty program included now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, in phase 1"
+        },
+        {
+          "id": "b",
+          "text": "No, it needs a separate quote"
+        },
+        {
+          "id": "c",
+          "text": "Yes, as a free bug fix"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Phase 2 (optional) ... separate quote"
+    },
+    {
+      "order": 4,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "If we add it to phase two, we can offer a discount.",
+      "hintTh": "If we + ..., we can + ..."
+    },
+    {
+      "order": 5,
+      "id": "present-results",
+      "type": "SpeakResponse",
+      "instruction": "Present the results to the client and recommend the next step (say it or type it).",
+      "prompt": "Use numbers and make one recommendation.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ตัวเลขผลลัพธ์",
+          "any": [
+            "%",
+            "percent",
+            "rose",
+            "increased",
+            "grew",
+            "doubled",
+            "fell",
+            "from",
+            "to"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ข้อเสนอแนะ",
+          "any": [
+            "i recommend",
+            "i suggest",
+            "we should",
+            "i propose",
+            "next step"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เชื่อมกับเป้าหมายลูกค้า",
+          "any": [
+            "your goal",
+            "your customers",
+            "orders",
+            "sales",
+            "mobile",
+            "you wanted"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Online orders rose by 35% and mobile orders doubled. I recommend speeding up the site for older phones as the next step.",
+        "Your sales increased from 200 to 270 orders a week. We should improve loading speed so more customers can order."
+      ],
+      "sampleAnswer": "Online orders rose by 35%, and 70% now come from mobile, which matches your goal. As a next step, I recommend making the site faster on older phones.",
+      "hintTh": "ตัวเลข + เชื่อมกับเป้าหมาย + I recommend ..."
+    },
+    {
+      "order": 6,
+      "id": "confirm-terms",
+      "type": "WriteResponse",
+      "instruction": "Write a short email after the meeting confirming what was agreed about phase two.",
+      "prompt": "Confirm the scope, the price terms and the next step.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ยืนยันข้อตกลง",
+          "any": [
+            "as agreed",
+            "as discussed",
+            "to confirm",
+            "we agreed",
+            "following our meeting"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขอบเขต/เงื่อนไข",
+          "any": [
+            "phase two",
+            "phase 2",
+            "loyalty",
+            "discount",
+            "10%",
+            "scope",
+            "quote"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ขั้นต่อไป",
+          "any": [
+            "i'll send",
+            "i will send",
+            "next step",
+            "by",
+            "proposal",
+            "next week"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความเป็นมืออาชีพ",
+          "any": [
+            "dear",
+            "hi",
+            "thank you",
+            "best regards",
+            "kind regards",
+            "regards"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Dear Aria, thank you for today. As agreed, the loyalty program will be part of phase two with a 10% discount. I'll send the proposal by Friday. Best regards, Oum",
+        "Hi Aria, to confirm what we discussed: phase 2 includes the loyalty program and a 10% discount. I will send the quote next week. Kind regards, Oum"
+      ],
+      "sampleAnswer": "Dear Aria,\nThank you for today's review. As agreed, the loyalty program will be added in phase two, with a 10% discount on the phase two quote. I'll send the full proposal by Friday.\nBest regards,\nOum",
+      "hintTh": "As agreed, ... + เงื่อนไข + I'll send ... by ..."
+    }
+  ]
+}

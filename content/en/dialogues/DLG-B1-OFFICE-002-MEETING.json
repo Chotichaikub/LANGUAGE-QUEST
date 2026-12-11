@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-OFFICE-002-MEETING",
+  "npcCode": "MANAGER_GRACE",
+  "questCode": "B1-OFFICE-002",
+  "levelCode": "B1",
+  "title": "Weekly Meeting",
+  "sortOrder": 5,
+  "startNodeId": "update",
+  "nodes": [
+    {
+      "id": "update",
+      "text": "Let's go round the table. Oum, can you give us a quick update?",
+      "translationTh": "ไล่ตามโต๊ะนะ อุ้ม อัปเดตสั้น ๆ ให้ฟังหน่อย",
+      "hintTh": "อัปเดต: เสร็จแล้ว / กำลังทำ / ต่อไป",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sure. I've finished the survey, I'm working on the report, and I'll share it on Thursday.",
+          "translationTh": "ได้ค่ะ ทำแบบสำรวจเสร็จแล้ว กำลังทำรายงาน และจะแชร์วันพฤหัส",
+          "quality": "best",
+          "feedbackTh": "อัปเดตครบสามส่วน กระชับ!",
+          "next": "question"
+        },
+        {
+          "id": "b",
+          "text": "Everything is fine.",
+          "translationTh": "ทุกอย่างเรียบร้อย",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกรายละเอียดว่าทำอะไรเสร็จแล้วและต่อไปคืออะไร",
+          "next": "question"
+        },
+        {
+          "id": "c",
+          "text": "I don't know.",
+          "translationTh": "ไม่รู้",
+          "quality": "poor",
+          "feedbackTh": "ในประชุมควรเตรียมอัปเดตสั้น ๆ ไว้",
+          "next": "update"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "text": "Thanks. One change: the client wants the report a day earlier.",
+      "translationTh": "ขอบคุณ มีเปลี่ยนแปลงหนึ่งอย่าง ลูกค้าอยากได้รายงานเร็วขึ้นหนึ่งวัน",
+      "hintTh": "ถามเพื่อความชัดเจน: Just to clarify, ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Just to clarify, do you mean Wednesday afternoon?",
+          "translationTh": "ขอยืนยันให้ชัด หมายถึงบ่ายวันพุธใช่ไหมคะ",
+          "quality": "best",
+          "feedbackTh": "ถามยืนยันอย่างมืออาชีพ!",
+          "next": "help"
+        },
+        {
+          "id": "b",
+          "text": "Wednesday? OK.",
+          "translationTh": "วันพุธ? โอเค",
+          "quality": "ok",
+          "feedbackTh": "ได้ ลองถามให้ชัดว่าช่วงเวลาไหน",
+          "next": "help"
+        },
+        {
+          "id": "c",
+          "text": "That's impossible!",
+          "translationTh": "เป็นไปไม่ได้!",
+          "quality": "poor",
+          "feedbackTh": "ถ้ามีปัญหา ลองอธิบายและขอความช่วยเหลืออย่างสุภาพ",
+          "next": "question"
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "text": "Yes, Wednesday at 3 p.m. Is that doable?",
+      "translationTh": "ใช่ วันพุธบ่ายสาม ทำได้ไหม",
+      "hintTh": "ตอบตามจริง ถ้าต้องการความช่วยเหลือให้ขอ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's tight, but doable if Dan can check the data by Tuesday.",
+          "translationTh": "แน่นหน่อย แต่ทำได้ถ้าแดนช่วยตรวจข้อมูลภายในวันอังคาร",
+          "quality": "best",
+          "feedbackTh": "ตอบจริงพร้อมเงื่อนไขชัดเจน!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes, no problem.",
+          "translationTh": "ได้ ไม่มีปัญหา",
+          "quality": "ok",
+          "feedbackTh": "ตอบรับได้ ถ้ามีความเสี่ยงควรบอกด้วย",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Maybe.",
+          "translationTh": "อาจจะ",
+          "quality": "poor",
+          "feedbackTh": "คำตอบคลุมเครือ ลองบอกสิ่งที่ต้องใช้เพื่อให้ทำได้",
+          "next": "help"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Great. Action: Dan checks the data by Tuesday, Oum sends the report Wednesday at 3.",
+      "translationTh": "ดีมาก สรุป: แดนตรวจข้อมูลภายในวันอังคาร อุ้มส่งรายงานวันพุธบ่ายสาม",
+      "end": true
+    }
+  ]
+}

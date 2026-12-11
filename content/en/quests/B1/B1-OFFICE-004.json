@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "questId": 37,
+  "questCode": "B1-OFFICE-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "ProblemSolving",
+  "title": "Your First Work Assignment",
+  "description": "B1 checkpoint: report a problem, take part in a meeting and tell what happened.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Manager",
+    "npcCode": "MANAGER_GRACE",
+    "context": "Your first real project: the launch event venue cancelled. Grace asks you to handle it. Show what you learned in B1."
+  },
+  "objectives": [
+    "Report a problem with impact and actions taken",
+    "Give an update and ask clarifying questions in a meeting",
+    "Tell what happened in the right order"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Writing",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-003",
+    "B1-HOME-001",
+    "B1-TRAVEL-002",
+    "B1-CAREER-002"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": true,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Grace.",
+      "npcCode": "MANAGER_GRACE",
+      "dialogueCode": "DLG-B1-OFFICE-004-ASSIGNMENT"
+    },
+    {
+      "order": 2,
+      "id": "listen-venue",
+      "type": "ListenAndSelect",
+      "instruction": "Read the voicemail from the new venue (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/office-004-venue-voicemail",
+      "transcript": "Hi, this is Lake Hall. Friday is confirmed. Please send us the final number of guests by Wednesday; payment is due after the event.",
+      "question": "What does the venue need by Wednesday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of guests"
+        },
+        {
+          "id": "b",
+          "text": "The full payment"
+        },
+        {
+          "id": "c",
+          "text": "The menu"
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังสิ่งที่ต้องส่ง by Wednesday"
+    },
+    {
+      "order": 3,
+      "id": "read-minutes",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the meeting notes and answer.",
+      "question": "Notes: \"1) New venue: Lake Hall (confirmed). 2) Oum: update invitations by Tue. 3) Dan: transport for guests. 4) Next check-in: Thu 10:00.\" Who is responsible for transport?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Oum"
+        },
+        {
+          "id": "b",
+          "text": "Dan"
+        },
+        {
+          "id": "c",
+          "text": "Grace"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "หาชื่อที่ตามด้วย transport"
+    },
+    {
+      "order": 4,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "The venue cancelled, so I've booked a new one.",
+      "hintTh": "เหตุ + so + I've + past participle"
+    },
+    {
+      "order": 5,
+      "id": "email-team",
+      "type": "WriteResponse",
+      "instruction": "Write a short email to the team: what happened, what you have done, and what they need to do.",
+      "prompt": "Update the team about the venue change.",
+      "requiredConcepts": [
+        {
+          "labelTh": "เกิดอะไรขึ้น (past simple)",
+          "any": [
+            "cancelled",
+            "canceled",
+            "happened",
+            "changed",
+            "was"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "สิ่งที่ทำแล้ว (present perfect)",
+          "any": [
+            "i've booked",
+            "i have booked",
+            "i've found",
+            "i have found",
+            "i've confirmed",
+            "i have confirmed",
+            "i've called"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "สิ่งที่ทีมต้องทำ",
+          "any": [
+            "please",
+            "could you",
+            "need to",
+            "make sure",
+            "by"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คำขึ้นต้น/ลงท้าย",
+          "any": [
+            "hi",
+            "dear",
+            "hello",
+            "thanks",
+            "thank you",
+            "regards",
+            "best"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi team, the venue cancelled this morning, but I've booked Lake Hall for Friday. Please update your calendars. Thanks, Oum",
+        "Hello all, our venue changed. I have confirmed a new place, Lake Hall. Could you tell your guests by Tuesday? Best, Oum"
+      ],
+      "sampleAnswer": "Hi team,\nThe original venue cancelled this morning. I've booked Lake Hall for Friday instead. Please update the invitations by Tuesday.\nThanks,\nOum",
+      "hintTh": "เกิดอะไรขึ้น + I've ... + Please ... by ... + ปิดท้าย"
+    },
+    {
+      "order": 6,
+      "id": "tell-grace",
+      "type": "SpeakResponse",
+      "instruction": "Later, tell Grace the story of the day in order (say it or type it).",
+      "prompt": "Tell what happened this morning and how you solved it.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ลำดับเรื่อง",
+          "any": [
+            "first",
+            "then",
+            "after that",
+            "in the end",
+            "finally",
+            "this morning",
+            "later"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เหตุการณ์ในอดีต",
+          "any": [
+            "cancelled",
+            "called",
+            "found",
+            "booked",
+            "was",
+            "had",
+            "emailed",
+            "spoke"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ผลลัพธ์",
+          "any": [
+            "so",
+            "in the end",
+            "now",
+            "confirmed",
+            "solved",
+            "fixed"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "This morning the venue cancelled. First I called two venues, then Lake Hall said yes. In the end everything was confirmed.",
+        "First the venue cancelled, so I called other places. After that I booked Lake Hall, and now the event is safe."
+      ],
+      "sampleAnswer": "This morning the venue cancelled. First I called two other venues, then Lake Hall confirmed Friday. In the end I updated the invitations, so everything is ready.",
+      "hintTh": "First ... then ... in the end ... (past simple)"
+    }
+  ]
+}

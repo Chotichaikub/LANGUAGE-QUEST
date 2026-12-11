@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-TRAVEL-001-REBOOK",
+  "npcCode": "AIRLINE_NOAH",
+  "questCode": "B1-TRAVEL-001",
+  "levelCode": "B1",
+  "title": "Transfer Desk",
+  "sortOrder": 7,
+  "startNodeId": "what",
+  "nodes": [
+    {
+      "id": "what",
+      "text": "Hello, how can I help you?",
+      "translationTh": "สวัสดีครับ ให้ช่วยอะไรครับ",
+      "hintTh": "เล่าตามลำดับ: My flight was late, so I missed ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "My flight from Bangkok was delayed, so I missed my connection to Paris.",
+          "translationTh": "เที่ยวบินจากกรุงเทพฯ ดีเลย์ ฉันเลยตกเที่ยวบินต่อไปปารีส",
+          "quality": "best",
+          "feedbackTh": "เล่าเหตุและผลได้ชัดเจนด้วย so",
+          "next": "rebook"
+        },
+        {
+          "id": "b",
+          "text": "I missed my plane.",
+          "translationTh": "ฉันตกเครื่อง",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองบอกด้วยว่าเพราะอะไรและจะไปที่ไหน",
+          "next": "rebook"
+        },
+        {
+          "id": "c",
+          "text": "I miss my flight tomorrow.",
+          "translationTh": "ฉันพลาดเที่ยวบินพรุ่งนี้",
+          "quality": "poor",
+          "feedbackTh": "เรื่องที่เกิดขึ้นแล้วใช้ past simple: I missed ...",
+          "next": "what"
+        }
+      ]
+    },
+    {
+      "id": "rebook",
+      "text": "I'm sorry to hear that. The next flight to Paris is at 6 p.m. Is that OK?",
+      "translationTh": "เสียใจด้วยครับ เที่ยวบินถัดไปไปปารีสคือหกโมงเย็น ได้ไหมครับ",
+      "hintTh": "ตอบรับ ถามรายละเอียดเพิ่ม หรือขอทางเลือก",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, that's fine. Will my bag be transferred too?",
+          "translationTh": "ได้ครับ/ค่ะ กระเป๋าจะถูกส่งต่อไปด้วยไหม",
+          "quality": "best",
+          "feedbackTh": "ถามเรื่องสำคัญที่มักลืม ดีมาก!",
+          "next": "meal"
+        },
+        {
+          "id": "b",
+          "text": "Is there anything earlier? I have a meeting tonight.",
+          "translationTh": "มีเที่ยวบินเร็วกว่านี้ไหม คืนนี้ฉันมีประชุม",
+          "quality": "best",
+          "feedbackTh": "ขอทางเลือกพร้อมเหตุผล",
+          "next": "meal"
+        },
+        {
+          "id": "c",
+          "text": "Six is late. Bad airline.",
+          "translationTh": "หกโมงช้า สายการบินแย่",
+          "quality": "poor",
+          "feedbackTh": "บ่นไม่ช่วย ลองถามทางเลือกอย่างสุภาพ",
+          "next": "rebook"
+        }
+      ]
+    },
+    {
+      "id": "meal",
+      "text": "Your bag will go on the new flight. Here is a meal voucher for the wait.",
+      "translationTh": "กระเป๋าจะไปกับเที่ยวบินใหม่ นี่คูปองอาหารระหว่างรอครับ",
+      "hintTh": "ขอบคุณและทวนข้อมูล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thank you. So, the 6 p.m. flight from gate C4?",
+          "translationTh": "ขอบคุณ งั้นเที่ยวบินหกโมงเย็นที่ประตู C4 ใช่ไหม",
+          "quality": "best",
+          "feedbackTh": "ทวนข้อมูลสำคัญ: เวลาและประตู",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thanks a lot.",
+          "translationTh": "ขอบคุณมาก",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี ลองทวนเวลาและประตูด้วยเพื่อความแน่ใจ",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I want money.",
+          "translationTh": "ฉันอยากได้เงิน",
+          "quality": "poor",
+          "feedbackTh": "ถ้าต้องการค่าชดเชย ลองถามอย่างสุภาพ เช่น Can I claim compensation?",
+          "next": "meal"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Yes, gate C4, boarding at 5:30. Have a good flight.",
+      "translationTh": "ใช่ครับ ประตู C4 ขึ้นเครื่องห้าโมงครึ่ง เดินทางปลอดภัยครับ",
+      "end": true
+    }
+  ]
+}

@@ -114,6 +114,83 @@
       "sortOrder": 2
     },
     {
+      "npcCode": "BOOKING_RITA",
+      "displayName": "Rita",
+      "role": "ServiceStaff",
+      "locationCode": "CITY_RESTAURANT",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "AIRLINE_NOAH",
+      "displayName": "Noah",
+      "role": "AirportStaff",
+      "locationCode": "TRAVEL_AIRPORT",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "HOTEL_KAI",
+      "displayName": "Kai",
+      "role": "ServiceStaff",
+      "locationCode": "TRAVEL_HOTEL",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "HOST_KENJI",
+      "displayName": "Kenji",
+      "role": "Local",
+      "locationCode": "TRAVEL_TOUR_DESK",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "STAKEHOLDER_VICTOR",
+      "displayName": "Victor",
+      "role": "Stakeholder",
+      "locationCode": "OFFICE_MEETING_ROOM",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "RECRUITER_PRIYA",
+      "displayName": "Priya",
+      "role": "Recruiter",
+      "locationCode": "CAREER_CENTER",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "INTERVIEWER_OWEN",
+      "displayName": "Owen",
+      "role": "Interviewer",
+      "locationCode": "CAREER_INTERVIEW_ROOM",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "HIRING_HELEN",
+      "displayName": "Helen",
+      "role": "Interviewer",
+      "locationCode": "CAREER_INTERVIEW_ROOM",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "CLIENT_ARIA",
+      "displayName": "Aria",
+      "role": "Client",
+      "locationCode": "BUSINESS_CLIENT_OFFICE",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "CUSTOMER_FIONA",
+      "displayName": "Fiona",
+      "role": "Customer",
+      "locationCode": "BUSINESS_CLIENT_OFFICE",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "VENDOR_BEN",
+      "displayName": "Ben",
+      "role": "Vendor",
+      "locationCode": "BUSINESS_VENDOR_OFFICE",
+      "sortOrder": 1
+    },
+    {
       "npcCode": "GUIDE_LUCAS",
       "displayName": "Lucas",
       "role": "Local",

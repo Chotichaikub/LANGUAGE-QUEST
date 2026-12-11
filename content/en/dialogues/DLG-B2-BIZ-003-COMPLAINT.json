@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-BIZ-003-COMPLAINT",
+  "npcCode": "CUSTOMER_FIONA",
+  "questCode": "B2-BIZ-003",
+  "levelCode": "B2",
+  "title": "Angry Customer",
+  "sortOrder": 4,
+  "startNodeId": "upset",
+  "nodes": [
+    {
+      "id": "upset",
+      "text": "This is the second time our order arrived late, and half the boxes were damaged!",
+      "translationTh": "นี่เป็นครั้งที่สองที่ของมาช้า และกล่องเสียหายครึ่งหนึ่ง!",
+      "hintTh": "แสดงความเข้าใจและขอโทษอย่างจริงใจ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'm really sorry, Fiona. I completely understand why you're frustrated.",
+          "translationTh": "ขอโทษจริง ๆ ค่ะฟีโอน่า เข้าใจเลยว่าทำไมคุณหงุดหงิด",
+          "quality": "best",
+          "feedbackTh": "แสดงความเห็นใจก่อนแก้ปัญหา",
+          "next": "details"
+        },
+        {
+          "id": "b",
+          "text": "It's not our fault, it's the delivery company.",
+          "translationTh": "ไม่ใช่ความผิดเรา เป็นของบริษัทขนส่ง",
+          "quality": "poor",
+          "feedbackTh": "โทษคนอื่นทำให้ลูกค้าโกรธมากขึ้น",
+          "next": "upset"
+        },
+        {
+          "id": "c",
+          "text": "Sorry.",
+          "translationTh": "ขอโทษ",
+          "quality": "ok",
+          "feedbackTh": "ขอโทษแล้ว ลองแสดงความเข้าใจด้วย",
+          "next": "details"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "text": "We had a client event and couldn't use the products!",
+      "translationTh": "เรามีงานกับลูกค้าแต่ใช้สินค้าไม่ได้!",
+      "hintTh": "ถามข้อมูลเพื่อแก้ปัญหา",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That must have been very difficult. Could you tell me how many items were damaged?",
+          "translationTh": "คงลำบากมาก ช่วยบอกได้ไหมว่าเสียหายกี่ชิ้น",
+          "quality": "best",
+          "feedbackTh": "เห็นใจ + ถามข้อมูลที่จำเป็น",
+          "next": "solution"
+        },
+        {
+          "id": "b",
+          "text": "Calm down, please.",
+          "translationTh": "ใจเย็น ๆ",
+          "quality": "poor",
+          "feedbackTh": "การบอกให้ใจเย็นมักทำให้แย่ลง",
+          "next": "details"
+        },
+        {
+          "id": "c",
+          "text": "How many?",
+          "translationTh": "กี่ชิ้น",
+          "quality": "ok",
+          "feedbackTh": "ถามถูกเรื่อง แต่ห้วนไปในสถานการณ์นี้",
+          "next": "solution"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "text": "About 60 items. What are you going to do about it?",
+      "translationTh": "ประมาณ 60 ชิ้น คุณจะทำอะไรเรื่องนี้",
+      "hintTh": "เสนอทางแก้ + รับผิดชอบติดตาม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'll send 60 replacements by express tomorrow at no cost, and I'll personally check your next order.",
+          "translationTh": "จะส่งของทดแทน 60 ชิ้นแบบด่วนพรุ่งนี้ฟรี และจะตรวจคำสั่งซื้อครั้งต่อไปด้วยตัวเอง",
+          "quality": "best",
+          "feedbackTh": "ทางแก้ชัด รับผิดชอบเอง ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "We'll see.",
+          "translationTh": "เดี๋ยวดูก่อน",
+          "quality": "poor",
+          "feedbackTh": "ไม่ชัดเจน ลูกค้าต้องการทางแก้ที่เป็นรูปธรรม",
+          "next": "solution"
+        },
+        {
+          "id": "c",
+          "text": "I can give you a 10% discount.",
+          "translationTh": "ให้ส่วนลด 10% ได้",
+          "quality": "ok",
+          "feedbackTh": "เป็นทางแก้ แต่ยังไม่ได้แก้ปัญหาของที่เสียหาย",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "OK. Thank you for taking this seriously.",
+      "translationTh": "โอเค ขอบคุณที่ใส่ใจเรื่องนี้จริงจัง",
+      "end": true
+    }
+  ]
+}

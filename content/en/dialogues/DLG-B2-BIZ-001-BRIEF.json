@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-BIZ-001-BRIEF",
+  "npcCode": "CLIENT_ARIA",
+  "questCode": "B2-BIZ-001",
+  "levelCode": "B2",
+  "title": "Client Brief",
+  "sortOrder": 2,
+  "startNodeId": "goal",
+  "nodes": [
+    {
+      "id": "goal",
+      "text": "We need a new website. Something modern.",
+      "translationTh": "เราต้องการเว็บไซต์ใหม่ ทันสมัยหน่อย",
+      "hintTh": "ถามเป้าหมาย: What would you like the website to achieve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Great. What's the main goal — more online orders or more visits to the shops?",
+          "translationTh": "เยี่ยม เป้าหมายหลักคือยอดสั่งออนไลน์หรือคนเข้าร้านมากขึ้น",
+          "quality": "best",
+          "feedbackTh": "ถามเป้าหมายพร้อมตัวเลือก ช่วยลูกค้าคิด",
+          "next": "audience"
+        },
+        {
+          "id": "b",
+          "text": "OK, modern. Done.",
+          "translationTh": "โอเค ทันสมัย เข้าใจแล้ว",
+          "quality": "poor",
+          "feedbackTh": "ยังไม่ชัด ควรถามเป้าหมายและรายละเอียด",
+          "next": "goal"
+        },
+        {
+          "id": "c",
+          "text": "What colour do you like?",
+          "translationTh": "ชอบสีอะไร",
+          "quality": "ok",
+          "feedbackTh": "ถามได้ แต่ควรถามเป้าหมายก่อนเรื่องรูปลักษณ์",
+          "next": "audience"
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "text": "More online orders, mainly from young office workers.",
+      "translationTh": "ยอดสั่งออนไลน์ ส่วนใหญ่จากพนักงานออฟฟิศวัยรุ่น",
+      "hintTh": "ทวนความเข้าใจ: So if I understand correctly, ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "So if I understand correctly, you want young office workers to order easily on their phones?",
+          "translationTh": "ถ้าเข้าใจถูก คุณอยากให้พนักงานออฟฟิศสั่งผ่านมือถือได้ง่ายใช่ไหม",
+          "quality": "best",
+          "feedbackTh": "ทวนด้วยคำของตัวเอง ยืนยันความเข้าใจ",
+          "next": "scope"
+        },
+        {
+          "id": "b",
+          "text": "OK.",
+          "translationTh": "โอเค",
+          "quality": "ok",
+          "feedbackTh": "ลองทวนเพื่อเช็กความเข้าใจ",
+          "next": "scope"
+        },
+        {
+          "id": "c",
+          "text": "Old people don't use websites.",
+          "translationTh": "คนแก่ไม่ใช้เว็บ",
+          "quality": "poor",
+          "feedbackTh": "ไม่เกี่ยวและไม่สุภาพ",
+          "next": "audience"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "text": "Exactly. And maybe a mobile app later.",
+      "translationTh": "ใช่เลย และอาจมีแอปมือถือภายหลัง",
+      "hintTh": "แยกขอบเขต: in scope / out of scope",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Noted. Just to confirm, the app isn't part of this project, but we can quote for it separately.",
+          "translationTh": "รับทราบ ขอยืนยันว่าแอปไม่อยู่ในโปรเจกต์นี้ แต่เสนอราคาแยกได้",
+          "quality": "best",
+          "feedbackTh": "กำหนดขอบเขตชัดเจน ป้องกันปัญหาภายหลัง",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Sure, we'll do the app too.",
+          "translationTh": "ได้ เราทำแอปด้วย",
+          "quality": "poor",
+          "feedbackTh": "รับงานเพิ่มโดยไม่คุยเรื่องเวลา/ราคา เสี่ยงมาก",
+          "next": "scope"
+        },
+        {
+          "id": "c",
+          "text": "Apps are expensive.",
+          "translationTh": "แอปแพง",
+          "quality": "ok",
+          "feedbackTh": "จริง แต่ควรแยกขอบเขตให้ชัด",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Perfect, that's clear. Please send me the proposal.",
+      "translationTh": "ชัดเจนดี ส่งข้อเสนอมาได้เลย",
+      "end": true
+    }
+  ]
+}
