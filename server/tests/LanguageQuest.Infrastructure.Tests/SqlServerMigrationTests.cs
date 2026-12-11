@@ -145,7 +145,7 @@ public sealed class SqlServerMigrationTests
             var quests = await scope.ServiceProvider.GetRequiredService<ICatalogQueries>()
                 .GetQuestsForUserAsync(registered.Value.UserId, new QuestFilter(null, "CITY", null), ct);
             Assert.True(quests.IsSuccess);
-            Assert.Equal(new[] { "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-CITY-004", "A2-CITY-001", "A2-CITY-002", "A2-CITY-003" }, quests.Value!.Select(q => q.QuestCode)); // content sortOrder: A1 before A2
+            Assert.Equal(new[] { "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-CITY-004", "A2-CITY-001", "A2-CITY-002", "A2-CITY-003", "B1-CITY-001" }, quests.Value!.Select(q => q.QuestCode)); // content sortOrder: A1, A2, then B1
 
             var dialogues = scope.ServiceProvider.GetRequiredService<IDialogueQueries>();
             var npcs = await dialogues.GetNpcsAsync(new NpcFilter("CITY_COFFEE_SHOP", null), ct);
