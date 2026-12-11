@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "questId": 29,
+  "questCode": "B1-TRAVEL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_AIRPORT",
+  "questType": "ProblemSolving",
+  "title": "Missed Connection",
+  "description": "Explain what happened and ask to be rebooked.",
+  "scenario": {
+    "location": "Airport",
+    "npcRole": "AirportStaff",
+    "npcCode": "AIRLINE_NOAH",
+    "context": "Your first flight was late and you missed your connecting flight."
+  },
+  "objectives": [
+    "Tell what happened in order (past simple)",
+    "Ask to be rebooked",
+    "Understand the new flight details"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Grammar",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B1-CITY-001"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Noah.",
+      "npcCode": "AIRLINE_NOAH",
+      "dialogueCode": "DLG-B1-TRAVEL-001-REBOOK"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for flight problems.",
+      "words": [
+        {
+          "word": "delayed",
+          "meaningTh": "ล่าช้า (ดีเลย์)",
+          "example": "Our flight was delayed by two hours."
+        },
+        {
+          "word": "connection",
+          "meaningTh": "เที่ยวบินต่อ",
+          "example": "I missed my connection."
+        },
+        {
+          "word": "rebook",
+          "meaningTh": "จองใหม่",
+          "example": "Can you rebook me on the next flight?"
+        },
+        {
+          "word": "voucher",
+          "meaningTh": "คูปอง / บัตรกำนัล",
+          "example": "Here is a meal voucher."
+        },
+        {
+          "word": "compensation",
+          "meaningTh": "ค่าชดเชย",
+          "example": "Can I claim compensation?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "delayed",
+          "right": "ล่าช้า (ดีเลย์)"
+        },
+        {
+          "id": "p2",
+          "left": "connection",
+          "right": "เที่ยวบินต่อ"
+        },
+        {
+          "id": "p3",
+          "left": "rebook",
+          "right": "จองใหม่"
+        },
+        {
+          "id": "p4",
+          "left": "voucher",
+          "right": "คูปอง / บัตรกำนัล"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-gate",
+      "type": "ListenAndSelect",
+      "instruction": "Read the announcement (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/travel-001-gate-change",
+      "transcript": "Attention please: flight AF 167 to Paris, scheduled at 6 p.m., is now departing from gate D2, not C4.",
+      "question": "What has changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The flight time"
+        },
+        {
+          "id": "b",
+          "text": "The gate"
+        },
+        {
+          "id": "c",
+          "text": "The destination"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า now departing from gate ..."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "My first flight was delayed, so I missed my connection.",
+      "hintTh": "เหตุ + so + ผล"
+    },
+    {
+      "order": 6,
+      "id": "tell-agent",
+      "type": "SpeakResponse",
+      "instruction": "Tell the airline staff what happened and what you need (say it or type it).",
+      "prompt": "Your train to the airport was cancelled and you missed your flight.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "เล่าเหตุการณ์ (past simple)",
+          "any": [
+            "was cancelled",
+            "was delayed",
+            "missed",
+            "arrived",
+            "was late",
+            "got"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ผลที่ตามมา",
+          "any": [
+            "so",
+            "because",
+            "that's why",
+            "as a result"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สิ่งที่ต้องการ",
+          "any": [
+            "rebook",
+            "next flight",
+            "another flight",
+            "new flight",
+            "change my flight",
+            "help"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please",
+            "could you",
+            "can you",
+            "would"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "My train was cancelled, so I missed my flight. Could you rebook me on the next flight, please?",
+        "I missed my flight because the train was late. Can you help me find another flight, please?"
+      ],
+      "sampleAnswer": "My train to the airport was cancelled, so I missed my flight to Paris. Could you rebook me on the next flight, please?",
+      "hintTh": "เล่าเหตุด้วย past simple + so + ขอ rebook อย่างสุภาพ"
+    }
+  ]
+}

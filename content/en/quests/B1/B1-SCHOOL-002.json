@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "questId": 33,
+  "questCode": "B1-SCHOOL-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Writing",
+  "title": "Explain a Process",
+  "description": "Explain how to do something step by step.",
+  "scenario": {
+    "location": "Classroom",
+    "npcRole": "Classmate",
+    "npcCode": "CLASSMATE_TOM",
+    "context": "Tom missed class and asks how to submit the online assignment."
+  },
+  "objectives": [
+    "Explain steps in order with first, next, then, finally",
+    "Use imperatives clearly",
+    "Check that the listener understood"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Grammar",
+    "Listening"
+  ],
+  "prerequisites": [
+    "B1-SCHOOL-001"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Tom.",
+      "npcCode": "CLASSMATE_TOM",
+      "dialogueCode": "DLG-B1-SCHOOL-002-PROCESS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for explaining steps.",
+      "words": [
+        {
+          "word": "step",
+          "meaningTh": "ขั้นตอน",
+          "example": "Follow these steps."
+        },
+        {
+          "word": "upload",
+          "meaningTh": "อัปโหลด",
+          "example": "Upload your file here."
+        },
+        {
+          "word": "submit",
+          "meaningTh": "ส่ง (งาน)",
+          "example": "Submit your work by Friday."
+        },
+        {
+          "word": "finally",
+          "meaningTh": "สุดท้าย",
+          "example": "Finally, click Save."
+        },
+        {
+          "word": "does that make sense?",
+          "meaningTh": "เข้าใจไหม / ฟังดูเข้าใจไหม",
+          "example": "Does that make sense?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "step",
+          "right": "ขั้นตอน"
+        },
+        {
+          "id": "p2",
+          "left": "upload",
+          "right": "อัปโหลด"
+        },
+        {
+          "id": "p3",
+          "left": "submit",
+          "right": "ส่ง (งาน)"
+        },
+        {
+          "id": "p4",
+          "left": "finally",
+          "right": "สุดท้าย"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-steps",
+      "type": "ListenAndSelect",
+      "instruction": "Read Ms. Kim's instructions (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/school-002-kim-steps",
+      "transcript": "First, save your essay as a PDF. After that, check that the file name has your class and number. Then upload it.",
+      "question": "What should you do after you save the file as PDF?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print it"
+        },
+        {
+          "id": "b",
+          "text": "Check the file name"
+        },
+        {
+          "id": "c",
+          "text": "Email the teacher"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า after that"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "First, open the app and then choose your class.",
+      "hintTh": "First, + ขั้นแรก + and then + ขั้นต่อไป"
+    },
+    {
+      "order": 6,
+      "id": "write-steps",
+      "type": "WriteResponse",
+      "instruction": "Explain to a friend how to make a cup of tea (or another simple thing) in steps.",
+      "prompt": "Write the steps in order.",
+      "requiredConcepts": [
+        {
+          "labelTh": "คำเชื่อมลำดับ",
+          "any": [
+            "first",
+            "next",
+            "then",
+            "after that",
+            "finally",
+            "second"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ประโยคคำสั่ง (กริยาขึ้นต้น)",
+          "any": [
+            "boil",
+            "put",
+            "pour",
+            "add",
+            "wait",
+            "open",
+            "click",
+            "take",
+            "mix",
+            "turn",
+            "press",
+            "choose"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "First, boil some water. Next, put a tea bag in a cup. Then pour the water and wait three minutes. Finally, add milk.",
+        "First, open the app. Then choose your class. After that, take a photo and finally press send."
+      ],
+      "sampleAnswer": "First, boil some water. Next, put a tea bag in a cup and pour in the hot water. Then wait three minutes. Finally, take out the tea bag.",
+      "hintTh": "First ... Next ... Then ... Finally ... (ขึ้นต้นด้วยกริยา)"
+    }
+  ]
+}

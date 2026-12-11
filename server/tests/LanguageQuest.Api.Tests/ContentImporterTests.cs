@@ -43,7 +43,7 @@ public sealed class ContentImporterTests : IDisposable
         var report = await ImportAsync();
 
         Assert.True(report.Succeeded, string.Join("; ", report.Errors));
-        Assert.Equal((27, 0, 0, 27), (report.Files, report.Created, report.Updated, report.Unchanged));
+        Assert.Equal((48, 0, 0, 48), (report.Files, report.Created, report.Updated, report.Unchanged));
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class ContentImporterTests : IDisposable
         Edit(Home001Path, n => n["contentVersion"] = 2);
         var accepted = await ImportAsync();
         Assert.True(accepted.Succeeded, string.Join("; ", accepted.Errors));
-        Assert.Equal((0, 1, 26), (accepted.Created, accepted.Updated, accepted.Unchanged));
+        Assert.Equal((0, 1, 47), (accepted.Created, accepted.Updated, accepted.Unchanged));
         Assert.Equal("Hello, Neighbor", await TitleAsync(1));
     }
 
@@ -150,6 +150,8 @@ public sealed class ContentImporterTests : IDisposable
             n["zoneCode"] = "HOME";
             n["locationCode"] = "HOME_HOUSE";
             n["prerequisites"] = new JsonArray();
+            n["status"] = "planned"; // no B1 quest is planned any more (M2.4), so make one
+            n["steps"] = new JsonArray();
         });
         Assert.True((await ImportAsync()).Succeeded);
 
@@ -168,8 +170,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(17, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(24, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 22 from content
+            Assert.Equal(28, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(47, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 45 from content
             var family = await db.Dialogues.Include(d => d.Npc).SingleAsync(d => d.DialogueCode == "DLG-A1-HOME-002-FAMILY", Ct);
             Assert.Equal(("FAMILY_ANNA", 11), (family.Npc!.NpcCode, family.QuestId));
             Assert.True(await db.VocabularyEntries.AnyAsync(v => v.Word == "boarding pass", Ct));
@@ -183,8 +185,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(17, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(24, await db.Dialogues.CountAsync(Ct));
+            Assert.Equal(28, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(47, await db.Dialogues.CountAsync(Ct));
             Assert.Equal("Joey", (await db.Npcs.SingleAsync(n => n.NpcCode == "LOCAL_JOE", Ct)).DisplayName);
         }
     }

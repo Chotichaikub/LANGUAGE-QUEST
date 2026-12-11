@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-CAREER-001-SKILLS",
+  "npcCode": "RECRUITER_PRIYA",
+  "questCode": "B1-CAREER-001",
+  "levelCode": "B1",
+  "title": "Career Advice",
+  "sortOrder": 2,
+  "startNodeId": "strength",
+  "nodes": [
+    {
+      "id": "strength",
+      "text": "Let's start simple. What are your main strengths?",
+      "translationTh": "เริ่มง่าย ๆ จุดแข็งหลักของคุณคืออะไร",
+      "hintTh": "บอกทักษะ: I'm good at ... / One of my strengths is ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One of my strengths is organisation. I'm also good at working in a team.",
+          "translationTh": "จุดแข็งอย่างหนึ่งคือการจัดระเบียบ และทำงานเป็นทีมได้ดี",
+          "quality": "best",
+          "feedbackTh": "บอกทักษะชัดเจน",
+          "next": "example"
+        },
+        {
+          "id": "b",
+          "text": "I'm good.",
+          "translationTh": "ฉันเก่ง",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกว่าเก่งเรื่องอะไร: I'm good at ...",
+          "next": "example"
+        },
+        {
+          "id": "c",
+          "text": "I have no strengths.",
+          "translationTh": "ฉันไม่มีจุดแข็ง",
+          "quality": "poor",
+          "feedbackTh": "ทุกคนมีจุดแข็ง ลองนึกถึงสิ่งที่ทำได้ดี",
+          "next": "strength"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "text": "Can you give me an example of your organisation skills?",
+      "translationTh": "ยกตัวอย่างทักษะการจัดระเบียบได้ไหม",
+      "hintTh": "ตัวอย่างจริง: For example, I organised ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "For example, I organised our class trip for 40 students, including the budget.",
+          "translationTh": "เช่น ฉันจัดทริปห้องให้นักเรียน 40 คน รวมถึงงบประมาณ",
+          "quality": "best",
+          "feedbackTh": "ตัวอย่างเป็นรูปธรรมพร้อมตัวเลข!",
+          "next": "improve"
+        },
+        {
+          "id": "b",
+          "text": "I'm very organised.",
+          "translationTh": "ฉันเป็นคนมีระเบียบมาก",
+          "quality": "ok",
+          "feedbackTh": "เป็นการพูดซ้ำ ลองยกเหตุการณ์จริง",
+          "next": "improve"
+        },
+        {
+          "id": "c",
+          "text": "Example is good.",
+          "translationTh": "ตัวอย่างดี",
+          "quality": "poor",
+          "feedbackTh": "ลองเล่าสิ่งที่เคยทำจริง: For example, I ...",
+          "next": "example"
+        }
+      ]
+    },
+    {
+      "id": "improve",
+      "text": "Great. Is there a skill you'd like to improve?",
+      "translationTh": "ดีมาก มีทักษะไหนที่อยากพัฒนาไหม",
+      "hintTh": "บอกตรง ๆ พร้อมแผน: I'd like to improve ..., so I'm ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd like to improve my public speaking, so I'm joining a presentation club.",
+          "translationTh": "อยากพัฒนาการพูดในที่สาธารณะ เลยเข้าชมรมนำเสนอ",
+          "quality": "best",
+          "feedbackTh": "ยอมรับจุดที่ต้องพัฒนาพร้อมแผน ดีมาก",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, I'm perfect.",
+          "translationTh": "ไม่มี ฉันสมบูรณ์แบบ",
+          "quality": "poor",
+          "feedbackTh": "ฟังดูไม่จริงใจ ลองบอกสิ่งที่กำลังพัฒนา",
+          "next": "improve"
+        },
+        {
+          "id": "c",
+          "text": "My English.",
+          "translationTh": "ภาษาอังกฤษของฉัน",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองบอกว่าทำอะไรอยู่เพื่อพัฒนา",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's a strong answer. Recruiters love concrete examples.",
+      "translationTh": "คำตอบดีมาก ผู้สรรหาชอบตัวอย่างที่เป็นรูปธรรม",
+      "end": true
+    }
+  ]
+}

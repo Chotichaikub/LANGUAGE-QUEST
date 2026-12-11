@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-SCHOOL-001-OPINION",
+  "npcCode": "TEACHER_KIM",
+  "questCode": "B1-SCHOOL-001",
+  "levelCode": "B1",
+  "title": "Class Discussion",
+  "sortOrder": 6,
+  "startNodeId": "opinion",
+  "nodes": [
+    {
+      "id": "opinion",
+      "text": "Today's question: should students be allowed to use phones in class? What do you think?",
+      "translationTh": "คำถามวันนี้: ควรให้นักเรียนใช้โทรศัพท์ในห้องเรียนไหม คิดว่ายังไง",
+      "hintTh": "ให้ความเห็น + เหตุผล: In my opinion ..., because ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In my opinion, phones can be useful, because we can look up words quickly.",
+          "translationTh": "ในความคิดของฉัน โทรศัพท์มีประโยชน์ เพราะค้นคำศัพท์ได้เร็ว",
+          "quality": "best",
+          "feedbackTh": "ความเห็นพร้อมเหตุผล ดีมาก!",
+          "next": "other"
+        },
+        {
+          "id": "b",
+          "text": "Phones are good.",
+          "translationTh": "โทรศัพท์ดี",
+          "quality": "ok",
+          "feedbackTh": "ลองเพิ่มเหตุผลด้วย because ...",
+          "next": "other"
+        },
+        {
+          "id": "c",
+          "text": "I have a new phone.",
+          "translationTh": "ฉันมีโทรศัพท์เครื่องใหม่",
+          "quality": "poor",
+          "feedbackTh": "ครูถามความเห็นเรื่องการใช้ในห้องเรียน",
+          "next": "opinion"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "text": "Some students say phones are distracting. Do you agree?",
+      "translationTh": "นักเรียนบางคนบอกว่าโทรศัพท์ทำให้เสียสมาธิ เห็นด้วยไหม",
+      "hintTh": "เห็นด้วยบางส่วนอย่างสุภาพ: That's true, but ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a fair point, but teachers could set clear rules.",
+          "translationTh": "เป็นประเด็นที่ดี แต่ครูอาจตั้งกฎให้ชัดเจนได้",
+          "quality": "best",
+          "feedbackTh": "ยอมรับอีกฝ่ายแล้วเสนอทางออก เยี่ยม!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "I partly agree. Games are distracting, but dictionaries aren't.",
+          "translationTh": "เห็นด้วยบางส่วน เกมทำให้เสียสมาธิ แต่พจนานุกรมไม่ใช่",
+          "quality": "best",
+          "feedbackTh": "แยกแยะได้ดีมาก",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "No, that's stupid.",
+          "translationTh": "ไม่ นั่นมันโง่",
+          "quality": "poor",
+          "feedbackTh": "ไม่สุภาพ ลองใช้ I see your point, but ...",
+          "next": "other"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Great discussion! Please write your opinion for homework.",
+      "translationTh": "อภิปรายได้ดีมาก เขียนความเห็นเป็นการบ้านนะ",
+      "end": true
+    }
+  ]
+}

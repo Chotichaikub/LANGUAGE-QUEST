@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-BIZ-004-REVIEW",
+  "npcCode": "CLIENT_ARIA",
+  "questCode": "B2-BIZ-004",
+  "levelCode": "B2",
+  "title": "Project Review",
+  "sortOrder": 5,
+  "startNodeId": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "text": "Hello! I've only got 30 minutes today.",
+      "translationTh": "สวัสดี วันนี้มีเวลาแค่ 30 นาทีนะ",
+      "hintTh": "เปิดประชุม: เป้าหมาย + วาระ ภายในเวลาจำกัด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thanks, Aria. Let's use the time well: results first, then next steps for phase two.",
+          "translationTh": "ขอบคุณค่ะ ใช้เวลาให้คุ้ม: ผลลัพธ์ก่อน แล้วขั้นต่อไปของเฟสสอง",
+          "quality": "best",
+          "feedbackTh": "เปิดกระชับ เคารพเวลาลูกค้า",
+          "next": "results"
+        },
+        {
+          "id": "b",
+          "text": "Hello. So...",
+          "translationTh": "สวัสดี คือว่า...",
+          "quality": "ok",
+          "feedbackTh": "ลองเปิดด้วยวาระชัดเจน",
+          "next": "results"
+        },
+        {
+          "id": "c",
+          "text": "We need more time.",
+          "translationTh": "เราต้องการเวลามากกว่านี้",
+          "quality": "poor",
+          "feedbackTh": "ทำงานกับเวลาที่มี",
+          "next": "open"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "text": "So, how did the website do?",
+      "translationTh": "เว็บไซต์ผลเป็นยังไง",
+      "hintTh": "นำเสนอผลด้วยตัวเลข",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Online orders rose by 35%, and mobile orders now make up 70% of the total.",
+          "translationTh": "ยอดสั่งออนไลน์เพิ่ม 35% และการสั่งผ่านมือถือคิดเป็น 70%",
+          "quality": "best",
+          "feedbackTh": "ตัวเลขชัดและตรงเป้าหมายลูกค้า",
+          "next": "extra"
+        },
+        {
+          "id": "b",
+          "text": "Very good.",
+          "translationTh": "ดีมาก",
+          "quality": "ok",
+          "feedbackTh": "ใช้ตัวเลขสนับสนุน",
+          "next": "extra"
+        },
+        {
+          "id": "c",
+          "text": "I don't have the numbers.",
+          "translationTh": "ไม่มีตัวเลข",
+          "quality": "poor",
+          "feedbackTh": "ควรเตรียมข้อมูลก่อนประชุมรีวิว",
+          "next": "results"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "text": "Great! Could you also add a loyalty program? It's small, so no extra charge, right?",
+      "translationTh": "เยี่ยม! เพิ่มระบบสะสมแต้มด้วยได้ไหม เป็นงานเล็ก ๆ ไม่คิดเพิ่มใช่ไหม",
+      "hintTh": "รักษาความสัมพันธ์แต่ยืนยันขอบเขต: เสนอทางเลือก",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's a great idea, but it's outside the current scope. If we add it to phase two, we can offer a 10% discount.",
+          "translationTh": "ไอเดียดีมาก แต่อยู่นอกขอบเขตเดิม ถ้าเพิ่มในเฟสสอง เราให้ส่วนลด 10% ได้",
+          "quality": "best",
+          "feedbackTh": "ยืนยันขอบเขต + ข้อเสนอแบบมีเงื่อนไข ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Sure, free of charge.",
+          "translationTh": "ได้ ไม่คิดเงิน",
+          "quality": "poor",
+          "feedbackTh": "รับงานฟรีโดยไม่คิดถึงต้นทุน เสี่ยงต่อโปรเจกต์",
+          "next": "extra"
+        },
+        {
+          "id": "c",
+          "text": "No, that costs money.",
+          "translationTh": "ไม่ได้ อันนั้นต้องจ่าย",
+          "quality": "ok",
+          "feedbackTh": "ถูกต้องแต่ห้วน ลองเสนอทางเลือก",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Fair enough. Send me the phase two proposal with the discount.",
+      "translationTh": "ยุติธรรมดี ส่งข้อเสนอเฟสสองพร้อมส่วนลดมาได้เลย",
+      "end": true
+    }
+  ]
+}

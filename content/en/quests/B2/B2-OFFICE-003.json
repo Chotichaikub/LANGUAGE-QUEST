@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "questId": 40,
+  "questCode": "B2-OFFICE-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Speaking",
+  "title": "Present Project Results",
+  "description": "Present results with data and make a recommendation.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Stakeholder",
+    "npcCode": "STAKEHOLDER_VICTOR",
+    "context": "You present the results of a 3-month pilot to Victor, a senior stakeholder."
+  },
+  "objectives": [
+    "Structure a short presentation",
+    "Describe data and trends",
+    "Make a clear recommendation and handle a question"
+  ],
+  "skills": [
+    "Speaking",
+    "Reading",
+    "Vocabulary",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B2-OFFICE-002"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 9,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Victor.",
+      "npcCode": "STAKEHOLDER_VICTOR",
+      "dialogueCode": "DLG-B2-OFFICE-003-RESULTS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for presenting data.",
+      "words": [
+        {
+          "word": "rise",
+          "meaningTh": "เพิ่มขึ้น",
+          "example": "Sales rose by 15%."
+        },
+        {
+          "word": "fall",
+          "meaningTh": "ลดลง",
+          "example": "Costs fell slightly."
+        },
+        {
+          "word": "trend",
+          "meaningTh": "แนวโน้ม",
+          "example": "The trend is positive."
+        },
+        {
+          "word": "recommend",
+          "meaningTh": "แนะนำ / เสนอแนะ",
+          "example": "I recommend extending the pilot."
+        },
+        {
+          "word": "pilot",
+          "meaningTh": "โครงการนำร่อง",
+          "example": "The pilot ran for three months."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "rise",
+          "right": "เพิ่มขึ้น"
+        },
+        {
+          "id": "p2",
+          "left": "fall",
+          "right": "ลดลง"
+        },
+        {
+          "id": "p3",
+          "left": "trend",
+          "right": "แนวโน้ม"
+        },
+        {
+          "id": "p4",
+          "left": "pilot",
+          "right": "โครงการนำร่อง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-chart",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the summary table and answer.",
+      "question": "Table: \"Branch A — sales +15%, complaints −70%. Branch B — sales +4%, complaints −10%. Branch C — sales −2%, complaints +5%.\" Which branch did worst?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Branch A"
+        },
+        {
+          "id": "b",
+          "text": "Branch B"
+        },
+        {
+          "id": "c",
+          "text": "Branch C"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "ดูทั้งยอดขายและข้อร้องเรียน"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Based on these results, I recommend extending the pilot.",
+      "hintTh": "Based on + ข้อมูล, + I recommend + -ing"
+    },
+    {
+      "order": 6,
+      "id": "recommend",
+      "type": "SpeakResponse",
+      "instruction": "Present one key result with numbers and make a recommendation (say it or type it).",
+      "prompt": "Your new app reduced waiting time. Present it.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ตัวเลข/ข้อมูล",
+          "any": [
+            "%",
+            "percent",
+            "minutes",
+            "from",
+            "to",
+            "by",
+            "half",
+            "twice"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คำอธิบายแนวโน้ม",
+          "any": [
+            "rose",
+            "fell",
+            "increased",
+            "decreased",
+            "dropped",
+            "went up",
+            "went down",
+            "improved",
+            "reduced"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ข้อเสนอแนะ",
+          "any": [
+            "i recommend",
+            "i suggest",
+            "we should",
+            "i propose",
+            "my recommendation"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Waiting time fell from 20 to 8 minutes. I recommend using the app in all branches.",
+        "Thanks to the app, waiting time decreased by 60%. We should roll it out next quarter."
+      ],
+      "sampleAnswer": "Since we launched the app, waiting time fell from 20 to 8 minutes. Based on these results, I recommend using it in all branches.",
+      "hintTh": "ตัวเลข + rose/fell + I recommend ..."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "questId": 32,
+  "questCode": "B1-SCHOOL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_CLASSROOM",
+  "questType": "Writing",
+  "title": "Give Your Opinion",
+  "description": "Share an opinion with reasons and respond to someone else's view.",
+  "scenario": {
+    "location": "Classroom",
+    "npcRole": "Teacher",
+    "npcCode": "TEACHER_KIM",
+    "context": "Ms. Kim starts a class discussion: should students use phones in class?"
+  },
+  "objectives": [
+    "Give an opinion with In my opinion / I think",
+    "Support it with two reasons",
+    "Agree or disagree politely"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Ms. Kim.",
+      "npcCode": "TEACHER_KIM",
+      "dialogueCode": "DLG-B1-SCHOOL-001-OPINION"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for opinions.",
+      "words": [
+        {
+          "word": "in my opinion",
+          "meaningTh": "ในความคิดของฉัน",
+          "example": "In my opinion, homework is useful."
+        },
+        {
+          "word": "i partly agree",
+          "meaningTh": "ฉันเห็นด้วยบางส่วน",
+          "example": "I partly agree with you."
+        },
+        {
+          "word": "distracting",
+          "meaningTh": "ทำให้เสียสมาธิ",
+          "example": "Noise is distracting."
+        },
+        {
+          "word": "on the other hand",
+          "meaningTh": "ในทางกลับกัน",
+          "example": "On the other hand, it is expensive."
+        },
+        {
+          "word": "that's a fair point",
+          "meaningTh": "เป็นประเด็นที่มีเหตุผล",
+          "example": "That's a fair point, but I disagree."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "in my opinion",
+          "right": "ในความคิดของฉัน"
+        },
+        {
+          "id": "p2",
+          "left": "distracting",
+          "right": "ทำให้เสียสมาธิ"
+        },
+        {
+          "id": "p3",
+          "left": "on the other hand",
+          "right": "ในทางกลับกัน"
+        },
+        {
+          "id": "p4",
+          "left": "that's a fair point",
+          "right": "เป็นประเด็นที่มีเหตุผล"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "polite-disagree",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most polite way to disagree.",
+      "question": "Your classmate says: \"Homework is a waste of time.\" You disagree. What do you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You're wrong."
+        },
+        {
+          "id": "b",
+          "text": "I see your point, but homework helps me remember lessons."
+        },
+        {
+          "id": "c",
+          "text": "No way. Stop it."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "ยอมรับก่อน (I see your point) แล้วค่อยแย้งพร้อมเหตุผล"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "In my opinion, school uniforms are a good idea.",
+      "hintTh": "In my opinion, + ความเห็น"
+    },
+    {
+      "order": 6,
+      "id": "write-opinion",
+      "type": "WriteResponse",
+      "instruction": "Write your opinion: should schools start later in the morning? Give two reasons.",
+      "prompt": "Write 2–4 sentences with your opinion and two reasons.",
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกความเห็น",
+          "any": [
+            "in my opinion",
+            "i think",
+            "i believe",
+            "i feel",
+            "personally"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ให้เหตุผล",
+          "any": [
+            "because",
+            "since",
+            "as",
+            "so"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "เหตุผลข้อที่สอง",
+          "any": [
+            "also",
+            "another reason",
+            "secondly",
+            "and",
+            "besides",
+            "moreover"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "In my opinion, schools should start later because students need more sleep. Also, they can concentrate better.",
+        "I think school should start at nine, since many students live far away. Another reason is that they are tired in the morning."
+      ],
+      "sampleAnswer": "In my opinion, schools should start later because teenagers need more sleep. Also, students would concentrate better in class.",
+      "hintTh": "ความเห็น + because ... + Also, ..."
+    }
+  ]
+}

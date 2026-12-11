@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-CAREER-002-PROPOSAL",
+  "npcCode": "HIRING_HELEN",
+  "questCode": "B2-CAREER-002",
+  "levelCode": "B2",
+  "title": "Proposal Task",
+  "sortOrder": 5,
+  "startNodeId": "idea",
+  "nodes": [
+    {
+      "id": "idea",
+      "text": "Your task: propose one idea to improve our onboarding. What's your idea?",
+      "translationTh": "งานคือเสนอไอเดียปรับปรุงการปฐมนิเทศพนักงานใหม่ ไอเดียคืออะไร",
+      "hintTh": "บอกปัญหาและไอเดียสั้น ๆ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "New staff feel lost in their first week, so I'd propose a buddy system.",
+          "translationTh": "พนักงานใหม่รู้สึกสับสนในสัปดาห์แรก จึงขอเสนอระบบบัดดี้",
+          "quality": "best",
+          "feedbackTh": "เชื่อมปัญหากับข้อเสนอ ชัดเจน",
+          "next": "benefit"
+        },
+        {
+          "id": "b",
+          "text": "Better onboarding.",
+          "translationTh": "ปฐมนิเทศที่ดีขึ้น",
+          "quality": "ok",
+          "feedbackTh": "กว้างไป ลองบอกไอเดียเฉพาะ",
+          "next": "benefit"
+        },
+        {
+          "id": "c",
+          "text": "I have no idea.",
+          "translationTh": "ไม่มีไอเดีย",
+          "quality": "poor",
+          "feedbackTh": "ลองนึกถึงปัญหาที่พนักงานใหม่เจอ",
+          "next": "idea"
+        }
+      ]
+    },
+    {
+      "id": "benefit",
+      "text": "Why would it work?",
+      "translationTh": "ทำไมถึงจะได้ผล",
+      "hintTh": "ประโยชน์ + หลักฐาน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Buddies answer daily questions, and studies show it can cut early resignations by around 20%.",
+          "translationTh": "บัดดี้ช่วยตอบคำถามรายวัน และงานศึกษาพบว่าลดการลาออกช่วงแรกได้ราว 20%",
+          "quality": "best",
+          "feedbackTh": "ประโยชน์พร้อมตัวเลขสนับสนุน",
+          "next": "next"
+        },
+        {
+          "id": "b",
+          "text": "Because it's nice.",
+          "translationTh": "เพราะมันดี",
+          "quality": "ok",
+          "feedbackTh": "ลองให้ประโยชน์ที่วัดได้",
+          "next": "next"
+        },
+        {
+          "id": "c",
+          "text": "Trust me.",
+          "translationTh": "เชื่อฉันเถอะ",
+          "quality": "poor",
+          "feedbackTh": "ข้อเสนอต้องมีเหตุผลรองรับ",
+          "next": "benefit"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "text": "How would you start?",
+      "translationTh": "จะเริ่มอย่างไร",
+      "hintTh": "ขั้นตอนต่อไปเป็นรูปธรรม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd suggest a three-month pilot in one department, then review the results.",
+          "translationTh": "เสนอให้นำร่องสามเดือนในแผนกเดียว แล้วประเมินผล",
+          "quality": "best",
+          "feedbackTh": "เริ่มเล็ก วัดผลได้ ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Everyone starts tomorrow.",
+          "translationTh": "ทุกคนเริ่มพรุ่งนี้",
+          "quality": "poor",
+          "feedbackTh": "เร็วเกินไป ลองเสนอแผนที่เป็นไปได้",
+          "next": "next"
+        },
+        {
+          "id": "c",
+          "text": "We could try it.",
+          "translationTh": "ลองดูได้",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองบอกขอบเขตและระยะเวลา",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Strong structure. Put that in writing and you're done.",
+      "translationTh": "โครงสร้างดีมาก เขียนออกมาเป็นเอกสารได้เลย",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "questId": 31,
+  "questCode": "B1-HOME-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Speaking",
+  "title": "Tell Me About Your Experience",
+  "description": "Tell a story about something that happened to you, in order.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam asks about the most memorable trip you have taken."
+  },
+  "objectives": [
+    "Tell a story in the right order (first, then, in the end)",
+    "Use the past simple and past continuous",
+    "Say how you felt and why"
+  ],
+  "skills": [
+    "Speaking",
+    "Grammar",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sam.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-B1-HOME-001-STORY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for telling stories.",
+      "words": [
+        {
+          "word": "memorable",
+          "meaningTh": "น่าจดจำ",
+          "example": "It was a memorable day."
+        },
+        {
+          "word": "at first",
+          "meaningTh": "ตอนแรก",
+          "example": "At first, I was nervous."
+        },
+        {
+          "word": "in the end",
+          "meaningTh": "ในที่สุด / สุดท้าย",
+          "example": "In the end, everything was fine."
+        },
+        {
+          "word": "break down",
+          "meaningTh": "(รถ/เครื่อง) เสีย",
+          "example": "Our car broke down."
+        },
+        {
+          "word": "while",
+          "meaningTh": "ในขณะที่",
+          "example": "While I was cooking, the phone rang."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "memorable",
+          "right": "น่าจดจำ"
+        },
+        {
+          "id": "p2",
+          "left": "at first",
+          "right": "ตอนแรก"
+        },
+        {
+          "id": "p3",
+          "left": "in the end",
+          "right": "ในที่สุด / สุดท้าย"
+        },
+        {
+          "id": "p4",
+          "left": "break down",
+          "right": "(รถ/เครื่อง) เสีย"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-story",
+      "type": "ListenAndSelect",
+      "instruction": "Read Sam's story (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/home-001-sam-story",
+      "transcript": "First I missed the bus, so I walked. While I was walking, I met an old friend, and later I realised I had lost my wallet.",
+      "question": "What happened first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sam lost his wallet"
+        },
+        {
+          "id": "b",
+          "text": "Sam missed the bus"
+        },
+        {
+          "id": "c",
+          "text": "Sam met an old friend"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "หาเหตุการณ์ที่มาก่อน (first)"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "While we were walking home, it started to rain.",
+      "hintTh": "While + we were + -ing ..., + past simple"
+    },
+    {
+      "order": 6,
+      "id": "tell-story",
+      "type": "SpeakResponse",
+      "instruction": "Tell a short story about a day you remember (say it or type it).",
+      "prompt": "Tell Sam about a memorable day: what happened and how you felt.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "เหตุการณ์ในอดีต",
+          "any": [
+            "went",
+            "was",
+            "were",
+            "had",
+            "happened",
+            "met",
+            "saw",
+            "lost",
+            "found",
+            "got",
+            "broke",
+            "missed",
+            "visited",
+            "started"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ลำดับเรื่อง",
+          "any": [
+            "first",
+            "then",
+            "after that",
+            "while",
+            "later",
+            "in the end",
+            "finally",
+            "suddenly"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความรู้สึก",
+          "any": [
+            "felt",
+            "happy",
+            "scared",
+            "excited",
+            "surprised",
+            "nervous",
+            "proud",
+            "tired",
+            "amazing",
+            "funny",
+            "sad"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "Last year I went to the sea. First the weather was bad, but then it got sunny. In the end I felt really happy.",
+        "While I was walking to school, I found a puppy. At first I was surprised, then I took it home. I felt proud."
+      ],
+      "sampleAnswer": "Last summer I visited my grandparents. While we were having dinner, the lights went out. At first I was scared, but in the end it was really fun.",
+      "hintTh": "เล่าตามลำดับ (first, then, in the end) + past simple + บอกความรู้สึก"
+    }
+  ]
+}

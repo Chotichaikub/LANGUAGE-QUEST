@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-BIZ-002-NEGOTIATE",
+  "npcCode": "VENDOR_BEN",
+  "questCode": "B2-BIZ-002",
+  "levelCode": "B2",
+  "title": "Brochure Price",
+  "sortOrder": 3,
+  "startNodeId": "position",
+  "nodes": [
+    {
+      "id": "position",
+      "text": "Our price for 500 brochures is 30,000 baht.",
+      "translationTh": "ราคาโบรชัวร์ 500 ชิ้นคือ 30,000 บาท",
+      "hintTh": "บอกข้อจำกัดอย่างสุภาพ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thanks. That's a bit above our budget — we were expecting around 22,000.",
+          "translationTh": "ขอบคุณ เกินงบไปหน่อย เราคาดไว้ประมาณ 22,000",
+          "quality": "best",
+          "feedbackTh": "บอกตัวเลขเป้าหมายอย่างสุภาพ",
+          "next": "offer"
+        },
+        {
+          "id": "b",
+          "text": "Too expensive. No way.",
+          "translationTh": "แพงเกิน ไม่มีทาง",
+          "quality": "poor",
+          "feedbackTh": "ปิดทางเจรจา ลองบอกงบอย่างสุภาพ",
+          "next": "position"
+        },
+        {
+          "id": "c",
+          "text": "Can it be cheaper?",
+          "translationTh": "ถูกกว่านี้ได้ไหม",
+          "quality": "ok",
+          "feedbackTh": "เปิดการเจรจาได้ ลองบอกตัวเลขที่ต้องการ",
+          "next": "offer"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "text": "22,000 is difficult. The paper alone is expensive.",
+      "translationTh": "22,000 ยากครับ แค่ค่ากระดาษก็แพงแล้ว",
+      "hintTh": "เสนอแบบมีเงื่อนไข: If you ..., we can ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "If you can do 25,000, we can sign a contract for four orders this year.",
+          "translationTh": "ถ้าทำได้ 25,000 เราจะเซ็นสัญญาสั่งสี่ครั้งปีนี้",
+          "quality": "best",
+          "feedbackTh": "ข้อเสนอแบบมีเงื่อนไขที่ได้ทั้งสองฝ่าย",
+          "next": "terms"
+        },
+        {
+          "id": "b",
+          "text": "What if we use thinner paper?",
+          "translationTh": "ถ้าใช้กระดาษบางลงล่ะ",
+          "quality": "best",
+          "feedbackTh": "หาทางลดต้นทุน ดีมาก",
+          "next": "terms"
+        },
+        {
+          "id": "c",
+          "text": "Then I'll go to another company.",
+          "translationTh": "งั้นไปบริษัทอื่น",
+          "quality": "ok",
+          "feedbackTh": "เป็นทางเลือกจริง แต่ลองเสนอข้อแลกเปลี่ยนก่อน",
+          "next": "terms"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "text": "OK, 25,000 with four orders. Payment in 30 days?",
+      "translationTh": "ตกลง 25,000 สั่งสี่ครั้ง ชำระภายใน 30 วันไหม",
+      "hintTh": "ยืนยันข้อตกลงและเงื่อนไข",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Agreed. So, 25,000 per order, four orders, payment within 30 days. I'll send the contract.",
+          "translationTh": "ตกลง สรุป 25,000 ต่อครั้ง สี่ครั้ง ชำระใน 30 วัน จะส่งสัญญาให้",
+          "quality": "best",
+          "feedbackTh": "สรุปเงื่อนไขทั้งหมดก่อนปิด เยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Fine.",
+          "translationTh": "ได้",
+          "quality": "ok",
+          "feedbackTh": "ตกลงได้ แต่ควรทวนเงื่อนไขให้ชัด",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Payment next year.",
+          "translationTh": "จ่ายปีหน้า",
+          "quality": "poor",
+          "feedbackTh": "ไม่สมเหตุสมผล ลองเจรจาเงื่อนไขที่เป็นไปได้",
+          "next": "terms"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Pleasure doing business with you.",
+      "translationTh": "ยินดีที่ได้ร่วมงานครับ",
+      "end": true
+    }
+  ]
+}

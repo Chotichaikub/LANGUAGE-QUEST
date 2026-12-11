@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-OFFICE-001-LEAD",
+  "npcCode": "MANAGER_GRACE",
+  "questCode": "B2-OFFICE-001",
+  "levelCode": "B2",
+  "title": "Leading the Meeting",
+  "sortOrder": 8,
+  "startNodeId": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "text": "Everyone's here. Over to you, Oum.",
+      "translationTh": "ทุกคนมาครบแล้ว เชิญอุ้มเลย",
+      "hintTh": "เปิดประชุม: จุดประสงค์ + วาระ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thanks, everyone. The aim today is to agree on the launch plan. We have three items on the agenda.",
+          "translationTh": "ขอบคุณทุกคน วันนี้เป้าหมายคือตกลงแผนเปิดตัว มีสามวาระ",
+          "quality": "best",
+          "feedbackTh": "เปิดชัดเจนแบบมืออาชีพ",
+          "next": "track"
+        },
+        {
+          "id": "b",
+          "text": "OK, let's talk.",
+          "translationTh": "โอเค มาคุยกัน",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกเป้าหมายและวาระด้วย",
+          "next": "track"
+        },
+        {
+          "id": "c",
+          "text": "I don't know why we're here.",
+          "translationTh": "ไม่รู้ว่าเรามาทำอะไร",
+          "quality": "poor",
+          "feedbackTh": "ผู้นำการประชุมต้องบอกจุดประสงค์",
+          "next": "open"
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "text": "Dan starts talking about the office party in detail.",
+      "translationTh": "แดนเริ่มคุยเรื่องปาร์ตี้ออฟฟิศยาวเหยียด",
+      "hintTh": "ดึงกลับเข้าเรื่องอย่างสุภาพ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a good idea, Dan, but could we come back to it at the end? Let's focus on the launch.",
+          "translationTh": "เป็นไอเดียที่ดีนะแดน แต่ขอไว้คุยตอนท้ายได้ไหม ตอนนี้โฟกัสเรื่องเปิดตัวก่อน",
+          "quality": "best",
+          "feedbackTh": "ดึงกลับอย่างนุ่มนวล ไม่ทำให้เสียหน้า",
+          "next": "sum"
+        },
+        {
+          "id": "b",
+          "text": "Stop talking, Dan.",
+          "translationTh": "หยุดพูดได้แล้วแดน",
+          "quality": "poor",
+          "feedbackTh": "ตรงเกินไป ลองใช้ Could we come back to that later?",
+          "next": "track"
+        },
+        {
+          "id": "c",
+          "text": "Let's move on.",
+          "translationTh": "ไปต่อกันเถอะ",
+          "quality": "ok",
+          "feedbackTh": "ได้ผล แต่ขอบคุณความคิดของเขาก่อนจะสุภาพกว่า",
+          "next": "sum"
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "text": "We've discussed all three items.",
+      "translationTh": "คุยครบทั้งสามวาระแล้ว",
+      "hintTh": "สรุปและกำหนดผู้รับผิดชอบพร้อมวันที่",
+      "choices": [
+        {
+          "id": "a",
+          "text": "To sum up: Dan will book the venue by Monday, and Grace will approve the budget by Wednesday.",
+          "translationTh": "สรุป: แดนจองสถานที่ภายในวันจันทร์ เกรซอนุมัติงบภายในวันพุธ",
+          "quality": "best",
+          "feedbackTh": "สรุปพร้อมคนและกำหนดเวลา เยี่ยม!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thanks, bye.",
+          "translationTh": "ขอบคุณ บาย",
+          "quality": "ok",
+          "feedbackTh": "ควรสรุปสิ่งที่ต้องทำต่อก่อนจบ",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Somebody should do something.",
+          "translationTh": "ใครสักคนควรทำอะไรสักอย่าง",
+          "quality": "poor",
+          "feedbackTh": "ไม่ชัดเจน กำหนดชื่อและวันที่",
+          "next": "sum"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Very well led. Clear and efficient!",
+      "translationTh": "นำประชุมได้ดีมาก ชัดเจนและมีประสิทธิภาพ",
+      "end": true
+    }
+  ]
+}

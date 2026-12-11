@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "questId": 28,
+  "questCode": "B1-CITY-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "CITY",
+  "locationCode": "CITY_RESTAURANT",
+  "questType": "ProblemSolving",
+  "title": "Resolve a Booking Problem",
+  "description": "Explain a problem with a booking and agree on an alternative.",
+  "scenario": {
+    "location": "Restaurant",
+    "npcRole": "ServiceStaff",
+    "npcCode": "BOOKING_RITA",
+    "context": "You booked a table for six for a birthday dinner, but the restaurant has no record of it."
+  },
+  "objectives": [
+    "Explain what you booked and what went wrong",
+    "Suggest or accept an alternative",
+    "Confirm the new arrangement"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Rita.",
+      "npcCode": "BOOKING_RITA",
+      "dialogueCode": "DLG-B1-CITY-001-BOOKING"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for booking problems.",
+      "words": [
+        {
+          "word": "record",
+          "meaningTh": "บันทึก / ข้อมูลในระบบ",
+          "example": "There's no record of your booking."
+        },
+        {
+          "word": "alternative",
+          "meaningTh": "ทางเลือกอื่น",
+          "example": "Is there an alternative?"
+        },
+        {
+          "word": "sort out",
+          "meaningTh": "จัดการ (ปัญหา) ให้เรียบร้อย",
+          "example": "Thanks for sorting it out."
+        },
+        {
+          "word": "terrace",
+          "meaningTh": "ระเบียง / ลานกลางแจ้ง",
+          "example": "We can sit on the terrace."
+        },
+        {
+          "word": "inconvenience",
+          "meaningTh": "ความไม่สะดวก",
+          "example": "Sorry for the inconvenience."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "record",
+          "right": "บันทึก / ข้อมูลในระบบ"
+        },
+        {
+          "id": "p2",
+          "left": "alternative",
+          "right": "ทางเลือกอื่น"
+        },
+        {
+          "id": "p3",
+          "left": "sort out",
+          "right": "จัดการ (ปัญหา) ให้เรียบร้อย"
+        },
+        {
+          "id": "p4",
+          "left": "inconvenience",
+          "right": "ความไม่สะดวก"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-rita",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Rita says (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/city-001-rita-booking",
+      "transcript": "Ah, I found it! Your booking was saved under the name 'Ume' instead of 'Oum'. It's for six people at seven.",
+      "question": "Why can't Rita find the booking?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It was made for another day"
+        },
+        {
+          "id": "b",
+          "text": "It was saved under a different name"
+        },
+        {
+          "id": "c",
+          "text": "The restaurant was closed"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังว่าการจองถูกบันทึกไว้ใต้ชื่อใคร"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Could we move the booking to eight o'clock instead?",
+      "hintTh": "Could we + move + the booking + to + เวลา + instead?"
+    },
+    {
+      "order": 6,
+      "id": "explain-booking",
+      "type": "SpeakResponse",
+      "instruction": "Explain the problem and suggest a solution (say it or type it).",
+      "prompt": "Your hotel booking is for the wrong dates. Explain and suggest what they can do.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "อธิบายปัญหา",
+          "any": [
+            "wrong",
+            "mistake",
+            "booked",
+            "reservation",
+            "booking",
+            "problem"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เสนอทางแก้",
+          "any": [
+            "could you",
+            "can you",
+            "would it be possible",
+            "instead",
+            "change",
+            "move",
+            "alternative"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "รายละเอียด (วัน/เวลา)",
+          "any": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday",
+            "night",
+            "nights",
+            "date",
+            "dates",
+            "the 1",
+            "the 2",
+            "the 3"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "please",
+            "sorry",
+            "excuse me",
+            "would",
+            "could",
+            "i'm afraid"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm afraid my booking is for the wrong dates. I booked Friday and Saturday night. Could you change it, please?",
+        "Sorry, there's a mistake with my reservation. It should be two nights from the 12th. Would it be possible to move it?"
+      ],
+      "sampleAnswer": "Excuse me, I'm afraid there's a mistake with my booking. I booked Friday and Saturday night, but it says Sunday. Could you change it, please?",
+      "hintTh": "บอกปัญหา + รายละเอียดวัน + ขอทางแก้ด้วย Could you ...?"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-CAREER-001-STAR",
+  "npcCode": "INTERVIEWER_OWEN",
+  "questCode": "B2-CAREER-001",
+  "levelCode": "B2",
+  "title": "Panel Interview",
+  "sortOrder": 4,
+  "startNodeId": "situation",
+  "nodes": [
+    {
+      "id": "situation",
+      "text": "Tell us about a time you handled a difficult deadline.",
+      "translationTh": "เล่าถึงตอนที่คุณจัดการกับเส้นตายที่ยาก",
+      "hintTh": "เริ่มด้วย Situation + Task",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Last year, our client moved a launch forward by two weeks, and I had to reorganise the whole plan.",
+          "translationTh": "ปีที่แล้วลูกค้าเลื่อนวันเปิดตัวเร็วขึ้นสองสัปดาห์ ฉันต้องจัดแผนใหม่ทั้งหมด",
+          "quality": "best",
+          "feedbackTh": "บอกสถานการณ์และหน้าที่ชัดเจน",
+          "next": "action"
+        },
+        {
+          "id": "b",
+          "text": "I'm always good with deadlines.",
+          "translationTh": "ฉันจัดการเส้นตายได้ดีเสมอ",
+          "quality": "ok",
+          "feedbackTh": "คำถามขอเหตุการณ์จริง เล่าเรื่องเฉพาะ",
+          "next": "action"
+        },
+        {
+          "id": "c",
+          "text": "I don't like deadlines.",
+          "translationTh": "ฉันไม่ชอบเส้นตาย",
+          "quality": "poor",
+          "feedbackTh": "ไม่ตอบคำถาม ลองเล่าเหตุการณ์จริง",
+          "next": "situation"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "text": "What exactly did you do?",
+      "translationTh": "คุณทำอะไรบ้าง",
+      "hintTh": "Action: ใช้ I (สิ่งที่ตัวเองทำ) และกริยาอดีต",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I split the work into daily goals, moved two people from another project, and held short check-ins.",
+          "translationTh": "แบ่งงานเป็นเป้ารายวัน ย้ายคนสองคนจากอีกโปรเจกต์ และประชุมสั้น ๆ ทุกวัน",
+          "quality": "best",
+          "feedbackTh": "การกระทำเฉพาะเจาะจง ชัดเจนมาก",
+          "next": "result"
+        },
+        {
+          "id": "b",
+          "text": "The team worked hard.",
+          "translationTh": "ทีมทำงานหนัก",
+          "quality": "ok",
+          "feedbackTh": "ผู้สัมภาษณ์อยากรู้ว่า คุณ ทำอะไร ใช้ I ...",
+          "next": "result"
+        },
+        {
+          "id": "c",
+          "text": "I waited for my manager.",
+          "translationTh": "ฉันรอผู้จัดการ",
+          "quality": "poor",
+          "feedbackTh": "ไม่แสดงบทบาทของคุณ",
+          "next": "action"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "text": "And what was the result?",
+      "translationTh": "ผลลัพธ์เป็นอย่างไร",
+      "hintTh": "Result: ตัวเลข + สิ่งที่ได้เรียนรู้",
+      "choices": [
+        {
+          "id": "a",
+          "text": "We launched on time with no major bugs, and I learned to set priorities much earlier.",
+          "translationTh": "เราเปิดตัวตรงเวลาโดยไม่มีบั๊กใหญ่ และฉันเรียนรู้ที่จะจัดลำดับความสำคัญเร็วขึ้น",
+          "quality": "best",
+          "feedbackTh": "ผลลัพธ์ชัด + บทเรียน ครบ STAR!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "It was OK.",
+          "translationTh": "ก็โอเค",
+          "quality": "ok",
+          "feedbackTh": "บอกผลให้วัดได้ เช่น ตรงเวลา ตัวเลข",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I don't remember.",
+          "translationTh": "จำไม่ได้",
+          "quality": "poor",
+          "feedbackTh": "เตรียมผลลัพธ์ไว้เสมอเมื่อเล่าเรื่อง",
+          "next": "result"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Excellent answer. Very well structured.",
+      "translationTh": "คำตอบยอดเยี่ยม มีโครงสร้างดีมาก",
+      "end": true
+    }
+  ]
+}

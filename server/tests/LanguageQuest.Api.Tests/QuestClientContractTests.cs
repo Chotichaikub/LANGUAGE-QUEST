@@ -109,7 +109,7 @@ public sealed class QuestClientContractTests : IDisposable
             var item = a1.quests.Single(q => q.questCode == "A1-HOME-001");
             Assert.StartsWith("[พร้อม] Hello, Nice to Meet You", QuestBoardFlow.ItemChoice(item), StringComparison.Ordinal);
             Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-002")));
-            Assert.Equal("[เร็วๆ นี้]", QuestBoardFlow.StatusLabel(path.levels.Single(l => l.levelCode == "B1").quests.Single(q => q.questCode == "B1-OFFICE-001")));
+            Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(path.levels.Single(l => l.levelCode == "B1").quests.Single(q => q.questCode == "B1-OFFICE-001")));
 
             var locked = await Read<QuestDetailData>(await client.GetAsync("/api/v1/quests/A1-HOME-002", Ct));
             Assert.Equal(BoardAction.Locked, QuestBoardFlow.Action(locked));

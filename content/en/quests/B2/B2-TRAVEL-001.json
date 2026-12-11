@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "questId": 47,
+  "questCode": "B2-TRAVEL-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_TOUR_DESK",
+  "questType": "Speaking",
+  "title": "Cultural Misunderstanding",
+  "description": "Notice and repair a cultural misunderstanding respectfully.",
+  "scenario": {
+    "location": "Tour desk",
+    "npcRole": "Local",
+    "npcCode": "HOST_KENJI",
+    "context": "On a business trip, your host Kenji seems uncomfortable after a joke you made at dinner."
+  },
+  "objectives": [
+    "Notice a misunderstanding and check gently",
+    "Apologise and explain your intention",
+    "Show respect and ask about local customs"
+  ],
+  "skills": [
+    "Pragmatics",
+    "Speaking",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-004"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Kenji.",
+      "npcCode": "HOST_KENJI",
+      "dialogueCode": "DLG-B2-TRAVEL-001-CULTURE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for cultural situations.",
+      "words": [
+        {
+          "word": "custom",
+          "meaningTh": "ธรรมเนียม",
+          "example": "It's a local custom."
+        },
+        {
+          "word": "inappropriate",
+          "meaningTh": "ไม่เหมาะสม",
+          "example": "I hope that wasn't inappropriate."
+        },
+        {
+          "word": "intention",
+          "meaningTh": "เจตนา",
+          "example": "That wasn't my intention."
+        },
+        {
+          "word": "respect",
+          "meaningTh": "ความเคารพ",
+          "example": "I want to show respect."
+        },
+        {
+          "word": "misunderstanding",
+          "meaningTh": "ความเข้าใจผิด",
+          "example": "It was just a misunderstanding."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "custom",
+          "right": "ธรรมเนียม"
+        },
+        {
+          "id": "p2",
+          "left": "inappropriate",
+          "right": "ไม่เหมาะสม"
+        },
+        {
+          "id": "p3",
+          "left": "intention",
+          "right": "เจตนา"
+        },
+        {
+          "id": "p4",
+          "left": "misunderstanding",
+          "right": "ความเข้าใจผิด"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-kenji",
+      "type": "ListenAndSelect",
+      "instruction": "Read Kenji's advice (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/travel-001-kenji-customs",
+      "transcript": "When someone gives you a business card, take it with both hands and read it for a moment. Please don't write on it.",
+      "question": "What should you do with a business card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put it in your back pocket"
+        },
+        {
+          "id": "b",
+          "text": "Receive it with both hands and read it"
+        },
+        {
+          "id": "c",
+          "text": "Write notes on it"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำแนะนำเรื่องนามบัตร"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I didn't mean to offend you, and I'm sorry.",
+      "hintTh": "I didn't mean to + กริยา + ..., and I'm sorry"
+    },
+    {
+      "order": 6,
+      "id": "repair",
+      "type": "SpeakResponse",
+      "instruction": "You arrived 20 minutes late to a meeting abroad and your host seems upset. Repair the situation (say it or type it).",
+      "prompt": "Apologise, explain briefly, and show respect.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอโทษ",
+          "any": [
+            "sorry",
+            "apologise",
+            "apologize",
+            "apologies"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "อธิบายสั้น ๆ (ไม่แก้ตัว)",
+          "any": [
+            "because",
+            "the traffic",
+            "i didn't realise",
+            "i didn't realize",
+            "i didn't know",
+            "i misunderstood",
+            "my mistake"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "แสดงความเคารพ/ป้องกันซ้ำ",
+          "any": [
+            "respect",
+            "your time",
+            "it won't happen again",
+            "next time",
+            "i appreciate",
+            "thank you for waiting"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm very sorry for being late. I misunderstood the time. I respect your time and it won't happen again.",
+        "Please accept my apologies. The traffic was terrible, but it was my mistake. Thank you for waiting."
+      ],
+      "sampleAnswer": "I'm really sorry for being late. I didn't realise how bad the traffic would be. I respect your time, and it won't happen again.",
+      "hintTh": "ขอโทษ + เหตุผลสั้น ๆ + แสดงความเคารพ"
+    }
+  ]
+}

@@ -782,7 +782,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Npcs", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide')");
+                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide', N'Recruiter', N'Interviewer', N'Stakeholder', N'Client', N'Vendor')");
                         });
 
                     b.HasData(
@@ -1500,6 +1500,46 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LocationName = "Tour Desk",
                             SortOrder = 3,
                             ZoneId = 5
+                        },
+                        new
+                        {
+                            LocationId = 12,
+                            AssetKey = "Locations/Career/Center",
+                            IsActive = true,
+                            LocationCode = "CAREER_CENTER",
+                            LocationName = "Career Center",
+                            SortOrder = 1,
+                            ZoneId = 6
+                        },
+                        new
+                        {
+                            LocationId = 13,
+                            AssetKey = "Locations/Career/InterviewRoom",
+                            IsActive = true,
+                            LocationCode = "CAREER_INTERVIEW_ROOM",
+                            LocationName = "Interview Room",
+                            SortOrder = 2,
+                            ZoneId = 6
+                        },
+                        new
+                        {
+                            LocationId = 14,
+                            AssetKey = "Locations/Business/ClientOffice",
+                            IsActive = true,
+                            LocationCode = "BUSINESS_CLIENT_OFFICE",
+                            LocationName = "Client Office",
+                            SortOrder = 1,
+                            ZoneId = 7
+                        },
+                        new
+                        {
+                            LocationId = 15,
+                            AssetKey = "Locations/Business/VendorOffice",
+                            IsActive = true,
+                            LocationCode = "BUSINESS_VENDOR_OFFICE",
+                            LocationName = "Vendor Office",
+                            SortOrder = 2,
+                            ZoneId = 7
                         });
                 });
 
@@ -1591,6 +1631,26 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             SortOrder = 4,
                             ZoneCode = "TRAVEL",
                             ZoneName = "Travel"
+                        },
+                        new
+                        {
+                            ZoneId = 6,
+                            Description = "Skills, interviews and proposals for your career.",
+                            IsActive = true,
+                            RequiredLevel = 1,
+                            SortOrder = 6,
+                            ZoneCode = "CAREER",
+                            ZoneName = "Career Center"
+                        },
+                        new
+                        {
+                            ZoneId = 7,
+                            Description = "Clients, vendors and customers: briefs, negotiation and complaints.",
+                            IsActive = true,
+                            RequiredLevel = 1,
+                            SortOrder = 7,
+                            ZoneCode = "BUSINESS",
+                            ZoneName = "Business District"
                         });
                 });
 

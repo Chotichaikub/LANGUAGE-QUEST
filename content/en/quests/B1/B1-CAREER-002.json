@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "questId": 36,
+  "questCode": "B1-CAREER-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_INTERVIEW_ROOM",
+  "questType": "Speaking",
+  "title": "A Basic Job Interview",
+  "description": "Answer common interview questions clearly and politely.",
+  "scenario": {
+    "location": "Interview room",
+    "npcRole": "Interviewer",
+    "npcCode": "INTERVIEWER_OWEN",
+    "context": "You have an interview for a part-time job as an assistant."
+  },
+  "objectives": [
+    "Introduce yourself briefly",
+    "Explain why you want the job",
+    "Ask the interviewer a good question"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B1-CAREER-001"
+  ],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Owen.",
+      "npcCode": "INTERVIEWER_OWEN",
+      "dialogueCode": "DLG-B1-CAREER-002-INTERVIEW"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn interview words.",
+      "words": [
+        {
+          "word": "experience",
+          "meaningTh": "ประสบการณ์",
+          "example": "I have two years of experience."
+        },
+        {
+          "word": "role",
+          "meaningTh": "ตำแหน่ง / บทบาท",
+          "example": "This role is part-time."
+        },
+        {
+          "word": "apply for",
+          "meaningTh": "สมัคร (งาน)",
+          "example": "I'm applying for the assistant job."
+        },
+        {
+          "word": "be in touch",
+          "meaningTh": "ติดต่อกลับ",
+          "example": "We'll be in touch next week."
+        },
+        {
+          "word": "typical day",
+          "meaningTh": "วันทำงานปกติ",
+          "example": "What is a typical day like?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "experience",
+          "right": "ประสบการณ์"
+        },
+        {
+          "id": "p2",
+          "left": "role",
+          "right": "ตำแหน่ง / บทบาท"
+        },
+        {
+          "id": "p3",
+          "left": "apply for",
+          "right": "สมัคร (งาน)"
+        },
+        {
+          "id": "p4",
+          "left": "be in touch",
+          "right": "ติดต่อกลับ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-owen",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Owen says (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/career-002-owen-job",
+      "transcript": "The role is three days a week, mostly weekends. If successful, you would start at the beginning of next month.",
+      "question": "When does the job start?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next Monday"
+        },
+        {
+          "id": "b",
+          "text": "At the beginning of next month"
+        },
+        {
+          "id": "c",
+          "text": "After the summer"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า start"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'm interested in this role because I enjoy helping people.",
+      "hintTh": "I'm interested in + this role + because + เหตุผล"
+    },
+    {
+      "order": 6,
+      "id": "why-job",
+      "type": "SpeakResponse",
+      "instruction": "Answer the interview question: Why should we hire you? (say it or type it)",
+      "prompt": "Give a reason connected to the job and an example.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ทักษะ/คุณสมบัติ",
+          "any": [
+            "i'm",
+            "i am",
+            "i have",
+            "skills",
+            "experience",
+            "good at",
+            "reliable",
+            "organised",
+            "hard-working"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เหตุผล/ตัวอย่าง",
+          "any": [
+            "because",
+            "for example",
+            "for instance",
+            "when i",
+            "last year"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เชื่อมกับงาน",
+          "any": [
+            "this role",
+            "this job",
+            "your team",
+            "your company",
+            "customers",
+            "here"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm reliable and I have customer service experience. For example, I worked in a cafe for a year, so I can help your customers.",
+        "You should hire me because I'm organised and good at teamwork. Last year I helped run a big event, which is useful for this role."
+      ],
+      "sampleAnswer": "I have a year of customer service experience and I'm very reliable. For example, I never missed a shift at the cafe, so I think I'd be a good fit for this role.",
+      "hintTh": "คุณสมบัติ + ตัวอย่าง + เชื่อมกับงานนี้"
+    }
+  ]
+}

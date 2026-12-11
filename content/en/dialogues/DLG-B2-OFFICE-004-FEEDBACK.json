@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-OFFICE-004-FEEDBACK",
+  "npcCode": "MANAGER_GRACE",
+  "questCode": "B2-OFFICE-004",
+  "levelCode": "B2",
+  "title": "Performance Review",
+  "sortOrder": 11,
+  "startNodeId": "feedback",
+  "nodes": [
+    {
+      "id": "feedback",
+      "text": "Your work is good, but three of your last four reports were late.",
+      "translationTh": "งานคุณดี แต่สามในสี่รายงานล่าสุดส่งช้า",
+      "hintTh": "รับฟังและยอมรับ: Thanks for telling me. You're right ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thanks for being honest. You're right, and I want to fix it.",
+          "translationTh": "ขอบคุณที่บอกตรง ๆ คุณพูดถูก และฉันอยากแก้ไข",
+          "quality": "best",
+          "feedbackTh": "รับ feedback อย่างมืออาชีพ",
+          "next": "reason"
+        },
+        {
+          "id": "b",
+          "text": "That's not fair! Everyone is late.",
+          "translationTh": "ไม่ยุติธรรม! ทุกคนก็ช้า",
+          "quality": "poor",
+          "feedbackTh": "ตั้งรับเกินไป ลองรับฟังก่อน",
+          "next": "feedback"
+        },
+        {
+          "id": "c",
+          "text": "OK.",
+          "translationTh": "โอเค",
+          "quality": "ok",
+          "feedbackTh": "รับฟังแล้ว ลองแสดงว่าอยากปรับปรุง",
+          "next": "reason"
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "text": "Is something making it difficult?",
+      "translationTh": "มีอะไรทำให้ยากไหม",
+      "hintTh": "อธิบายสั้น ๆ โดยไม่โทษคนอื่น",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Partly, I often get the data late, but I could plan better too.",
+          "translationTh": "ส่วนหนึ่งได้ข้อมูลช้า แต่ฉันก็วางแผนได้ดีกว่านี้",
+          "quality": "best",
+          "feedbackTh": "อธิบายและรับผิดชอบส่วนของตัวเอง เยี่ยม",
+          "next": "plan"
+        },
+        {
+          "id": "b",
+          "text": "It's Dan's fault.",
+          "translationTh": "เป็นความผิดของแดน",
+          "quality": "poor",
+          "feedbackTh": "โทษคนอื่นทำให้ดูไม่เป็นมืออาชีพ",
+          "next": "reason"
+        },
+        {
+          "id": "c",
+          "text": "I'm busy.",
+          "translationTh": "ฉันยุ่ง",
+          "quality": "ok",
+          "feedbackTh": "เป็นเหตุผล แต่ลองบอกให้เฉพาะเจาะจงขึ้น",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "text": "So what can we do differently?",
+      "translationTh": "แล้วเราทำอะไรต่างไปได้บ้าง",
+      "hintTh": "เสนอแผนเป็นรูปธรรม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'll ask for the data two days earlier, and could we have a short check-in every Monday?",
+          "translationTh": "จะขอข้อมูลเร็วขึ้นสองวัน และเรามีเช็กอินสั้น ๆ ทุกวันจันทร์ได้ไหม",
+          "quality": "best",
+          "feedbackTh": "แผนชัดเจนและขอการสนับสนุน",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "I'll try harder.",
+          "translationTh": "จะพยายามมากขึ้น",
+          "quality": "ok",
+          "feedbackTh": "ตั้งใจดี แต่ลองบอกวิธีที่เป็นรูปธรรม",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Nothing.",
+          "translationTh": "ไม่มี",
+          "quality": "poor",
+          "feedbackTh": "ควรเสนอการเปลี่ยนแปลงอย่างน้อยหนึ่งอย่าง",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's a good plan. Let's review it in a month.",
+      "translationTh": "เป็นแผนที่ดี อีกหนึ่งเดือนมาทบทวนกัน",
+      "end": true
+    }
+  ]
+}

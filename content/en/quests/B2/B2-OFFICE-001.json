@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "questId": 38,
+  "questCode": "B2-OFFICE-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Speaking",
+  "title": "Lead a Meeting",
+  "description": "Open a meeting, keep it on track, sum up and agree on actions.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Manager",
+    "npcCode": "MANAGER_GRACE",
+    "context": "Grace asks you to lead this week's project meeting for the first time."
+  },
+  "objectives": [
+    "Open with the purpose and agenda",
+    "Keep the discussion on track politely",
+    "Summarise and assign action points"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-004"
+  ],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 7,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Grace.",
+      "npcCode": "MANAGER_GRACE",
+      "dialogueCode": "DLG-B2-OFFICE-001-LEAD"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for leading meetings.",
+      "words": [
+        {
+          "word": "the aim today is",
+          "meaningTh": "เป้าหมายวันนี้คือ",
+          "example": "The aim today is to choose a supplier."
+        },
+        {
+          "word": "move on",
+          "meaningTh": "ไปต่อ (หัวข้อถัดไป)",
+          "example": "Let's move on to the next item."
+        },
+        {
+          "word": "come back to",
+          "meaningTh": "กลับมาคุย (ภายหลัง)",
+          "example": "Could we come back to that later?"
+        },
+        {
+          "word": "to sum up",
+          "meaningTh": "สรุปคือ",
+          "example": "To sum up, we agree on the plan."
+        },
+        {
+          "word": "be responsible for",
+          "meaningTh": "รับผิดชอบ",
+          "example": "Who is responsible for the budget?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "the aim today is",
+          "right": "เป้าหมายวันนี้คือ"
+        },
+        {
+          "id": "p2",
+          "left": "move on",
+          "right": "ไปต่อ (หัวข้อถัดไป)"
+        },
+        {
+          "id": "p3",
+          "left": "to sum up",
+          "right": "สรุปคือ"
+        },
+        {
+          "id": "p4",
+          "left": "be responsible for",
+          "right": "รับผิดชอบ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-meeting",
+      "type": "ListenAndSelect",
+      "instruction": "Read the end of the meeting (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/office-001-meeting-end",
+      "transcript": "So we agree the launch is on 3 June and the budget is fixed at 200,000 baht. We still need to decide on the venue next week.",
+      "question": "What was NOT decided?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The launch date"
+        },
+        {
+          "id": "b",
+          "text": "The budget"
+        },
+        {
+          "id": "c",
+          "text": "The venue"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า still need to decide"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Could we come back to that point at the end?",
+      "hintTh": "Could we + come back to + that point + at the end?"
+    },
+    {
+      "order": 6,
+      "id": "close-meeting",
+      "type": "SpeakResponse",
+      "instruction": "Close the meeting: summarise the decisions and the action points (say it or type it).",
+      "prompt": "Summarise two decisions and say who does what by when.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "สรุป",
+          "any": [
+            "to sum up",
+            "to summarise",
+            "in summary",
+            "so we agree",
+            "we agreed",
+            "we've agreed"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ผู้รับผิดชอบ",
+          "any": [
+            "will",
+            "is going to",
+            "responsible for",
+            "takes care of"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "กำหนดเวลา",
+          "any": [
+            "by",
+            "before",
+            "next week",
+            "tomorrow",
+            "on monday",
+            "on friday",
+            "end of"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ปิดอย่างสุภาพ",
+          "any": [
+            "thank you",
+            "thanks",
+            "great work",
+            "see you"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "To sum up, we agreed on the date and the budget. Dan will book the venue by Monday. Thanks, everyone.",
+        "So we agree on the new plan. Grace is responsible for the budget by Friday and I will send the notes tomorrow. Thank you."
+      ],
+      "sampleAnswer": "To sum up, we've agreed on the launch date and the budget. Dan will book the venue by Monday and I'll send the notes tomorrow. Thanks, everyone.",
+      "hintTh": "To sum up ... + คน + will ... + by ... + Thanks"
+    }
+  ]
+}

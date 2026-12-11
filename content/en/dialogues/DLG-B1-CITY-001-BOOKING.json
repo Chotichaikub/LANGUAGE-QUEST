@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-CITY-001-BOOKING",
+  "npcCode": "BOOKING_RITA",
+  "questCode": "B1-CITY-001",
+  "levelCode": "B1",
+  "title": "Missing Booking",
+  "sortOrder": 9,
+  "startNodeId": "problem",
+  "nodes": [
+    {
+      "id": "problem",
+      "text": "Good evening. I'm sorry, but I can't find a booking under your name.",
+      "translationTh": "สวัสดีค่ะ ขออภัย หาการจองในชื่อคุณไม่เจอเลยค่ะ",
+      "hintTh": "อธิบายสิ่งที่จองไว้: I booked a table for ... at ... on ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I booked a table for six at seven o'clock last Monday, by phone.",
+          "translationTh": "ฉันจองโต๊ะหกที่ตอนหนึ่งทุ่ม โทรจองเมื่อวันจันทร์ที่แล้ว",
+          "quality": "best",
+          "feedbackTh": "ให้รายละเอียดครบ: จำนวนคน เวลา และวิธีจอง",
+          "next": "options"
+        },
+        {
+          "id": "b",
+          "text": "But I booked it!",
+          "translationTh": "แต่ฉันจองแล้วนะ!",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองเพิ่มรายละเอียดให้พนักงานตรวจสอบได้",
+          "next": "options"
+        },
+        {
+          "id": "c",
+          "text": "Your restaurant is useless.",
+          "translationTh": "ร้านคุณไม่ได้เรื่องเลย",
+          "quality": "poor",
+          "feedbackTh": "ใจเย็น ๆ อธิบายข้อเท็จจริงจะช่วยแก้ปัญหาได้เร็วกว่า",
+          "next": "problem"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "text": "I see. The big tables are full, but we could put two tables together on the terrace. Would that work?",
+      "translationTh": "เข้าใจแล้วค่ะ โต๊ะใหญ่เต็มหมด แต่เราต่อโต๊ะสองตัวที่ระเบียงได้ แบบนั้นได้ไหมคะ",
+      "hintTh": "ตอบรับหรือขอทางเลือกอื่นพร้อมเหตุผล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That works, but could we have heaters? It might get cold.",
+          "translationTh": "ได้ค่ะ แต่ขอเครื่องทำความร้อนได้ไหม อาจจะหนาว",
+          "quality": "best",
+          "feedbackTh": "ยอมรับและขอสิ่งที่ต้องการพร้อมเหตุผล!",
+          "next": "confirm"
+        },
+        {
+          "id": "b",
+          "text": "Is there any other option inside?",
+          "translationTh": "มีทางเลือกอื่นข้างในไหม",
+          "quality": "best",
+          "feedbackTh": "ขอทางเลือกอย่างสุภาพ",
+          "next": "confirm"
+        },
+        {
+          "id": "c",
+          "text": "No.",
+          "translationTh": "ไม่",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป ถ้าไม่ตกลง ลองบอกเหตุผลหรือขอทางเลือกอื่น",
+          "next": "options"
+        }
+      ]
+    },
+    {
+      "id": "confirm",
+      "text": "Of course. So that's six people on the terrace at seven, with heaters.",
+      "translationTh": "ได้ค่ะ สรุปคือหกท่าน ที่ระเบียง หนึ่งทุ่ม พร้อมเครื่องทำความร้อน",
+      "hintTh": "ยืนยันรายละเอียด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Perfect, thank you for sorting it out.",
+          "translationTh": "เยี่ยมเลย ขอบคุณที่ช่วยจัดการให้",
+          "quality": "best",
+          "feedbackTh": "ขอบคุณอย่างเป็นธรรมชาติ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes. And please put it under my name this time.",
+          "translationTh": "ใช่ และครั้งนี้ช่วยลงชื่อฉันไว้ด้วยนะ",
+          "quality": "best",
+          "feedbackTh": "ยืนยันและป้องกันปัญหาซ้ำ ดีมาก",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Six is a number.",
+          "translationTh": "หกคือตัวเลข",
+          "quality": "poor",
+          "feedbackTh": "ยืนยันหรือแก้ไขรายละเอียดการจอง",
+          "next": "confirm"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Done. Again, I'm very sorry for the trouble.",
+      "translationTh": "เรียบร้อยค่ะ ขออภัยอีกครั้งสำหรับความไม่สะดวก",
+      "end": true
+    }
+  ]
+}

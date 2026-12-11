@@ -26,7 +26,7 @@ public sealed class DialogueEndpointTests : IDisposable
 
         Assert.NotNull(npcs);
         // M2.2: NPCs come from content/en/npcs.json too; ordered by world (zone, location, NPC order).
-        Assert.Equal(17, npcs.Count);
+        Assert.Equal(28, npcs.Count); // M2.4: +11 B1–B2 NPCs
         Assert.Equal(new[] { "FRIEND_SAM", "FAMILY_ANNA", "ROOMMATE_KEN", "TEACHER_KIM" }, npcs.Take(4).Select(n => n.NpcCode));
         var barista = npcs.Single(n => n.NpcCode == "BARISTA");
         Assert.Equal("Mia", barista.DisplayName);
@@ -44,11 +44,12 @@ public sealed class DialogueEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Location_without_npcs_returns_an_empty_list()
+    public async Task Location_filter_returns_only_the_npcs_of_that_location()
     {
+        // Since M2.4 every location has an NPC; the meeting room has Victor (B2 stakeholder).
         var npcs = await _anonymous.GetFromJsonAsync<List<NpcDto>>("/api/v1/npcs?locationCode=OFFICE_MEETING_ROOM", Ct);
 
-        Assert.Empty(npcs!);
+        Assert.Equal(("STAKEHOLDER_VICTOR", "Stakeholder"), (Assert.Single(npcs!).NpcCode, npcs![0].Role));
     }
 
     [Fact]

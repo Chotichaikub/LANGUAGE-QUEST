@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "questId": 39,
+  "questCode": "B2-OFFICE-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Speaking",
+  "title": "Disagree Professionally",
+  "description": "Disagree politely, give reasons and suggest a compromise.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Colleague",
+    "npcCode": "COLLEAGUE_DAN",
+    "context": "Dan wants to cut the testing time to launch earlier. You think it's risky."
+  },
+  "objectives": [
+    "Acknowledge the other view",
+    "Disagree with reasons and evidence",
+    "Propose a compromise"
+  ],
+  "skills": [
+    "Pragmatics",
+    "Speaking",
+    "Listening",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B2-OFFICE-001"
+  ],
+  "estimatedMinutes": 10,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dan.",
+      "npcCode": "COLLEAGUE_DAN",
+      "dialogueCode": "DLG-B2-OFFICE-002-DISAGREE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for disagreeing politely.",
+      "words": [
+        {
+          "word": "i see why",
+          "meaningTh": "ฉันเข้าใจว่าทำไม",
+          "example": "I see why you want to save money, but ..."
+        },
+        {
+          "word": "i'm worried about",
+          "meaningTh": "ฉันกังวลเรื่อง",
+          "example": "I'm worried about the deadline."
+        },
+        {
+          "word": "compromise",
+          "meaningTh": "การประนีประนอม / ทางสายกลาง",
+          "example": "Let's find a compromise."
+        },
+        {
+          "word": "what if we",
+          "meaningTh": "ถ้าเรา ... ล่ะ (เสนอทางเลือก)",
+          "example": "What if we start next week?"
+        },
+        {
+          "word": "risk",
+          "meaningTh": "ความเสี่ยง",
+          "example": "There's a risk of delays."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "i see why",
+          "right": "ฉันเข้าใจว่าทำไม"
+        },
+        {
+          "id": "p2",
+          "left": "compromise",
+          "right": "การประนีประนอม / ทางสายกลาง"
+        },
+        {
+          "id": "p3",
+          "left": "what if we",
+          "right": "ถ้าเรา ... ล่ะ (เสนอทางเลือก)"
+        },
+        {
+          "id": "p4",
+          "left": "risk",
+          "right": "ความเสี่ยง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "best-response",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most professional response.",
+      "question": "Your manager says: \"Let's remove the customer survey to save time.\" You think the survey is important.",
+      "options": [
+        {
+          "id": "a",
+          "text": "That's wrong. We need it."
+        },
+        {
+          "id": "b",
+          "text": "I understand the time pressure, but the survey gives us data we can't get elsewhere. Could we shorten it instead?"
+        },
+        {
+          "id": "c",
+          "text": "Fine, whatever you want."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "ยอมรับ + เหตุผล + ทางเลือก"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I see your point, but I'm worried about the quality.",
+      "hintTh": "I see your point, but + ความกังวล"
+    },
+    {
+      "order": 6,
+      "id": "disagree",
+      "type": "SpeakResponse",
+      "instruction": "A colleague wants to cancel the training budget. Disagree professionally and suggest a compromise (say it or type it).",
+      "prompt": "Acknowledge, disagree with a reason, and propose a compromise.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ยอมรับมุมมอง",
+          "any": [
+            "i see",
+            "i understand",
+            "that's a fair point",
+            "i agree that",
+            "i know"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "แย้งพร้อมเหตุผล",
+          "any": [
+            "but",
+            "however",
+            "because",
+            "the problem is",
+            "i'm worried",
+            "i'm concerned"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ทางประนีประนอม",
+          "any": [
+            "what if",
+            "how about",
+            "instead",
+            "could we",
+            "maybe we could",
+            "compromise",
+            "reduce"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I understand we need to save money, but training helps people work faster. What if we reduce the budget instead of cancelling it?",
+        "That's a fair point about costs. However, I'm worried we will lose good staff. Could we do online training instead?"
+      ],
+      "sampleAnswer": "I understand we need to cut costs, but I'm concerned that cancelling training will hurt quality. What if we reduce the budget by half instead?",
+      "hintTh": "I understand ... but ... + What if we ...?"
+    }
+  ]
+}

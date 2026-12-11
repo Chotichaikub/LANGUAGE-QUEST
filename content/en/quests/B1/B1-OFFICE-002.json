@@ -3,32 +3,195 @@
   "questId": 10,
   "questCode": "B1-OFFICE-002",
   "legacyCode": "OFFICE-003",
-  "contentVersion": 2,
-  "status": "planned",
+  "contentVersion": 3,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
   "zoneCode": "OFFICE",
   "locationCode": "OFFICE_MEETING_ROOM",
-  "questType": "Speaking",
+  "questType": "Listening",
   "title": "Attend a Team Meeting",
-  "description": "Give a work update and ask and answer questions in a meeting.",
+  "description": "Give a work update and ask questions in a meeting.",
   "scenario": {
-    "npcRole": "Manager"
+    "location": "Meeting room",
+    "npcRole": "Manager",
+    "npcCode": "MANAGER_GRACE",
+    "context": "Grace runs the weekly team meeting and asks each person for an update."
   },
-  "objectives": [],
+  "objectives": [
+    "Give a short update (done / in progress / next)",
+    "Ask a clarifying question",
+    "Note actions and deadlines"
+  ],
   "skills": [
     "Listening",
-    "Speaking"
+    "Speaking",
+    "Pragmatics",
+    "Grammar"
   ],
   "prerequisites": [
-    "A2-TRAVEL-003"
+    "B1-OFFICE-001"
   ],
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 9,
   "isCheckpoint": false,
   "rewards": {
     "exp": 120,
     "coins": 25
   },
   "sortOrder": 4,
-  "steps": []
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Grace.",
+      "npcCode": "MANAGER_GRACE",
+      "dialogueCode": "DLG-B1-OFFICE-002-MEETING"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn meeting phrases.",
+      "words": [
+        {
+          "word": "update",
+          "meaningTh": "อัปเดต / ความคืบหน้า",
+          "example": "Can you give us an update?"
+        },
+        {
+          "word": "just to clarify",
+          "meaningTh": "ขอยืนยันให้ชัดเจน",
+          "example": "Just to clarify, is it due Friday?"
+        },
+        {
+          "word": "action point",
+          "meaningTh": "สิ่งที่ต้องทำต่อ (จากการประชุม)",
+          "example": "Let's go through the action points."
+        },
+        {
+          "word": "doable",
+          "meaningTh": "ทำได้ / เป็นไปได้",
+          "example": "The deadline is tight but doable."
+        },
+        {
+          "word": "agenda",
+          "meaningTh": "วาระการประชุม",
+          "example": "What's on the agenda today?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "just to clarify",
+          "right": "ขอยืนยันให้ชัดเจน"
+        },
+        {
+          "id": "p2",
+          "left": "action point",
+          "right": "สิ่งที่ต้องทำต่อ (จากการประชุม)"
+        },
+        {
+          "id": "p3",
+          "left": "doable",
+          "right": "ทำได้ / เป็นไปได้"
+        },
+        {
+          "id": "p4",
+          "left": "agenda",
+          "right": "วาระการประชุม"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-actions",
+      "type": "ListenAndSelect",
+      "instruction": "Read Grace's summary (audio comes later) and answer.",
+      "stimulusKey": "audio/b1/office-002-grace-summary",
+      "transcript": "To sum up: Dan will update the budget, Oum will book the room for the workshop, and I'll email the client tomorrow.",
+      "question": "Who will book the room for the workshop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Grace"
+        },
+        {
+          "id": "b",
+          "text": "Dan"
+        },
+        {
+          "id": "c",
+          "text": "Oum"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังชื่อที่ตามด้วย will book"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Just to clarify, is the deadline Wednesday afternoon?",
+      "hintTh": "Just to clarify, + คำถาม"
+    },
+    {
+      "order": 6,
+      "id": "give-update",
+      "type": "SpeakResponse",
+      "instruction": "Give your weekly update in the meeting (say it or type it).",
+      "prompt": "Say what you have finished, what you are working on, and what you will do next.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "งานที่เสร็จแล้ว",
+          "any": [
+            "i've finished",
+            "i have finished",
+            "i've completed",
+            "i have completed",
+            "done",
+            "finished",
+            "completed"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "งานที่กำลังทำ",
+          "any": [
+            "i'm working on",
+            "i am working on",
+            "in progress",
+            "currently"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "งานถัดไป",
+          "any": [
+            "i'll",
+            "i will",
+            "next",
+            "going to",
+            "plan to"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I've finished the slides. I'm working on the budget, and I'll send it on Friday.",
+        "This week I have completed the survey. Currently I am working on the report. Next, I will share it with the client."
+      ],
+      "sampleAnswer": "This week I've finished the customer survey. I'm working on the report now, and I'll share it with the team on Thursday.",
+      "hintTh": "I've finished ... + I'm working on ... + I'll ..."
+    }
+  ]
 }

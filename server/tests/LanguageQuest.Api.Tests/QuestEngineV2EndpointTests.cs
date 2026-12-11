@@ -154,8 +154,9 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             var routine = a1.Quests.Single(q => q.QuestCode == Routine);
             Assert.Equal("Locked", routine.Status);
             Assert.Equal([Hello], routine.MissingPrerequisites);
-            var planned = path.Levels.Single(l => l.LevelCode == "B1").Quests.Single(q => q.QuestCode == "B1-OFFICE-001");
-            Assert.Equal((false, 0), (planned.Playable, planned.StepCount));
+            var report = path.Levels.Single(l => l.LevelCode == "B1").Quests.Single(q => q.QuestCode == "B1-OFFICE-001");
+            Assert.Equal((true, 6), (report.Playable, report.StepCount)); // M2.4: the B1 stubs are real quests now
+            Assert.Equal(["A2-TRAVEL-003"], report.MissingPrerequisites);
             Assert.Equal((0, 12), (path.Levels[1].Completed, path.Levels[1].Total)); // A2 incl. its checkpoint
             Assert.All(path.Levels.Single(l => l.LevelCode == "B1").Quests, q => Assert.Equal("Locked", q.Status));
 

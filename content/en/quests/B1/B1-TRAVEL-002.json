@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "questId": 30,
+  "questCode": "B1-TRAVEL-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_HOTEL",
+  "questType": "ProblemSolving",
+  "title": "Travel Emergency",
+  "description": "Describe an urgent problem clearly and ask for the right help.",
+  "scenario": {
+    "location": "Hotel",
+    "npcRole": "ServiceStaff",
+    "npcCode": "HOTEL_KAI",
+    "context": "Your friend feels very sick at night in the hotel."
+  },
+  "objectives": [
+    "Say what the emergency is and where you are",
+    "Describe symptoms simply",
+    "Ask for the help you need"
+  ],
+  "skills": [
+    "Speaking",
+    "Vocabulary",
+    "Listening",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B1-TRAVEL-001"
+  ],
+  "estimatedMinutes": 8,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 7,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Kai.",
+      "npcCode": "HOTEL_KAI",
+      "dialogueCode": "DLG-B1-TRAVEL-002-EMERGENCY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for emergencies.",
+      "words": [
+        {
+          "word": "urgent",
+          "meaningTh": "เร่งด่วน",
+          "example": "It's urgent, please hurry."
+        },
+        {
+          "word": "fever",
+          "meaningTh": "ไข้",
+          "example": "She has a high fever."
+        },
+        {
+          "word": "ambulance",
+          "meaningTh": "รถพยาบาล",
+          "example": "Please call an ambulance."
+        },
+        {
+          "word": "dizzy",
+          "meaningTh": "เวียนหัว",
+          "example": "I feel dizzy."
+        },
+        {
+          "word": "pharmacy",
+          "meaningTh": "ร้านขายยา",
+          "example": "Is there a pharmacy near here?"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "urgent",
+          "right": "เร่งด่วน"
+        },
+        {
+          "id": "p2",
+          "left": "fever",
+          "right": "ไข้"
+        },
+        {
+          "id": "p3",
+          "left": "ambulance",
+          "right": "รถพยาบาล"
+        },
+        {
+          "id": "p4",
+          "left": "dizzy",
+          "right": "เวียนหัว"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-card",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the hotel emergency card and answer.",
+      "question": "Card: \"Medical help: dial 0 for the front desk (24 hours). Fire: leave by the stairs, not the lift. Meeting point: car park B.\" Where should you go if there is a fire?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The front desk"
+        },
+        {
+          "id": "b",
+          "text": "Car park B"
+        },
+        {
+          "id": "c",
+          "text": "The lift"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Meeting point = จุดรวมพล"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "My friend has a high fever and feels dizzy.",
+      "hintTh": "คน + has + อาการ + and + feels + อาการ"
+    },
+    {
+      "order": 6,
+      "id": "report-emergency",
+      "type": "SpeakResponse",
+      "instruction": "Call the front desk: say the problem, where you are and what you need (say it or type it).",
+      "prompt": "You hurt your ankle on the stairs and can't walk.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกปัญหา",
+          "any": [
+            "hurt",
+            "injured",
+            "fell",
+            "broken",
+            "can't walk",
+            "pain"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "บอกที่อยู่",
+          "any": [
+            "room",
+            "stairs",
+            "floor",
+            "lobby",
+            "near"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขอความช่วยเหลือ",
+          "any": [
+            "doctor",
+            "help",
+            "ambulance",
+            "first aid",
+            "someone"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ความเร่งด่วน/สุภาพ",
+          "any": [
+            "please",
+            "urgent",
+            "quickly",
+            "as soon as possible",
+            "could you"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I hurt my ankle on the stairs on the third floor and I can't walk. Please send someone to help.",
+        "It's urgent. I fell near room 305 and I'm in pain. Could you call a doctor, please?"
+      ],
+      "sampleAnswer": "Hello, it's urgent. I fell on the stairs on the third floor and hurt my ankle. I can't walk. Could you send a doctor, please?",
+      "hintTh": "ปัญหา + ที่อยู่ + สิ่งที่ต้องการ (+ urgent / please)"
+    }
+  ]
+}

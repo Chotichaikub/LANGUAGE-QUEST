@@ -3,32 +3,195 @@
   "questId": 9,
   "questCode": "B1-OFFICE-001",
   "legacyCode": "OFFICE-002",
-  "contentVersion": 2,
-  "status": "planned",
+  "contentVersion": 3,
+  "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
   "zoneCode": "OFFICE",
   "locationCode": "OFFICE_WORKSPACE",
   "questType": "ProblemSolving",
   "title": "Report a Technical Problem",
-  "description": "Explain the symptoms, the impact and what you have tried.",
+  "description": "Describe a technical problem: what happens, the impact and what you tried.",
   "scenario": {
-    "npcRole": "Colleague"
+    "location": "Office",
+    "npcRole": "Colleague",
+    "npcCode": "COLLEAGUE_DAN",
+    "context": "Your laptop keeps freezing before an important deadline. Dan works in IT support."
   },
-  "objectives": [],
+  "objectives": [
+    "Describe the symptoms",
+    "Explain the impact on your work",
+    "Say what you have already tried"
+  ],
   "skills": [
     "Speaking",
-    "Writing"
+    "Writing",
+    "Vocabulary",
+    "Pragmatics"
   ],
   "prerequisites": [
     "A2-TRAVEL-003"
   ],
-  "estimatedMinutes": 10,
+  "estimatedMinutes": 9,
   "isCheckpoint": false,
   "rewards": {
     "exp": 120,
     "coins": 25
   },
   "sortOrder": 3,
-  "steps": []
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dan.",
+      "npcCode": "COLLEAGUE_DAN",
+      "dialogueCode": "DLG-B1-OFFICE-001-TECH"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for technical problems.",
+      "words": [
+        {
+          "word": "freeze",
+          "meaningTh": "ค้าง (คอมพิวเตอร์)",
+          "example": "My screen keeps freezing."
+        },
+        {
+          "word": "crash",
+          "meaningTh": "ล่ม / ปิดตัวเอง",
+          "example": "The app crashed again."
+        },
+        {
+          "word": "restart",
+          "meaningTh": "รีสตาร์ต / เปิดใหม่",
+          "example": "Have you tried restarting it?"
+        },
+        {
+          "word": "error message",
+          "meaningTh": "ข้อความแจ้งข้อผิดพลาด",
+          "example": "I got an error message."
+        },
+        {
+          "word": "affect",
+          "meaningTh": "ส่งผลกระทบ",
+          "example": "This problem affects the whole team."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "freeze",
+          "right": "ค้าง (คอมพิวเตอร์)"
+        },
+        {
+          "id": "p2",
+          "left": "crash",
+          "right": "ล่ม / ปิดตัวเอง"
+        },
+        {
+          "id": "p3",
+          "left": "error message",
+          "right": "ข้อความแจ้งข้อผิดพลาด"
+        },
+        {
+          "id": "p4",
+          "left": "affect",
+          "right": "ส่งผลกระทบ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-ticket",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the IT ticket and answer.",
+      "question": "Ticket #482: \"Printer on floor 3 shows 'Paper jam' but there is no paper inside. Restarted it twice. The sales team cannot print contracts.\" What has the user already done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Called the printer company"
+        },
+        {
+          "id": "b",
+          "text": "Restarted the printer"
+        },
+        {
+          "id": "c",
+          "text": "Moved to another floor"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "Restarted it twice = ลองทำแล้ว"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I've already restarted the laptop twice this morning.",
+      "hintTh": "I've already + past participle + ..."
+    },
+    {
+      "order": 6,
+      "id": "write-ticket",
+      "type": "WriteResponse",
+      "instruction": "Write a short IT support message about a problem with your email.",
+      "prompt": "Describe what happens, the impact and what you have tried.",
+      "requiredConcepts": [
+        {
+          "labelTh": "อาการ",
+          "any": [
+            "doesn't",
+            "won't",
+            "keeps",
+            "can't",
+            "error",
+            "not working",
+            "stopped"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ผลกระทบ",
+          "any": [
+            "can't",
+            "affect",
+            "deadline",
+            "clients",
+            "urgent",
+            "so"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สิ่งที่ลองแล้ว (present perfect)",
+          "any": [
+            "i've tried",
+            "i have tried",
+            "i've restarted",
+            "i've checked",
+            "i have restarted",
+            "already"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "My email won't send messages. I can't reply to clients. I've already restarted the computer.",
+        "Outlook keeps showing an error. This affects my deadline today. I have already checked the internet connection."
+      ],
+      "sampleAnswer": "Hi IT team, my email keeps showing an error when I send messages, so I can't reply to clients. I've already restarted my laptop and checked the connection.",
+      "hintTh": "อาการ + ผลกระทบ + I've already ..."
+    }
+  ]
 }

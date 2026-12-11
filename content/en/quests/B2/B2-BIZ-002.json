@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "questId": 43,
+  "questCode": "B2-BIZ-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_VENDOR_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "Negotiate the Price",
+  "description": "Negotiate price and terms and reach a fair agreement.",
+  "scenario": {
+    "location": "Vendor office",
+    "npcRole": "Vendor",
+    "npcCode": "VENDOR_BEN",
+    "context": "You need 500 printed brochures, but Ben's quote is over your budget."
+  },
+  "objectives": [
+    "State your position and limit",
+    "Make a conditional offer (If you ..., we can ...)",
+    "Reach and confirm an agreement"
+  ],
+  "skills": [
+    "Speaking",
+    "Pragmatics",
+    "Grammar",
+    "Listening"
+  ],
+  "prerequisites": [
+    "B2-BIZ-001"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Ben.",
+      "npcCode": "VENDOR_BEN",
+      "dialogueCode": "DLG-B2-BIZ-002-NEGOTIATE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn negotiation phrases.",
+      "words": [
+        {
+          "word": "budget",
+          "meaningTh": "งบประมาณ",
+          "example": "It's above our budget."
+        },
+        {
+          "word": "discount",
+          "meaningTh": "ส่วนลด",
+          "example": "Can you offer a discount?"
+        },
+        {
+          "word": "terms",
+          "meaningTh": "เงื่อนไข",
+          "example": "What are the payment terms?"
+        },
+        {
+          "word": "deal",
+          "meaningTh": "ข้อตกลง",
+          "example": "We have a deal."
+        },
+        {
+          "word": "in return",
+          "meaningTh": "เป็นการตอบแทน / แลกกับ",
+          "example": "In return, we'll order more."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "budget",
+          "right": "งบประมาณ"
+        },
+        {
+          "id": "p2",
+          "left": "discount",
+          "right": "ส่วนลด"
+        },
+        {
+          "id": "p3",
+          "left": "terms",
+          "right": "เงื่อนไข"
+        },
+        {
+          "id": "p4",
+          "left": "in return",
+          "right": "เป็นการตอบแทน / แลกกับ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-ben",
+      "type": "ListenAndSelect",
+      "instruction": "Read Ben's offer (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/biz-002-ben-offer",
+      "transcript": "I can give you 10% off if you pay within 14 days instead of 30. Delivery stays the same, next Friday.",
+      "question": "What does Ben want in return for the discount?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faster payment"
+        },
+        {
+          "id": "b",
+          "text": "A bigger order"
+        },
+        {
+          "id": "c",
+          "text": "A longer deadline"
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังเงื่อนไขหลังคำว่า if"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "If you lower the price, we can order more every month.",
+      "hintTh": "If you + ..., we can + ..."
+    },
+    {
+      "order": 6,
+      "id": "negotiate",
+      "type": "SpeakResponse",
+      "instruction": "Negotiate: the hotel quote for your company event is too high. Make a conditional offer (say it or type it).",
+      "prompt": "State the problem and offer something in return.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "บอกปัญหาเรื่องราคา",
+          "any": [
+            "budget",
+            "too high",
+            "expensive",
+            "above",
+            "more than",
+            "can't afford"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ข้อเสนอแบบมีเงื่อนไข",
+          "any": [
+            "if you",
+            "if we",
+            "in return",
+            "provided that",
+            "as long as"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ข้อแลกเปลี่ยน",
+          "any": [
+            "discount",
+            "lower",
+            "more",
+            "longer",
+            "book",
+            "every year",
+            "contract",
+            "guests",
+            "nights",
+            "reduce"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "could",
+            "would",
+            "thank you",
+            "thanks",
+            "i'm afraid",
+            "please"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'm afraid the price is above our budget. If you could give us 10% off, we would book the event every year.",
+        "Thanks for the quote, but it's too high. If you reduce the price, in return we can bring 50 more guests."
+      ],
+      "sampleAnswer": "Thank you for the quote. I'm afraid it's above our budget. If you could offer a 10% discount, we would book our annual event with you every year.",
+      "hintTh": "ปัญหา (above our budget) + If you ..., we would ..."
+    }
+  ]
+}

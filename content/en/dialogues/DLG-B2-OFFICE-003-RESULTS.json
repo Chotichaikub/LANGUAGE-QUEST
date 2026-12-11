@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-OFFICE-003-RESULTS",
+  "npcCode": "STAKEHOLDER_VICTOR",
+  "questCode": "B2-OFFICE-003",
+  "levelCode": "B2",
+  "title": "Pilot Results",
+  "sortOrder": 10,
+  "startNodeId": "structure",
+  "nodes": [
+    {
+      "id": "structure",
+      "text": "I have ten minutes. What will you cover?",
+      "translationTh": "ผมมีเวลาสิบนาที คุณจะพูดเรื่องอะไรบ้าง",
+      "hintTh": "บอกโครงสร้าง: First ..., then ..., finally ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "First the results, then the main challenges, and finally my recommendation.",
+          "translationTh": "ก่อนอื่นผลลัพธ์ แล้วความท้าทายหลัก และสุดท้ายข้อเสนอแนะ",
+          "quality": "best",
+          "feedbackTh": "โครงสร้างชัด ผู้ฟังตามได้ง่าย",
+          "next": "data"
+        },
+        {
+          "id": "b",
+          "text": "Many things.",
+          "translationTh": "หลายเรื่อง",
+          "quality": "poor",
+          "feedbackTh": "ผู้บริหารต้องการโครงสร้างชัดเจน",
+          "next": "structure"
+        },
+        {
+          "id": "c",
+          "text": "The results.",
+          "translationTh": "ผลลัพธ์",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกลำดับเนื้อหาทั้งหมด",
+          "next": "data"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "text": "Go ahead. How did the pilot perform?",
+      "translationTh": "เชิญเลย โครงการนำร่องผลเป็นอย่างไร",
+      "hintTh": "อธิบายตัวเลขและแนวโน้ม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sales rose by 15%, and customer complaints fell from 40 to 12 per month.",
+          "translationTh": "ยอดขายเพิ่ม 15% และข้อร้องเรียนลดจาก 40 เหลือ 12 ต่อเดือน",
+          "quality": "best",
+          "feedbackTh": "ตัวเลขชัดเจน ใช้ rose/fell ถูกต้อง",
+          "next": "question"
+        },
+        {
+          "id": "b",
+          "text": "It was good.",
+          "translationTh": "ดี",
+          "quality": "ok",
+          "feedbackTh": "ลองใช้ตัวเลขสนับสนุน",
+          "next": "question"
+        },
+        {
+          "id": "c",
+          "text": "Numbers are on the slide.",
+          "translationTh": "ตัวเลขอยู่บนสไลด์",
+          "quality": "poor",
+          "feedbackTh": "ผู้นำเสนอควรอธิบายประเด็นสำคัญเอง",
+          "next": "data"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "text": "Impressive. But is 3 months enough to be sure?",
+      "translationTh": "น่าประทับใจ แต่สามเดือนพอจะมั่นใจไหม",
+      "hintTh": "ยอมรับข้อจำกัด + เสนอทางต่อ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a fair question. It's a short period, so I recommend extending the pilot to two more branches.",
+          "translationTh": "เป็นคำถามที่ดี ระยะเวลาสั้น จึงเสนอให้ขยายนำร่องอีกสองสาขา",
+          "quality": "best",
+          "feedbackTh": "ยอมรับข้อจำกัดและเสนอขั้นต่อไป ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes, definitely.",
+          "translationTh": "พอแน่นอน",
+          "quality": "ok",
+          "feedbackTh": "มั่นใจ แต่ควรยอมรับข้อจำกัดด้วย",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Why don't you trust me?",
+          "translationTh": "ทำไมไม่เชื่อฉัน",
+          "quality": "poor",
+          "feedbackTh": "คำถามนี้เป็นเรื่องปกติ ตอบด้วยข้อมูล",
+          "next": "question"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Good answer. Send me the extension plan.",
+      "translationTh": "ตอบได้ดี ส่งแผนขยายมาให้ผมด้วย",
+      "end": true
+    }
+  ]
+}

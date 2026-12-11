@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "questId": 44,
+  "questCode": "B2-BIZ-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "Handle a Customer Complaint",
+  "description": "Handle an angry customer: empathise, take ownership and offer solutions.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Customer",
+    "npcCode": "CUSTOMER_FIONA",
+    "context": "Fiona's company order arrived late and damaged. She is very upset."
+  },
+  "objectives": [
+    "Show empathy and apologise sincerely",
+    "Ask questions to understand the problem",
+    "Offer solutions and follow up in writing"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Writing",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B2-BIZ-002"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Fiona.",
+      "npcCode": "CUSTOMER_FIONA",
+      "dialogueCode": "DLG-B2-BIZ-003-COMPLAINT"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for complaints.",
+      "words": [
+        {
+          "word": "frustrated",
+          "meaningTh": "หงุดหงิด / ผิดหวัง",
+          "example": "I understand you're frustrated."
+        },
+        {
+          "word": "replacement",
+          "meaningTh": "ของทดแทน",
+          "example": "We'll send a replacement."
+        },
+        {
+          "word": "take responsibility",
+          "meaningTh": "รับผิดชอบ",
+          "example": "We take full responsibility."
+        },
+        {
+          "word": "follow up",
+          "meaningTh": "ติดตามผล",
+          "example": "I'll follow up by email."
+        },
+        {
+          "word": "at no cost",
+          "meaningTh": "ไม่มีค่าใช้จ่าย / ฟรี",
+          "example": "We'll fix it at no cost."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "frustrated",
+          "right": "หงุดหงิด / ผิดหวัง"
+        },
+        {
+          "id": "p2",
+          "left": "replacement",
+          "right": "ของทดแทน"
+        },
+        {
+          "id": "p3",
+          "left": "take responsibility",
+          "right": "รับผิดชอบ"
+        },
+        {
+          "id": "p4",
+          "left": "at no cost",
+          "right": "ไม่มีค่าใช้จ่าย / ฟรี"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "best-apology",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the most professional reply.",
+      "question": "A customer writes: \"Your software deleted my files!\"",
+      "options": [
+        {
+          "id": "a",
+          "text": "That's impossible."
+        },
+        {
+          "id": "b",
+          "text": "I'm very sorry to hear that. Let's find out what happened and recover your files as quickly as possible."
+        },
+        {
+          "id": "c",
+          "text": "Did you read the manual?"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "ขอโทษ + รับผิดชอบ + บอกขั้นต่อไป"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'm very sorry for the inconvenience this has caused.",
+      "hintTh": "I'm very sorry for + the inconvenience + ..."
+    },
+    {
+      "order": 6,
+      "id": "write-followup",
+      "type": "WriteResponse",
+      "instruction": "Write a follow-up email to Fiona: apologise, confirm the solution and the next steps.",
+      "prompt": "Write a professional follow-up after the call.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอโทษ/เห็นใจ",
+          "any": [
+            "sorry",
+            "apologise",
+            "apologize",
+            "apologies",
+            "understand"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ยืนยันทางแก้",
+          "any": [
+            "replacement",
+            "replacements",
+            "send",
+            "refund",
+            "discount",
+            "at no cost",
+            "free"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขั้นตอนต่อไป/ติดตาม",
+          "any": [
+            "i will",
+            "i'll",
+            "next",
+            "check",
+            "follow up",
+            "make sure",
+            "tomorrow"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คำขึ้นต้น/ลงท้าย",
+          "any": [
+            "dear",
+            "hi",
+            "regards",
+            "best",
+            "sincerely",
+            "thank you"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Dear Fiona, I'm very sorry about the damaged order. We will send 60 replacements tomorrow at no cost. I'll check your next order personally. Best regards, Oum",
+        "Hi Fiona, please accept our apologies. As promised, the replacements will arrive tomorrow and I will follow up to make sure. Regards, Oum"
+      ],
+      "sampleAnswer": "Dear Fiona,\nI'm very sorry again about the late and damaged delivery. As agreed, we will send 60 replacements by express tomorrow at no cost, and I'll personally check your next order.\nBest regards,\nOum",
+      "hintTh": "ขอโทษ + ยืนยันทางแก้ + ขั้นต่อไป + ปิดท้าย"
+    }
+  ]
+}

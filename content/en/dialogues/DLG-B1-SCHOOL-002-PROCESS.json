@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-SCHOOL-002-PROCESS",
+  "npcCode": "CLASSMATE_TOM",
+  "questCode": "B1-SCHOOL-002",
+  "levelCode": "B1",
+  "title": "How to Submit",
+  "sortOrder": 7,
+  "startNodeId": "start",
+  "nodes": [
+    {
+      "id": "start",
+      "text": "I missed class. How do I submit the assignment online?",
+      "translationTh": "ฉันขาดเรียน ส่งงานออนไลน์ยังไงนะ",
+      "hintTh": "เริ่มด้วยขั้นแรก: First, log in to ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "First, log in to the school website with your student number.",
+          "translationTh": "ขั้นแรก เข้าสู่ระบบเว็บโรงเรียนด้วยรหัสนักเรียน",
+          "quality": "best",
+          "feedbackTh": "ขั้นแรกชัดเจน!",
+          "next": "next"
+        },
+        {
+          "id": "b",
+          "text": "It's easy, just do it.",
+          "translationTh": "ง่ายมาก ทำไปเลย",
+          "quality": "poor",
+          "feedbackTh": "Tom ต้องการขั้นตอน ลองเริ่มด้วย First, ...",
+          "next": "start"
+        },
+        {
+          "id": "c",
+          "text": "Log in.",
+          "translationTh": "เข้าสู่ระบบ",
+          "quality": "ok",
+          "feedbackTh": "ถูก ลองบอกให้ชัดว่าเข้าที่ไหนด้วยอะไร",
+          "next": "next"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "text": "OK, I'm logged in. What next?",
+      "translationTh": "โอเค เข้าแล้ว ต่อไปทำอะไร",
+      "hintTh": "บอกขั้นต่อไปด้วย Next / Then / Finally",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Next, click 'Assignments', then upload your file and finally press 'Submit'.",
+          "translationTh": "ต่อไปคลิก Assignments แล้วอัปโหลดไฟล์ สุดท้ายกด Submit",
+          "quality": "best",
+          "feedbackTh": "ใช้คำเชื่อมลำดับครบ เยี่ยม!",
+          "next": "check"
+        },
+        {
+          "id": "b",
+          "text": "Upload the file.",
+          "translationTh": "อัปโหลดไฟล์",
+          "quality": "ok",
+          "feedbackTh": "ถูก ลองบอกทั้งลำดับด้วย Next ..., then ..., finally ...",
+          "next": "check"
+        },
+        {
+          "id": "c",
+          "text": "Finally, first submit.",
+          "translationTh": "สุดท้าย ขั้นแรก ส่ง",
+          "quality": "poor",
+          "feedbackTh": "ลำดับสับสน ลองเรียง Next → then → finally",
+          "next": "next"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "text": "Got it, I think.",
+      "translationTh": "น่าจะเข้าใจแล้ว",
+      "hintTh": "ตรวจสอบความเข้าใจ: Does that make sense?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Does that make sense? You'll get an email when it's received.",
+          "translationTh": "เข้าใจไหม แล้วจะได้อีเมลเมื่อระบบได้รับงาน",
+          "quality": "best",
+          "feedbackTh": "เช็กความเข้าใจและให้ข้อมูลเพิ่ม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Good luck!",
+          "translationTh": "โชคดี!",
+          "quality": "ok",
+          "feedbackTh": "เป็นมิตรดี ลองถามว่าเข้าใจไหมด้วย",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "You think wrong.",
+          "translationTh": "เธอคิดผิด",
+          "quality": "poor",
+          "feedbackTh": "ไม่สุภาพ ลองถาม Does that make sense?",
+          "next": "check"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Yes, thanks! That was really clear.",
+      "translationTh": "เข้าใจแล้ว ขอบคุณ อธิบายชัดมาก",
+      "end": true
+    }
+  ]
+}

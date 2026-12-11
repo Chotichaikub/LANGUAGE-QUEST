@@ -1,5 +1,17 @@
 # Changelog / Implementation status
 
+## MVP2 M2.4 – B1–B2 content (2026-12-11, for approval)
+
+### Added
+- **B1:** 11 quests + checkpoint B1-OFFICE-004 "Your First Work Assignment" (booking problems, missed connections, emergencies, stories, opinions, processes, tech problems, meetings, emails, skills, interviews).
+- **B2:** 10 quests + checkpoint B2-BIZ-004 "Client Project Review" (leading meetings, disagreeing professionally, presenting results, feedback, client briefs, negotiation, complaints, STAR interviews, proposals, cultural misunderstandings).
+- **World:** zones CAREER and BUSINESS with 4 locations (migration `CareerAndBusinessZones`), 5 NPC roles and 11 NPCs.
+- **Gates:** the A2 checkpoint opens B1; the B1 checkpoint opens B2.
+- **Tests:** B1/B2 gate test; content, catalog, importer and SQL counts updated.
+
+### Changed
+- B1-OFFICE-001 and B1-OFFICE-002 are no longer planned stubs (content version 3).
+
 ## MVP2 M2.3 – Assessment & progress (2026-12-11, for approval)
 
 ### Added

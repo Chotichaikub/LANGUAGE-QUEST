@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "questId": 45,
+  "questCode": "B2-CAREER-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B2",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_INTERVIEW_ROOM",
+  "questType": "Speaking",
+  "title": "Advanced Job Interview",
+  "description": "Answer behavioural interview questions with the STAR method.",
+  "scenario": {
+    "location": "Interview room",
+    "npcRole": "Interviewer",
+    "npcCode": "INTERVIEWER_OWEN",
+    "context": "A panel interview for a project coordinator job."
+  },
+  "objectives": [
+    "Answer with Situation, Task, Action, Result (STAR)",
+    "Give measurable results",
+    "Reflect on what you learned"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Grammar",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-004"
+  ],
+  "estimatedMinutes": 11,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 160,
+    "coins": 35
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Owen.",
+      "npcCode": "INTERVIEWER_OWEN",
+      "dialogueCode": "DLG-B2-CAREER-001-STAR"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn interview phrases.",
+      "words": [
+        {
+          "word": "situation",
+          "meaningTh": "สถานการณ์",
+          "example": "The situation was difficult."
+        },
+        {
+          "word": "task",
+          "meaningTh": "หน้าที่ / งานที่ได้รับ",
+          "example": "My task was to fix it."
+        },
+        {
+          "word": "action",
+          "meaningTh": "การกระทำ / สิ่งที่ลงมือทำ",
+          "example": "What action did you take?"
+        },
+        {
+          "word": "result",
+          "meaningTh": "ผลลัพธ์",
+          "example": "The result was a 20% increase."
+        },
+        {
+          "word": "prioritise",
+          "meaningTh": "จัดลำดับความสำคัญ",
+          "example": "I learned to prioritise."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "situation",
+          "right": "สถานการณ์"
+        },
+        {
+          "id": "p2",
+          "left": "task",
+          "right": "หน้าที่ / งานที่ได้รับ"
+        },
+        {
+          "id": "p3",
+          "left": "action",
+          "right": "การกระทำ / สิ่งที่ลงมือทำ"
+        },
+        {
+          "id": "p4",
+          "left": "result",
+          "right": "ผลลัพธ์"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-panel",
+      "type": "ListenAndSelect",
+      "instruction": "Read the panel's question (audio comes later) and answer.",
+      "stimulusKey": "audio/b2/career-001-panel-question",
+      "transcript": "Can you describe a situation where two people in your team disagreed, and explain what you did to solve it?",
+      "question": "What does the panel want to know?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Your salary"
+        },
+        {
+          "id": "b",
+          "text": "How you solved a team conflict"
+        },
+        {
+          "id": "c",
+          "text": "Your favourite project"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำถามหลัก"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "As a result, we finished the project two days early.",
+      "hintTh": "As a result, + ผลลัพธ์"
+    },
+    {
+      "order": 6,
+      "id": "star-answer",
+      "type": "SpeakResponse",
+      "instruction": "Answer with STAR: Tell us about a time you solved a problem at school or work (say it or type it).",
+      "prompt": "Include the situation, your action and the result.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "สถานการณ์",
+          "any": [
+            "last year",
+            "once",
+            "when i",
+            "in my",
+            "at my",
+            "during"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "การกระทำของฉัน",
+          "any": [
+            "i decided",
+            "i organised",
+            "i spoke",
+            "i created",
+            "i suggested",
+            "i made",
+            "i asked",
+            "i fixed",
+            "i led",
+            "i set up"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ผลลัพธ์",
+          "any": [
+            "as a result",
+            "result",
+            "in the end",
+            "finally",
+            "so",
+            "which meant"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Last year our club lost half its members. I suggested weekly events and created a group chat. As a result, membership doubled.",
+        "When I worked at a cafe, orders were often wrong. I created a simple checklist. In the end, mistakes fell by 50%."
+      ],
+      "sampleAnswer": "Last year our team kept missing deadlines. I suggested short daily check-ins and organised a shared task board. As a result, we delivered the next three projects on time.",
+      "hintTh": "Situation → I + action (past) → As a result, ..."
+    }
+  ]
+}

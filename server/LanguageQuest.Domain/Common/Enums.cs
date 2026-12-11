@@ -74,6 +74,13 @@ public enum NpcRole
     Local = 14,
     ServiceStaff = 15,
     TourGuide = 16,
+
+    // MVP2 M2.4 (B1–B2 roles)
+    Recruiter = 17,
+    Interviewer = 18,
+    Stakeholder = 19,
+    Client = 20,
+    Vendor = 21,
 }
 
 /// <summary>Interaction modes from handoff §5. Guided = player picks answers; Free = AI conversation (Phase 7).</summary>

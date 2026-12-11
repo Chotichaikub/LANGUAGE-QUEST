@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "questId": 34,
+  "questCode": "B1-OFFICE-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_WORKSPACE",
+  "questType": "Writing",
+  "title": "Write a Professional Email",
+  "description": "Write a clear, polite email to follow up on work.",
+  "scenario": {
+    "location": "Office",
+    "npcRole": "Colleague",
+    "npcCode": "COLLEAGUE_DAN",
+    "context": "You are still waiting for data from another team. Dan helps you write a follow-up email."
+  },
+  "objectives": [
+    "Use a professional opening and closing",
+    "State the purpose and the request clearly",
+    "Give a polite deadline"
+  ],
+  "skills": [
+    "Writing",
+    "Pragmatics",
+    "Reading",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B1-OFFICE-002"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dan.",
+      "npcCode": "COLLEAGUE_DAN",
+      "dialogueCode": "DLG-B1-OFFICE-003-EMAIL"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn email phrases.",
+      "words": [
+        {
+          "word": "follow up",
+          "meaningTh": "ติดตาม (เรื่อง)",
+          "example": "I'm writing to follow up on my request."
+        },
+        {
+          "word": "i hope you're well",
+          "meaningTh": "หวังว่าคุณสบายดี (ขึ้นต้นอีเมล)",
+          "example": "Hi Mark, I hope you're well."
+        },
+        {
+          "word": "thanks in advance",
+          "meaningTh": "ขอบคุณล่วงหน้า",
+          "example": "Thanks in advance for your help."
+        },
+        {
+          "word": "attached",
+          "meaningTh": "แนบมา",
+          "example": "Please find the file attached."
+        },
+        {
+          "word": "regarding",
+          "meaningTh": "เกี่ยวกับ",
+          "example": "I'm writing regarding the meeting."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "follow up",
+          "right": "ติดตาม (เรื่อง)"
+        },
+        {
+          "id": "p2",
+          "left": "thanks in advance",
+          "right": "ขอบคุณล่วงหน้า"
+        },
+        {
+          "id": "p3",
+          "left": "attached",
+          "right": "แนบมา"
+        },
+        {
+          "id": "p4",
+          "left": "regarding",
+          "right": "เกี่ยวกับ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-email",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the reply and answer.",
+      "question": "Reply: \"Hi Oum, sorry for the delay — our system was down on Monday. The data is attached, except for March, which I'll send by Friday.\" What will Mark send later?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All the data"
+        },
+        {
+          "id": "b",
+          "text": "The March data"
+        },
+        {
+          "id": "c",
+          "text": "A new system"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "except for March = ยกเว้นเดือนมีนาคม"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I'm writing to follow up on our last meeting.",
+      "hintTh": "I'm writing to + กริยา + ..."
+    },
+    {
+      "order": 6,
+      "id": "write-email",
+      "type": "WriteResponse",
+      "instruction": "Write a short follow-up email asking a colleague for the final design files.",
+      "prompt": "Include an opening, the purpose, a polite request with a deadline, and a closing.",
+      "requiredConcepts": [
+        {
+          "labelTh": "คำขึ้นต้น",
+          "any": [
+            "hi",
+            "dear",
+            "hello",
+            "i hope you"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "จุดประสงค์",
+          "any": [
+            "i'm writing",
+            "follow up",
+            "following up",
+            "regarding",
+            "about"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คำขอพร้อมกำหนดเวลา",
+          "any": [
+            "could you",
+            "would you",
+            "can you",
+            "by monday",
+            "by tuesday",
+            "by wednesday",
+            "by thursday",
+            "by friday",
+            "by tomorrow",
+            "by the end"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "คำลงท้าย",
+          "any": [
+            "thanks",
+            "thank you",
+            "best regards",
+            "kind regards",
+            "regards",
+            "best"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Hi Ana, I hope you're well. I'm writing to follow up on the final design files. Could you send them by Friday? Thanks in advance, Oum",
+        "Dear Ana, I'm following up regarding the design files. Would you be able to share them by Wednesday? Best regards, Oum"
+      ],
+      "sampleAnswer": "Hi Ana,\nI hope you're well. I'm writing to follow up on the final design files for the brochure. Could you send them by Thursday? We need them for the printer.\nThanks in advance,\nOum",
+      "hintTh": "เปิด + I'm writing to follow up on ... + Could you ... by ...? + ปิด"
+    }
+  ]
+}

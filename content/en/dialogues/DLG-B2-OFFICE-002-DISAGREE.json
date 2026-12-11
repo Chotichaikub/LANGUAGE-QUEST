@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B2-OFFICE-002-DISAGREE",
+  "npcCode": "COLLEAGUE_DAN",
+  "questCode": "B2-OFFICE-002",
+  "levelCode": "B2",
+  "title": "Testing Debate",
+  "sortOrder": 9,
+  "startNodeId": "claim",
+  "nodes": [
+    {
+      "id": "claim",
+      "text": "If we skip a week of testing, we can launch before our competitor.",
+      "translationTh": "ถ้าข้ามการทดสอบไปหนึ่งสัปดาห์ เราจะเปิดตัวก่อนคู่แข่งได้",
+      "hintTh": "ยอมรับก่อน แล้วค่อยแย้ง: I see why ..., but ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I see why that's attractive, but I'm worried about bugs reaching customers.",
+          "translationTh": "เข้าใจว่าทำไมน่าสนใจ แต่ฉันกังวลว่าบั๊กจะไปถึงลูกค้า",
+          "quality": "best",
+          "feedbackTh": "ยอมรับมุมมองแล้วแย้งด้วยเหตุผล",
+          "next": "evidence"
+        },
+        {
+          "id": "b",
+          "text": "That's a terrible idea.",
+          "translationTh": "เป็นไอเดียที่แย่มาก",
+          "quality": "poor",
+          "feedbackTh": "ตรงเกินไป ลองยอมรับมุมมองเขาก่อน",
+          "next": "claim"
+        },
+        {
+          "id": "c",
+          "text": "I'm not sure.",
+          "translationTh": "ไม่แน่ใจ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพ ลองบอกเหตุผลที่กังวลด้วย",
+          "next": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "But it's just one week. What's the real risk?",
+      "translationTh": "แต่แค่สัปดาห์เดียว ความเสี่ยงจริง ๆ คืออะไร",
+      "hintTh": "ให้หลักฐาน/ข้อมูล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Last time we cut testing, we had 30 complaints in the first week.",
+          "translationTh": "ครั้งที่แล้วที่ลดการทดสอบ มีข้อร้องเรียน 30 เรื่องในสัปดาห์แรก",
+          "quality": "best",
+          "feedbackTh": "หลักฐานจากข้อมูลจริง หนักแน่นมาก",
+          "next": "compromise"
+        },
+        {
+          "id": "b",
+          "text": "I just feel it's risky.",
+          "translationTh": "แค่รู้สึกว่าเสี่ยง",
+          "quality": "ok",
+          "feedbackTh": "ความรู้สึกอย่างเดียวไม่พอ ลองยกข้อมูลหรือประสบการณ์",
+          "next": "compromise"
+        },
+        {
+          "id": "c",
+          "text": "You never listen.",
+          "translationTh": "คุณไม่เคยฟังเลย",
+          "quality": "poor",
+          "feedbackTh": "เป็นการโจมตีตัวบุคคล ให้ข้อมูลแทน",
+          "next": "evidence"
+        }
+      ]
+    },
+    {
+      "id": "compromise",
+      "text": "Hmm. So what do you suggest?",
+      "translationTh": "อืม แล้วเสนออะไร",
+      "hintTh": "เสนอทางสายกลาง: What if we ...?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What if we launch to 10% of users first, and test with real data?",
+          "translationTh": "ถ้าเราเปิดให้ผู้ใช้ 10% ก่อน แล้วทดสอบด้วยข้อมูลจริงล่ะ",
+          "quality": "best",
+          "feedbackTh": "ทางสายกลางที่ได้ทั้งความเร็วและความปลอดภัย!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "We should do it my way.",
+          "translationTh": "ควรทำแบบของฉัน",
+          "quality": "poor",
+          "feedbackTh": "ไม่ใช่การประนีประนอม ลองหาทางที่ได้ทั้งสองฝ่าย",
+          "next": "compromise"
+        },
+        {
+          "id": "c",
+          "text": "Maybe we test faster.",
+          "translationTh": "อาจจะทดสอบให้เร็วขึ้น",
+          "quality": "ok",
+          "feedbackTh": "เป็นไอเดีย ลองอธิบายวิธีให้ชัด",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That could work. Let's propose it to Grace.",
+      "translationTh": "น่าจะได้ผล เสนอเกรซกันเถอะ",
+      "end": true
+    }
+  ]
+}
