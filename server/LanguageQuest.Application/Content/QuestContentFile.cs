@@ -131,10 +131,11 @@ public static class ContentStepTypes
         ["Writing"] = "Writing",
         ["MatchVocabulary"] = "MatchVocabulary",
         ["ArrangeSentence"] = "ArrangeSentence",
+        ["RolePlay"] = "RolePlay",
     };
 
-    /// <summary>MVP2 types that are planned for later phases (RolePlay → M2.5, Reflection/Review → M2.3).</summary>
-    public static readonly IReadOnlySet<string> Planned = new HashSet<string>(StringComparer.Ordinal) { "RolePlay", "Reflection", "Review" };
+    /// <summary>MVP2 types that are planned for later phases (Reflection/Review).</summary>
+    public static readonly IReadOnlySet<string> Planned = new HashSet<string>(StringComparer.Ordinal) { "Reflection", "Review" };
 
     public static string? StoredType(string type) => Aliases.GetValueOrDefault(type ?? string.Empty);
 
@@ -351,11 +352,64 @@ public static partial class QuestContentValidator
                     issue("left and right texts must be distinct.");
                 break;
 
+            case "RolePlay":
+                ValidateRolePlay(c, catalog, issue);
+                break;
+
             case "ArrangeSentence":
                 var words = StepShuffle.Words(c.Sentence);
                 if (words.Count is < 3 or > 12) issue("sentence must have 3-12 words.");
                 if (string.IsNullOrWhiteSpace(c.HintTh)) issue("hintTh is required.");
                 break;
+        }
+    }
+
+    private static void ValidateRolePlay(QuestStepContent c, ContentCatalog catalog, Action<string> issue)
+    {
+        if (c.NpcCode is null || !catalog.Npcs.Contains(c.NpcCode)) issue($"npcCode '{c.NpcCode}' does not exist.");
+        if (string.IsNullOrWhiteSpace(c.Scenario) || c.Scenario.Length > 500) issue("scenario is required (max 500).");
+        if (string.IsNullOrWhiteSpace(c.GoalTh)) issue("goalTh is required.");
+        if (string.IsNullOrWhiteSpace(c.ClosingLine)) issue("closingLine is required.");
+        var turns = c.Turns ?? [];
+        if (turns.Count < Ai.RolePlayRules.MinTurns || turns.Count > Ai.RolePlayRules.MaxTurns)
+            issue($"{Ai.RolePlayRules.MinTurns}-{Ai.RolePlayRules.MaxTurns} turns are required.");
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var turn in turns)
+        {
+            var where = "turn " + (string.IsNullOrWhiteSpace(turn.Id) ? "?" : turn.Id) + ": ";
+            if (string.IsNullOrWhiteSpace(turn.Id) || !ids.Add(turn.Id)) issue(where + "id is required and must be unique.");
+            if (string.IsNullOrWhiteSpace(turn.NpcLine)) issue(where + "npcLine is required.");
+            if (string.IsNullOrWhiteSpace(turn.NpcLineTh)) issue(where + "npcLineTh is required.");
+            if (string.IsNullOrWhiteSpace(turn.HintTh)) issue(where + "hintTh is required.");
+            if (string.IsNullOrWhiteSpace(turn.SampleAnswer)) issue(where + "sampleAnswer is required.");
+            if (turn.RequiredConcepts is not { Count: > 0 } || turn.RequiredConcepts.Any(k => string.IsNullOrWhiteSpace(k.LabelTh) || k.Any is not { Count: > 0 }))
+            {
+                issue(where + "requiredConcepts need labelTh and alternatives.");
+                continue;
+            }
+
+            if ((turn.RequiredConcepts ?? []).Any(k => k.Dimension is not (null or "taskCompletion" or "vocabulary" or "grammar" or "pragmatics")))
+                issue(where + "concept dimension must be taskCompletion, vocabulary, grammar or pragmatics.");
+            var rubric = turn.AsRubric();
+            bool Covers(string text) => FreeTextEvaluator.Score(rubric, text).Missing.Count == 0;
+            if (!string.IsNullOrWhiteSpace(turn.SampleAnswer) && !Covers(turn.SampleAnswer)) issue(where + "sampleAnswer does not pass its own rubric.");
+            foreach (var accepted in turn.AcceptedAnswers ?? [])
+            {
+                if (!Covers(accepted)) issue(where + $"accepted answer \"{accepted}\" does not pass the rubric.");
+            }
+
+            var choices = turn.Choices ?? [];
+            if (choices.Count is < 2 or > 4 || choices.Distinct(StringComparer.Ordinal).Count() != choices.Count) issue(where + "2-4 distinct choices are required.");
+            else
+            {
+                if (!choices.Any(ch => FreeTextEvaluator.Score(rubric, ch).Passed)) issue(where + "at least one choice must pass the rubric.");
+                if (choices.All(ch => FreeTextEvaluator.Score(rubric, ch).Passed)) issue(where + "at least one choice must not pass (choices are a test, not a free answer).");
+            }
+
+            foreach (var text in new[] { turn.NpcLine, turn.SampleAnswer }.Concat(choices).Concat(turn.AcceptedAnswers ?? []))
+            {
+                if (Ai.SafetyGuard.Check(text).Count > 0) issue(where + $"text \"{text}\" is flagged by the safety guard.");
+            }
         }
     }
 

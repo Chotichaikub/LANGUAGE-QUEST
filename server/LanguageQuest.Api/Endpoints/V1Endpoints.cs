@@ -180,6 +180,18 @@ public static class V1Endpoints
             .RequireAuthorization()
             .RequireRateLimiting(AuthSetup.AiRateLimitPolicy);
 
+        // ---- MVP2 M2.5: role-play conversations on quest steps (structured, scored on the server) ----
+        var conversations = v1.MapGroup("/ai/conversations").RequireAuthorization().RequireRateLimiting(AuthSetup.AiRateLimitPolicy);
+        conversations.MapPost("", async (StartConversationRequest request, ClaimsPrincipal user, IRolePlayService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.StartAsync(userId, request, ct))
+                : Results.Unauthorized());
+        conversations.MapPost("/{conversationId}/messages", async (
+            string conversationId, ConversationMessageRequest request, ClaimsPrincipal user, IRolePlayService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.SendAsync(userId, conversationId, request, ct))
+                : Results.Unauthorized());
+
         var speech = v1.MapGroup("/speech").RequireAuthorization().RequireRateLimiting(AuthSetup.AiRateLimitPolicy);
 
         // Body = raw audio (Content-Type audio/wav, audio/ogg, audio/webm or audio/mpeg), ?languageCode=en.

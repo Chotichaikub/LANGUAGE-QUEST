@@ -1,5 +1,20 @@
 # Changelog / Implementation status
 
+## MVP2 M2.5 – AI NPC role-play (2026-12-11)
+
+### Added
+- **RolePlay step type:** scenario-bounded conversation with an NPC; choose a reply or type your own. Guided (A1–A2), mixed (B1), free (B2–C1).
+- **API:** `POST /api/v1/ai/conversations` and `POST /api/v1/ai/conversations/{id}/messages` with a structured response (NPC text, hint, choices, outcome, correction, model answer, scores, next step, safety flags).
+- **Safety guard:** personal data, contact/meeting requests, prompt injection and unsafe words are blocked, not scored and not stored.
+- **Table `AiConversations`** (migration `RolePlayConversations`): scores and counters only, no player messages.
+- **Content:** role-plays in A1-HOME-002 and the 4 checkpoints.
+- **Unity:** role-play renderer in the quest flow.
+- **Tests:** rules, safety, validator, API, client, SQL, and an end-to-end run of every A1–B2 quest.
+
+### Changed
+- A RolePlay step is passed by submitting the finished conversation (`conversationId`).
+- The Speaking prompt says "type"; there is no microphone text.
+
 ## MVP2 M2.4 – B1–B2 content (2026-12-11, for approval)
 
 ### Added

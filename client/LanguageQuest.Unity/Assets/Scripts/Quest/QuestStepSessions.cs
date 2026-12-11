@@ -161,3 +161,112 @@ namespace LanguageQuest.Client.Quest
         }
     }
 }
+
+namespace LanguageQuest.Client.Quest
+{
+    /// <summary>
+    /// RolePlay in the dialogue box (MVP2 M2.5): texts and choices of one NPC turn. The player picks a reply or
+    /// chooses "type my own"; the server scores every reply and decides when the conversation moves on.
+    /// Engine-independent (tested under .NET).
+    /// </summary>
+    public static class RolePlayFlow
+    {
+        public const string TypeOwn = "✍ พิมพ์คำตอบเอง";
+
+        /// <summary>Buttons for a turn: the server's choices (if any) plus "type my own".</summary>
+        public static string[] ChoiceTexts(ConversationTurnData turn)
+        {
+            var list = new List<string>();
+            if (turn?.choices != null)
+            {
+                foreach (var c in turn.choices)
+                {
+                    if (!string.IsNullOrEmpty(c)) list.Add(c);
+                }
+            }
+            list.Add(TypeOwn);
+            return list.ToArray();
+        }
+
+        /// <summary>True when the turn has no choices to show: the player types straight away (free mode).</summary>
+        public static bool TypeOnly(ConversationTurnData turn) => turn == null || turn.choices == null || turn.choices.Length == 0;
+
+        public static string ModeTh(string mode)
+        {
+            switch (mode)
+            {
+                case "guided": return "เลือกคำตอบหรือพิมพ์เอง";
+                case "mixed": return "พิมพ์เอง (มีตัวเลือกช่วยเมื่อตอบไม่ผ่าน)";
+                default: return "พิมพ์โต้ตอบอิสระตามสถานการณ์";
+            }
+        }
+
+        public static string Title(string speaker, ConversationTurnData turn) =>
+            speaker + "  (ประโยค " + (turn != null ? turn.turn : 0) + "/" + (turn != null ? turn.turnCount : 0) + ")";
+
+        /// <summary>Thai line under the NPC text: translation, mode and what to do.</summary>
+        public static string HelpText(ConversationTurnData turn)
+        {
+            if (turn == null) return "";
+            var sb = new StringBuilder();
+            if (!string.IsNullOrEmpty(turn.npcTextTh)) sb.Append(turn.npcTextTh);
+            if (sb.Length > 0) sb.Append('\n');
+            sb.Append("[").Append(ModeTh(turn.mode)).Append("]");
+            return sb.ToString();
+        }
+
+        /// <summary>Feedback after a reply; null when there is nothing to show (passed with no correction).</summary>
+        public static string FeedbackText(ConversationTurnData turn)
+        {
+            if (turn == null) return null;
+            var sb = new StringBuilder();
+            if (!string.IsNullOrEmpty(turn.correctionTh)) sb.Append(turn.correctionTh);
+            if (!string.IsNullOrEmpty(turn.modelAnswer))
+            {
+                if (sb.Length > 0) sb.Append('\n');
+                sb.Append("ตัวอย่างคำตอบ: ").Append(turn.modelAnswer);
+            }
+            if (turn.safetyFlags != null && Contains(turn.safetyFlags, "off_topic"))
+            {
+                if (sb.Length > 0) sb.Append('\n');
+                sb.Append("ลองตอบให้ตรงกับสิ่งที่ NPC ถาม");
+            }
+            return sb.Length > 0 ? sb.ToString() : null;
+        }
+
+        public static string FeedbackTitle(ConversationTurnData turn)
+        {
+            switch (turn?.outcome)
+            {
+                case "passed": return "ผ่าน! ไปประโยคถัดไป";
+                case "retry": return "ยังไม่ผ่าน ลองอีกครั้ง";
+                case "missed": return "ครบ 3 ครั้งแล้ว ดูตัวอย่างแล้วไปต่อ";
+                case "flagged": return "เพื่อความปลอดภัย";
+                default: return "";
+            }
+        }
+
+        public static string FeedbackQuality(ConversationTurnData turn) =>
+            turn?.outcome == "passed" ? "best" : turn?.outcome == "flagged" ? "ok" : "poor";
+
+        /// <summary>Whether to stop on a feedback screen after this reply (a clean pass goes straight on).</summary>
+        public static bool ShowFeedback(ConversationTurnData turn) =>
+            turn != null && turn.outcome != "start" && (turn.outcome != "passed" || !string.IsNullOrEmpty(FeedbackText(turn)));
+
+        public static string EndText(ConversationTurnData turn)
+        {
+            if (turn == null) return "";
+            return (turn.passed ? "คุยจบแล้ว ผ่านทุกประโยค!" : "คุยจบแล้ว แต่ยังมีประโยคที่ไม่ผ่าน (ส่งผลแล้วลองคุยใหม่ได้)")
+                   + (string.IsNullOrEmpty(turn.nextStepTh) ? "" : "\n" + turn.nextStepTh);
+        }
+
+        private static bool Contains(string[] items, string value)
+        {
+            foreach (var i in items)
+            {
+                if (i == value) return true;
+            }
+            return false;
+        }
+    }
+}

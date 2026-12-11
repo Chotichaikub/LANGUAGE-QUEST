@@ -41,6 +41,9 @@ public enum QuestStepType
 
     /// <summary>MVP2: put shuffled word tiles in the right order.</summary>
     ArrangeSentence = 8,
+
+    /// <summary>MVP2 M2.5: a scenario-bounded conversation with an NPC, turn by turn (choose or type).</summary>
+    RolePlay = 9,
 }
 
 /// <summary>Quest states from handoff §4: LOCKED → AVAILABLE → IN_PROGRESS → COMPLETED (+ optional FAILED).</summary>

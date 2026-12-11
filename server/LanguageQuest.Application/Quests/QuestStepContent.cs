@@ -68,6 +68,22 @@ public sealed class QuestStepContent
     /// <summary>Speaking / Writing: ideas the answer must contain; any of the alternatives counts.</summary>
     public IReadOnlyList<Concept>? RequiredConcepts { get; init; }
 
+    // ---- MVP2 M2.5: RolePlay ----
+
+    /// <summary>RolePlay: the situation, shown to the player before the conversation.</summary>
+    public string? Scenario { get; init; }
+
+    /// <summary>RolePlay: what the player must achieve, in Thai.</summary>
+    public string? GoalTh { get; init; }
+
+    /// <summary>RolePlay: the NPC's lines; each needs a reply that passes its rubric.</summary>
+    public IReadOnlyList<RolePlayTurn>? Turns { get; init; }
+
+    /// <summary>RolePlay: what the NPC says after the last turn.</summary>
+    public string? ClosingLine { get; init; }
+
+    public string? ClosingLineTh { get; init; }
+
     /// <summary>Parses ContentJson. Returns null for invalid JSON (logged by the caller as a data bug).</summary>
     public static QuestStepContent? Parse(string? json)
     {
@@ -109,6 +125,9 @@ public sealed class QuestStepContent
             MatchLeft = [.. (Pairs ?? []).Select(p => new ChoiceOptionDto(p.Id, p.Left))],
             MatchRight = stepType == "MatchVocabulary" ? [.. StepShuffle.MatchRight(this, seed).Select(r => new ChoiceOptionDto(r.Id, r.Text))] : [],
             Tiles = stepType == "ArrangeSentence" ? [.. StepShuffle.Tiles(this, seed).Select(t => new ChoiceOptionDto(t.Id, t.Text))] : [],
+            Prompt = stepType == "RolePlay" ? Scenario : Prompt,
+            HintTh = stepType == "RolePlay" ? GoalTh : HintTh,
+            TurnCount = stepType == "RolePlay" ? (Turns ?? []).Count : 0,
         };
     }
 
@@ -156,6 +175,29 @@ public sealed class QuestStepContent
     public sealed record Option(string Id, string Text);
 
     public sealed record Pair(string Id, string Left, string Right);
+
+    /// <summary>One NPC line of a RolePlay and the rubric of the player's reply (never sent to the client).</summary>
+    /// <param name="Choices">Replies the player can pick (guided help); at least one passes and one does not.</param>
+    public sealed record RolePlayTurn(
+        string Id,
+        string NpcLine,
+        string? NpcLineTh,
+        string? HintTh,
+        IReadOnlyList<string>? Choices,
+        IReadOnlyList<Concept>? RequiredConcepts,
+        IReadOnlyList<string>? AcceptedAnswers,
+        string? SampleAnswer)
+    {
+        /// <summary>The turn as a free-text rubric (scored like a Speaking step).</summary>
+        public QuestStepContent AsRubric() => new()
+        {
+            RequiredConcepts = RequiredConcepts,
+            AcceptedAnswers = AcceptedAnswers,
+            SampleAnswer = SampleAnswer,
+            HintTh = HintTh,
+            AllowTextFallback = true,
+        };
+    }
 
     /// <param name="Dimension">taskCompletion (default) | vocabulary | grammar | pragmatics.</param>
     public sealed record Concept(string LabelTh, IReadOnlyList<string> Any, string? Dimension = null);
