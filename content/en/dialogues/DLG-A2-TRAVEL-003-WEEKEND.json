@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-TRAVEL-003-WEEKEND",
+  "npcCode": "GUIDE_SOFIA",
+  "questCode": "A2-TRAVEL-003",
+  "levelCode": "A2",
+  "title": "Weekend Trip Desk",
+  "sortOrder": 6,
+  "startNodeId": "plan",
+  "nodes": [
+    {
+      "id": "plan",
+      "text": "Hi again! What are you going to do this weekend?",
+      "translationTh": "สวัสดีอีกครั้ง สุดสัปดาห์นี้จะทำอะไรคะ",
+      "hintTh": "บอกแผนด้วย going to",
+      "choices": [
+        {
+          "id": "a",
+          "text": "My friend and I are going to visit the islands on Saturday.",
+          "translationTh": "ฉันกับเพื่อนจะไปเที่ยวเกาะวันเสาร์",
+          "quality": "best",
+          "feedbackTh": "ใช้ going to ได้ถูกต้อง!",
+          "next": "problem"
+        },
+        {
+          "id": "b",
+          "text": "Islands Saturday.",
+          "translationTh": "เกาะ วันเสาร์",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ลองพูดเต็มด้วย We're going to ...",
+          "next": "problem"
+        },
+        {
+          "id": "c",
+          "text": "I visited the islands.",
+          "translationTh": "ฉันไปเกาะมาแล้ว",
+          "quality": "poor",
+          "feedbackTh": "เป็นอดีต แต่ Sofia ถามแผนสุดสัปดาห์นี้",
+          "next": "plan"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "text": "Oh no, the morning boat on Saturday is full.",
+      "translationTh": "แย่จัง เรือเช้าวันเสาร์เต็มแล้วค่ะ",
+      "hintTh": "ถามทางเลือกอย่างสุภาพ: Is there another boat? / Could we go on Sunday?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a pity. Is there a boat in the afternoon?",
+          "translationTh": "น่าเสียดาย มีเรือรอบบ่ายไหม",
+          "quality": "best",
+          "feedbackTh": "แก้ปัญหาอย่างสุภาพ!",
+          "next": "time"
+        },
+        {
+          "id": "b",
+          "text": "Could we go on Sunday morning instead?",
+          "translationTh": "เราไปเช้าวันอาทิตย์แทนได้ไหม",
+          "quality": "best",
+          "feedbackTh": "เสนอทางเลือกได้ดีมาก!",
+          "next": "time"
+        },
+        {
+          "id": "c",
+          "text": "This is terrible! Fix it!",
+          "translationTh": "แย่มาก! จัดการเดี๋ยวนี้!",
+          "quality": "poor",
+          "feedbackTh": "ใจเย็น ๆ ลองถามทางเลือกอย่างสุภาพ",
+          "next": "problem"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "text": "Yes! There's one at 1:30 p.m. Shall I book two seats?",
+      "translationTh": "มีค่ะ รอบบ่ายโมงครึ่ง จองสองที่นั่งไหมคะ",
+      "hintTh": "ยืนยันและทวนเวลา",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, please. Two seats at 1:30.",
+          "translationTh": "ค่ะ/ครับ สองที่ รอบบ่ายโมงครึ่ง",
+          "quality": "best",
+          "feedbackTh": "ยืนยันพร้อมทวนข้อมูล!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "OK.",
+          "translationTh": "โอเค",
+          "quality": "ok",
+          "feedbackTh": "ได้ ลองทวนจำนวนและเวลาเพื่อความชัดเจน",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Two o'clock is better.",
+          "translationTh": "บ่ายสองดีกว่า",
+          "quality": "poor",
+          "feedbackTh": "รอบที่มีคือ 1:30 ลองยืนยันหรือถามรอบอื่น",
+          "next": "time"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Done! Have a great trip.",
+      "translationTh": "เรียบร้อยค่ะ เที่ยวให้สนุกนะคะ",
+      "end": true
+    }
+  ]
+}

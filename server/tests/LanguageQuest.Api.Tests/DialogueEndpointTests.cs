@@ -26,7 +26,7 @@ public sealed class DialogueEndpointTests : IDisposable
 
         Assert.NotNull(npcs);
         // M2.2: NPCs come from content/en/npcs.json too; ordered by world (zone, location, NPC order).
-        Assert.Equal(16, npcs.Count);
+        Assert.Equal(17, npcs.Count);
         Assert.Equal(new[] { "FRIEND_SAM", "FAMILY_ANNA", "ROOMMATE_KEN", "TEACHER_KIM" }, npcs.Take(4).Select(n => n.NpcCode));
         var barista = npcs.Single(n => n.NpcCode == "BARISTA");
         Assert.Equal("Mia", barista.DisplayName);

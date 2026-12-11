@@ -207,10 +207,33 @@ internal sealed class PlayerQuestStepConfiguration : IEntityTypeConfiguration<Pl
             t.HasCheckConstraint("CK_PlayerQuestSteps_Attempts", "[Attempts] >= 0");
             t.HasCheckConstraint("CK_PlayerQuestSteps_StepOrder", "[StepOrder] >= 1");
             t.HasCheckConstraint("CK_PlayerQuestSteps_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+            t.HasCheckConstraint("CK_PlayerQuestSteps_FirstDimensionsJson", "ISJSON([FirstDimensionsJson]) = 1");
+            t.HasCheckConstraint("CK_PlayerQuestSteps_FirstScore", "[FirstScore] IS NULL OR ([FirstScore] >= 0 AND [FirstScore] <= 100)");
         });
         builder.HasKey(s => s.PlayerQuestStepId);
         builder.Property(s => s.DimensionsJson).IsRequired();
+        builder.Property(s => s.FirstDimensionsJson).IsRequired().HasDefaultValue("{}");
         builder.HasOne<PlayerQuest>().WithMany().HasForeignKey(s => s.PlayerQuestId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(s => new { s.PlayerQuestId, s.StepOrder }).IsUnique();
+    }
+}
+
+/// <summary>MVP2 M2.3: one row per finished try of a quest (auditable assessment). Kept when the quest is retried.</summary>
+internal sealed class QuestAttemptConfiguration : IEntityTypeConfiguration<QuestAttempt>
+{
+    public void Configure(EntityTypeBuilder<QuestAttempt> builder)
+    {
+        builder.ToTable("QuestAttempts", t =>
+        {
+            t.HasCheckConstraint("CK_QuestAttempts_Score", "[Score] >= 0 AND [Score] <= 100");
+            t.HasCheckConstraint("CK_QuestAttempts_PassScore", "[PassScore] >= 0 AND [PassScore] <= 100");
+            t.HasCheckConstraint("CK_QuestAttempts_AttemptNumber", "[AttemptNumber] >= 1");
+            t.HasCheckConstraint("CK_QuestAttempts_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+        });
+        builder.HasKey(a => a.QuestAttemptId);
+        builder.Property(a => a.DimensionsJson).IsRequired();
+        builder.HasOne<PlayerQuest>().WithMany().HasForeignKey(a => a.PlayerQuestId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(a => new { a.PlayerQuestId, a.AttemptNumber }).IsUnique(); // a retried "complete" cannot add a second row
+        builder.HasIndex(a => new { a.PlayerId, a.FinishedAt });
     }
 }

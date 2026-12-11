@@ -145,9 +145,10 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Equal(["A1", "A2", "B1", "B2", "C1"], path!.Levels.Select(l => l.LevelCode)); // the whole path, even before content exists
             Assert.Equal((0, 0), (path.Levels[4].Completed, path.Levels[4].Total));
             var a1 = path.Levels[0];
-            Assert.Equal((0, 12), (a1.Completed, a1.Total));
+            Assert.Equal((0, 13), (a1.Completed, a1.Total));
             Assert.Equal(["A1-HOME-001", "A1-HOME-002", "A1-HOME-003", "A1-HOME-004", "A1-HOME-005", "A1-SCHOOL-001", "A1-SCHOOL-002",
-                "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-TRAVEL-001", "A1-TRAVEL-002"], a1.Quests.Select(q => q.QuestCode)); // world order, then zone order
+                "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-CITY-004", "A1-TRAVEL-001", "A1-TRAVEL-002"], a1.Quests.Select(q => q.QuestCode));
+            Assert.True(a1.Quests.Single(q => q.QuestCode == "A1-CITY-004").IsCheckpoint); // world order, then zone order
             var hello = a1.Quests.Single(q => q.QuestCode == Hello);
             Assert.Equal(("Available", true, 5), (hello.Status, hello.Playable, hello.StepCount));
             var routine = a1.Quests.Single(q => q.QuestCode == Routine);
@@ -155,7 +156,7 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Equal([Hello], routine.MissingPrerequisites);
             var planned = path.Levels.Single(l => l.LevelCode == "B1").Quests.Single(q => q.QuestCode == "B1-OFFICE-001");
             Assert.Equal((false, 0), (planned.Playable, planned.StepCount));
-            Assert.Equal((0, 11), (path.Levels[1].Completed, path.Levels[1].Total)); // A2
+            Assert.Equal((0, 12), (path.Levels[1].Completed, path.Levels[1].Total)); // A2 incl. its checkpoint
             Assert.All(path.Levels.Single(l => l.LevelCode == "B1").Quests, q => Assert.Equal("Locked", q.Status));
 
             using var anonymous = _factory.CreateClient();

@@ -90,6 +90,12 @@ public static class V1Endpoints
                 ? ToResult(await service.GetAsync(userId, quest, ct))
                 : Results.Unauthorized());
 
+        // MVP2 M2.3: assessment history of one quest (every finished try).
+        quests.MapGet("/{quest}/attempts", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
+            user.GetUserId() is { } userId
+                ? ToResult(await service.GetAttemptsAsync(userId, quest, ct))
+                : Results.Unauthorized());
+
         quests.MapPost("/{quest}/start", async (string quest, ClaimsPrincipal user, IQuestService service, CancellationToken ct) =>
             user.GetUserId() is { } userId
                 ? ToResult(await service.StartAsync(userId, quest, ct))

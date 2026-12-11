@@ -60,7 +60,7 @@ public sealed class CatalogEndpointTests : IDisposable
             var quests = await client.GetFromJsonAsync<List<QuestSummaryDto>>("/api/v1/quests", Ct);
 
             Assert.NotNull(quests);
-            Assert.Equal(25, quests.Count); // M2.2: 23 A1–A2 quests + 2 planned B1 quests
+            Assert.Equal(27, quests.Count); // 23 A1–A2 quests + 2 checkpoints (M2.3) + 2 planned B1 quests
             Assert.Equal("A1-HOME-001", quests[0].QuestCode); // MVP2 codes (renamed from HOME-001 …)
             var coffee = quests.Single(q => q.QuestCode == "A1-CITY-001");
             Assert.Equal(("Available", "A1", "CITY_COFFEE_SHOP", 50, 10),
@@ -72,11 +72,11 @@ public sealed class CatalogEndpointTests : IDisposable
     }
 
     [Theory]
-    [InlineData("?levelCode=a1", 12)]
-    [InlineData("?zoneCode=city", 6)]
+    [InlineData("?levelCode=a1", 13)]
+    [InlineData("?zoneCode=city", 7)]
     [InlineData("?zoneCode=CITY&levelCode=A2", 3)]
-    [InlineData("?zoneCode=travel", 4)]
-    [InlineData("?languageCode=EN", 25)]
+    [InlineData("?zoneCode=travel", 5)]
+    [InlineData("?languageCode=EN", 27)]
     [InlineData("?zoneCode=nowhere", 0)]
     public async Task Quests_can_be_filtered(string query, int expectedCount)
     {

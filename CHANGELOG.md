@@ -1,5 +1,23 @@
 # Changelog / Implementation status
 
+## MVP2 M2.3 – Assessment & progress (2026-12-11, for approval)
+
+### Added
+- **Pass/fail and attempts:**
+  - Quests pass at 70 (checkpoints 75). A failed try gives no reward and can be retried from step 1.
+  - Table `QuestAttempts` stores every finished try (score, mistakes, dimensions, content version). New endpoint `GET /quests/{quest}/attempts`.
+- **Assessment result:** dimensions from the first try of each graded step, Thai strengths and tips, and model answers for hard steps.
+- **7 skills:** Vocabulary, Grammar and Pragmatics replace GrammarVocabulary. Skills are measured from rubric scores and dimensions.
+- **Checkpoints:** A1-CITY-004 "First Day in Town" and A2-TRAVEL-003 "Plan a Weekend Trip". The A1 checkpoint gates every A2 entry quest; the A2 checkpoint gates B1.
+- **Unity:** result screen with retry and model answers; "[ลองใหม่]" on the Quest Board; 7 skills on the dashboard.
+- **Migration** `AssessmentAndSkills`.
+- **Tests:** assessment rules, fail/retry/attempts flow, checkpoint gates, client texts, Unity EditMode.
+
+### Changed
+- `GrammarVocabulary` progress records are migrated to `Vocabulary`.
+- Starting a failed quest begins a new try.
+- Submitting a step on a failed quest returns `409 quest_failed`.
+
 ## MVP2 M2.2 – A1–A2 content (2026-12-11, for approval)
 
 ### Added

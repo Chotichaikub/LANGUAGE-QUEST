@@ -117,6 +117,8 @@ internal sealed class CatalogQueries(LanguageQuestDbContext db) : ICatalogQuerie
         var rows = await query
             .OrderBy(q => q.Location!.Zone!.SortOrder)
             .ThenBy(q => q.SortOrder)
+            .ThenBy(q => q.LevelCode)
+            .ThenBy(q => q.QuestCode) // deterministic even if two quests share a sort order
             .Select(q => new
             {
                 q.QuestId,

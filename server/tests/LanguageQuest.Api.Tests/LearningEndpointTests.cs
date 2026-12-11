@@ -61,7 +61,7 @@ public sealed class LearningEndpointTests : IDisposable
             var queue = await client.GetFromJsonAsync<ReviewQueueDto>("/api/v1/learning/review", Ct);
             var recs = await client.GetFromJsonAsync<List<RecommendationDto>>("/api/v1/learning/recommendations", Ct);
 
-            Assert.Equal(5, progress!.Skills.Count);
+            Assert.Equal(["Listening", "Speaking", "Reading", "Writing", "Vocabulary", "Grammar", "Pragmatics"], progress!.Skills.Select(s => s.Skill)); // M2.3
             Assert.All(progress.Skills, s => Assert.Equal(0, s.Attempts));
             Assert.Equal(new VocabularySummaryDto(0, 0, 0), progress.Vocabulary);
             Assert.Equal(4, progress.RecentMistakes.Count);
@@ -84,8 +84,11 @@ public sealed class LearningEndpointTests : IDisposable
             var progress = await client.GetFromJsonAsync<LearningProgressDto>("/api/v1/learning/progress", Ct);
             var skills = progress!.Skills.ToDictionary(s => s.Skill);
             Assert.Equal((100, 1), (skills["Listening"].Score, skills["Listening"].Attempts));
-            Assert.Equal((100, 1), (skills["Reading"].Score, skills["Reading"].Attempts));
-            Assert.Equal((67, 3), (skills["GrammarVocabulary"].Score, skills["GrammarVocabulary"].Attempts)); // vocab 100, MC 0, MC 100
+            // M2.3: 7 skills measured from the rubric. Reading: dialogue 100, politeness question 0 then 100.
+            Assert.Equal((67, 3), (skills["Reading"].Score, skills["Reading"].Attempts));
+            Assert.Equal((100, 2), (skills["Vocabulary"].Score, skills["Vocabulary"].Attempts)); // vocabulary step + speaking rubric
+            Assert.Equal((67, 3), (skills["Pragmatics"].Score, skills["Pragmatics"].Attempts)); // politeness 0, 100 + speaking "please"
+            Assert.Equal(0, skills["Grammar"].Attempts);
             Assert.Equal((100, 1), (skills["Speaking"].Score, skills["Speaking"].Attempts));
             Assert.Equal(0, skills["Writing"].Attempts);
             Assert.Equal(new MistakeSummaryDto("Politeness", 1), progress.RecentMistakes[0]);

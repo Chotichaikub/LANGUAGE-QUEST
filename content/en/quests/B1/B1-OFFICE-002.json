@@ -3,7 +3,7 @@
   "questId": 10,
   "questCode": "B1-OFFICE-002",
   "legacyCode": "OFFICE-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "planned",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -20,13 +20,15 @@
     "Listening",
     "Speaking"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
   "estimatedMinutes": 10,
   "isCheckpoint": false,
   "rewards": {
     "exp": 120,
     "coins": 25
   },
-  "sortOrder": 3,
+  "sortOrder": 4,
   "steps": []
 }

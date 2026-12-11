@@ -54,6 +54,8 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
 
     public DbSet<PlayerQuestStep> PlayerQuestSteps => Set<PlayerQuestStep>();
 
+    public DbSet<QuestAttempt> QuestAttempts => Set<QuestAttempt>();
+
     public DbSet<Domain.Achievements.Achievement> Achievements => Set<Domain.Achievements.Achievement>();
 
     public DbSet<Domain.Achievements.PlayerAchievement> PlayerAchievements => Set<Domain.Achievements.PlayerAchievement>();

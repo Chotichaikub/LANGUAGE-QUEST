@@ -341,7 +341,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_PlayerMistakes_MistakeType", "[MistakeType] IN (N'Grammar', N'Vocabulary', N'Comprehension', N'Politeness')");
 
-                            t.HasCheckConstraint("CK_PlayerMistakes_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'GrammarVocabulary')");
+                            t.HasCheckConstraint("CK_PlayerMistakes_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'Vocabulary', N'Grammar', N'Pragmatics')");
 
                             t.HasCheckConstraint("CK_PlayerMistakes_Source", "[Source] IN (N'Quest', N'Review')");
                         });
@@ -387,7 +387,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_PlayerProgress_Score", "[Score] BETWEEN 0 AND 100");
 
-                            t.HasCheckConstraint("CK_PlayerProgress_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'GrammarVocabulary')");
+                            t.HasCheckConstraint("CK_PlayerProgress_SkillType", "[SkillType] IN (N'Listening', N'Speaking', N'Reading', N'Writing', N'Vocabulary', N'Grammar', N'Pragmatics')");
 
                             t.HasCheckConstraint("CK_PlayerProgress_Source", "[Source] IN (N'Quest', N'Review')");
                         });
@@ -975,6 +975,15 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FirstDimensionsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("{}");
+
+                    b.Property<int?>("FirstScore")
+                        .HasColumnType("int");
+
                     b.Property<bool>("Passed")
                         .HasColumnType("bit");
 
@@ -999,6 +1008,10 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("CK_PlayerQuestSteps_BestScore", "[BestScore] >= 0 AND [BestScore] <= 100");
 
                             t.HasCheckConstraint("CK_PlayerQuestSteps_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_FirstDimensionsJson", "ISJSON([FirstDimensionsJson]) = 1");
+
+                            t.HasCheckConstraint("CK_PlayerQuestSteps_FirstScore", "[FirstScore] IS NULL OR ([FirstScore] >= 0 AND [FirstScore] <= 100)");
 
                             t.HasCheckConstraint("CK_PlayerQuestSteps_StepOrder", "[StepOrder] >= 1");
                         });
@@ -1125,6 +1138,70 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("CK_Quests_QuestType", "[QuestType] IN (N'Story', N'Daily', N'Vocabulary', N'Listening', N'Speaking', N'Writing', N'ProblemSolving', N'Boss')");
 
                             t.HasCheckConstraint("CK_Quests_Rewards", "[RewardExp] >= 0 AND [RewardCoins] >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestAttempt", b =>
+                {
+                    b.Property<long>("QuestAttemptId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("QuestAttemptId"));
+
+                    b.Property<int>("AttemptNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ContentVersion")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DimensionsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FinishedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MistakeCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PassScore")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Passed")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("PlayerQuestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("QuestAttemptId");
+
+                    b.HasIndex("PlayerId", "FinishedAt");
+
+                    b.HasIndex("PlayerQuestId", "AttemptNumber")
+                        .IsUnique();
+
+                    b.ToTable("QuestAttempts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_QuestAttempts_AttemptNumber", "[AttemptNumber] >= 1");
+
+                            t.HasCheckConstraint("CK_QuestAttempts_DimensionsJson", "ISJSON([DimensionsJson]) = 1");
+
+                            t.HasCheckConstraint("CK_QuestAttempts_PassScore", "[PassScore] >= 0 AND [PassScore] <= 100");
+
+                            t.HasCheckConstraint("CK_QuestAttempts_Score", "[Score] >= 0 AND [Score] <= 100");
                         });
                 });
 
@@ -1705,6 +1782,15 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                     b.Navigation("Language");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestAttempt", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Quests.PlayerQuest", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerQuestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LanguageQuest.Domain.Quests.QuestPrerequisite", b =>

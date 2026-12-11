@@ -259,6 +259,39 @@ public sealed class PlayerQuest
         }
     }
 
+    /// <summary>
+    /// MVP2 M2.3: the attempt ended below the pass score. No reward; the player can start the quest again.
+    /// </summary>
+    public void Fail(int score, DateTime finishedAtUtc)
+    {
+        if (Status != QuestStatus.InProgress)
+        {
+            throw new InvalidOperationException($"Quest is {Status}, not in progress.");
+        }
+
+        ArgumentOutOfRangeException.ThrowIfLessThan(score, 0);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(score, 100);
+        Status = QuestStatus.Failed;
+        Score = score;
+        CompletedAt = finishedAtUtc;
+    }
+
+    /// <summary>MVP2 M2.3: a new attempt after a failed one starts from step 1 with no mistakes.</summary>
+    public void Restart(DateTime startedAtUtc)
+    {
+        if (Status != QuestStatus.Failed)
+        {
+            throw new InvalidOperationException($"Only a failed quest can be restarted (it is {Status}).");
+        }
+
+        Status = QuestStatus.InProgress;
+        StartedAt = startedAtUtc;
+        CompletedAt = null;
+        Score = null;
+        CurrentStepOrder = 1;
+        MistakeCount = 0;
+    }
+
     public void Complete(int score, DateTime completedAtUtc)
     {
         if (Status != QuestStatus.InProgress)
@@ -299,6 +332,12 @@ public sealed class PlayerQuestStep
     /// <summary>JSON object of dimension → score of the best attempt, e.g. {"taskCompletion":100,"pragmatics":50}.</summary>
     public string DimensionsJson { get; private set; } = "{}";
 
+    /// <summary>M2.3: score of the first try (what the player could do without help). Null until the first attempt.</summary>
+    public int? FirstScore { get; private set; }
+
+    /// <summary>M2.3: dimension scores of the first try; the quest result is built from these.</summary>
+    public string FirstDimensionsJson { get; private set; } = "{}";
+
     public DateTime? PassedAt { get; private set; }
 
     public static PlayerQuestStep Start(long playerQuestId, int stepOrder) => new() { PlayerQuestId = playerQuestId, StepOrder = stepOrder };
@@ -308,6 +347,12 @@ public sealed class PlayerQuestStep
         ArgumentOutOfRangeException.ThrowIfLessThan(score, 0);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(score, 100);
         Attempts++;
+        if (FirstScore is null)
+        {
+            FirstScore = score;
+            FirstDimensionsJson = string.IsNullOrWhiteSpace(dimensionsJson) ? "{}" : dimensionsJson;
+        }
+
         if (score >= BestScore)
         {
             BestScore = score;
@@ -319,6 +364,69 @@ public sealed class PlayerQuestStep
             Passed = true;
             PassedAt = nowUtc;
         }
+    }
+}
+
+/// <summary>
+/// MVP2 M2.3: one finished run of a quest (passed or failed) — the auditable assessment record (MVP2 §6/§9).
+/// Unique per (PlayerQuestId, AttemptNumber), so a retried "complete" request cannot write it twice.
+/// </summary>
+public sealed class QuestAttempt
+{
+    private QuestAttempt()
+    {
+    }
+
+    public long QuestAttemptId { get; private set; }
+
+    public long PlayerQuestId { get; private set; }
+
+    public Guid PlayerId { get; private set; }
+
+    public int QuestId { get; private set; }
+
+    public int AttemptNumber { get; private set; }
+
+    public DateTime StartedAt { get; private set; }
+
+    public DateTime FinishedAt { get; private set; }
+
+    public int Score { get; private set; }
+
+    public int PassScore { get; private set; }
+
+    public bool Passed { get; private set; }
+
+    public int MistakeCount { get; private set; }
+
+    /// <summary>Dimension → score (0–100) averaged over the graded steps' first tries.</summary>
+    public string DimensionsJson { get; private set; } = "{}";
+
+    /// <summary>Quest content version that was played (content can change later).</summary>
+    public int ContentVersion { get; private set; }
+
+    public static QuestAttempt Record(
+        long playerQuestId, Guid playerId, int questId, int attemptNumber, DateTime startedAtUtc, DateTime finishedAtUtc,
+        int score, int passScore, int mistakeCount, string dimensionsJson, int contentVersion)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(attemptNumber, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(score, 0);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(score, 100);
+        return new QuestAttempt
+        {
+            PlayerQuestId = playerQuestId,
+            PlayerId = playerId,
+            QuestId = questId,
+            AttemptNumber = attemptNumber,
+            StartedAt = startedAtUtc,
+            FinishedAt = finishedAtUtc,
+            Score = score,
+            PassScore = passScore,
+            Passed = score >= passScore,
+            MistakeCount = mistakeCount,
+            DimensionsJson = string.IsNullOrWhiteSpace(dimensionsJson) ? "{}" : dimensionsJson,
+            ContentVersion = contentVersion,
+        };
     }
 }
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 18,
   "questCode": "A2-HOME-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -29,7 +29,8 @@
     "Vocabulary"
   ],
   "prerequisites": [
-    "A1-HOME-005"
+    "A1-HOME-005",
+    "A1-CITY-004"
   ],
   "estimatedMinutes": 8,
   "isCheckpoint": false,

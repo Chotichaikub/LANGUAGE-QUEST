@@ -5,7 +5,7 @@
   "questCode": "A2-CITY-001",
   "levelCode": "A2",
   "title": "Asking the Way",
-  "sortOrder": 5,
+  "sortOrder": 6,
   "startNodeId": "ask",
   "nodes": [
     {

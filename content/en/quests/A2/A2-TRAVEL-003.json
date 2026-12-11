@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "questId": 27,
+  "questCode": "A2-TRAVEL-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "TRAVEL",
+  "locationCode": "TRAVEL_TOUR_DESK",
+  "questType": "ProblemSolving",
+  "title": "Plan a Weekend Trip",
+  "description": "A2 checkpoint: make plans, follow directions and solve a simple problem.",
+  "scenario": {
+    "location": "Tour desk",
+    "npcRole": "TourGuide",
+    "npcCode": "GUIDE_SOFIA",
+    "context": "You plan a weekend trip with Sam. Sofia at the tour desk helps you. Show what you learned in A2."
+  },
+  "objectives": [
+    "Make plans and arrange a time",
+    "Ask for and follow directions",
+    "Explain a simple problem and find a solution politely"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Writing",
+    "Pragmatics",
+    "Grammar",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A2-HOME-002",
+    "A2-CITY-003",
+    "A2-TRAVEL-002",
+    "A2-SCHOOL-002"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": true,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sofia.",
+      "npcCode": "GUIDE_SOFIA",
+      "dialogueCode": "DLG-A2-TRAVEL-003-WEEKEND"
+    },
+    {
+      "order": 2,
+      "id": "listen-way",
+      "type": "ListenAndSelect",
+      "instruction": "Read the directions to the pier (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/travel-003-sofia-pier",
+      "transcript": "Go straight to the end of the road and turn left. The pier is behind the market.",
+      "question": "Where is the pier?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next to the bank"
+        },
+        {
+          "id": "b",
+          "text": "Opposite the hotel"
+        },
+        {
+          "id": "c",
+          "text": "Behind the market"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "behind = ข้างหลัง"
+    },
+    {
+      "order": 3,
+      "id": "read-ticket",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the ticket and answer.",
+      "question": "Ticket: \"Island Boat — Sat 13:30 — Pier 2 — Please arrive 20 minutes early. No refunds after 12:00.\" What time should you arrive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 13:10"
+        },
+        {
+          "id": "b",
+          "text": "At 13:30"
+        },
+        {
+          "id": "c",
+          "text": "At 12:00"
+        }
+      ],
+      "correctOptionId": "a",
+      "mistakeType": "Comprehension",
+      "hintTh": "arrive 20 minutes early = มาถึงก่อน 20 นาที"
+    },
+    {
+      "order": 4,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Could we take the afternoon boat instead?",
+      "hintTh": "Could we + กริยา + ... + instead?"
+    },
+    {
+      "order": 5,
+      "id": "message-sam",
+      "type": "WriteResponse",
+      "instruction": "Write a message to Sam: the plan, the time and where to meet.",
+      "prompt": "Tell Sam about the new boat time and where to meet.",
+      "requiredConcepts": [
+        {
+          "labelTh": "แผน (going to / will)",
+          "any": [
+            "going to",
+            "we will",
+            "we'll",
+            "let's"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "เวลา/นัด",
+          "any": [
+            "at",
+            "1:30",
+            "half past one",
+            "meet"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สถานที่",
+          "any": [
+            "pier",
+            "market",
+            "hotel",
+            "station",
+            "boat"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "We're going to take the boat at 1:30. Let's meet at the pier at 1:10.",
+        "The morning boat is full, so we will take the 1:30 boat. Let's meet behind the market."
+      ],
+      "sampleAnswer": "Hi Sam! The morning boat is full, so we're going to take the 1:30 boat. Let's meet at the pier at 1:10.",
+      "hintTh": "บอกแผน (going to) + เวลา (at ...) + จุดนัด (Let's meet at ...)"
+    },
+    {
+      "order": 6,
+      "id": "solve-problem",
+      "type": "SpeakResponse",
+      "instruction": "The hotel gave you the wrong room. Explain the problem politely and ask for a solution (say it or type it).",
+      "prompt": "You booked a double room, but this is a single room.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "อธิบายปัญหา",
+          "any": [
+            "wrong",
+            "booked",
+            "problem",
+            "single",
+            "double",
+            "mistake"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขอทางแก้",
+          "any": [
+            "change",
+            "another",
+            "could you",
+            "can you",
+            "can i have",
+            "could i have",
+            "move",
+            "fix"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความสุภาพ",
+          "any": [
+            "excuse me",
+            "sorry",
+            "please",
+            "could",
+            "would"
+          ],
+          "dimension": "pragmatics"
+        }
+      ],
+      "acceptedAnswers": [
+        "Excuse me, I booked a double room but this is a single. Could you change it, please?",
+        "Sorry, there is a problem. This is the wrong room. Can I have a double room, please?"
+      ],
+      "sampleAnswer": "Excuse me, I booked a double room, but this is a single room. Could you change it, please?",
+      "hintTh": "Excuse me + ปัญหา (I booked ... but ...) + Could you ..., please?"
+    }
+  ]
+}

@@ -182,6 +182,24 @@ namespace LanguageQuest.Client.Quest
         public bool leveledUp;
         public PlayerStatsData player;
         public LanguageQuest.Client.Achievements.AchievementEarnedData[] newAchievements;
+
+        // ---- MVP2 M2.3 assessment ----
+        public bool passed;
+        public int passScore;
+        public int attemptNumber;
+        public bool isCheckpoint;
+        public DimensionScoreData[] dimensions;
+        public string[] strengthsTh;
+        public string[] tipsTh;
+        public ReviewItemData[] review;
+    }
+
+    [Serializable]
+    public sealed class ReviewItemData
+    {
+        public int stepOrder;
+        public string instruction;
+        public string modelAnswer;
     }
 
     /// <summary>Subset of GET /players/me used by the HUD.</summary>

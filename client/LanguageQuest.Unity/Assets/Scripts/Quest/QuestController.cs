@@ -200,18 +200,58 @@ namespace LanguageQuest.Client.Quest
             if (!Alive(id) || completion == null) yield break;
 
             if (completion.player != null) ShowStats(completion.player.playerLevel, completion.player.totalExp, completion.player.expForNextLevel, completion.player.coins);
-            QuestCompleted?.Invoke(completion);
+            bool failed = QuestFlow.IsFailed(completion);
+            if (!failed) QuestCompleted?.Invoke(completion);
 
-            ShowView(new DialogueView
+            // M2.3 result screen: pass/fail, dimension scores, strengths, tips; model answers and retry on request.
+            string review = QuestFlow.ReviewText(completion);
+            while (Alive(id))
             {
-                Speaker = "เควสต์สำเร็จ! " + quest.title,
-                Line = "Quest complete! Great job.",
-                Translation = QuestFlow.ResultText(completion),
-                ShowTranslation = true,
-                FeedbackQuality = completion.score >= 80 ? "best" : completion.score >= 50 ? "ok" : "poor",
-                FeedbackTitle = "คะแนน " + completion.score + "/100",
-                ContinueLabel = "ปิด",
-            }, new ScreenHandlers { OnContinue = dialogue.EndConversation });
+                var choices = new System.Collections.Generic.List<string>();
+                if (failed) choices.Add("ลองใหม่ตั้งแต่ขั้นแรก");
+                if (review.Length > 0) choices.Add("ดูคำตอบตัวอย่าง");
+                choices.Add("ปิด");
+                var wait = new ScreenWait();
+                ShowView(new DialogueView
+                {
+                    Speaker = (failed ? "ยังไม่ผ่าน: " : completion.isCheckpoint ? "ผ่านด่านทดสอบ! " : "เควสต์สำเร็จ! ") + quest.title,
+                    Line = failed ? "Not quite yet. You can try again!" : "Quest complete! Great job.",
+                    Translation = QuestFlow.ResultText(completion),
+                    ShowTranslation = true,
+                    FeedbackQuality = failed ? "poor" : completion.score >= 80 ? "best" : "ok",
+                    FeedbackTitle = "คะแนน " + completion.score + "/100" + (completion.passScore > 0 ? " (ผ่านที่ " + completion.passScore + ")" : ""),
+                    Choices = choices.ToArray(),
+                }, wait.Handlers());
+                yield return wait.Until(() => !Alive(id));
+                if (!Alive(id) || wait.Choice < 0) yield break;
+
+                string picked = choices[wait.Choice];
+                if (picked == "ปิด")
+                {
+                    dialogue.EndConversation();
+                    yield break;
+                }
+
+                if (picked == "ดูคำตอบตัวอย่าง")
+                {
+                    var back = new ScreenWait();
+                    ShowView(new DialogueView
+                    {
+                        Speaker = "คำตอบตัวอย่าง · " + quest.title,
+                        Line = "Study these answers.",
+                        Translation = review,
+                        ShowTranslation = true,
+                        ContinueLabel = "กลับ",
+                    }, back.Handlers());
+                    yield return back.Until(() => !Alive(id));
+                    continue;
+                }
+
+                // Retry: a new try from step 1 (the server restarts a failed quest on start).
+                quest.status = "Failed";
+                StartCoroutine(Run(id, npc, data, quest));
+                yield break;
+            }
         }
 
         /// <summary>Plays one step until it is passed (retrying wrong answers). Reports the passing step result.</summary>

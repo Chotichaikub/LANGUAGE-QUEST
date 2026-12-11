@@ -5,7 +5,7 @@
   "questCode": "A2-CITY-002",
   "levelCode": "A2",
   "title": "Clothes Shop",
-  "sortOrder": 6,
+  "sortOrder": 7,
   "startNodeId": "size",
   "nodes": [
     {

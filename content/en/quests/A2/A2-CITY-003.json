@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 20,
   "questCode": "A2-CITY-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -37,7 +37,7 @@
     "exp": 80,
     "coins": 15
   },
-  "sortOrder": 6,
+  "sortOrder": 7,
   "steps": [
     {
       "order": 1,

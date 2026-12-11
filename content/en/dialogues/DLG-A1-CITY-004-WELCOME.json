@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-CITY-004-WELCOME",
+  "npcCode": "GUIDE_LUCAS",
+  "questCode": "A1-CITY-004",
+  "levelCode": "A1",
+  "title": "Welcome to Town",
+  "sortOrder": 5,
+  "startNodeId": "meet",
+  "nodes": [
+    {
+      "id": "meet",
+      "text": "Hi! Welcome to Riverside. I'm Lucas. What's your name?",
+      "translationTh": "สวัสดี ยินดีต้อนรับสู่ริเวอร์ไซด์ ผมลูคัส คุณชื่ออะไรครับ",
+      "hintTh": "แนะนำตัวและบอกว่ามาจากไหน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hi Lucas, I'm Oum. I'm from Thailand. Nice to meet you!",
+          "translationTh": "สวัสดีลูคัส ฉันอุ้ม มาจากประเทศไทย ยินดีที่ได้รู้จัก",
+          "quality": "best",
+          "feedbackTh": "แนะนำตัวครบและเป็นมิตร!",
+          "next": "hungry"
+        },
+        {
+          "id": "b",
+          "text": "Oum.",
+          "translationTh": "อุ้ม",
+          "quality": "ok",
+          "feedbackTh": "เข้าใจได้ ประโยคเต็มคือ I'm Oum. Nice to meet you!",
+          "next": "hungry"
+        },
+        {
+          "id": "c",
+          "text": "I'm fine, thanks.",
+          "translationTh": "สบายดี ขอบคุณ",
+          "quality": "poor",
+          "feedbackTh": "ลูคัสถามชื่อ ไม่ได้ถามว่าสบายดีไหม",
+          "next": "meet"
+        }
+      ]
+    },
+    {
+      "id": "hungry",
+      "text": "Are you hungry? There's a nice cafe here. What would you like?",
+      "translationTh": "หิวไหมครับ ที่นี่มีคาเฟ่ดี ๆ อยากได้อะไร",
+      "hintTh": "สั่งอย่างสุภาพด้วย I'd like ..., please.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd like a sandwich and an orange juice, please.",
+          "translationTh": "ขอแซนด์วิชกับน้ำส้มค่ะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "สุภาพและชัดเจน!",
+          "next": "ask"
+        },
+        {
+          "id": "b",
+          "text": "Sandwich.",
+          "translationTh": "แซนด์วิช",
+          "quality": "ok",
+          "feedbackTh": "ลองพูดเต็ม: I'd like a sandwich, please.",
+          "next": "ask"
+        },
+        {
+          "id": "c",
+          "text": "Give sandwich now.",
+          "translationTh": "เอาแซนด์วิชมาเดี๋ยวนี้",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป ลอง I'd like ..., please.",
+          "next": "hungry"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "text": "Good choice! Any questions about the town?",
+      "translationTh": "เลือกได้ดี มีคำถามเกี่ยวกับเมืองไหม",
+      "hintTh": "ถามข้อมูล เช่น What time does the market open?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes. What time does the market open?",
+          "translationTh": "มีครับ/ค่ะ ตลาดเปิดกี่โมง",
+          "quality": "best",
+          "feedbackTh": "คำถามที่ใช้ได้จริง!",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Where is the bus stop, please?",
+          "translationTh": "ป้ายรถเมล์อยู่ที่ไหนคะ/ครับ",
+          "quality": "best",
+          "feedbackTh": "ถามสถานที่อย่างสุภาพ!",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Town.",
+          "translationTh": "เมือง",
+          "quality": "poor",
+          "feedbackTh": "ลองถามเป็นประโยค เช่น Where is the bus stop?",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Great questions. Have a wonderful first day!",
+      "translationTh": "ถามได้ดีมาก ขอให้วันแรกสนุกนะครับ",
+      "end": true
+    }
+  ]
+}

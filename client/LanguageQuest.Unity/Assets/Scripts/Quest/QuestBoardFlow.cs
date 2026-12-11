@@ -20,6 +20,9 @@ namespace LanguageQuest.Client.Quest
         /// <summary>Prerequisites or player level missing.</summary>
         Locked,
 
+        /// <summary>M2.3: the last try was below the pass score; starting again begins a new try.</summary>
+        Retry,
+
         /// <summary>Planned in the path, no steps yet.</summary>
         ComingSoon,
     }
@@ -52,6 +55,7 @@ namespace LanguageQuest.Client.Quest
                 case "InProgress": return "[กำลังทำ]";
                 case "Available": return "[พร้อม]";
                 case "Locked": return "[ล็อก]";
+                case "Failed": return "[ลองใหม่]";
                 default: return "[" + item.status + "]";
             }
         }
@@ -89,6 +93,7 @@ namespace LanguageQuest.Client.Quest
                 case "Available": return BoardAction.Start;
                 case "InProgress": return BoardAction.Resume;
                 case "Completed": return BoardAction.Completed;
+                case "Failed": return BoardAction.Retry;
                 default: return BoardAction.Locked;
             }
         }
@@ -131,6 +136,9 @@ namespace LanguageQuest.Client.Quest
                 case BoardAction.Resume:
                     sb.Append("\nทำต่อจาก").Append(QuestFlow.StepLabel(quest, quest.currentStepOrder));
                     break;
+                case BoardAction.Retry:
+                    sb.Append("\nครั้งที่แล้วยังไม่ผ่าน (ต้องได้ ").Append(quest.passScore).Append(" คะแนน) เริ่มใหม่ได้ตั้งแต่ขั้นแรก");
+                    break;
                 case BoardAction.Completed:
                     sb.Append("\nผ่านเควสต์นี้แล้ว (รับรางวัลไปแล้ว)");
                     break;
@@ -149,6 +157,7 @@ namespace LanguageQuest.Client.Quest
             {
                 case BoardAction.Start: return new[] { "เริ่มเควสต์", Back };
                 case BoardAction.Resume: return new[] { "ทำเควสต์ต่อ", Back };
+                case BoardAction.Retry: return new[] { "เริ่มใหม่อีกครั้ง", Back };
                 default: return new[] { Back };
             }
         }
@@ -156,7 +165,7 @@ namespace LanguageQuest.Client.Quest
         public static bool CanPlay(QuestDetailData quest)
         {
             var action = Action(quest);
-            return action == BoardAction.Start || action == BoardAction.Resume;
+            return action == BoardAction.Start || action == BoardAction.Resume || action == BoardAction.Retry;
         }
     }
 }

@@ -20,7 +20,10 @@ namespace LanguageQuest.Client.Learning
                 case "Speaking": return "การพูด";
                 case "Reading": return "การอ่าน";
                 case "Writing": return "การเขียน";
-                case "GrammarVocabulary": return "ไวยากรณ์และคำศัพท์";
+                case "Vocabulary": return "คำศัพท์";
+                case "Grammar": return "ไวยากรณ์";
+                case "Pragmatics": return "ความเหมาะสมในการสื่อสาร";
+                case "GrammarVocabulary": return "ไวยากรณ์และคำศัพท์"; // MVP1 servers
                 default: return skill ?? "";
             }
         }

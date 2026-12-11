@@ -91,7 +91,7 @@ public sealed class QuestFlowTests
     [InlineData("InProgress", QuestEntry.Resume)]
     [InlineData("Completed", QuestEntry.AlreadyCompleted)]
     [InlineData("Locked", QuestEntry.Locked)]
-    [InlineData("Failed", QuestEntry.Unavailable)]
+    [InlineData("Failed", QuestEntry.Offer)] // M2.3: a failed quest is offered again (new try)
     [InlineData("", QuestEntry.Unavailable)]
     public void Entry_follows_the_server_status(string status, QuestEntry expected) =>
         Assert.Equal(expected, QuestFlow.Entry(Quest(status, Step(1, "Dialogue"))));

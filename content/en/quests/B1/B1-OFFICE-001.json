@@ -3,7 +3,7 @@
   "questId": 9,
   "questCode": "B1-OFFICE-001",
   "legacyCode": "OFFICE-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "planned",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -20,13 +20,15 @@
     "Speaking",
     "Writing"
   ],
-  "prerequisites": [],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
   "estimatedMinutes": 10,
   "isCheckpoint": false,
   "rewards": {
     "exp": 120,
     "coins": 25
   },
-  "sortOrder": 2,
+  "sortOrder": 3,
   "steps": []
 }

@@ -112,6 +112,13 @@
       "role": "Manager",
       "locationCode": "OFFICE_WORKSPACE",
       "sortOrder": 2
+    },
+    {
+      "npcCode": "GUIDE_LUCAS",
+      "displayName": "Lucas",
+      "role": "Local",
+      "locationCode": "CITY_STREET",
+      "sortOrder": 2
     }
   ]
 }
