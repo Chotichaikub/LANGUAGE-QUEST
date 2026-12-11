@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "questId": 54,
+  "questCode": "C1-CAREER-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_INTERVIEW_ROOM",
+  "questType": "Speaking",
+  "title": "Leadership Interview",
+  "description": "Explain your leadership style and a hard decision you made.",
+  "scenario": {
+    "location": "Interview room",
+    "npcRole": "Recruiter",
+    "npcCode": "RECRUITER_PRIYA",
+    "context": "Priya, an executive recruiter, interviews you for a team-lead role."
+  },
+  "objectives": [
+    "Describe your leadership style with an example",
+    "Explain a hard decision and its reasoning",
+    "Reflect on what you would do differently"
+  ],
+  "skills": [
+    "Speaking",
+    "Grammar",
+    "Pragmatics",
+    "Listening"
+  ],
+  "prerequisites": [
+    "B2-BIZ-004"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Priya.",
+      "npcCode": "RECRUITER_PRIYA",
+      "dialogueCode": "DLG-C1-CAREER-001-LEADER"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn leadership vocabulary.",
+      "words": [
+        {
+          "word": "delegate",
+          "meaningTh": "มอบหมายงาน",
+          "example": "Good leaders delegate wisely."
+        },
+        {
+          "word": "accountable",
+          "meaningTh": "รับผิดชอบ (ต่อผลลัพธ์)",
+          "example": "I hold myself accountable for the result."
+        },
+        {
+          "word": "in hindsight",
+          "meaningTh": "เมื่อมองย้อนกลับไป",
+          "example": "In hindsight, I would have acted sooner."
+        },
+        {
+          "word": "empower",
+          "meaningTh": "ให้อำนาจ / เสริมพลัง",
+          "example": "I try to empower my team."
+        },
+        {
+          "word": "transparent",
+          "meaningTh": "โปร่งใส",
+          "example": "I was transparent about the numbers."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "delegate",
+          "right": "มอบหมายงาน"
+        },
+        {
+          "id": "p2",
+          "left": "accountable",
+          "right": "รับผิดชอบ (ต่อผลลัพธ์)"
+        },
+        {
+          "id": "p3",
+          "left": "in hindsight",
+          "right": "เมื่อมองย้อนกลับไป"
+        },
+        {
+          "id": "p4",
+          "left": "transparent",
+          "right": "โปร่งใส"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "grammar-hindsight",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the correct sentence.",
+      "question": "You want to say you regret not asking for help sooner.",
+      "options": [
+        {
+          "id": "a",
+          "text": "In hindsight, I would ask for help sooner."
+        },
+        {
+          "id": "b",
+          "text": "In hindsight, I would have asked for help sooner."
+        },
+        {
+          "id": "c",
+          "text": "In hindsight, I will have asked for help sooner."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Grammar",
+      "hintTh": "เรื่องในอดีตที่อยากทำต่าง: would have + past participle"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "In hindsight, I would have involved the team earlier.",
+      "hintTh": "รูปประโยค: In hindsight, + I would have + past participle"
+    },
+    {
+      "order": 6,
+      "id": "hard-decision",
+      "type": "SpeakResponse",
+      "instruction": "Describe a difficult decision you made, why, and what you learned (say it or type it).",
+      "prompt": "Use the past, give a reason, and reflect with 'would have'.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "การตัดสินใจ (อดีต)",
+          "any": [
+            "decided",
+            "chose",
+            "had to",
+            "cancelled",
+            "canceled",
+            "changed",
+            "stopped",
+            "told"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "เหตุผล",
+          "any": [
+            "because",
+            "since",
+            "as",
+            "the data",
+            "so that"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สะท้อนคิด",
+          "any": [
+            "would have",
+            "in hindsight",
+            "looking back",
+            "learned",
+            "next time"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "I had to cancel a project because customers didn't use it. In hindsight, I would have tested it earlier.",
+        "I decided to move a colleague to another team since the fit was wrong. Looking back, I learned to give feedback sooner."
+      ],
+      "sampleAnswer": "I had to cancel a project my team loved, because the data showed low demand. In hindsight, I would have involved them earlier.",
+      "hintTh": "รูปประโยค: decided/had to + because + In hindsight, I would have ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Priya: choose a reply or type your own.",
+      "npcCode": "RECRUITER_PRIYA",
+      "scenario": "Priya continues the leadership interview with follow-up questions.",
+      "goalTh": "ตอบคำถามผู้นำ: สไตล์ เหตุผลของการตัดสินใจ และการสะท้อนคิด",
+      "turns": [
+        {
+          "id": "style",
+          "npcLine": "In one sentence, how do you lead?",
+          "npcLineTh": "ประโยคเดียว คุณนำทีมอย่างไร",
+          "hintTh": "บอกสไตล์ + วิธีปฏิบัติ",
+          "choices": [
+            "I set clear goals and then empower people to find their own way.",
+            "I tell people what to do.",
+            "I'm nice."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เป้าหมาย/ทิศทาง",
+              "any": [
+                "clear goals",
+                "direction",
+                "set goals",
+                "vision",
+                "priorities"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ให้อิสระ/สนับสนุน",
+              "any": [
+                "empower",
+                "trust",
+                "room",
+                "support",
+                "coach",
+                "their own way",
+                "delegate"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I give clear direction and then trust my team to deliver."
+          ],
+          "sampleAnswer": "I set clear goals and then empower people to find their own way."
+        },
+        {
+          "id": "conflict",
+          "npcLine": "What if someone on your team keeps missing deadlines?",
+          "npcLineTh": "ถ้ามีคนในทีมส่งงานช้าบ่อย ๆ จะทำยังไง",
+          "hintTh": "เข้าใจสาเหตุก่อน แล้วตั้งความคาดหวัง",
+          "choices": [
+            "I'd talk to them privately first to understand why, then agree on clear expectations.",
+            "Fire them.",
+            "Ignore it."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "คุยเป็นการส่วนตัว/เข้าใจสาเหตุ",
+              "any": [
+                "privately",
+                "one-to-one",
+                "understand why",
+                "ask why",
+                "listen",
+                "talk to them"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ความคาดหวัง/แผน",
+              "any": [
+                "expectations",
+                "agree",
+                "plan",
+                "support",
+                "deadline",
+                "follow up"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd have a one-to-one to listen first, and then we'd agree on a plan and follow up."
+          ],
+          "sampleAnswer": "I'd talk to them privately first to understand why, then agree on clear expectations."
+        },
+        {
+          "id": "regret",
+          "npcLine": "What's one thing you'd do differently in your career?",
+          "npcLineTh": "มีอะไรในอาชีพที่อยากทำต่างไป",
+          "hintTh": "ใช้ I would have ... + เหตุผล",
+          "choices": [
+            "I would have asked for feedback earlier, because it would have helped me grow faster.",
+            "Nothing at all.",
+            "I will ask more."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "would have",
+              "any": [
+                "would have",
+                "should have",
+                "could have",
+                "in hindsight"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "เหตุผล/บทเรียน",
+              "any": [
+                "because",
+                "so",
+                "learned",
+                "grow",
+                "helped",
+                "earlier"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "In hindsight, I should have delegated more, so I could focus on strategy."
+          ],
+          "sampleAnswer": "I would have asked for feedback earlier, because it would have helped me grow faster."
+        }
+      ],
+      "closingLine": "Excellent. You're going through to the final round.",
+      "closingLineTh": "ยอดเยี่ยม คุณผ่านเข้ารอบสุดท้าย"
+    }
+  ]
+}

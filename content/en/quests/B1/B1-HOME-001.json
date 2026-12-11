@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 31,
   "questCode": "B1-HOME-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -140,7 +140,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "While we were walking home, it started to rain.",
-      "hintTh": "While + we were + -ing ..., + past simple"
+      "hintTh": "รูปประโยค: While + we were + -ing ..., + past simple"
     },
     {
       "order": 6,

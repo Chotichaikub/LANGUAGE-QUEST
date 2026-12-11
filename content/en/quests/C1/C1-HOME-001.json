@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "questId": 57,
+  "questCode": "C1-HOME-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "HOME",
+  "locationCode": "HOME_HOUSE",
+  "questType": "Speaking",
+  "title": "Nuance and Persuasion",
+  "description": "Persuade with nuance and choose the right tone.",
+  "scenario": {
+    "location": "Your house",
+    "npcRole": "Friend",
+    "npcCode": "FRIEND_SAM",
+    "context": "Sam wants to quit university to start a business. You have doubts but want to support him."
+  },
+  "objectives": [
+    "Show understanding before disagreeing",
+    "Soften your opinion with hedging",
+    "Suggest a middle path with a friendly tone"
+  ],
+  "skills": [
+    "Speaking",
+    "Pragmatics",
+    "Grammar",
+    "Listening"
+  ],
+  "prerequisites": [
+    "B2-BIZ-004"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 9,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Sam.",
+      "npcCode": "FRIEND_SAM",
+      "dialogueCode": "DLG-C1-HOME-001-ADVICE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for nuance.",
+      "words": [
+        {
+          "word": "i just wonder whether",
+          "meaningTh": "แค่สงสัยว่า",
+          "example": "I just wonder whether it's the right time."
+        },
+        {
+          "word": "it might be worth",
+          "meaningTh": "อาจคุ้มที่จะ",
+          "example": "It might be worth asking an expert."
+        },
+        {
+          "word": "middle ground",
+          "meaningTh": "ทางสายกลาง",
+          "example": "Let's find a middle ground."
+        },
+        {
+          "word": "tone",
+          "meaningTh": "น้ำเสียง / ท่าที",
+          "example": "Choose a friendly tone."
+        },
+        {
+          "word": "hedge",
+          "meaningTh": "พูดแบบไม่ฟันธง",
+          "example": "We hedge to sound polite."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "i just wonder whether",
+          "right": "แค่สงสัยว่า"
+        },
+        {
+          "id": "p2",
+          "left": "it might be worth",
+          "right": "อาจคุ้มที่จะ"
+        },
+        {
+          "id": "p3",
+          "left": "middle ground",
+          "right": "ทางสายกลาง"
+        },
+        {
+          "id": "p4",
+          "left": "tone",
+          "right": "น้ำเสียง / ท่าที"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "tone-choice",
+      "type": "ReadAndAnswer",
+      "instruction": "Choose the reply with the best tone for a close friend who is upset.",
+      "question": "Your friend says: \"I failed my driving test again.\" Which reply is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You should practise more."
+        },
+        {
+          "id": "b",
+          "text": "Oh no, that's frustrating. Third time lucky? Want to practise together this weekend?"
+        },
+        {
+          "id": "c",
+          "text": "Many people pass the first time."
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Politeness",
+      "hintTh": "เห็นใจ + ให้กำลังใจ + เสนอช่วย"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "It might be worth waiting until you finish your degree.",
+      "hintTh": "รูปประโยค: It might be worth + -ing + ..."
+    },
+    {
+      "order": 6,
+      "id": "persuade",
+      "type": "SpeakResponse",
+      "instruction": "Your friend wants to spend all their savings on a new phone. Persuade them gently (say it or type it).",
+      "prompt": "Show understanding, hedge your doubt, and suggest a middle path.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "เข้าใจ",
+          "any": [
+            "get it",
+            "i understand",
+            "i can see",
+            "it's great",
+            "i know",
+            "sounds"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ไม่ฟันธง (hedging)",
+          "any": [
+            "might",
+            "maybe",
+            "perhaps",
+            "i wonder",
+            "i'm not sure",
+            "could"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "ทางสายกลาง",
+          "any": [
+            "what if",
+            "how about",
+            "instead",
+            "wait",
+            "half",
+            "cheaper",
+            "save",
+            "sale"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I get it, the new phone looks amazing. I just wonder whether it might be worth waiting for a sale, so you keep some savings.",
+        "I can see why you want it. Maybe you could buy last year's model instead? It's much cheaper."
+      ],
+      "sampleAnswer": "I totally get it, it's a great phone. I just wonder if it might be worth waiting for the sale next month, so you don't use all your savings.",
+      "hintTh": "เข้าใจ + might / I wonder + What if ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Later that evening, Sam messages you again, still unsure.",
+      "goalTh": "โน้มน้าวอย่างนุ่มนวล: เข้าใจความรู้สึก ใช้ภาษาไม่ฟันธง และเสนอทางสายกลาง",
+      "turns": [
+        {
+          "id": "feel",
+          "npcLine": "Everyone says I'm making a mistake. I feel terrible.",
+          "npcLineTh": "ทุกคนบอกว่าฉันกำลังทำผิด รู้สึกแย่มาก",
+          "hintTh": "เห็นใจและให้กำลังใจก่อน",
+          "choices": [
+            "That sounds really hard; it's brave to follow your own idea.",
+            "They're right.",
+            "Stop worrying."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เห็นใจ",
+              "any": [
+                "sounds hard",
+                "sounds really hard",
+                "i'm sorry",
+                "that must be",
+                "i understand",
+                "i can imagine"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ให้กำลังใจ",
+              "any": [
+                "brave",
+                "proud",
+                "great idea",
+                "not alone",
+                "believe in you",
+                "your own idea"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm sorry you feel that way; I really believe in you."
+          ],
+          "sampleAnswer": "That sounds really hard; it's brave to follow your own idea."
+        },
+        {
+          "id": "hedge",
+          "npcLine": "Do you think I should quit?",
+          "npcLineTh": "นายคิดว่าฉันควรลาออกไหม",
+          "hintTh": "ให้ความเห็นแบบนุ่มนวล ไม่ฟันธง",
+          "choices": [
+            "I might be wrong, but it could be worth testing the app before you decide.",
+            "Yes, quit now.",
+            "No, that's crazy."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ไม่ฟันธง",
+              "any": [
+                "might",
+                "could",
+                "maybe",
+                "perhaps",
+                "i wonder",
+                "i might be wrong"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "worth",
+                "testing",
+                "test",
+                "try",
+                "before you decide",
+                "first"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Perhaps it would be worth trying it with a few users first, before you decide."
+          ],
+          "sampleAnswer": "I might be wrong, but it could be worth testing the app before you decide."
+        },
+        {
+          "id": "middle",
+          "npcLine": "But how can I test it and study at the same time?",
+          "npcLineTh": "แต่จะทดสอบแอปและเรียนไปพร้อมกันได้ยังไง",
+          "hintTh": "ทางสายกลาง: What if ...?",
+          "choices": [
+            "What if you took one semester off, so you can try it and still go back?",
+            "You can't.",
+            "Just stop studying."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เสนอทาง",
+              "any": [
+                "what if",
+                "how about",
+                "you could",
+                "maybe you could"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ทางสายกลาง",
+              "any": [
+                "semester off",
+                "part-time",
+                "summer",
+                "break",
+                "still go back",
+                "weekends",
+                "one semester"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "How about working on it during the summer break and part-time next term?"
+          ],
+          "sampleAnswer": "What if you took one semester off, so you can try it and still go back?"
+        }
+      ],
+      "closingLine": "You're right. I'll talk to the uni tomorrow. Thanks, really.",
+      "closingLineTh": "นายพูดถูก พรุ่งนี้จะไปคุยกับมหาลัย ขอบคุณจริง ๆ"
+    }
+  ]
+}

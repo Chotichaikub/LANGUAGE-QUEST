@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 43,
   "questCode": "B2-BIZ-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -140,7 +140,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "If you lower the price, we can order more every month.",
-      "hintTh": "If you + ..., we can + ..."
+      "hintTh": "รูปประโยค: If you + ..., we can + ..."
     },
     {
       "order": 6,

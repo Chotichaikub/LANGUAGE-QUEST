@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 45,
   "questCode": "B2-CAREER-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -196,7 +196,7 @@
         "When I worked at a cafe, orders were often wrong. I created a simple checklist. In the end, mistakes fell by 50%."
       ],
       "sampleAnswer": "Last year our team kept missing deadlines. I suggested short daily check-ins and organised a shared task board. As a result, we delivered the next three projects on time.",
-      "hintTh": "Situation → I + action (past) → As a result, ..."
+      "hintTh": "รูปประโยค: Situation → I + action (past) → As a result, ..."
     }
   ]
 }

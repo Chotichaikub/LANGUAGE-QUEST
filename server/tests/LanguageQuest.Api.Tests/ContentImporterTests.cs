@@ -43,7 +43,7 @@ public sealed class ContentImporterTests : IDisposable
         var report = await ImportAsync();
 
         Assert.True(report.Succeeded, string.Join("; ", report.Errors));
-        Assert.Equal((48, 0, 0, 48), (report.Files, report.Created, report.Updated, report.Unchanged));
+        Assert.Equal((58, 0, 0, 58), (report.Files, report.Created, report.Updated, report.Unchanged));
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class ContentImporterTests : IDisposable
         Edit(Home001Path, n => n["contentVersion"] = 2);
         var accepted = await ImportAsync();
         Assert.True(accepted.Succeeded, string.Join("; ", accepted.Errors));
-        Assert.Equal((0, 1, 47), (accepted.Created, accepted.Updated, accepted.Unchanged));
+        Assert.Equal((0, 1, 57), (accepted.Created, accepted.Updated, accepted.Unchanged));
         Assert.Equal("Hello, Neighbor", await TitleAsync(1));
     }
 
@@ -170,8 +170,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(28, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(47, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 45 from content
+            Assert.Equal(33, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(57, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 55 from content
             var family = await db.Dialogues.Include(d => d.Npc).SingleAsync(d => d.DialogueCode == "DLG-A1-HOME-002-FAMILY", Ct);
             Assert.Equal(("FAMILY_ANNA", 11), (family.Npc!.NpcCode, family.QuestId));
             Assert.True(await db.VocabularyEntries.AnyAsync(v => v.Word == "boarding pass", Ct));
@@ -185,8 +185,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(28, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(47, await db.Dialogues.CountAsync(Ct));
+            Assert.Equal(33, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(57, await db.Dialogues.CountAsync(Ct));
             Assert.Equal("Joey", (await db.Npcs.SingleAsync(n => n.NpcCode == "LOCAL_JOE", Ct)).DisplayName);
         }
     }

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-HOME-001-ADVICE",
+  "npcCode": "FRIEND_SAM",
+  "questCode": "C1-HOME-001",
+  "levelCode": "C1",
+  "title": "Big Decision",
+  "sortOrder": 11,
+  "startNodeId": "news",
+  "nodes": [
+    {
+      "id": "news",
+      "text": "I've decided to quit uni and start my own app business!",
+      "translationTh": "ฉันตัดสินใจลาออกจากมหาลัยมาทำธุรกิจแอปของตัวเอง!",
+      "hintTh": "แสดงความเข้าใจและสนใจก่อนแสดงความกังวล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wow, that's a big step! I can tell you're really excited about it. What's the idea?",
+          "translationTh": "ว้าว ก้าวใหญ่มาก ดูออกเลยว่าตื่นเต้นมาก ไอเดียคืออะไร",
+          "quality": "best",
+          "feedbackTh": "แสดงความสนใจและเข้าใจก่อน",
+          "next": "doubt"
+        },
+        {
+          "id": "b",
+          "text": "That's a stupid idea.",
+          "translationTh": "เป็นไอเดียที่โง่",
+          "quality": "poor",
+          "feedbackTh": "ทำร้ายความรู้สึก และเขาจะไม่ฟังคุณ",
+          "next": "news"
+        },
+        {
+          "id": "c",
+          "text": "Are you sure?",
+          "translationTh": "แน่ใจเหรอ",
+          "quality": "ok",
+          "feedbackTh": "ถามได้ แต่อาจฟังดูไม่สนับสนุน",
+          "next": "doubt"
+        }
+      ]
+    },
+    {
+      "id": "doubt",
+      "text": "It's a study-buddy app. So, what do you think?",
+      "translationTh": "เป็นแอปหาเพื่อนติวหนังสือ คิดว่ายังไง",
+      "hintTh": "แสดงความกังวลแบบนุ่มนวล (hedging)",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It sounds promising. I just wonder whether it might be worth testing it before giving up your degree.",
+          "translationTh": "ฟังดูมีอนาคต แค่สงสัยว่าอาจคุ้มที่จะทดสอบก่อนทิ้งปริญญา",
+          "quality": "best",
+          "feedbackTh": "ใช้ hedging (I just wonder, might) อย่างนุ่มนวล",
+          "next": "middle"
+        },
+        {
+          "id": "b",
+          "text": "You'll fail.",
+          "translationTh": "นายจะล้มเหลว",
+          "quality": "poor",
+          "feedbackTh": "ตรงและแรงเกินไป",
+          "next": "doubt"
+        },
+        {
+          "id": "c",
+          "text": "I'm not sure it's a good idea.",
+          "translationTh": "ไม่แน่ใจว่าเป็นไอเดียที่ดี",
+          "quality": "ok",
+          "feedbackTh": "สุภาพดี ลองบอกเหตุผลหรือทางเลือก",
+          "next": "middle"
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "text": "But I don't have time for both!",
+      "translationTh": "แต่ฉันไม่มีเวลาทำทั้งสองอย่าง!",
+      "hintTh": "เสนอทางสายกลางอย่างเป็นมิตร",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What if you took a semester off instead? You'd have time to build it, and you could still go back.",
+          "translationTh": "ถ้าพักการเรียนหนึ่งเทอมแทนล่ะ จะมีเวลาสร้างแอป และยังกลับไปเรียนได้",
+          "quality": "best",
+          "feedbackTh": "ทางสายกลางที่ให้เขาตัดสินใจเอง ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Then don't do the app.",
+          "translationTh": "งั้นก็ไม่ต้องทำแอป",
+          "quality": "poor",
+          "feedbackTh": "ปัดความฝันของเขาทิ้ง",
+          "next": "middle"
+        },
+        {
+          "id": "c",
+          "text": "Maybe work at night.",
+          "translationTh": "อาจทำตอนกลางคืน",
+          "quality": "ok",
+          "feedbackTh": "เป็นทางเลือก แต่ลองคิดถึงความเป็นไปได้",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "A semester off... that's actually a good idea. Thanks for being honest.",
+      "translationTh": "พักหนึ่งเทอม... เป็นไอเดียที่ดีจริง ๆ ขอบคุณที่จริงใจ",
+      "end": true
+    }
+  ]
+}

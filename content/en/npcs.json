@@ -196,6 +196,41 @@
       "role": "Local",
       "locationCode": "CITY_STREET",
       "sortOrder": 2
+    },
+    {
+      "npcCode": "EXEC_MAYA",
+      "displayName": "Maya",
+      "role": "Executive",
+      "locationCode": "OFFICE_MEETING_ROOM",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "PARTNER_ELENA",
+      "displayName": "Elena",
+      "role": "Partner",
+      "locationCode": "BUSINESS_VENDOR_OFFICE",
+      "sortOrder": 2
+    },
+    {
+      "npcCode": "BOARD_HUGO",
+      "displayName": "Hugo",
+      "role": "Executive",
+      "locationCode": "BUSINESS_CLIENT_OFFICE",
+      "sortOrder": 3
+    },
+    {
+      "npcCode": "LIAISON_TARA",
+      "displayName": "Tara",
+      "role": "Client",
+      "locationCode": "BUSINESS_CLIENT_OFFICE",
+      "sortOrder": 4
+    },
+    {
+      "npcCode": "PROFESSOR_ADA",
+      "displayName": "Prof. Ada",
+      "role": "Professor",
+      "locationCode": "SCHOOL_CLASSROOM",
+      "sortOrder": 3
     }
   ]
 }
