@@ -40,6 +40,17 @@ public static class V1Endpoints
         });
 
         // ---- player (authenticated) ----
+        // M2.7 privacy: delete the account and all of its data (password required). The access token stops working
+        // for player endpoints at once (404 player_not_found) and expires on its own.
+        v1.MapPost("/players/me/delete", async (DeleteAccountRequest request, ClaimsPrincipal user, IAuthService auth, CancellationToken ct) =>
+            {
+                if (user.GetUserId() is not { } userId) return Results.Unauthorized();
+                var result = await auth.DeleteAccountAsync(userId, request, ct);
+                return result.IsSuccess ? Results.NoContent() : ToResult(result);
+            })
+            .RequireAuthorization()
+            .RequireRateLimiting(AuthSetup.AuthRateLimitPolicy);
+
         v1.MapGet("/players/me", async (ClaimsPrincipal user, IPlayerQueries queries, CancellationToken ct) =>
         {
             if (user.GetUserId() is not { } userId)
