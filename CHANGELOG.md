@@ -1,5 +1,16 @@
 # Changelog / Implementation status
 
+## MVP2 M2.7 – Release QA, v2.0.0 (2026-12-11)
+
+### Added
+- **Delete account:** `POST /api/v1/players/me/delete` (password required) and Settings (O) → "ลบบัญชีและข้อมูลทั้งหมด".
+- **Performance smoke test** for the busiest endpoints.
+- **Release notes and checklist:** `docs/Release/v2.0.0-mvp2.md`.
+
+### Changed
+- Windows build version 2.0.0.
+- Password boxes hide what is typed; the key that opens a text box no longer types into it.
+
 ## MVP2 M2.6 – C1 content & capstone (2026-12-11)
 
 ### Added

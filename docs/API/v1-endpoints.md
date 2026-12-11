@@ -21,6 +21,7 @@ Base URL (dev): `https://localhost:7250`. JSON is camelCase. Errors are RFC 7807
 | POST | `/api/v1/quests/{quest}/start` | Bearer | 200 `QuestDetail` (again = same state; a **Failed** quest starts a new try from step 1) | 409 `quest_locked` (level too low, or prerequisites missing: listed in the message) / `quest_already_completed`, 503 (no steps) |
 | POST | `/api/v1/quests/{quest}/steps/{n or stepKey}/submit` | Bearer | 200 `StepResult` (`alreadyPassed` for retries) | 400 `validation_failed`, 404 `step_not_found`, 409 `quest_not_started` / `step_out_of_order` / `quest_already_completed` / `concurrent_update` |
 | POST | `/api/v1/quests/{quest}/complete` | Bearer | 200 `QuestCompletion` (repeat = `alreadyCompleted: true`, no second reward) | 409 `quest_not_started` / `steps_incomplete` / `concurrent_update` |
+| POST | `/api/v1/players/me/delete` (M2.7) body `{ password }` | Bearer (rate limited like sign-in) | 204 (account and all player data deleted) | 400 `validation_failed`, 401 / `password_incorrect`, 404 `player_not_found` |
 | GET | `/api/v1/vocabulary?languageCode=en&levelCode=A1&category=Cafe` | – | 200 `Vocabulary[]` | 400 |
 | GET | `/api/v1/learning/review?limit=10` | Bearer | 200 `ReviewQueue` (due words, 4 meaning options each) | 401 |
 | POST | `/api/v1/learning/review` | Bearer | 200 `ReviewResult` | 400, 401, 404 `word_not_learned` |
