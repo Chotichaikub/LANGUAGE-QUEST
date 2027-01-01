@@ -69,6 +69,9 @@ namespace LanguageQuest.Client.Quest
         public ChoiceOptionData[] matchLeft;
         public ChoiceOptionData[] matchRight;
         public ChoiceOptionData[] tiles;
+
+        // ---- MVP2 (M2.5) RolePlay: prompt = scenario, hintTh = goal ----
+        public int turnCount;
     }
 
     [Serializable]
@@ -99,6 +102,54 @@ namespace LanguageQuest.Client.Quest
 
         /// <summary>ArrangeSentence: tile ids in the chosen order.</summary>
         public string[] order;
+
+        /// <summary>RolePlay (M2.5): the finished conversation.</summary>
+        public string conversationId;
+    }
+
+    /// <summary>Body of POST /ai/conversations (M2.5).</summary>
+    [Serializable]
+    public sealed class StartConversationData
+    {
+        public string questCode;
+        public string stepKey;
+    }
+
+    /// <summary>Body of POST /ai/conversations/{id}/messages (M2.5).</summary>
+    [Serializable]
+    public sealed class ConversationMessageData
+    {
+        public string text;
+        public string clientMessageId;
+    }
+
+    /// <summary>Structured NPC answer of a role-play (M2.5). outcome: start | passed | retry | missed | flagged.</summary>
+    [Serializable]
+    public sealed class ConversationTurnData
+    {
+        public string conversationId;
+        public string questCode;
+        public int stepOrder;
+        public string npcCode;
+        public string npcName;
+        public string mode;
+        public int turn;
+        public int turnCount;
+        public string npcText;
+        public string npcTextTh;
+        public string hintTh;
+        public string[] choices;
+        public string correctionTh;
+        public string modelAnswer;
+        public DimensionScoreData[] scoreDimensions;
+        public string nextStepTh;
+        public string[] safetyFlags;
+        public bool ended;
+        public bool passed;
+        public string source;
+        public bool fallback;
+        public int remainingToday;
+        public string outcome;
     }
 
     [Serializable]

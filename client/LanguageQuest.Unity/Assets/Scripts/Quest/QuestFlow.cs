@@ -34,6 +34,7 @@ namespace LanguageQuest.Client.Quest
         public const string Listening = "Listening";
         public const string MatchVocabulary = "MatchVocabulary";
         public const string ArrangeSentence = "ArrangeSentence";
+        public const string RolePlay = "RolePlay";
 
         public static int StepCount(QuestDetailData quest) => quest?.steps == null ? 0 : quest.steps.Length;
 
@@ -79,7 +80,9 @@ namespace LanguageQuest.Client.Quest
                 case ArrangeSentence:
                     return step.tiles != null && step.tiles.Length > 0;
                 case Speaking:
-                    return step.allowTextFallback; // voice input arrives in Phase 7
+                    return step.allowTextFallback; // typed: voice is not used yet
+                case RolePlay:
+                    return step.turnCount > 0;
                 default:
                     return false;
             }

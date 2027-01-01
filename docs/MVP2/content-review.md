@@ -243,6 +243,30 @@ Objectives: Introduce yourself and say where you are from; Order food and drink 
 - Model answer: I'd like a chicken sandwich and an orange juice, please.
 - Hint: I'd like + อาหาร + and + เครื่องดื่ม, please.
 
+**7. RolePlay** — Role-play with Lucas: choose a reply or type your own.
+- Scenario: Lucas, the town guide, meets you at the station on your first day. · Goal: ทักทาย แนะนำตัว และบอกว่าอยากไปดูที่ไหนก่อน
+- *NPC:* Hi! Welcome to town. What's your name? (สวัสดี ยินดีต้อนรับสู่เมือง คุณชื่ออะไร)
+  - choice: Hi, my name is Oum. Nice to meet you.
+  - choice: I am fine, thank you.
+  - choice: Hello.
+  - needs (ทักทาย): hi, hello, good morning, good afternoon, nice to meet you
+  - needs (บอกชื่อ): my name is, i am, i'm, call me
+  - model answer: Hi, my name is Oum. Nice to meet you.
+- *NPC:* Nice to meet you! Where are you from? (ยินดีที่ได้รู้จัก คุณมาจากไหน)
+  - choice: I'm from Thailand.
+  - choice: I'm fine.
+  - choice: Yes, I am.
+  - needs (บอกที่มา): i'm from, i am from, i come from
+  - model answer: I'm from Thailand.
+- *NPC:* What would you like to see first? (อยากไปดูที่ไหนก่อน)
+  - choice: I'd like to see the market, please.
+  - choice: I like coffee.
+  - choice: The bus is late.
+  - needs (บอกความต้องการ): i'd like, i would like, i want, can we, let's, i'd love
+  - needs (สถานที่): market, park, museum, beach, temple, cafe, coffee shop, shop, restaurant, river, station, old town
+  - model answer: I'd like to see the market, please.
+- *NPC (end):* Great choice! Let's go there together.
+
 
 ## A1-HOME-001 — Hello, Nice to Meet You
 
@@ -321,6 +345,31 @@ Objectives: Name family members (mother, father, brother, sister); Say how many 
 - Needs (คนในครอบครัว): mother, mom, father, dad, brother, sister, grandmother, grandfather, parents, grandparents
 - Model answer: There are four people in my family. I have a mother, a father and one sister.
 - Hint: บอกจำนวนคน แล้วบอกว่ามีใครบ้าง เช่น There are four people in my family.
+
+**7. RolePlay** — Role-play with Anna: choose a reply or type your own.
+- Scenario: Anna is looking at more family photos with you. · Goal: ตอบคำถามของแอนนาเกี่ยวกับครอบครัวของคุณให้ครบ 3 ข้อ
+- *NPC:* Who is this man in the photo? (ผู้ชายในรูปนี้คือใคร)
+  - choice: He is my father.
+  - choice: Yes, I am.
+  - choice: I like photos.
+  - needs (บอกว่าเป็นใคร): father, dad, uncle, brother, grandfather, grandpa, cousin
+  - needs (รูปประโยค He is ...): he is, he's, this is, that is, that's
+  - model answer: He is my father.
+- *NPC:* How many brothers and sisters do you have? (คุณมีพี่น้องกี่คน)
+  - choice: I have one brother and one sister.
+  - choice: I am ten years old.
+  - choice: Yes, I do.
+  - needs (จำนวน): one, two, three, four, five, a, no, any
+  - needs (พี่น้อง): brother, brothers, sister, sisters, siblings
+  - model answer: I have one brother and one sister.
+- *NPC:* What does your mother do? (แม่ของคุณทำงานอะไร)
+  - choice: She is a teacher.
+  - choice: She is fine, thanks.
+  - choice: He is my mother.
+  - needs (อาชีพ/ที่ทำงาน): teacher, doctor, nurse, cook, driver, farmer, engineer, office, shop, hospital, school, home, seller, manager
+  - needs (รูปประโยค She ...): she is, she's, she works
+  - model answer: She is a teacher.
+- *NPC (end):* What a lovely family! Thanks for showing me.
 
 
 ## A1-HOME-003 — A Day in My Life
@@ -1260,6 +1309,31 @@ Objectives: Make plans and arrange a time; Ask for and follow directions; Explai
 - Model answer: Excuse me, I booked a double room, but this is a single room. Could you change it, please?
 - Hint: Excuse me + ปัญหา (I booked ... but ...) + Could you ..., please?
 
+**7. RolePlay** — Role-play with Sofia: choose a reply or type your own.
+- Scenario: Sofia at the tour desk helps you plan your weekend. · Goal: บอกแผนวันหยุด วิธีเดินทาง และแผนสำรองถ้าฝนตก
+- *NPC:* So, what are your plans for the weekend? (วันหยุดนี้มีแผนอะไรบ้าง)
+  - choice: On Saturday I'm going to visit the old town.
+  - choice: I went to the beach last week.
+  - choice: Yes, I like weekends.
+  - needs (รูปอนาคต): going to, i'll, i will, i'm planning, i plan, we're going, we are going, we'll
+  - needs (เวลา): saturday, sunday, weekend, morning, afternoon, evening, tomorrow
+  - model answer: On Saturday I'm going to visit the old town.
+- *NPC:* Nice! How will you get there? (ดีเลย จะเดินทางไปยังไง)
+  - choice: We'll take the train because it's fast.
+  - choice: It is very beautiful.
+  - choice: At ten o'clock.
+  - needs (ยานพาหนะ): bus, train, taxi, walk, bike, car, boat, foot, tuk tuk, metro
+  - needs (วิธีเดินทาง): by, take, will, we'll, i'll, going to, walk, ride
+  - model answer: We'll take the train because it's fast.
+- *NPC:* Oh no, the forecast says it will rain on Saturday. What can you do? (แย่จัง พยากรณ์บอกว่าวันเสาร์ฝนจะตก จะทำยังไงดี)
+  - choice: We could go to the museum instead.
+  - choice: I don't like rain.
+  - choice: Rain is water.
+  - needs (เสนอทางเลือก): instead, could, can, maybe, let's, how about, what about
+  - needs (แผนใหม่): museum, sunday, indoor, inside, cafe, umbrella, change, move, another day, mall, cinema
+  - model answer: We could go to the museum instead.
+- *NPC (end):* Good thinking! Have a great weekend.
+
 
 ## B1-CAREER-001 — Describe Your Skills
 
@@ -1695,6 +1769,31 @@ Oum
 - Model answer: This morning the venue cancelled. First I called two other venues, then Lake Hall confirmed Friday. In the end I updated the invitations, so everything is ready.
 - Hint: First ... then ... in the end ... (past simple)
 
+**7. RolePlay** — Role-play with Grace: choose a reply or type your own.
+- Scenario: Grace stops by your desk with news about the launch event report. · Goal: อธิบายผลกระทบ บอกสิ่งที่ทำไปแล้ว และขอความช่วยเหลืออย่างสุภาพ
+- *NPC:* The client wants the report on Thursday instead of Friday. What does that mean for us? (ลูกค้าอยากได้รายงานวันพฤหัสแทนวันศุกร์ แบบนี้กระทบเรายังไง)
+  - choice: That means we have one day less, so we'll need extra help with the data.
+  - choice: OK.
+  - choice: Thursday is a nice day.
+  - needs (บอกผลกระทบ): so, which means, means, we'll need, we will need, we have to, we need to
+  - needs (ผลกระทบที่ชัดเจน): less time, one day, a day, overtime, extra, tight, faster, help, earlier
+  - model answer: That means we have one day less, so we'll need extra help with the data.
+- *NPC:* I see. What have you done so far? (เข้าใจแล้ว ทำอะไรไปแล้วบ้าง)
+  - choice: I've finished the survey and we've checked most of the data.
+  - choice: I will finish it tomorrow.
+  - choice: I finish the survey yesterday.
+  - needs (present perfect): i've, i have, we've, we have
+  - needs (งานที่ทำแล้ว): finished, completed, done, checked, written, sent, prepared, collected
+  - model answer: I've finished the survey and we've checked most of the data.
+- *NPC:* Good. What do you need from me? (ดี ต้องการอะไรจากฉันบ้าง)
+  - choice: Could you ask Dan to help me with the data today?
+  - choice: Nothing, bye.
+  - choice: Give me help now.
+  - needs (ขออย่างสุภาพ): could you, can you, would you, could we, would it be possible
+  - needs (สิ่งที่ต้องการ): help, person, approve, more time, data, someone, budget, extra, check
+  - model answer: Could you ask Dan to help me with the data today?
+- *NPC (end):* Sure, I'll talk to Dan. Thanks for the clear update.
+
 
 ## B1-SCHOOL-001 — Give Your Opinion
 
@@ -2126,6 +2225,31 @@ Thank you for today's review. As agreed, the loyalty program will be added in ph
 Best regards,
 Oum
 - Hint: As agreed, ... + เงื่อนไข + I'll send ... by ...
+
+**7. RolePlay** — Role-play with Aria: choose a reply or type your own.
+- Scenario: After the review, Aria questions the value of the project and asks for extra work. · Goal: ยอมรับความกังวล ใช้ตัวเลขโน้มน้าว ยืนยันขอบเขตพร้อมข้อเสนอ และสรุปขั้นตอนต่อไป
+- *NPC:* The website looks great, but I'm not sure it was worth the price. Convince me. (เว็บไซต์ดูดีมาก แต่ไม่แน่ใจว่าคุ้มราคาไหม ลองโน้มน้าวหน่อย)
+  - choice: I understand. But online orders rose by 35% in six months, so it has already paid for itself.
+  - choice: It was cheap, trust me.
+  - choice: Sorry, I don't know.
+  - needs (ยอมรับความกังวล): i understand, i see, that's fair, fair point, i appreciate, good question
+  - needs (หลักฐาน/ตัวเลข): orders, sales, rose, increased, grew, doubled, customers, revenue
+  - model answer: I understand. But online orders rose by 35% in six months, so it has already paid for itself.
+- *NPC:* Fine. Could you add a loyalty program for free? (โอเค เพิ่มระบบสะสมแต้มให้ฟรีได้ไหม)
+  - choice: It's outside the current scope, but if we add it to phase two, we can offer a 10% discount.
+  - choice: Sure, no problem, it's free.
+  - choice: No.
+  - needs (ยืนยันขอบเขต): outside, not included, not part, separate, extra cost, phase two, phase 2
+  - needs (ข้อเสนอ): if, could, can offer, discount, we can
+  - model answer: It's outside the current scope, but if we add it to phase two, we can offer a 10% discount.
+- *NPC:* OK, that's fair. What are the next steps? (โอเค ยุติธรรมดี ขั้นต่อไปคืออะไร)
+  - choice: I'll send you the phase two proposal by Friday.
+  - choice: Let's see what happens.
+  - choice: Next steps are important.
+  - needs (สิ่งที่จะทำ): i'll send, i will send, we'll send, i'll prepare, i will prepare, we'll prepare, i'll share
+  - needs (กำหนดเวลา): by, friday, monday, tomorrow, next week, end of
+  - model answer: I'll send you the phase two proposal by Friday.
+- *NPC (end):* Sounds good. Thanks for being so clear.
 
 
 ## B2-CAREER-001 — Advanced Job Interview

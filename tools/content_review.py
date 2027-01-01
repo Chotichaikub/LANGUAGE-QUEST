@@ -58,6 +58,14 @@ for q in quests:
             out.append(f"- Prompt: {s['prompt']}")
             out += [f"- Needs ({c['labelTh']}): {', '.join(c['any'])}" for c in s.get("requiredConcepts", [])]
             out.append(f"- Model answer: {s['sampleAnswer']}")
+        elif t == "RolePlay":
+            out.append(f"- Scenario: {s['scenario']} · Goal: {s['goalTh']}")
+            for turn in s["turns"]:
+                out.append(f"- *NPC:* {turn['npcLine']} ({turn['npcLineTh']})")
+                out += [f"  - choice: {c}" for c in turn["choices"]]
+                out += [f"  - needs ({c['labelTh']}): {', '.join(c['any'])}" for c in turn["requiredConcepts"]]
+                out.append(f"  - model answer: {turn['sampleAnswer']}")
+            out.append(f"- *NPC (end):* {s['closingLine']}")
         if s.get("hintTh"):
             out.append(f"- Hint: {s['hintTh']}")
         out.append("")

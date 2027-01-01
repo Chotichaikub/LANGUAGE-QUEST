@@ -192,6 +192,85 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LanguageQuest.Domain.Ai.AiConversation", b =>
+                {
+                    b.Property<Guid>("AiConversationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FirstTryJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastClientMessageId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("LastResponseJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MessageCount")
+                        .IsConcurrencyToken()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("PlayerQuestId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("QuestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ResultsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("StepOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Submitted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("TurnCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TurnIndex")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TurnTries")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("AiConversationId");
+
+                    b.HasIndex("PlayerId");
+
+                    b.HasIndex("PlayerQuestId", "StepOrder", "Status");
+
+                    b.ToTable("AiConversations", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AiConversations_Counts", "[TurnTries] >= 0 AND [MessageCount] >= 0");
+
+                            t.HasCheckConstraint("CK_AiConversations_Status", "[Status] IN (N'Active', N'Completed', N'Abandoned')");
+
+                            t.HasCheckConstraint("CK_AiConversations_Turns", "[TurnCount] >= 1 AND [TurnIndex] >= 0 AND [TurnIndex] <= [TurnCount]");
+                        });
+                });
+
             modelBuilder.Entity("LanguageQuest.Domain.Ai.AiUsage", b =>
                 {
                     b.Property<long>("AiUsageId")
@@ -1270,7 +1349,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                             t.HasCheckConstraint("CK_QuestSteps_StepOrder", "[StepOrder] >= 1");
 
-                            t.HasCheckConstraint("CK_QuestSteps_StepType", "[StepType] IN (N'Dialogue', N'Vocabulary', N'MultipleChoice', N'Listening', N'Speaking', N'Writing', N'MatchVocabulary', N'ArrangeSentence')");
+                            t.HasCheckConstraint("CK_QuestSteps_StepType", "[StepType] IN (N'Dialogue', N'Vocabulary', N'MultipleChoice', N'Listening', N'Speaking', N'Writing', N'MatchVocabulary', N'ArrangeSentence', N'RolePlay')");
                         });
                 });
 
@@ -1666,6 +1745,21 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LanguageQuest.Domain.Ai.AiConversation", b =>
+                {
+                    b.HasOne("LanguageQuest.Domain.Players.Player", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LanguageQuest.Domain.Quests.PlayerQuest", null)
+                        .WithMany()
+                        .HasForeignKey("PlayerQuestId")
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
 

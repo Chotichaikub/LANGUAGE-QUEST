@@ -150,7 +150,7 @@ public sealed class QuestContentValidatorTests
 
     [Theory]
     [InlineData("type", "Juggling", "type 'Juggling' is unknown")]
-    [InlineData("type", "RolePlay", "comes in a later MVP2 phase")]
+    [InlineData("type", "Reflection", "comes in a later MVP2 phase")]
     [InlineData("id", "Meet Sam", "lower-case words")]
     [InlineData("order", "7", "order must be 1")]
     public void Bad_steps_are_reported(string field, string value, string expected)
@@ -241,6 +241,30 @@ public sealed class QuestContentValidatorTests
         high["legacyCode"] = null;
         low["prerequisites"] = new JsonArray("A2-HOME-001");
         Assert.Contains(Issues(low, high), i => i.Contains("is a higher level (A2)", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Role_play_steps_need_a_fair_test_and_safe_text()
+    {
+        var node = JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "en", "quests", "A1", "A1-HOME-002.json")))!.AsObject();
+        var roleplay = node["steps"]!.AsArray().Last()!.AsObject();
+        Assert.Equal("RolePlay", (string?)roleplay["type"]);
+        Assert.DoesNotContain(Issues(node), i => i.Contains("turn", StringComparison.Ordinal)); // the real content is fine
+
+        var turns = roleplay["turns"]!.AsArray();
+        turns[0]!["choices"] = new JsonArray("He is my father.", "He's my dad."); // every choice passes: no test
+        turns[1]!["choices"] = new JsonArray("I am ten years old.", "Yes, I do."); // no choice passes
+        turns[2]!["sampleAnswer"] = "My email is kid@example.com";
+        roleplay["npcCode"] = "NOBODY";
+        var issues = string.Join("\n", Issues(node));
+
+        Assert.Contains("turn who: at least one choice must not pass", issues, StringComparison.Ordinal);
+        Assert.Contains("turn siblings: at least one choice must pass", issues, StringComparison.Ordinal);
+        Assert.Contains("flagged by the safety guard", issues, StringComparison.Ordinal);
+        Assert.Contains("npcCode 'NOBODY' does not exist", issues, StringComparison.Ordinal);
+
+        roleplay["turns"] = new JsonArray(turns[0]!.DeepClone());
+        Assert.Contains(Issues(node), i => i.Contains("2-6 turns are required", StringComparison.Ordinal));
     }
 
     private static JsonObject Home001() =>

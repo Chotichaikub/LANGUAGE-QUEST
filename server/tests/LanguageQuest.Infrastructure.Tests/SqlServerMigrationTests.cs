@@ -90,6 +90,7 @@ public sealed class SqlServerMigrationTests
 
             // Phase 7: one AI usage row per player per day.
             Assert.Equal(0, await db.AiUsages.CountAsync(ct));
+            Assert.Equal(0, await db.AiConversations.CountAsync(ct)); // M2.5: role-play conversations table
             var uniqueIndexes = await db.Database
                 .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE name = 'IX_AiUsage_PlayerId_UsageDate' AND is_unique = 1")
                 .SingleAsync(ct);
@@ -233,6 +234,23 @@ public sealed class SqlServerMigrationTests
             var db2 = recheck.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
             Assert.Equal(2, await db2.PlayerAchievements.CountAsync(ct));
             Assert.Equal(80, (await db2.Players.SingleAsync(p => p.UserId == userId, ct)).TotalExp);
+
+            // M2.5: a role-play conversation row passes the SQL constraints, and MessageCount guards concurrent messages.
+            var playerQuest = await db2.PlayerQuests.SingleAsync(pq => pq.PlayerId == player.PlayerId, ct);
+            var conversation = LanguageQuest.Domain.Ai.AiConversation.Start(player.PlayerId, playerQuest.PlayerQuestId, playerQuest.QuestId, 4, "guided", 2, DateTime.UtcNow);
+            db2.AiConversations.Add(conversation);
+            await db2.SaveChangesAsync(ct);
+            using var a = provider.CreateScope();
+            using var b = provider.CreateScope();
+            var dbA = a.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            var dbB = b.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            var first = await dbA.AiConversations.SingleAsync(c => c.AiConversationId == conversation.AiConversationId, ct);
+            var second = await dbB.AiConversations.SingleAsync(c => c.AiConversationId == conversation.AiConversationId, ct);
+            first.CountMessage(DateTime.UtcNow);
+            first.NextTurn("[{\"Passed\":true,\"FirstScore\":100,\"Dimensions\":{}}]", DateTime.UtcNow);
+            await dbA.SaveChangesAsync(ct);
+            second.CountMessage(DateTime.UtcNow);
+            await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => dbB.SaveChangesAsync(ct));
         }
         finally
         {

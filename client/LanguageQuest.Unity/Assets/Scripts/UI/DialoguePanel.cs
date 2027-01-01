@@ -189,7 +189,12 @@ namespace LanguageQuest.Client.UI
             if (view.TextInput)
             {
                 _input.value = string.Empty;
-                _input.schedule.Execute(() => _input.Focus());
+                // Focus a moment later: the number key that opened this box (e.g. "type my own") must not land in it.
+                _input.schedule.Execute(() =>
+                {
+                    _input.value = string.Empty;
+                    _input.Focus();
+                }).ExecuteLater(120);
             }
 
             bool canContinue = !string.IsNullOrEmpty(view.ContinueLabel);

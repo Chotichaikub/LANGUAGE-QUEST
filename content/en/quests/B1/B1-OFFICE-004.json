@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 37,
   "questCode": "B1-OFFICE-004",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -226,6 +226,151 @@
       ],
       "sampleAnswer": "This morning the venue cancelled. First I called two other venues, then Lake Hall confirmed Friday. In the end I updated the invitations, so everything is ready.",
       "hintTh": "First ... then ... in the end ... (past simple)"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Grace: choose a reply or type your own.",
+      "npcCode": "MANAGER_GRACE",
+      "scenario": "Grace stops by your desk with news about the launch event report.",
+      "goalTh": "อธิบายผลกระทบ บอกสิ่งที่ทำไปแล้ว และขอความช่วยเหลืออย่างสุภาพ",
+      "turns": [
+        {
+          "id": "impact",
+          "npcLine": "The client wants the report on Thursday instead of Friday. What does that mean for us?",
+          "npcLineTh": "ลูกค้าอยากได้รายงานวันพฤหัสแทนวันศุกร์ แบบนี้กระทบเรายังไง",
+          "hintTh": "บอกผลกระทบ: That means ..., so we'll need ...",
+          "choices": [
+            "That means we have one day less, so we'll need extra help with the data.",
+            "OK.",
+            "Thursday is a nice day."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกผลกระทบ",
+              "any": [
+                "so",
+                "which means",
+                "means",
+                "we'll need",
+                "we will need",
+                "we have to",
+                "we need to"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ผลกระทบที่ชัดเจน",
+              "any": [
+                "less time",
+                "one day",
+                "a day",
+                "overtime",
+                "extra",
+                "tight",
+                "faster",
+                "help",
+                "earlier"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "It means the deadline is tight, so we need to work faster.",
+            "We have one day less, which means we need extra help."
+          ],
+          "sampleAnswer": "That means we have one day less, so we'll need extra help with the data."
+        },
+        {
+          "id": "done",
+          "npcLine": "I see. What have you done so far?",
+          "npcLineTh": "เข้าใจแล้ว ทำอะไรไปแล้วบ้าง",
+          "hintTh": "ใช้ present perfect: I've finished ... / We've checked ...",
+          "choices": [
+            "I've finished the survey and we've checked most of the data.",
+            "I will finish it tomorrow.",
+            "I finish the survey yesterday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "present perfect",
+              "any": [
+                "i've",
+                "i have",
+                "we've",
+                "we have"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "งานที่ทำแล้ว",
+              "any": [
+                "finished",
+                "completed",
+                "done",
+                "checked",
+                "written",
+                "sent",
+                "prepared",
+                "collected"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I have completed the slides.",
+            "We've collected all the answers."
+          ],
+          "sampleAnswer": "I've finished the survey and we've checked most of the data."
+        },
+        {
+          "id": "need",
+          "npcLine": "Good. What do you need from me?",
+          "npcLineTh": "ดี ต้องการอะไรจากฉันบ้าง",
+          "hintTh": "ขออย่างสุภาพ: Could you ...?",
+          "choices": [
+            "Could you ask Dan to help me with the data today?",
+            "Nothing, bye.",
+            "Give me help now."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "could you",
+                "can you",
+                "would you",
+                "could we",
+                "would it be possible"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สิ่งที่ต้องการ",
+              "any": [
+                "help",
+                "person",
+                "approve",
+                "more time",
+                "data",
+                "someone",
+                "budget",
+                "extra",
+                "check"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Would you approve the overtime, please?",
+            "Can you check the slides tomorrow?"
+          ],
+          "sampleAnswer": "Could you ask Dan to help me with the data today?"
+        }
+      ],
+      "closingLine": "Sure, I'll talk to Dan. Thanks for the clear update.",
+      "closingLineTh": "ได้เลย เดี๋ยวคุยกับแดนให้ ขอบคุณที่อัปเดตชัดเจน"
     }
   ]
 }

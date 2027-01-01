@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 27,
   "questCode": "A2-TRAVEL-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -208,6 +208,160 @@
       ],
       "sampleAnswer": "Excuse me, I booked a double room, but this is a single room. Could you change it, please?",
       "hintTh": "Excuse me + ปัญหา (I booked ... but ...) + Could you ..., please?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sofia: choose a reply or type your own.",
+      "npcCode": "GUIDE_SOFIA",
+      "scenario": "Sofia at the tour desk helps you plan your weekend.",
+      "goalTh": "บอกแผนวันหยุด วิธีเดินทาง และแผนสำรองถ้าฝนตก",
+      "turns": [
+        {
+          "id": "plan",
+          "npcLine": "So, what are your plans for the weekend?",
+          "npcLineTh": "วันหยุดนี้มีแผนอะไรบ้าง",
+          "hintTh": "อนาคตใช้ I'm going to ... + วัน",
+          "choices": [
+            "On Saturday I'm going to visit the old town.",
+            "I went to the beach last week.",
+            "Yes, I like weekends."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "รูปอนาคต",
+              "any": [
+                "going to",
+                "i'll",
+                "i will",
+                "i'm planning",
+                "i plan",
+                "we're going",
+                "we are going",
+                "we'll"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "เวลา",
+              "any": [
+                "saturday",
+                "sunday",
+                "weekend",
+                "morning",
+                "afternoon",
+                "evening",
+                "tomorrow"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "This weekend we're going to the beach.",
+            "On Sunday I will visit the museum."
+          ],
+          "sampleAnswer": "On Saturday I'm going to visit the old town."
+        },
+        {
+          "id": "transport",
+          "npcLine": "Nice! How will you get there?",
+          "npcLineTh": "ดีเลย จะเดินทางไปยังไง",
+          "hintTh": "บอกยานพาหนะ: We'll take the train / by bus",
+          "choices": [
+            "We'll take the train because it's fast.",
+            "It is very beautiful.",
+            "At ten o'clock."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยานพาหนะ",
+              "any": [
+                "bus",
+                "train",
+                "taxi",
+                "walk",
+                "bike",
+                "car",
+                "boat",
+                "foot",
+                "tuk tuk",
+                "metro"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "วิธีเดินทาง",
+              "any": [
+                "by",
+                "take",
+                "will",
+                "we'll",
+                "i'll",
+                "going to",
+                "walk",
+                "ride"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'll go by bus.",
+            "We will take a taxi."
+          ],
+          "sampleAnswer": "We'll take the train because it's fast."
+        },
+        {
+          "id": "rain",
+          "npcLine": "Oh no, the forecast says it will rain on Saturday. What can you do?",
+          "npcLineTh": "แย่จัง พยากรณ์บอกว่าวันเสาร์ฝนจะตก จะทำยังไงดี",
+          "hintTh": "เสนอทางเลือก: We could ... instead.",
+          "choices": [
+            "We could go to the museum instead.",
+            "I don't like rain.",
+            "Rain is water."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เสนอทางเลือก",
+              "any": [
+                "instead",
+                "could",
+                "can",
+                "maybe",
+                "let's",
+                "how about",
+                "what about"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "แผนใหม่",
+              "any": [
+                "museum",
+                "sunday",
+                "indoor",
+                "inside",
+                "cafe",
+                "umbrella",
+                "change",
+                "move",
+                "another day",
+                "mall",
+                "cinema"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Maybe we can go on Sunday.",
+            "How about the cinema instead?"
+          ],
+          "sampleAnswer": "We could go to the museum instead."
+        }
+      ],
+      "closingLine": "Good thinking! Have a great weekend.",
+      "closingLineTh": "คิดได้ดีมาก ขอให้สนุกกับวันหยุดนะ"
     }
   ]
 }

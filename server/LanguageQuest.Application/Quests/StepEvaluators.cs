@@ -24,6 +24,7 @@ public static class StepEvaluators
         new FreeTextEvaluator("Writing"),
         new MatchEvaluator(),
         new ArrangeEvaluator(),
+        new RolePlayEvaluator(),
     }.ToDictionary(e => e.StepType, StringComparer.Ordinal);
 
     public static IReadOnlyCollection<string> SupportedTypes => ByType.Keys;
@@ -76,7 +77,7 @@ internal sealed class ChoiceEvaluator(string stepType) : IStepEvaluator
 /// very close to an accepted answer (word overlap ≥ <see cref="SimilarityPass"/>). Dimensions per concept tag.
 /// Pronunciation is never scored here: this is text.
 /// </summary>
-internal sealed class FreeTextEvaluator(string stepType) : IStepEvaluator
+public sealed class FreeTextEvaluator(string stepType) : IStepEvaluator
 {
     public const double SimilarityPass = 0.8;
 
@@ -141,6 +142,18 @@ internal sealed class FreeTextEvaluator(string stepType) : IStepEvaluator
         content.RequiredConcepts is { Count: > 0 } concepts
             ? concepts
             : [.. (content.ExpectedPhrases ?? []).Select(p => new QuestStepContent.Concept(p, [p]))];
+}
+
+/// <summary>
+/// RolePlay (M2.5): scored turn by turn in the conversation API; the step itself is submitted with the finished
+/// conversation and summarized by the quest service (<see cref="Ai.RolePlayRules.Summarize"/>).
+/// </summary>
+internal sealed class RolePlayEvaluator : IStepEvaluator
+{
+    public string StepType => "RolePlay";
+
+    public (StepEvaluation?, string?) Evaluate(QuestStepContent content, SubmitStepRequest request, string shuffleSeed) =>
+        (null, "conversationId of a finished conversation is required (POST /api/v1/ai/conversations).");
 }
 
 /// <summary>MatchVocabulary: every left item matched with its meaning ("leftId:rightId").</summary>

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 26,
   "questCode": "A1-CITY-004",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -204,6 +204,133 @@
       ],
       "sampleAnswer": "I'd like a chicken sandwich and an orange juice, please.",
       "hintTh": "I'd like + อาหาร + and + เครื่องดื่ม, please."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Lucas: choose a reply or type your own.",
+      "npcCode": "GUIDE_LUCAS",
+      "scenario": "Lucas, the town guide, meets you at the station on your first day.",
+      "goalTh": "ทักทาย แนะนำตัว และบอกว่าอยากไปดูที่ไหนก่อน",
+      "turns": [
+        {
+          "id": "hello",
+          "npcLine": "Hi! Welcome to town. What's your name?",
+          "npcLineTh": "สวัสดี ยินดีต้อนรับสู่เมือง คุณชื่ออะไร",
+          "hintTh": "ทักทาย + บอกชื่อ: Hi, my name is ...",
+          "choices": [
+            "Hi, my name is Oum. Nice to meet you.",
+            "I am fine, thank you.",
+            "Hello."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ทักทาย",
+              "any": [
+                "hi",
+                "hello",
+                "good morning",
+                "good afternoon",
+                "nice to meet you"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "บอกชื่อ",
+              "any": [
+                "my name is",
+                "i am",
+                "i'm",
+                "call me"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Hello, I'm Ken.",
+            "Good morning, my name is Mai."
+          ],
+          "sampleAnswer": "Hi, my name is Oum. Nice to meet you."
+        },
+        {
+          "id": "from",
+          "npcLine": "Nice to meet you! Where are you from?",
+          "npcLineTh": "ยินดีที่ได้รู้จัก คุณมาจากไหน",
+          "hintTh": "ใช้ I'm from + ประเทศ/เมือง",
+          "choices": [
+            "I'm from Thailand.",
+            "I'm fine.",
+            "Yes, I am."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกที่มา",
+              "any": [
+                "i'm from",
+                "i am from",
+                "i come from"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I am from Chiang Mai.",
+            "I come from Bangkok."
+          ],
+          "sampleAnswer": "I'm from Thailand."
+        },
+        {
+          "id": "first",
+          "npcLine": "What would you like to see first?",
+          "npcLineTh": "อยากไปดูที่ไหนก่อน",
+          "hintTh": "ใช้ I'd like to see ... + สถานที่",
+          "choices": [
+            "I'd like to see the market, please.",
+            "I like coffee.",
+            "The bus is late."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกความต้องการ",
+              "any": [
+                "i'd like",
+                "i would like",
+                "i want",
+                "can we",
+                "let's",
+                "i'd love"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สถานที่",
+              "any": [
+                "market",
+                "park",
+                "museum",
+                "beach",
+                "temple",
+                "cafe",
+                "coffee shop",
+                "shop",
+                "restaurant",
+                "river",
+                "station",
+                "old town"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I want to see the old town.",
+            "Can we go to the park?"
+          ],
+          "sampleAnswer": "I'd like to see the market, please."
+        }
+      ],
+      "closingLine": "Great choice! Let's go there together.",
+      "closingLineTh": "เลือกได้ดีมาก ไปด้วยกันเลย"
     }
   ]
 }

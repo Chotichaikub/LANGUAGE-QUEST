@@ -93,6 +93,7 @@ public static class DependencyInjection
         services.AddSingleton<AiProviders>();
         services.AddSingleton<IAiStatusProvider>(sp => sp.GetRequiredService<AiProviders>());
         services.AddScoped<INpcChatService, NpcChatService>();
+        services.AddScoped<IRolePlayService, RolePlayService>(); // MVP2 M2.5
         services.AddScoped<ISpeechService, SpeechService>();
 
         // Achievements & dashboard (Phase 8).

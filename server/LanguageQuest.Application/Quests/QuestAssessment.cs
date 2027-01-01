@@ -67,6 +67,7 @@ public static class QuestAssessment
         {
             "Speaking" or "Writing" => content.SampleAnswer,
             "ArrangeSentence" => content.Sentence,
+            "RolePlay" => content.Turns is { Count: > 0 } turns ? string.Join(" / ", turns.Select(t => t.SampleAnswer)) : null,
             "MultipleChoice" or "Listening" => content.Options?.FirstOrDefault(o => o.Id == content.CorrectOptionId)?.Text,
             "MatchVocabulary" => content.Pairs is { Count: > 0 } pairs ? string.Join(" · ", pairs.Select(p => p.Left + " = " + p.Right)) : null,
             _ => null,

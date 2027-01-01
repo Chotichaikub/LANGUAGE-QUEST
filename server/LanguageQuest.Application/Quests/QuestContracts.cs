@@ -37,6 +37,9 @@ public sealed record QuestStepDto(
 
     /// <summary>ArrangeSentence: shuffled word tiles.</summary>
     public IReadOnlyList<ChoiceOptionDto> Tiles { get; init; } = [];
+
+    /// <summary>RolePlay (M2.5): number of NPC lines to answer. Prompt = scenario, HintTh = goal.</summary>
+    public int TurnCount { get; init; }
 }
 
 public sealed record VocabularyWordDto(string Word, string MeaningTh, string? Example);
@@ -91,7 +94,8 @@ public sealed record QuestScenarioDto(string? Location, string? NpcRole, string?
 /// <param name="Text">Speaking (text fallback) / Writing: what the player typed or said.</param>
 /// <param name="Matches">MatchVocabulary: "leftId:rightId" pairs.</param>
 /// <param name="Order">ArrangeSentence: tile ids in the chosen order.</param>
-public sealed record SubmitStepRequest(bool? Completed, string? OptionId, string? Text, IReadOnlyList<string>? Matches = null, IReadOnlyList<string>? Order = null);
+/// <param name="ConversationId">RolePlay (M2.5): the finished conversation from POST /ai/conversations.</param>
+public sealed record SubmitStepRequest(bool? Completed, string? OptionId, string? Text, IReadOnlyList<string>? Matches = null, IReadOnlyList<string>? Order = null, string? ConversationId = null);
 
 /// <param name="AlreadyPassed">The step had been passed before (retried request); nothing changed.</param>
 /// <param name="SampleAnswer">Model answer, shown after a Speaking step is passed.</param>

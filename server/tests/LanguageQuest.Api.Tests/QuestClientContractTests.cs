@@ -165,6 +165,42 @@ public sealed class QuestClientContractTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task Role_play_can_be_played_with_client_dtos_and_unity_style_bodies()
+    {
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            await QuestPlayer.ReachRolePlayAsync(client, "A1-HOME-002", Ct);
+            var quest = await Read<QuestDetailData>(await client.GetAsync("/api/v1/quests/A1-HOME-002", Ct));
+            var step = QuestFlow.Step(quest, quest.currentStepOrder);
+            Assert.Equal((QuestFlow.RolePlay, 3), (step.stepType, step.turnCount));
+            Assert.True(QuestFlow.IsSupported(step));
+
+            // JsonUtility writes "" for the unused stepKey: the current step is used.
+            var turn = await Read<ConversationTurnData>(await client.PostAsync("/api/v1/ai/conversations",
+                JsonUtilityBody(new StartConversationData { questCode = quest.questCode, stepKey = step.stepKey }), Ct));
+            Assert.Equal(("start", "guided", 1, 3), (turn.outcome, turn.mode, turn.turn, turn.turnCount));
+            var buttons = RolePlayFlow.ChoiceTexts(turn);
+            Assert.Equal(4, buttons.Length); // 3 replies + type my own
+            Assert.Equal(RolePlayFlow.TypeOwn, buttons[^1]);
+            Assert.Contains("เลือกคำตอบหรือพิมพ์เอง", RolePlayFlow.HelpText(turn), StringComparison.Ordinal);
+
+            var path = "/api/v1/ai/conversations/" + turn.conversationId + "/messages";
+            var wrong = await Read<ConversationTurnData>(await client.PostAsync(path, JsonUtilityBody(new ConversationMessageData { text = "Yes, I am.", clientMessageId = "c-1" }), Ct));
+            Assert.True(RolePlayFlow.ShowFeedback(wrong));
+            Assert.Equal("ยังไม่ผ่าน ลองอีกครั้ง", RolePlayFlow.FeedbackTitle(wrong));
+            foreach (var (text, id) in new[] { ("He is my father.", "c-2"), ("I have one brother and one sister.", "c-3"), ("She is a teacher.", "c-4") })
+                turn = await Read<ConversationTurnData>(await client.PostAsync(path, JsonUtilityBody(new ConversationMessageData { text = text, clientMessageId = id }), Ct));
+            Assert.True(turn.ended && turn.passed);
+            Assert.StartsWith("คุยจบแล้ว ผ่านทุกประโยค!", RolePlayFlow.EndText(turn), StringComparison.Ordinal);
+
+            var submit = new SubmitStepData { conversationId = turn.conversationId };
+            var result = await Read<StepResultData>(await client.PostAsync($"/api/v1/quests/A1-HOME-002/steps/{step.stepKey}/submit", JsonUtilityBody(submit), Ct));
+            Assert.True(result.passed && result.canComplete);
+        }
+    }
+
     private static async Task<T> Read<T>(HttpResponseMessage response)
     {
         var text = await response.Content.ReadAsStringAsync(Ct);

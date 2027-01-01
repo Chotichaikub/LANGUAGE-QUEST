@@ -50,6 +50,8 @@ public sealed class LanguageQuestDbContext(DbContextOptions<LanguageQuestDbConte
 
     public DbSet<Domain.Ai.AiUsage> AiUsages => Set<Domain.Ai.AiUsage>();
 
+    public DbSet<Domain.Ai.AiConversation> AiConversations => Set<Domain.Ai.AiConversation>();
+
     public DbSet<QuestPrerequisite> QuestPrerequisites => Set<QuestPrerequisite>();
 
     public DbSet<PlayerQuestStep> PlayerQuestSteps => Set<PlayerQuestStep>();

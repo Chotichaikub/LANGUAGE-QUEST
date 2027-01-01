@@ -100,6 +100,7 @@ public static class LearningRules
         "Writing" => [SkillType.Writing],
         "MatchVocabulary" => [SkillType.Vocabulary],
         "ArrangeSentence" => [SkillType.Grammar, SkillType.Reading],
+        "RolePlay" => [SkillType.Speaking, SkillType.Listening, SkillType.Pragmatics],
         _ => [],
     };
 
