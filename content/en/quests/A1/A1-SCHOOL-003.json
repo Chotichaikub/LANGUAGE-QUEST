@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "questId": 59,
+  "questCode": "A1-SCHOOL-003",
+  "contentVersion": 2,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A1",
+  "zoneCode": "SCHOOL",
+  "locationCode": "SCHOOL_LIBRARY",
+  "questType": "Speaking",
+  "title": "At the Library",
+  "description": "Ask for a book and borrow it.",
+  "scenario": {
+    "location": "Library",
+    "npcRole": "Librarian",
+    "npcCode": "LIBRARIAN_JUNE",
+    "context": "You want to borrow a book about animals from the school library."
+  },
+  "objectives": [
+    "Ask for a book politely",
+    "Ask how long you can keep it",
+    "Say thank you"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-SCHOOL-002"
+  ],
+  "estimatedMinutes": 6,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 50,
+    "coins": 10
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with June.",
+      "npcCode": "LIBRARIAN_JUNE",
+      "dialogueCode": "DLG-A1-SCHOOL-003-LIBRARY"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn library words.",
+      "words": [
+        {
+          "word": "borrow",
+          "meaningTh": "ยืม",
+          "example": "Can I borrow this book?"
+        },
+        {
+          "word": "return",
+          "meaningTh": "คืน",
+          "example": "Please return it on Friday."
+        },
+        {
+          "word": "library card",
+          "meaningTh": "บัตรห้องสมุด",
+          "example": "Here is my library card."
+        },
+        {
+          "word": "shelf",
+          "meaningTh": "ชั้นวาง",
+          "example": "The book is on the shelf."
+        },
+        {
+          "word": "quiet",
+          "meaningTh": "เงียบ",
+          "example": "Please be quiet in the library."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "borrow",
+          "right": "ยืม"
+        },
+        {
+          "id": "p2",
+          "left": "return",
+          "right": "คืน"
+        },
+        {
+          "id": "p3",
+          "left": "library card",
+          "right": "บัตรห้องสมุด"
+        },
+        {
+          "id": "p4",
+          "left": "shelf",
+          "right": "ชั้นวาง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-june",
+      "type": "ListenAndSelect",
+      "instruction": "Read what June says (audio comes later) and answer.",
+      "stimulusKey": "audio/a1/school-003-june",
+      "transcript": "You can keep the book for two weeks. Please return it before the 20th.",
+      "question": "When must you return the book?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Next Monday"
+        },
+        {
+          "id": "b",
+          "text": "In two weeks"
+        },
+        {
+          "id": "c",
+          "text": "Tomorrow"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า return"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Can I borrow this book, please?",
+      "hintTh": "รูปประโยค: Can I + borrow + this book + please?"
+    },
+    {
+      "order": 6,
+      "id": "ask-book",
+      "type": "SpeakResponse",
+      "instruction": "Ask the librarian for a book (say it or type it).",
+      "prompt": "You want a book about space.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอ/หา",
+          "any": [
+            "i'm looking for",
+            "i am looking for",
+            "can i borrow",
+            "do you have",
+            "i want",
+            "i'd like"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "หัวข้อ",
+          "any": [
+            "space",
+            "planets",
+            "stars",
+            "moon"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "Do you have a book about space?",
+        "I'm looking for a book about planets."
+      ],
+      "sampleAnswer": "Excuse me, I'm looking for a book about space.",
+      "hintTh": "ขอ/หา + book about + หัวข้อ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with June: choose a reply or type your own.",
+      "npcCode": "LIBRARIAN_JUNE",
+      "scenario": "You come back to the library a week later.",
+      "goalTh": "คืนหนังสือและขอยืมเล่มใหม่",
+      "turns": [
+        {
+          "id": "return",
+          "npcLine": "Hi again! How can I help?",
+          "npcLineTh": "สวัสดีอีกครั้ง ให้ช่วยอะไรจ๊ะ",
+          "hintTh": "บอกว่ามาคืน: I'd like to return this book.",
+          "choices": [
+            "I'd like to return this book, please.",
+            "I like books.",
+            "I'm seven."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "คืนหนังสือ",
+              "any": [
+                "return",
+                "give back",
+                "bring back"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I want to give back this book."
+          ],
+          "sampleAnswer": "I'd like to return this book, please."
+        },
+        {
+          "id": "another",
+          "npcLine": "Thank you! Would you like another one?",
+          "npcLineTh": "ขอบคุณจ้ะ อยากยืมเล่มอื่นไหม",
+          "hintTh": "ขอเล่มใหม่: Yes, can I borrow a book about ...?",
+          "choices": [
+            "Yes, can I borrow a book about dinosaurs?",
+            "No, I'm a dinosaur.",
+            "Thank you for the weather."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอยืม",
+              "any": [
+                "can i borrow",
+                "could i borrow",
+                "i'd like",
+                "do you have",
+                "can i have"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "หนังสือ/หัวข้อ",
+              "any": [
+                "book",
+                "books",
+                "about"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Yes, please. Do you have books about sports?"
+          ],
+          "sampleAnswer": "Yes, can I borrow a book about dinosaurs?"
+        }
+      ],
+      "closingLine": "Here you are. See you soon!",
+      "closingLineTh": "นี่จ้ะ แล้วเจอกันใหม่"
+    }
+  ]
+}

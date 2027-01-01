@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 29,
   "questCode": "B1-TRAVEL-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -201,6 +201,86 @@
       ],
       "sampleAnswer": "My train to the airport was cancelled, so I missed my flight to Paris. Could you rebook me on the next flight, please?",
       "hintTh": "เล่าเหตุด้วย past simple + so + ขอ rebook อย่างสุภาพ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Noah: choose a reply or type your own.",
+      "npcCode": "AIRLINE_NOAH",
+      "scenario": "At the gate, Noah tells you the new flight is delayed too.",
+      "goalTh": "ขอข้อมูลและสิทธิ์ที่ควรได้อย่างสุภาพ",
+      "turns": [
+        {
+          "id": "info",
+          "npcLine": "I'm afraid the 6 p.m. flight is delayed by two hours.",
+          "npcLineTh": "เกรงว่าเที่ยวบินหกโมงเย็นจะดีเลย์สองชั่วโมง",
+          "hintTh": "ถามรายละเอียด: Do you know why? / When will we board?",
+          "choices": [
+            "Oh no. Do you know when we will board?",
+            "I'm six.",
+            "Delays are long words."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามข้อมูล",
+              "any": [
+                "do you know",
+                "when",
+                "why",
+                "what time",
+                "how long"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "Could you tell me why it's delayed?"
+          ],
+          "sampleAnswer": "Oh no. Do you know when we will board?"
+        },
+        {
+          "id": "rights",
+          "npcLine": "Around 8 p.m., sorry.",
+          "npcLineTh": "ประมาณสองทุ่มครับ ขออภัย",
+          "hintTh": "ขอสิทธิ์อย่างสุภาพ: Could I get a meal voucher?",
+          "choices": [
+            "I understand. Could I get a meal voucher while I wait?",
+            "Give me money now.",
+            "I'm not hungry yesterday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "could i",
+                "can i",
+                "would it be possible",
+                "is it possible"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สิ่งที่ขอ",
+              "any": [
+                "voucher",
+                "meal",
+                "lounge",
+                "food",
+                "drink",
+                "compensation"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Is it possible to use the lounge?"
+          ],
+          "sampleAnswer": "I understand. Could I get a meal voucher while I wait?"
+        }
+      ],
+      "closingLine": "Of course. Here's a voucher. Sorry again.",
+      "closingLineTh": "ได้ครับ นี่คูปอง ขออภัยอีกครั้ง"
     }
   ]
 }

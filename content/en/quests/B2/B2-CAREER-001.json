@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 45,
   "questCode": "B2-CAREER-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -197,6 +197,101 @@
       ],
       "sampleAnswer": "Last year our team kept missing deadlines. I suggested short daily check-ins and organised a shared task board. As a result, we delivered the next three projects on time.",
       "hintTh": "รูปประโยค: Situation → I + action (past) → As a result, ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Owen: choose a reply or type your own.",
+      "npcCode": "INTERVIEWER_OWEN",
+      "scenario": "Owen asks one more behavioural question.",
+      "goalTh": "ตอบแบบ STAR สั้น ๆ",
+      "turns": [
+        {
+          "id": "situation",
+          "npcLine": "Tell me about a time you worked with a difficult teammate.",
+          "npcLineTh": "เล่าถึงตอนที่ทำงานกับเพื่อนร่วมทีมที่ยาก",
+          "hintTh": "รูปประโยค: Situation: Last year, ...",
+          "choices": [
+            "Last year, a teammate kept missing our deadlines on a group project.",
+            "Teammates are people.",
+            "I never work with people."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สถานการณ์",
+              "any": [
+                "last year",
+                "once",
+                "in my",
+                "during",
+                "when i"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ปัญหา",
+              "any": [
+                "missed",
+                "missing",
+                "late",
+                "conflict",
+                "disagreed",
+                "difficult",
+                "didn't"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Once, during an internship, a colleague disagreed with every idea."
+          ],
+          "sampleAnswer": "Last year, a teammate kept missing our deadlines on a group project."
+        },
+        {
+          "id": "result",
+          "npcLine": "What did you do, and what was the result?",
+          "npcLineTh": "แล้วคุณทำอะไร ผลเป็นอย่างไร",
+          "hintTh": "รูปประโยค: Action + Result: I ..., so/as a result ...",
+          "choices": [
+            "I spoke to him privately and we agreed on a plan. As a result, we finished on time.",
+            "Nothing happened.",
+            "I will speak to him."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "การกระทำของฉัน",
+              "any": [
+                "i spoke",
+                "i talked",
+                "i suggested",
+                "i asked",
+                "i organised",
+                "i set up",
+                "i met"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ผลลัพธ์",
+              "any": [
+                "as a result",
+                "in the end",
+                "so we",
+                "finished",
+                "result"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I suggested weekly check-ins, and in the end the project was a success."
+          ],
+          "sampleAnswer": "I spoke to him privately and we agreed on a plan. As a result, we finished on time."
+        }
+      ],
+      "closingLine": "A clear STAR answer. Thank you.",
+      "closingLineTh": "ตอบแบบ STAR ได้ชัดเจน ขอบคุณ"
     }
   ]
 }

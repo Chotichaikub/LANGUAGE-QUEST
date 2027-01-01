@@ -52,8 +52,8 @@ public sealed class SqlServerMigrationTests
 
             // Phase 2 seed data arrives with the migrations.
             Assert.Equal(3, await db.Languages.CountAsync(ct));
-            Assert.Equal(7, await db.Zones.CountAsync(ct)); // M2.2: TRAVEL, M2.4: CAREER, BUSINESS
-            Assert.Equal(15, await db.Locations.CountAsync(ct)); // M2.2: restaurant, airport, hotel, tour desk; M2.4: career + business offices
+            Assert.Equal(8, await db.Zones.CountAsync(ct)); // M2.2: TRAVEL, M2.4: CAREER, BUSINESS, world: COMMUNITY
+            Assert.Equal(19, await db.Locations.CountAsync(ct)); // world: library, clinic, bank, post office // M2.2: restaurant, airport, hotel, tour desk; M2.4: career + business offices
             Assert.Equal(10, await db.Quests.CountAsync(ct)); // MVP1 rows from InitialCreate (QuestEngineV2 keeps them)
 
             // MVP2 M2.1: content/ is imported on top: codes renamed via legacyCode, steps and prerequisites synced.
@@ -61,26 +61,26 @@ public sealed class SqlServerMigrationTests
             var root = ContentImporter.DefaultPath(AppContext.BaseDirectory);
             var first = await importer.ImportAsync(root, ct);
             Assert.True(first.Succeeded, string.Join("; ", first.Errors));
-            Assert.Equal((58, 48), (first.Files, first.Created)); // 10 MVP1 rows updated in place, 48 new
-            Assert.Equal(58, await db.Quests.CountAsync(ct));
+            Assert.Equal((62, 52), (first.Files, first.Created)); // 10 MVP1 rows updated in place, 52 new
+            Assert.Equal(62, await db.Quests.CountAsync(ct));
             Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
             Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
-            Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
-            Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
-            Assert.Equal(76, await db.QuestPrerequisites.CountAsync(ct));
-            Assert.Equal(33, await db.Npcs.CountAsync(ct));
-            Assert.Equal(57, await db.Dialogues.CountAsync(ct));
+            Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct)); // + the closing role-play
+            Assert.Equal(6, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
+            Assert.Equal(80, await db.QuestPrerequisites.CountAsync(ct));
+            Assert.Equal(37, await db.Npcs.CountAsync(ct));
+            Assert.Equal(61, await db.Dialogues.CountAsync(ct));
             Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100);
             var again = await importer.ImportAsync(root, ct);
-            Assert.Equal((0, 0, 58), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
+            Assert.Equal((0, 0, 62), (again.Created, again.Updated, again.Unchanged)); // idempotent by content hash
             var m21Indexes = await db.Database
                 .SqlQueryRaw<int>("SELECT COUNT(*) AS [Value] FROM sys.indexes WHERE is_unique = 1 AND name IN ('IX_Quests_LegacyCode', 'IX_QuestSteps_QuestId_StepKey', 'IX_PlayerQuestSteps_PlayerQuestId_StepOrder')")
                 .SingleAsync(ct);
             Assert.Equal(3, m21Indexes);
 
             // Phase 4: NPCs and guided dialogues (ISJSON check passed on insert).
-            Assert.Equal(33, await db.Npcs.CountAsync(ct)); // 2 seeded + 31 from content
-            Assert.Equal(57, await db.Dialogues.CountAsync(ct)); // 2 seeded + 55 from content
+            Assert.Equal(37, await db.Npcs.CountAsync(ct)); // 2 seeded + 35 from content
+            Assert.Equal(61, await db.Dialogues.CountAsync(ct)); // 2 seeded + 59 from content
 
             // Phase 6: vocabulary bank.
             Assert.True(await db.VocabularyEntries.CountAsync(ct) > 100); // 12 seeded + words of quest vocabulary steps
@@ -202,6 +202,18 @@ public sealed class SqlServerMigrationTests
                 Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 3, new SubmitStepRequest(null, "b", null), ct)).Value!.Passed);
                 Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 4,
                     new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"), ct)).Value!.Passed);
+
+                // Step 5: the closing role-play with Mia (rubric only, no AI provider needed).
+                var rolePlay = scope.ServiceProvider.GetRequiredService<LanguageQuest.Application.Ai.IRolePlayService>();
+                var started = await rolePlay.StartAsync(userId, new LanguageQuest.Application.Ai.StartConversationRequest("A1-CITY-001", null), ct);
+                Assert.True(started.IsSuccess, started.Error?.Code);
+                foreach (var line in new[] { "Can I have a latte, please?", "Large, please." })
+                {
+                    var sent = await rolePlay.SendAsync(userId, started.Value!.ConversationId, new LanguageQuest.Application.Ai.ConversationMessageRequest(line, null), ct);
+                    Assert.True(sent.IsSuccess, sent.Error?.Code);
+                }
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 5,
+                    new SubmitStepRequest(null, null, null, ConversationId: started.Value!.ConversationId), ct)).Value!.Passed);
             }
 
             // Five "complete" requests at the same time (double click, network retry...): one reward only.

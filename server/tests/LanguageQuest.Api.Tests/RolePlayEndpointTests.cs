@@ -315,6 +315,18 @@ internal static class QuestPlayer
 
     public static IReadOnlyList<string> AllCodes => [.. Content.Value.Keys.Order(StringComparer.Ordinal)];
 
+    /// <summary>Passes the current RolePlay step of <paramref name="quest"/> (legacy codes allowed) with the model answers.</summary>
+    public static async Task PassRolePlayAsync(HttpClient client, string quest, CancellationToken ct)
+    {
+        var detail = (await client.GetFromJsonAsync<QuestDetailDto>($"/api/v1/quests/{quest}", ct))!;
+        var step = ContentStepTypes.Read(Content.Value[detail.QuestCode].Steps[detail.CurrentStepOrder - 1]);
+        Assert.Equal("RolePlay", step.StoredType);
+        var shown = detail.Steps.Single(s => s.StepOrder == step.Order);
+        var answer = await AnswerAsync(client, detail.QuestCode, step, shown, ct);
+        var response = await client.PostAsJsonAsync($"/api/v1/quests/{detail.QuestCode}/steps/{step.Order}/submit", answer, ct);
+        Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync(ct));
+    }
+
     /// <summary>Completes the prerequisites of <paramref name="quest"/> (recursively), starts it and plays up to its RolePlay step.</summary>
     public static async Task ReachRolePlayAsync(HttpClient client, string quest, CancellationToken ct)
     {

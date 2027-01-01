@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 41,
   "questCode": "B2-OFFICE-004",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -193,6 +193,96 @@
       ],
       "sampleAnswer": "Thank you, I appreciate the feedback. From now on, I'll put a short summary at the top and use bullet points for the details.",
       "hintTh": "รูปประโยค: Thanks ... + From now on, I'll ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Grace: choose a reply or type your own.",
+      "npcCode": "MANAGER_GRACE",
+      "scenario": "A month later, Grace reviews your progress.",
+      "goalTh": "รับคำติชมและบอกแผนต่อ",
+      "turns": [
+        {
+          "id": "feedback",
+          "npcLine": "Your reports are on time now, but they're still a bit long.",
+          "npcLineTh": "รายงานตรงเวลาแล้ว แต่ยังยาวไปหน่อย",
+          "hintTh": "รับฟัง: Thanks for the feedback. You're right ...",
+          "choices": [
+            "Thanks for the feedback. You're right, I'll try to keep them shorter.",
+            "That's not fair.",
+            "Reports are paper."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "รับฟัง",
+              "any": [
+                "thanks for",
+                "thank you for",
+                "you're right",
+                "i appreciate",
+                "fair point"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "จะปรับปรุง",
+              "any": [
+                "i'll",
+                "i will",
+                "try to",
+                "shorter",
+                "improve"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I appreciate that. I will make them more concise."
+          ],
+          "sampleAnswer": "Thanks for the feedback. You're right, I'll try to keep them shorter."
+        },
+        {
+          "id": "plan",
+          "npcLine": "How will you do that?",
+          "npcLineTh": "จะทำอย่างไร",
+          "hintTh": "แผนที่เป็นรูปธรรม: I'll start with a summary and ...",
+          "choices": [
+            "I'll start with a one-paragraph summary and move details to an appendix.",
+            "Somehow.",
+            "I'll write less words maybe."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "วิธีที่เป็นรูปธรรม",
+              "any": [
+                "summary",
+                "bullet",
+                "appendix",
+                "template",
+                "one page",
+                "key points"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "จะทำ",
+              "any": [
+                "i'll",
+                "i will",
+                "i'm going to"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm going to use bullet points and a one page template."
+          ],
+          "sampleAnswer": "I'll start with a one-paragraph summary and move details to an appendix."
+        }
+      ],
+      "closingLine": "Great plan. Keep it up!",
+      "closingLineTh": "แผนดีมาก ทำต่อไปนะ"
     }
   ]
 }

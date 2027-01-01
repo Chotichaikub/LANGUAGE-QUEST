@@ -39,6 +39,11 @@ public sealed class WorldLayoutContractTests : IDisposable
             var location = WorldLayout.Location(group.Key!);
             Assert.True(location is not null, "No building for " + group.Key);
             Assert.True(group.Count() <= WorldLayout.NpcCapacity(location!), $"{group.Key}: {group.Count()} NPCs, room for {WorldLayout.NpcCapacity(location!)}");
+            for (int i = 0; i < group.Count(); i++)
+            {
+                WorldLayout.NpcSlot(location!, i, group.Count(), out float x, out float z, out _);
+                Assert.DoesNotContain(WorldLayout.Furniture(location!), p => WorldLayout.Overlaps(x, z, 0.8f, 0.8f, p.X, p.Z, p.Width, p.Depth));
+            }
         }
     }
 }

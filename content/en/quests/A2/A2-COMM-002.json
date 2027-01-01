@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "questId": 61,
+  "questCode": "A2-COMM-002",
+  "contentVersion": 2,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "COMMUNITY",
+  "locationCode": "COMMUNITY_POST_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "At the Post Office",
+  "description": "Send a parcel and choose a delivery option.",
+  "scenario": {
+    "location": "Post Office",
+    "npcRole": "PostalClerk",
+    "npcCode": "POSTAL_ROSA",
+    "context": "You want to send a birthday present to your cousin in another country."
+  },
+  "objectives": [
+    "Say what you want to send and where",
+    "Compare delivery options",
+    "Ask about the price"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Vocabulary",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "A1-CITY-004"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 2,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Rosa.",
+      "npcCode": "POSTAL_ROSA",
+      "dialogueCode": "DLG-A2-COMM-002-POST"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn post office words.",
+      "words": [
+        {
+          "word": "parcel",
+          "meaningTh": "พัสดุ",
+          "example": "I'd like to send a parcel."
+        },
+        {
+          "word": "express",
+          "meaningTh": "ด่วน",
+          "example": "Express takes three days."
+        },
+        {
+          "word": "standard",
+          "meaningTh": "ธรรมดา",
+          "example": "Standard is cheaper."
+        },
+        {
+          "word": "stamp",
+          "meaningTh": "แสตมป์",
+          "example": "I need a stamp for this letter."
+        },
+        {
+          "word": "address",
+          "meaningTh": "ที่อยู่ (ผู้รับ)",
+          "example": "Please write the address clearly."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "parcel",
+          "right": "พัสดุ"
+        },
+        {
+          "id": "p2",
+          "left": "express",
+          "right": "ด่วน"
+        },
+        {
+          "id": "p3",
+          "left": "stamp",
+          "right": "แสตมป์"
+        },
+        {
+          "id": "p4",
+          "left": "address",
+          "right": "ที่อยู่ (ผู้รับ)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-rosa",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Rosa says (audio comes later) and answer.",
+      "stimulusKey": "audio/a2/comm-002-rosa",
+      "transcript": "Standard is cheaper, but it's slower. Express is faster, but it costs twice as much.",
+      "question": "Which option is cheaper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Express"
+        },
+        {
+          "id": "b",
+          "text": "Standard"
+        },
+        {
+          "id": "c",
+          "text": "Both are the same"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า cheaper"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Express is faster but more expensive than standard.",
+      "hintTh": "รูปประโยค: A + is + faster + but more expensive than + B"
+    },
+    {
+      "order": 6,
+      "id": "choose",
+      "type": "SpeakResponse",
+      "instruction": "Choose a delivery option and give a reason (say it or type it).",
+      "prompt": "You are sending a letter. It is not urgent.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ตัวเลือก",
+          "any": [
+            "standard",
+            "express",
+            "normal",
+            "cheapest",
+            "fastest"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "เหตุผล",
+          "any": [
+            "because",
+            "since",
+            "as",
+            "so"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "Standard, please, because it's not urgent.",
+        "I'll take the cheapest one because I'm not in a hurry."
+      ],
+      "sampleAnswer": "I'll take standard, please, because it isn't urgent.",
+      "hintTh": "ตัวเลือก + because + เหตุผล"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Rosa: choose a reply or type your own.",
+      "npcCode": "POSTAL_ROSA",
+      "scenario": "You come back to send a letter to your teacher.",
+      "goalTh": "ขอแสตมป์และถามเวลาถึง",
+      "turns": [
+        {
+          "id": "stamp",
+          "npcLine": "Hello again! What can I do for you?",
+          "npcLineTh": "สวัสดีอีกครั้งค่ะ ให้ช่วยอะไรคะ",
+          "hintTh": "ขอแสตมป์: Can I have a stamp for this letter?",
+          "choices": [
+            "Can I have a stamp for this letter, please?",
+            "I'm a letter.",
+            "The weather is nice."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอ",
+              "any": [
+                "can i have",
+                "could i have",
+                "i'd like",
+                "i need"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "แสตมป์/ส่ง",
+              "any": [
+                "stamp",
+                "send",
+                "post"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like to send this letter, please."
+          ],
+          "sampleAnswer": "Can I have a stamp for this letter, please?"
+        },
+        {
+          "id": "arrive",
+          "npcLine": "Sure, that's one dollar.",
+          "npcLineTh": "ได้ค่ะ หนึ่งดอลลาร์",
+          "hintTh": "ถามเวลาถึง: When will it arrive?",
+          "choices": [
+            "Here you are. When will it arrive?",
+            "One is a number.",
+            "I arrived yesterday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามเวลาถึง",
+              "any": [
+                "when will it arrive",
+                "when will it get there",
+                "how long",
+                "when does it arrive",
+                "how many days"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "How long does it take?"
+          ],
+          "sampleAnswer": "Here you are. When will it arrive?"
+        }
+      ],
+      "closingLine": "In about two days. Have a nice day!",
+      "closingLineTh": "ประมาณสองวันค่ะ ขอให้เป็นวันที่ดี"
+    }
+  ]
+}

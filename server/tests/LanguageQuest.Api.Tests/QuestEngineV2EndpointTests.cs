@@ -33,8 +33,8 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
                 Assert.DoesNotContain(secret, json, StringComparison.OrdinalIgnoreCase);
             }
 
-            Assert.Equal(["meet-sam", "greeting-words", "match-greetings", "arrange-intro", "introduce-yourself"], detail!.Steps.Select(s => s.StepKey));
-            Assert.Equal(["Dialogue", "Vocabulary", "MatchVocabulary", "ArrangeSentence", "Speaking"], detail.Steps.Select(s => s.StepType));
+            Assert.Equal(["meet-sam", "greeting-words", "match-greetings", "arrange-intro", "introduce-yourself", "roleplay"], detail!.Steps.Select(s => s.StepKey));
+            Assert.Equal(["Dialogue", "Vocabulary", "MatchVocabulary", "ArrangeSentence", "Speaking", "RolePlay"], detail.Steps.Select(s => s.StepType));
             Assert.Equal(3, detail.Objectives.Count);
             Assert.Equal("FRIEND_SAM", detail.Scenario!.NpcCode);
             Assert.Equal((5, 70, false), (detail.EstimatedMinutes, detail.PassScore, detail.IsCheckpoint));
@@ -109,13 +109,14 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Contains("บอกว่ามาจากไหน", missing.FeedbackTh, StringComparison.Ordinal);
             var spoken = await Submit(client, Hello, "introduce-yourself", new SubmitStepRequest(null, null, "Hey! I am Ploy and I come from Chiang Mai."));
             Assert.True(spoken.Passed);
-            Assert.True(spoken.CanComplete);
             Assert.Contains(spoken.Dimensions, d => d.Name == "meaning");
 
             // M2.2: the words of the vocabulary step are in the bank now, so they entered the review deck.
             var progress = await client.GetFromJsonAsync<LanguageQuest.Application.Learning.LearningProgressDto>("/api/v1/learning/progress", Ct);
             Assert.Equal(4, progress!.Vocabulary.Learned); // neighbor, nice to meet you, where are you from?, welcome
 
+            Assert.False(spoken.CanComplete); // the role-play comes last now
+            await QuestPlayer.PassRolePlayAsync(client, Hello, Ct);
             var done = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{Hello}/complete");
             Assert.False(done.AlreadyCompleted);
             Assert.Equal(80, done.Score); // 2 mistakes (match, speaking)
@@ -145,19 +146,19 @@ public sealed class QuestEngineV2EndpointTests : IDisposable
             Assert.Equal(["A1", "A2", "B1", "B2", "C1"], path!.Levels.Select(l => l.LevelCode)); // the whole path, even before content exists
             Assert.Equal((0, 10), (path.Levels[4].Completed, path.Levels[4].Total)); // C1 (M2.6)
             var a1 = path.Levels[0];
-            Assert.Equal((0, 13), (a1.Completed, a1.Total));
-            Assert.Equal(["A1-HOME-001", "A1-HOME-002", "A1-HOME-003", "A1-HOME-004", "A1-HOME-005", "A1-SCHOOL-001", "A1-SCHOOL-002",
+            Assert.Equal((0, 14), (a1.Completed, a1.Total));
+            Assert.Equal(["A1-HOME-001", "A1-HOME-002", "A1-HOME-003", "A1-HOME-004", "A1-HOME-005", "A1-SCHOOL-001", "A1-SCHOOL-002", "A1-SCHOOL-003",
                 "A1-CITY-001", "A1-CITY-002", "A1-CITY-003", "A1-CITY-004", "A1-TRAVEL-001", "A1-TRAVEL-002"], a1.Quests.Select(q => q.QuestCode));
             Assert.True(a1.Quests.Single(q => q.QuestCode == "A1-CITY-004").IsCheckpoint); // world order, then zone order
             var hello = a1.Quests.Single(q => q.QuestCode == Hello);
-            Assert.Equal(("Available", true, 5), (hello.Status, hello.Playable, hello.StepCount));
+            Assert.Equal(("Available", true, 6), (hello.Status, hello.Playable, hello.StepCount));
             var routine = a1.Quests.Single(q => q.QuestCode == Routine);
             Assert.Equal("Locked", routine.Status);
             Assert.Equal([Hello], routine.MissingPrerequisites);
             var report = path.Levels.Single(l => l.LevelCode == "B1").Quests.Single(q => q.QuestCode == "B1-OFFICE-001");
-            Assert.Equal((true, 6), (report.Playable, report.StepCount)); // M2.4: the B1 stubs are real quests now
+            Assert.Equal((true, 7), (report.Playable, report.StepCount)); // M2.4: the B1 stubs are real quests now
             Assert.Equal(["A2-TRAVEL-003"], report.MissingPrerequisites);
-            Assert.Equal((0, 12), (path.Levels[1].Completed, path.Levels[1].Total)); // A2 incl. its checkpoint
+            Assert.Equal((0, 14), (path.Levels[1].Completed, path.Levels[1].Total)); // A2 incl. its checkpoint
             Assert.All(path.Levels.Single(l => l.LevelCode == "B1").Quests, q => Assert.Equal("Locked", q.Status));
 
             using var anonymous = _factory.CreateClient();

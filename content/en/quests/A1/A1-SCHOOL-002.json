@@ -3,7 +3,7 @@
   "questId": 4,
   "questCode": "A1-SCHOOL-002",
   "legacyCode": "SCHOOL-002",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -177,6 +177,85 @@
       ],
       "sampleAnswer": "Hi Tom, can you help me with my English homework, please?",
       "hintTh": "ใช้ Can you help me with ..., please?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Tom: choose a reply or type your own.",
+      "npcCode": "CLASSMATE_TOM",
+      "scenario": "After class you need Tom's help again.",
+      "goalTh": "ขอยืมของและขอบคุณ",
+      "turns": [
+        {
+          "id": "borrow",
+          "npcLine": "Hey, what's up?",
+          "npcLineTh": "เฮ้ มีอะไรเหรอ",
+          "hintTh": "ขอยืม: Can I borrow your ...?",
+          "choices": [
+            "Can I borrow your eraser, please?",
+            "I'm fourteen.",
+            "Yes, it's sunny."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอยืม",
+              "any": [
+                "can i borrow",
+                "could i borrow",
+                "can i use",
+                "could i use"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สิ่งของ",
+              "any": [
+                "eraser",
+                "pen",
+                "pencil",
+                "ruler",
+                "book",
+                "notebook",
+                "paper",
+                "calculator"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Could I use your ruler?"
+          ],
+          "sampleAnswer": "Can I borrow your eraser, please?"
+        },
+        {
+          "id": "thanks",
+          "npcLine": "Sure, here you are.",
+          "npcLineTh": "ได้ นี่จ้ะ",
+          "hintTh": "ขอบคุณ: Thanks a lot!",
+          "choices": [
+            "Thanks a lot, Tom!",
+            "Here you are.",
+            "What time is it?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอบคุณ",
+              "any": [
+                "thanks",
+                "thank you"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Thank you so much!"
+          ],
+          "sampleAnswer": "Thanks a lot, Tom!"
+        }
+      ],
+      "closingLine": "No problem. See you tomorrow!",
+      "closingLineTh": "ไม่เป็นไร แล้วเจอกันพรุ่งนี้"
     }
   ]
 }

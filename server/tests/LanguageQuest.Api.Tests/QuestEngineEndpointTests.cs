@@ -39,7 +39,7 @@ public sealed class QuestEngineEndpointTests : IDisposable
             Assert.DoesNotContain("sampleAnswer", json, StringComparison.OrdinalIgnoreCase);
             Assert.Equal("Available", detail!.Status);
             Assert.Equal(0, detail.CurrentStepOrder);
-            Assert.Equal(new[] { "Dialogue", "Vocabulary", "MultipleChoice", "Speaking" }, detail.Steps.Select(s => s.StepType));
+            Assert.Equal(new[] { "Dialogue", "Vocabulary", "MultipleChoice", "Speaking", "RolePlay" }, detail.Steps.Select(s => s.StepType));
             Assert.Equal("DLG-CITY-001-ORDER", detail.Steps[0].DialogueCode);
             Assert.Equal(5, detail.Steps[1].Words.Count);
             Assert.Equal(3, detail.Steps[2].Options.Count);
@@ -90,8 +90,9 @@ public sealed class QuestEngineEndpointTests : IDisposable
 
             var spoken = await Submit(client, 4, new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"));
             Assert.True(spoken.Passed);
-            Assert.True(spoken.CanComplete);
+            Assert.False(spoken.CanComplete); // the closing role-play is still to do
             Assert.Equal("Can I have a large coffee to go, please?", spoken.SampleAnswer);
+            await QuestPlayer.PassRolePlayAsync(client, OrderCoffee, Ct);
 
             var done = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{OrderCoffee}/complete");
             Assert.False(done.AlreadyCompleted);

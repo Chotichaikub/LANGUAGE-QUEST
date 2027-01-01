@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 20,
   "questCode": "A2-CITY-003",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -193,6 +193,88 @@
       ],
       "sampleAnswer": "Excuse me, I bought this phone case yesterday but it's broken. Could I exchange it, please?",
       "hintTh": "บอกปัญหา (It's broken / It doesn't work) แล้วขอ refund หรือ exchange อย่างสุภาพ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Max: choose a reply or type your own.",
+      "npcCode": "SERVICE_MAX",
+      "scenario": "Max checks your headphones at the service desk.",
+      "goalTh": "อธิบายปัญหาและขอทางแก้",
+      "turns": [
+        {
+          "id": "problem",
+          "npcLine": "What's the problem with them?",
+          "npcLineTh": "มีปัญหาอะไรครับ",
+          "hintTh": "อธิบาย: The left side doesn't work.",
+          "choices": [
+            "The left side doesn't work and the sound is very quiet.",
+            "They are black.",
+            "I bought them."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "อธิบายปัญหา",
+              "any": [
+                "doesn't work",
+                "does not work",
+                "broken",
+                "no sound",
+                "quiet",
+                "stopped working"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "They stopped working yesterday."
+          ],
+          "sampleAnswer": "The left side doesn't work and the sound is very quiet."
+        },
+        {
+          "id": "solution",
+          "npcLine": "I'm sorry about that. What would you like us to do?",
+          "npcLineTh": "ขออภัยครับ อยากให้เราทำอะไร",
+          "hintTh": "ขอเปลี่ยนหรือคืนเงิน: Can I exchange them, please?",
+          "choices": [
+            "Can I exchange them for a new pair, please?",
+            "I like music.",
+            "What is your name?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอทางแก้",
+              "any": [
+                "exchange",
+                "refund",
+                "new pair",
+                "repair",
+                "fix",
+                "replace",
+                "money back"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "สุภาพ",
+              "any": [
+                "can i",
+                "could i",
+                "please",
+                "i'd like"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like a refund, please."
+          ],
+          "sampleAnswer": "Can I exchange them for a new pair, please?"
+        }
+      ],
+      "closingLine": "No problem. Here's a new pair.",
+      "closingLineTh": "ได้ครับ นี่คู่ใหม่ครับ"
     }
   ]
 }

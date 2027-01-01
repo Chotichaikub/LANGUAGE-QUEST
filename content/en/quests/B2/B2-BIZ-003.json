@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 44,
   "questCode": "B2-BIZ-003",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -203,6 +203,97 @@
       ],
       "sampleAnswer": "Dear Fiona,\nI'm very sorry again about the late and damaged delivery. As agreed, we will send 60 replacements by express tomorrow at no cost, and I'll personally check your next order.\nBest regards,\nOum",
       "hintTh": "ขอโทษ + ยืนยันทางแก้ + ขั้นต่อไป + ปิดท้าย"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Fiona: choose a reply or type your own.",
+      "npcCode": "CUSTOMER_FIONA",
+      "scenario": "Fiona calls after the replacements arrive.",
+      "goalTh": "ตรวจสอบความพึงพอใจและป้องกันปัญหาซ้ำ",
+      "turns": [
+        {
+          "id": "check",
+          "npcLine": "The replacements arrived this morning.",
+          "npcLineTh": "ของทดแทนมาถึงเมื่อเช้า",
+          "hintTh": "เช็กความพึงพอใจ: I'm glad. Is everything in good condition?",
+          "choices": [
+            "I'm glad to hear that. Is everything in good condition?",
+            "Good, bye.",
+            "Replacements are new things."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับเชิงบวก",
+              "any": [
+                "glad",
+                "great to hear",
+                "happy to hear",
+                "good to hear"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ตรวจสอบ",
+              "any": [
+                "good condition",
+                "everything okay",
+                "everything ok",
+                "all right",
+                "any problems",
+                "satisfied"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Great to hear. Are you satisfied with everything?"
+          ],
+          "sampleAnswer": "I'm glad to hear that. Is everything in good condition?"
+        },
+        {
+          "id": "prevent",
+          "npcLine": "Yes. But how do I know it won't happen again?",
+          "npcLineTh": "ใช่ แต่จะรู้ได้ยังไงว่าจะไม่เกิดอีก",
+          "hintTh": "บอกมาตรการ: We've changed ..., and I'll personally ...",
+          "choices": [
+            "We've changed our packaging, and I'll personally check your next order.",
+            "It won't. Trust me.",
+            "Maybe it will."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "มาตรการ (present perfect)",
+              "any": [
+                "we've",
+                "we have",
+                "changed",
+                "improved",
+                "added"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ความรับผิดชอบ",
+              "any": [
+                "personally",
+                "i'll check",
+                "i will check",
+                "i'll make sure",
+                "next order"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "We have improved our checks, and I will personally track your next delivery."
+          ],
+          "sampleAnswer": "We've changed our packaging, and I'll personally check your next order."
+        }
+      ],
+      "closingLine": "That's reassuring. Thank you.",
+      "closingLineTh": "ฟังแล้วสบายใจ ขอบคุณ"
     }
   ]
 }

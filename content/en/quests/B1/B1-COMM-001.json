@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "questId": 62,
+  "questCode": "B1-COMM-001",
+  "contentVersion": 2,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "B1",
+  "zoneCode": "COMMUNITY",
+  "locationCode": "COMMUNITY_BANK",
+  "questType": "ProblemSolving",
+  "title": "Open a Bank Account",
+  "description": "Open an account: explain what you need and understand the conditions.",
+  "scenario": {
+    "location": "Bank",
+    "npcRole": "BankClerk",
+    "npcCode": "BANKER_OMAR",
+    "context": "You start a part-time job and need a bank account for your salary."
+  },
+  "objectives": [
+    "Explain what you need and why",
+    "Understand fees and conditions",
+    "Ask clarifying questions"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Reading",
+    "Pragmatics"
+  ],
+  "prerequisites": [
+    "A2-TRAVEL-003"
+  ],
+  "estimatedMinutes": 9,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 120,
+    "coins": 25
+  },
+  "sortOrder": 3,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Omar.",
+      "npcCode": "BANKER_OMAR",
+      "dialogueCode": "DLG-B1-COMM-001-BANK"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn banking words.",
+      "words": [
+        {
+          "word": "account",
+          "meaningTh": "บัญชี (ธนาคาร)",
+          "example": "I'd like to open an account."
+        },
+        {
+          "word": "fee",
+          "meaningTh": "ค่าธรรมเนียม",
+          "example": "Is there a monthly fee?"
+        },
+        {
+          "word": "transfer",
+          "meaningTh": "โอนเงิน",
+          "example": "Transfers are free."
+        },
+        {
+          "word": "salary",
+          "meaningTh": "เงินเดือน",
+          "example": "My salary goes into this account."
+        },
+        {
+          "word": "withdraw",
+          "meaningTh": "ถอนเงิน",
+          "example": "You can withdraw cash at any ATM."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "account",
+          "right": "บัญชี (ธนาคาร)"
+        },
+        {
+          "id": "p2",
+          "left": "fee",
+          "right": "ค่าธรรมเนียม"
+        },
+        {
+          "id": "p3",
+          "left": "transfer",
+          "right": "โอนเงิน"
+        },
+        {
+          "id": "p4",
+          "left": "withdraw",
+          "right": "ถอนเงิน"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-terms",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the account terms and answer.",
+      "question": "Basic account: \"No monthly fee. Free withdrawals at our ATMs. Other banks' ATMs: 1 dollar per withdrawal. Transfers abroad: 5 dollars.\" What costs money with the basic account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Using our ATMs"
+        },
+        {
+          "id": "b",
+          "text": "Using other banks' ATMs"
+        },
+        {
+          "id": "c",
+          "text": "Having the account"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "หาคำว่า dollar"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "Is there a fee for using other banks' ATMs?",
+      "hintTh": "รูปประโยค: Is there + a fee + for + -ing ...?"
+    },
+    {
+      "order": 6,
+      "id": "choose-account",
+      "type": "SpeakResponse",
+      "instruction": "Choose an account and explain why (say it or type it).",
+      "prompt": "You often send money to your family abroad.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "เลือก",
+          "any": [
+            "i'll take",
+            "i'd like",
+            "i'll choose",
+            "i prefer",
+            "i'd prefer",
+            "i think",
+            "plus",
+            "basic"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "เหตุผล",
+          "any": [
+            "because",
+            "since",
+            "as",
+            "so"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "เชื่อมกับความต้องการ",
+          "any": [
+            "abroad",
+            "family",
+            "transfer",
+            "send money",
+            "transfers"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I'll take the plus account because I often send money to my family abroad.",
+        "I prefer the plus one, since transfers abroad are free."
+      ],
+      "sampleAnswer": "I'd like the plus account, because I often send money to my family abroad and the transfers are free.",
+      "hintTh": "เลือก + because + เชื่อมกับความต้องการ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Omar: choose a reply or type your own.",
+      "npcCode": "BANKER_OMAR",
+      "scenario": "A month later you call the bank about a problem with your card.",
+      "goalTh": "อธิบายปัญหาบัตรและขอให้แก้",
+      "turns": [
+        {
+          "id": "problem",
+          "npcLine": "Good morning, this is Omar. How can I help?",
+          "npcLineTh": "อรุณสวัสดิ์ครับ โอมาร์พูด ให้ช่วยอะไรครับ",
+          "hintTh": "อธิบายปัญหา: My card doesn't work when ...",
+          "choices": [
+            "My card doesn't work when I try to pay online.",
+            "Cards are plastic.",
+            "I'm fine, thank you, bye."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "อธิบายปัญหา",
+              "any": [
+                "doesn't work",
+                "does not work",
+                "was declined",
+                "declined",
+                "blocked",
+                "stopped working",
+                "problem"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "บริบท",
+              "any": [
+                "online",
+                "shop",
+                "pay",
+                "atm",
+                "payment",
+                "when",
+                "supermarket",
+                "store"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "My card was declined at the supermarket."
+          ],
+          "sampleAnswer": "My card doesn't work when I try to pay online."
+        },
+        {
+          "id": "fix",
+          "npcLine": "I see. Online payments are off by default. Would you like me to turn them on?",
+          "npcLineTh": "เข้าใจแล้ว การจ่ายออนไลน์ปิดไว้ตั้งแต่แรก ให้เปิดให้ไหมครับ",
+          "hintTh": "ตอบรับ + ถามเพื่อความชัดเจน",
+          "choices": [
+            "Yes, please. Is there any extra fee for that?",
+            "No, never.",
+            "Default is a word."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับ",
+              "any": [
+                "yes",
+                "please",
+                "that would be great",
+                "sure"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ถามเงื่อนไข",
+              "any": [
+                "fee",
+                "cost",
+                "charge",
+                "safe",
+                "how long",
+                "is there"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Yes, that would be great. Is it safe?"
+          ],
+          "sampleAnswer": "Yes, please. Is there any extra fee for that?"
+        }
+      ],
+      "closingLine": "No fee. It's active now. Anything else?",
+      "closingLineTh": "ไม่มีค่าธรรมเนียมครับ เปิดใช้แล้ว มีอะไรอีกไหมครับ"
+    }
+  ]
+}

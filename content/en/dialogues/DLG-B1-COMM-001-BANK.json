@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-B1-COMM-001-BANK",
+  "npcCode": "BANKER_OMAR",
+  "questCode": "B1-COMM-001",
+  "levelCode": "B1",
+  "title": "At the Bank",
+  "sortOrder": 4,
+  "startNodeId": "need",
+  "nodes": [
+    {
+      "id": "need",
+      "text": "Good afternoon. How can I help you today?",
+      "translationTh": "สวัสดีครับ วันนี้ให้ช่วยอะไรครับ",
+      "hintTh": "บอกความต้องการพร้อมเหตุผล",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd like to open an account because I'm starting a part-time job.",
+          "translationTh": "อยากเปิดบัญชีเพราะกำลังจะเริ่มงานพาร์ตไทม์",
+          "quality": "best",
+          "feedbackTh": "บอกความต้องการและเหตุผลชัดเจน",
+          "next": "type"
+        },
+        {
+          "id": "b",
+          "text": "Account.",
+          "translationTh": "บัญชี",
+          "quality": "ok",
+          "feedbackTh": "ลองพูดเป็นประโยค: I'd like to open an account.",
+          "next": "type"
+        },
+        {
+          "id": "c",
+          "text": "Give me money.",
+          "translationTh": "ให้เงินฉันหน่อย",
+          "quality": "poor",
+          "feedbackTh": "ไม่สุภาพและไม่ตรงความต้องการ",
+          "next": "need"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "text": "We have a basic account with no monthly fee, or a plus account at three dollars a month.",
+      "translationTh": "มีบัญชีพื้นฐานไม่มีค่าธรรมเนียมรายเดือน หรือบัญชีพลัสเดือนละสามดอลลาร์",
+      "hintTh": "เปรียบเทียบและถามความต่าง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What's the difference between them, apart from the fee?",
+          "translationTh": "นอกจากค่าธรรมเนียม ต่างกันอย่างไร",
+          "quality": "best",
+          "feedbackTh": "ถามเพื่อเปรียบเทียบ ยอดเยี่ยม",
+          "next": "docs"
+        },
+        {
+          "id": "b",
+          "text": "The basic one, please.",
+          "translationTh": "เอาแบบพื้นฐานครับ",
+          "quality": "ok",
+          "feedbackTh": "เลือกได้ แต่ถามความต่างก่อนจะดีกว่า",
+          "next": "docs"
+        },
+        {
+          "id": "c",
+          "text": "I don't like fees, bye.",
+          "translationTh": "ไม่ชอบค่าธรรมเนียม บาย",
+          "quality": "poor",
+          "feedbackTh": "ลองถามข้อมูลก่อนตัดสินใจ",
+          "next": "type"
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "text": "The plus account includes free transfers abroad. What documents do you have with you?",
+      "translationTh": "บัญชีพลัสโอนต่างประเทศฟรี มีเอกสารอะไรมาบ้างครับ",
+      "hintTh": "ตอบ + ถามสิ่งที่ยังไม่ชัด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I have my ID card and my work contract. Do I need anything else?",
+          "translationTh": "มีบัตรประชาชนและสัญญาจ้าง ต้องใช้อะไรอีกไหม",
+          "quality": "best",
+          "feedbackTh": "ตอบและตรวจสอบเงื่อนไข",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "I have my ID card.",
+          "translationTh": "มีบัตรประชาชน",
+          "quality": "ok",
+          "feedbackTh": "ดี ลองถามว่าต้องใช้อะไรเพิ่มไหม",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Documents are paper.",
+          "translationTh": "เอกสารคือกระดาษ",
+          "quality": "poor",
+          "feedbackTh": "เจ้าหน้าที่ถามว่ามีเอกสารอะไร",
+          "next": "docs"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's all we need. Your card will arrive in a week.",
+      "translationTh": "แค่นี้พอครับ บัตรจะมาถึงในหนึ่งสัปดาห์",
+      "end": true
+    }
+  ]
+}

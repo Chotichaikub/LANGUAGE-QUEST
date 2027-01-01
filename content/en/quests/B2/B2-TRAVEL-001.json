@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 47,
   "questCode": "B2-TRAVEL-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -192,6 +192,95 @@
       ],
       "sampleAnswer": "I'm really sorry for being late. I didn't realise how bad the traffic would be. I respect your time, and it won't happen again.",
       "hintTh": "ขอโทษ + เหตุผลสั้น ๆ + แสดงความเคารพ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Kenji: choose a reply or type your own.",
+      "npcCode": "HOST_KENJI",
+      "scenario": "The next day, Kenji invites you to a business lunch with his boss.",
+      "goalTh": "ถามธรรมเนียมและแสดงความเคารพ",
+      "turns": [
+        {
+          "id": "customs",
+          "npcLine": "My boss will join us for lunch today.",
+          "npcLineTh": "วันนี้หัวหน้าผมจะมาร่วมทานข้าว",
+          "hintTh": "ถามธรรมเนียมอย่างสุภาพ: Is there anything I should know?",
+          "choices": [
+            "Thank you for telling me. Is there anything I should know about lunch with him?",
+            "OK, cool.",
+            "Bosses are old."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอบคุณ/สุภาพ",
+              "any": [
+                "thank you",
+                "thanks",
+                "i appreciate"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ถามธรรมเนียม",
+              "any": [
+                "anything i should know",
+                "what should i",
+                "is it polite",
+                "custom",
+                "should i"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I appreciate it. What should I do to be polite?"
+          ],
+          "sampleAnswer": "Thank you for telling me. Is there anything I should know about lunch with him?"
+        },
+        {
+          "id": "respect",
+          "npcLine": "It's polite to let him start eating first.",
+          "npcLineTh": "ควรรอให้ท่านเริ่มทานก่อนถึงจะสุภาพ",
+          "hintTh": "ยืนยันว่าจะทำตาม + ขอบคุณ",
+          "choices": [
+            "That's good to know. I'll wait for him to start, thank you.",
+            "That's strange.",
+            "I eat fast."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับข้อมูล",
+              "any": [
+                "good to know",
+                "i see",
+                "i understand",
+                "thanks",
+                "thank you"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "จะทำตาม",
+              "any": [
+                "i'll wait",
+                "i will wait",
+                "i'll remember",
+                "i will remember",
+                "wait for him"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I see, I will remember that. Thanks."
+          ],
+          "sampleAnswer": "That's good to know. I'll wait for him to start, thank you."
+        }
+      ],
+      "closingLine": "Thank you for being so thoughtful.",
+      "closingLineTh": "ขอบคุณที่ใส่ใจขนาดนี้"
     }
   ]
 }

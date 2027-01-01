@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 24,
   "questCode": "A2-TRAVEL-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -175,6 +175,84 @@
       ],
       "sampleAnswer": "Excuse me, what time does the night market open, and how much is a ticket?",
       "hintTh": "ใช้ What time does ... open? และ How much is a ticket?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sofia: choose a reply or type your own.",
+      "npcCode": "GUIDE_SOFIA",
+      "scenario": "Sofia suggests tours for your free day.",
+      "goalTh": "เลือกทัวร์และถามเวลา/ราคา",
+      "turns": [
+        {
+          "id": "choose",
+          "npcLine": "We have a boat tour and a city walking tour. Which do you prefer?",
+          "npcLineTh": "มีทัวร์เรือกับทัวร์เดินชมเมือง ชอบแบบไหน",
+          "hintTh": "เลือกพร้อมเหตุผล: I'd prefer ... because ...",
+          "choices": [
+            "I'd prefer the boat tour because I love the sea.",
+            "I prefer.",
+            "Boats are big and cities are big."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เลือก",
+              "any": [
+                "i'd prefer",
+                "i prefer",
+                "i'd like",
+                "i would like",
+                "i'll take"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เหตุผล",
+              "any": [
+                "because",
+                "since",
+                "as"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like the walking tour because I like history."
+          ],
+          "sampleAnswer": "I'd prefer the boat tour because I love the sea."
+        },
+        {
+          "id": "details",
+          "npcLine": "Good choice! Any questions?",
+          "npcLineTh": "เลือกได้ดี มีคำถามไหม",
+          "hintTh": "ถามเวลาหรือราคา: What time does it start?",
+          "choices": [
+            "What time does it start, and how much is it?",
+            "No, I'm Sofia.",
+            "I like questions."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามรายละเอียด",
+              "any": [
+                "what time",
+                "how much",
+                "how long",
+                "when",
+                "where"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "How long is the tour?"
+          ],
+          "sampleAnswer": "What time does it start, and how much is it?"
+        }
+      ],
+      "closingLine": "It starts at nine and costs thirty dollars. Enjoy!",
+      "closingLineTh": "เริ่มเก้าโมง ราคา 30 ดอลลาร์ ขอให้สนุกนะ"
     }
   ]
 }

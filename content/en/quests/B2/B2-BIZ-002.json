@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 43,
   "questCode": "B2-BIZ-002",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -208,6 +208,96 @@
       ],
       "sampleAnswer": "Thank you for the quote. I'm afraid it's above our budget. If you could offer a 10% discount, we would book our annual event with you every year.",
       "hintTh": "ปัญหา (above our budget) + If you ..., we would ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Ben: choose a reply or type your own.",
+      "npcCode": "VENDOR_BEN",
+      "scenario": "Ben calls back with a new offer.",
+      "goalTh": "ต่อรองแบบมีเงื่อนไขและสรุปข้อตกลง",
+      "turns": [
+        {
+          "id": "offer",
+          "npcLine": "I can do 27,000, but that's my final price.",
+          "npcLineTh": "ทำได้ 27,000 แต่เป็นราคาสุดท้ายนะ",
+          "hintTh": "ต่อรองแบบมีเงื่อนไข: If you ..., we could ...",
+          "choices": [
+            "If you include free delivery, we could accept 27,000.",
+            "27,000 is a big number.",
+            "Final price, no way, bye."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เงื่อนไข",
+              "any": [
+                "if you",
+                "provided that",
+                "as long as",
+                "in exchange"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ข้อแลกเปลี่ยน",
+              "any": [
+                "delivery",
+                "free",
+                "discount",
+                "faster",
+                "extra",
+                "include",
+                "more"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "As long as delivery is included, 27,000 works for us."
+          ],
+          "sampleAnswer": "If you include free delivery, we could accept 27,000."
+        },
+        {
+          "id": "confirm",
+          "npcLine": "Deal, delivery included.",
+          "npcLineTh": "ตกลง รวมค่าส่ง",
+          "hintTh": "สรุปข้อตกลง: So, 27,000 including delivery, by ...",
+          "choices": [
+            "Great. So that's 27,000 including delivery by next Friday.",
+            "OK bye.",
+            "Delivery is a truck."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สรุป",
+              "any": [
+                "so that's",
+                "so it's",
+                "to confirm",
+                "so we agreed",
+                "agreed"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เงื่อนไขครบ",
+              "any": [
+                "27,000",
+                "27000",
+                "delivery"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "To confirm: 27000 with delivery, next week."
+          ],
+          "sampleAnswer": "Great. So that's 27,000 including delivery by next Friday."
+        }
+      ],
+      "closingLine": "Perfect. I'll send the contract today.",
+      "closingLineTh": "เยี่ยม จะส่งสัญญาวันนี้"
     }
   ]
 }

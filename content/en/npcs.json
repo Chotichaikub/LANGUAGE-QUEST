@@ -231,6 +231,34 @@
       "role": "Professor",
       "locationCode": "SCHOOL_CLASSROOM",
       "sortOrder": 3
+    },
+    {
+      "npcCode": "LIBRARIAN_JUNE",
+      "displayName": "June",
+      "role": "Librarian",
+      "locationCode": "SCHOOL_LIBRARY",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "DOCTOR_LEE",
+      "displayName": "Dr. Lee",
+      "role": "Doctor",
+      "locationCode": "COMMUNITY_CLINIC",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "BANKER_OMAR",
+      "displayName": "Omar",
+      "role": "BankClerk",
+      "locationCode": "COMMUNITY_BANK",
+      "sortOrder": 1
+    },
+    {
+      "npcCode": "POSTAL_ROSA",
+      "displayName": "Rosa",
+      "role": "PostalClerk",
+      "locationCode": "COMMUNITY_POST_OFFICE",
+      "sortOrder": 1
     }
   ]
 }

@@ -11,9 +11,20 @@ Status: code on `main`; Unity not run for this change (owner: write it on Git, n
 - **M = fast travel**: a menu of the 7 zones (Thai + English); the player is moved to the zone's sign post. Works only when no conversation is open.
 - **HUD**: "Here: Coffee Shop · City" (or "Outside · near …").
 
+## Update: decoration and Community Services (world expansion)
+- **8th zone, Community Services:** clinic (40, 117), bank (53, 117), post office (30, 103) on a third cross road at z = 110 (x −60..60). Fast travel lands at (45, 110).
+- **School library** at (−30, 38), next to the classroom.
+- **Decoration** (data in `WorldLayout`, built by the scene generator):
+  - `ZoneColor` / `RoofColor`: each zone has its own wall colour and a darker roof.
+  - Roofs on every closed building; `RoofController` hides the roof of the building the player is in.
+  - `Furniture(location)`: two pieces per building, along the side walls in the door half. The door lane and the NPC rows (back half) stay free. Kinds come from `FurnitureKinds` (e.g. clinic = hospital bed + cabinet, bank = ATM + counter).
+  - `StreetFurniture()`: lamps and trees every 10 m along each road, and benches along the main road. `Blocks()` keeps them off roads, buildings, doorways, spawn points, sign posts and the movement-test area.
+  - Signs moved 0.5 m out from the door so the roof overhang does not cover them.
+
 ## Tests
 - `WorldLayoutTests` (client): unique codes, no building overlaps a road or another building, every door reaches a road, every spawn is on a road, NPC slots inside the building and clear of the door, HUD and travel texts.
-- `WorldLayoutContractTests` (API): the plan covers exactly the backend zones and locations, and every NPC fits in its building.
+- `WorldLayoutContractTests` (API): the plan covers exactly the backend zones and locations, every NPC fits in its building, and no furniture stands on an NPC.
+- Decoration tests (client): furniture inside the walls, off the door lane and off every NPC slot; at least 30 trees and 30 lamps, none blocking anything; every zone has trees nearby; wall colours are unique per zone and roofs darker.
 
 ## To do on the PC (when Unity is used again)
 1. Pull `main`, open Unity and let it compile.
@@ -21,5 +32,5 @@ Status: code on `main`; Unity not run for this change (owner: write it on Git, n
 3. Play from Boot: walk the roads or press **M** to travel.
 
 ## Limits
-- Grey-box primitives only (no art); buildings have no roofs so the camera can see inside.
+- Grey-box primitives only (no art). Roofs hide only for the building the player stands in.
 - Signs use a `TextMesh` with the Thai font; if Thai looks wrong in a sign, the English line is still there.

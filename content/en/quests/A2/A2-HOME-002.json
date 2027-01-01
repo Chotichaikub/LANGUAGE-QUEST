@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 19,
   "questCode": "A2-HOME-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -176,6 +176,94 @@
       ],
       "sampleAnswer": "On Saturday I'm going to visit my grandparents. Are you free on Sunday? How about lunch at twelve?",
       "hintTh": "ใช้ I'm going to ... แล้วชวนด้วย How about ...? หรือ Are you free ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam texts to change your weekend plan.",
+      "goalTh": "เสนอเวลาใหม่และตกลงนัด",
+      "turns": [
+        {
+          "id": "change",
+          "npcLine": "Sorry, I can't meet on Saturday. How about Sunday?",
+          "npcLineTh": "ขอโทษนะ วันเสาร์ไม่ว่าง วันอาทิตย์ได้ไหม",
+          "hintTh": "ตอบรับหรือเสนอเวลา: Sunday is fine. What time?",
+          "choices": [
+            "Sunday is fine. What time?",
+            "Saturday is a day.",
+            "I'm sorry too."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับ",
+              "any": [
+                "fine",
+                "okay",
+                "ok",
+                "sure",
+                "great",
+                "works",
+                "no problem"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ถามเวลา",
+              "any": [
+                "what time",
+                "when"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "Sure, no problem. When?"
+          ],
+          "sampleAnswer": "Sunday is fine. What time?"
+        },
+        {
+          "id": "time",
+          "npcLine": "How about two o'clock at the park?",
+          "npcLineTh": "บ่ายสองที่สวนดีไหม",
+          "hintTh": "ตกลง + ทวนนัด: Great, see you at two at the park.",
+          "choices": [
+            "Great, see you at two at the park!",
+            "I like parks.",
+            "Two is a number."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตกลง",
+              "any": [
+                "great",
+                "perfect",
+                "sounds good",
+                "ok",
+                "okay",
+                "see you"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ทวนนัด",
+              "any": [
+                "two",
+                "park"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Perfect. See you at the park at 2."
+          ],
+          "sampleAnswer": "Great, see you at two at the park!"
+        }
+      ],
+      "closingLine": "Can't wait. See you then!",
+      "closingLineTh": "รอไม่ไหวแล้ว แล้วเจอกัน"
     }
   ]
 }

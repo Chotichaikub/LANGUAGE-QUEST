@@ -84,6 +84,7 @@ public sealed class QuestClientContractTests : IDisposable
                 Assert.Equal(i + 2, result.currentStepOrder);
             }
 
+            await QuestPlayer.PassRolePlayAsync(client, "CITY-001", Ct);
             var done = await Read<QuestCompletionData>(await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct));
             Assert.Equal(100, done.score);
             Assert.Equal(80, done.player.totalExp); // 50 quest + FIRST_QUEST 20 + WORDS_5 10 (Phase 8)
@@ -105,7 +106,7 @@ public sealed class QuestClientContractTests : IDisposable
             // Board: path → level → item → detail.
             var path = await Read<QuestPathData>(await client.GetAsync("/api/v1/quests/path", Ct));
             var a1 = path.levels[0];
-            Assert.Equal("A1   ผ่านแล้ว 0/13", QuestBoardFlow.LevelChoice(a1)); // every A1 quest is playable, incl. the checkpoint
+            Assert.Equal("A1   ผ่านแล้ว 0/14", QuestBoardFlow.LevelChoice(a1)); // every A1 quest is playable, incl. the checkpoint
             var item = a1.quests.Single(q => q.questCode == "A1-HOME-001");
             Assert.StartsWith("[พร้อม] Hello, Nice to Meet You", QuestBoardFlow.ItemChoice(item), StringComparison.Ordinal);
             Assert.Equal("[ล็อก]", QuestBoardFlow.StatusLabel(a1.quests.Single(q => q.questCode == "A1-HOME-002")));
@@ -156,6 +157,7 @@ public sealed class QuestClientContractTests : IDisposable
             Assert.True(spoken.passed, spoken.feedbackTh);
             Assert.Contains("ความหมาย", QuestFlow.ScoreText(spoken), StringComparison.Ordinal);
 
+            await QuestPlayer.PassRolePlayAsync(client, "A1-HOME-001", Ct);
             var done = await Read<QuestCompletionData>(await client.PostAsync("/api/v1/quests/A1-HOME-001/complete", null, Ct));
             Assert.Equal(100, done.score);
 

@@ -83,13 +83,13 @@ public sealed class LearningEndpointTests : IDisposable
 
             var progress = await client.GetFromJsonAsync<LearningProgressDto>("/api/v1/learning/progress", Ct);
             var skills = progress!.Skills.ToDictionary(s => s.Skill);
-            Assert.Equal((100, 1), (skills["Listening"].Score, skills["Listening"].Attempts));
+            Assert.Equal((100, 2), (skills["Listening"].Score, skills["Listening"].Attempts)); // dialogue + the closing role-play
             // M2.3: 7 skills measured from the rubric. Reading: dialogue 100, politeness question 0 then 100.
             Assert.Equal((67, 3), (skills["Reading"].Score, skills["Reading"].Attempts));
-            Assert.Equal((100, 2), (skills["Vocabulary"].Score, skills["Vocabulary"].Attempts)); // vocabulary step + speaking rubric
-            Assert.Equal((67, 3), (skills["Pragmatics"].Score, skills["Pragmatics"].Attempts)); // politeness 0, 100 + speaking "please"
+            Assert.Equal((100, 3), (skills["Vocabulary"].Score, skills["Vocabulary"].Attempts)); // vocabulary step + speaking rubric + role-play
+            Assert.Equal((75, 4), (skills["Pragmatics"].Score, skills["Pragmatics"].Attempts)); // politeness 0, 100 + speaking "please" + role-play
             Assert.Equal(0, skills["Grammar"].Attempts);
-            Assert.Equal((100, 1), (skills["Speaking"].Score, skills["Speaking"].Attempts));
+            Assert.Equal((100, 2), (skills["Speaking"].Score, skills["Speaking"].Attempts)); // speaking step + role-play
             Assert.Equal(0, skills["Writing"].Attempts);
             Assert.Equal(new MistakeSummaryDto("Politeness", 1), progress.RecentMistakes[0]);
             Assert.Equal(new VocabularySummaryDto(5, 0, 5), progress.Vocabulary);
@@ -160,6 +160,7 @@ public sealed class LearningEndpointTests : IDisposable
             (await client.PostAsJsonAsync($"/api/v1/quests/CITY-001/steps/{step}/submit", body, Ct)).EnsureSuccessStatusCode();
         }
 
+        await QuestPlayer.PassRolePlayAsync(client, "CITY-001", Ct);
         (await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct)).EnsureSuccessStatusCode();
     }
 

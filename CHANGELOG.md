@@ -1,5 +1,23 @@
 # Changelog / Implementation status
 
+## MVP2 world – decoration, role-plays everywhere, Community Services (2027-01-01)
+
+### Added
+- **Role-play in every quest:** all 62 quests end with a short role-play, choose or type (43 added; voice not used).
+- **Community Services zone:** a clinic, a bank and a post office on a new cross road (z = 110), plus a school library.
+  - NPCs: Doctor Lee, Banker Omar, Postal clerk Rosa, Librarian June (roles Librarian, Doctor, BankClerk, PostalClerk).
+  - Quests: A1-SCHOOL-003 "At the Library", A2-COMM-001 "See a Doctor", A2-COMM-002 "At the Post Office", B1-COMM-001 "Open a Bank Account".
+  - Migration `CommunityZoneAndLibrary`.
+- **Decoration (placeholder primitives):**
+  - A wall colour per zone and roofs; the roof of the building you are in is hidden (`RoofController`).
+  - Furniture in every building, chosen by the kind of place (desks, shelves, counters, beds, ATM, post box, …).
+  - Trees, lamps and benches along the roads.
+- **Tests:** props stay inside, keep the door lane and NPC places free; street furniture stays off roads, doors and spawn points.
+
+### Changed
+- 62 quests (A1 14, A2 14, B1 13, B2 11, C1 10), 37 NPCs, 8 zones, 19 locations.
+- Tests that play CITY-001 or A1-HOME-001 now finish the closing role-play before completing the quest.
+
 ## MVP2 world – zones in the scene (2027-01-01)
 
 ### Added

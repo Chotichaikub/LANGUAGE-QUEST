@@ -34,6 +34,7 @@ public sealed class AchievementClientContractTests : IDisposable
                 (await client.PostAsJsonAsync($"/api/v1/quests/CITY-001/steps/{i + 1}/submit", answers[i], Ct)).EnsureSuccessStatusCode();
             }
 
+            await QuestPlayer.PassRolePlayAsync(client, "CITY-001", Ct);
             var done = Read<QuestCompletionData>(await (await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct)).Content.ReadAsStringAsync(Ct));
             Assert.Equal(2, done.newAchievements.Length);
             Assert.Contains("ปลดล็อกความสำเร็จ: เควสต์แรก (+20 EXP) · นักสะสมคำศัพท์ (+10 EXP)", QuestFlow.ResultText(done), StringComparison.Ordinal);

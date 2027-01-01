@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 14,
   "questCode": "A1-CITY-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -191,6 +191,94 @@
       ],
       "sampleAnswer": "I'd like the chicken salad and a glass of water, please.",
       "hintTh": "ใช้ I'd like + อาหาร + and + เครื่องดื่ม, please."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Leo: choose a reply or type your own.",
+      "npcCode": "WAITER_LEO",
+      "scenario": "Leo comes back to your table after the meal.",
+      "goalTh": "ขอของหวานหรือเครื่องดื่ม แล้วขอเช็คบิล",
+      "turns": [
+        {
+          "id": "more",
+          "npcLine": "Would you like anything else?",
+          "npcLineTh": "รับอะไรเพิ่มไหมครับ",
+          "hintTh": "ขอเพิ่ม: Can I have ..., please?",
+          "choices": [
+            "Can I have some ice cream, please?",
+            "I am hungry yesterday.",
+            "My name is Leo."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "can i have",
+                "could i have",
+                "i'd like",
+                "i would like"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ของที่สั่ง",
+              "any": [
+                "ice cream",
+                "cake",
+                "water",
+                "coffee",
+                "tea",
+                "dessert",
+                "juice",
+                "soup"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like a coffee, please."
+          ],
+          "sampleAnswer": "Can I have some ice cream, please?"
+        },
+        {
+          "id": "bill",
+          "npcLine": "Of course. Anything else?",
+          "npcLineTh": "ได้ครับ มีอะไรอีกไหม",
+          "hintTh": "ขอเช็คบิล: Can I have the bill, please?",
+          "choices": [
+            "No, thank you. Can I have the bill, please?",
+            "Yes, I like it.",
+            "I'm from Thailand."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เช็คบิล",
+              "any": [
+                "bill",
+                "check"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "สุภาพ",
+              "any": [
+                "please",
+                "thank you",
+                "thanks"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "The check, please."
+          ],
+          "sampleAnswer": "No, thank you. Can I have the bill, please?"
+        }
+      ],
+      "closingLine": "Here's your bill. Thank you for coming!",
+      "closingLineTh": "นี่บิลครับ ขอบคุณที่มาใช้บริการ"
     }
   ]
 }

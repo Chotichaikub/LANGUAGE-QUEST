@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 34,
   "questCode": "B1-OFFICE-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -203,6 +203,93 @@
       ],
       "sampleAnswer": "Hi Ana,\nI hope you're well. I'm writing to follow up on the final design files for the brochure. Could you send them by Thursday? We need them for the printer.\nThanks in advance,\nOum",
       "hintTh": "เปิด + I'm writing to follow up on ... + Could you ... by ...? + ปิด"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dan: choose a reply or type your own.",
+      "npcCode": "COLLEAGUE_DAN",
+      "scenario": "Dan helps you reply when the other team answers your email.",
+      "goalTh": "ขอบคุณ ยืนยันสิ่งที่ได้รับ และบอกขั้นตอนต่อไป",
+      "turns": [
+        {
+          "id": "reply",
+          "npcLine": "They sent the data. How will you start your reply?",
+          "npcLineTh": "เขาส่งข้อมูลมาแล้ว จะเริ่มตอบยังไง",
+          "hintTh": "ขอบคุณ: Thanks for sending ...",
+          "choices": [
+            "Thanks for sending the data so quickly.",
+            "Data, finally!!!",
+            "Dear data,"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอบคุณ",
+              "any": [
+                "thanks",
+                "thank you",
+                "i appreciate"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "อ้างถึงสิ่งที่ได้รับ",
+              "any": [
+                "data",
+                "file",
+                "sending",
+                "information",
+                "report"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Thank you for the file."
+          ],
+          "sampleAnswer": "Thanks for sending the data so quickly."
+        },
+        {
+          "id": "next",
+          "npcLine": "Good. And then?",
+          "npcLineTh": "ดี แล้วต่อไป",
+          "hintTh": "บอกขั้นต่อไป: I'll ... and let you know if ...",
+          "choices": [
+            "I'll check it today and let you know if I have any questions.",
+            "Then nothing.",
+            "I checked it next week."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขั้นต่อไป",
+              "any": [
+                "i'll",
+                "i will",
+                "i'm going to"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ติดตาม",
+              "any": [
+                "let you know",
+                "questions",
+                "get back to you",
+                "update you",
+                "check"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I will review it and get back to you tomorrow."
+          ],
+          "sampleAnswer": "I'll check it today and let you know if I have any questions."
+        }
+      ],
+      "closingLine": "Perfect email. Send it!",
+      "closingLineTh": "อีเมลดีมาก ส่งได้เลย"
     }
   ]
 }

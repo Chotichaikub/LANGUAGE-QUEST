@@ -3,7 +3,7 @@
   "questId": 5,
   "questCode": "A1-CITY-001",
   "legacyCode": "CITY-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -159,6 +159,89 @@
       ],
       "sampleAnswer": "Can I have a large coffee to go, please?",
       "hintTh": "บอกขนาด (large) + เครื่องดื่ม (coffee) + to go และใช้คำสุภาพ เช่น Can I have ... , please?"
+    },
+    {
+      "order": 5,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Mia: choose a reply or type your own.",
+      "npcCode": "BARISTA",
+      "scenario": "The next morning you come back to the coffee shop.",
+      "goalTh": "สั่งเครื่องดื่มและบอกขนาดให้ครบ",
+      "turns": [
+        {
+          "id": "order",
+          "npcLine": "Good morning! What can I get you?",
+          "npcLineTh": "อรุณสวัสดิ์ รับอะไรดีคะ",
+          "hintTh": "ขอเครื่องดื่ม: Can I have a ..., please?",
+          "choices": [
+            "Can I have a latte, please?",
+            "I am a student.",
+            "Good night."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอเครื่องดื่ม",
+              "any": [
+                "can i have",
+                "could i have",
+                "i'd like",
+                "i would like"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เครื่องดื่ม",
+              "any": [
+                "latte",
+                "coffee",
+                "tea",
+                "cappuccino",
+                "water",
+                "juice",
+                "americano",
+                "mocha",
+                "espresso"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like a tea, please."
+          ],
+          "sampleAnswer": "Can I have a latte, please?"
+        },
+        {
+          "id": "size",
+          "npcLine": "Sure. Small or large?",
+          "npcLineTh": "ได้ค่ะ แก้วเล็กหรือใหญ่",
+          "hintTh": "บอกขนาด: Large, please.",
+          "choices": [
+            "Large, please.",
+            "Yes, I do.",
+            "It is blue."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขนาด",
+              "any": [
+                "small",
+                "large",
+                "medium",
+                "big",
+                "regular"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "A small one, please."
+          ],
+          "sampleAnswer": "Large, please."
+        }
+      ],
+      "closingLine": "Here you are. Have a nice day!",
+      "closingLineTh": "ได้แล้วค่ะ ขอให้เป็นวันที่ดีนะ"
     }
   ]
 }

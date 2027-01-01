@@ -89,6 +89,12 @@ public enum NpcRole
     Executive = 22,
     Partner = 23,
     Professor = 24,
+
+    // World expansion (Community Services, School library)
+    Librarian = 25,
+    Doctor = 26,
+    BankClerk = 27,
+    PostalClerk = 28,
 }
 
 /// <summary>Interaction modes from handoff §5. Guided = player picks answers; Free = AI conversation (Phase 7).</summary>

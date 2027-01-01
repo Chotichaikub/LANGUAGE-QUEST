@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 30,
   "questCode": "B1-TRAVEL-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -200,6 +200,91 @@
       ],
       "sampleAnswer": "Hello, it's urgent. I fell on the stairs on the third floor and hurt my ankle. I can't walk. Could you send a doctor, please?",
       "hintTh": "ปัญหา + ที่อยู่ + สิ่งที่ต้องการ (+ urgent / please)"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Kai: choose a reply or type your own.",
+      "npcCode": "HOTEL_KAI",
+      "scenario": "The next morning, Kai asks how your friend is.",
+      "goalTh": "อัปเดตอาการและขอความช่วยเหลือเพิ่ม",
+      "turns": [
+        {
+          "id": "update",
+          "npcLine": "How is your friend feeling this morning?",
+          "npcLineTh": "เช้านี้เพื่อนคุณเป็นยังไงบ้าง",
+          "hintTh": "อัปเดต: She's better, but she still ...",
+          "choices": [
+            "She's better, but she still feels a bit weak.",
+            "My friend is a friend.",
+            "She is sick tomorrow."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "อัปเดตอาการ",
+              "any": [
+                "better",
+                "worse",
+                "still",
+                "feels",
+                "fever",
+                "weak",
+                "tired"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Much better, thanks. Her fever is gone."
+          ],
+          "sampleAnswer": "She's better, but she still feels a bit weak."
+        },
+        {
+          "id": "need",
+          "npcLine": "I'm glad. Is there anything we can do?",
+          "npcLineTh": "ดีใจด้วย มีอะไรให้ช่วยไหม",
+          "hintTh": "ขออย่างสุภาพ: Could we have a late check-out?",
+          "choices": [
+            "Could we have a late check-out, so she can rest?",
+            "No, goodbye.",
+            "I want a new friend."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "could we",
+                "could i",
+                "can we",
+                "would it be possible",
+                "is it possible"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "คำขอ",
+              "any": [
+                "late check-out",
+                "late checkout",
+                "breakfast",
+                "room",
+                "pharmacy",
+                "doctor",
+                "rest",
+                "quiet"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Would it be possible to get breakfast in the room?"
+          ],
+          "sampleAnswer": "Could we have a late check-out, so she can rest?"
+        }
+      ],
+      "closingLine": "Of course. Check-out at two is fine.",
+      "closingLineTh": "ได้ครับ เช็กเอาต์บ่ายสองได้เลย"
     }
   ]
 }

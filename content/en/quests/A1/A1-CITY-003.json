@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 15,
   "questCode": "A1-CITY-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -179,6 +179,69 @@
       ],
       "sampleAnswer": "How much are these cookies? I'd like two bags, please.",
       "hintTh": "ใช้ How much is/are ...? แล้วบอกจำนวน เช่น Two, please."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Nina: choose a reply or type your own.",
+      "npcCode": "CASHIER_NINA",
+      "scenario": "You buy more snacks at the store the next day.",
+      "goalTh": "ถามราคาและจ่ายเงิน",
+      "turns": [
+        {
+          "id": "price",
+          "npcLine": "Hi again! Can I help you?",
+          "npcLineTh": "สวัสดีอีกครั้ง ให้ช่วยอะไรไหม",
+          "hintTh": "ถามราคา: How much is this?",
+          "choices": [
+            "How much is this chocolate?",
+            "I am fine.",
+            "Where is my house?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามราคา",
+              "any": [
+                "how much"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "How much are these chips?"
+          ],
+          "sampleAnswer": "How much is this chocolate?"
+        },
+        {
+          "id": "pay",
+          "npcLine": "It's two dollars. Cash or card?",
+          "npcLineTh": "สองดอลลาร์ค่ะ เงินสดหรือบัตร",
+          "hintTh": "บอกวิธีจ่าย: Cash, please. / By card, please.",
+          "choices": [
+            "By card, please.",
+            "Two bananas.",
+            "I don't like it."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "วิธีจ่าย",
+              "any": [
+                "cash",
+                "card",
+                "credit card"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Cash, please."
+          ],
+          "sampleAnswer": "By card, please."
+        }
+      ],
+      "closingLine": "Thank you! See you next time.",
+      "closingLineTh": "ขอบคุณค่ะ แล้วพบกันใหม่"
     }
   ]
 }

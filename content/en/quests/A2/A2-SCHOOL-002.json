@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 22,
   "questCode": "A2-SCHOOL-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -191,6 +191,104 @@
       ],
       "sampleAnswer": "Hi team! I'll do the research and I'll send it to you by Wednesday.",
       "hintTh": "ใช้ I'll + งาน + by + วัน"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Tom: choose a reply or type your own.",
+      "npcCode": "CLASSMATE_TOM",
+      "scenario": "You and Tom plan who does what in the presentation.",
+      "goalTh": "แบ่งงานและตกลงเวลา",
+      "turns": [
+        {
+          "id": "split",
+          "npcLine": "How should we split the work?",
+          "npcLineTh": "เราจะแบ่งงานยังไงดี",
+          "hintTh": "เสนอแบ่งงาน: I'll do ..., and you can do ...",
+          "choices": [
+            "I'll do the slides, and you can do the research.",
+            "The work is big.",
+            "I split my pen."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เสนอแบ่งงาน",
+              "any": [
+                "i'll do",
+                "i will do",
+                "i can do",
+                "you can do",
+                "you do"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ส่วนงาน",
+              "any": [
+                "slides",
+                "research",
+                "poster",
+                "introduction",
+                "pictures",
+                "script",
+                "ending",
+                "data"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I can do the poster. You do the introduction."
+          ],
+          "sampleAnswer": "I'll do the slides, and you can do the research."
+        },
+        {
+          "id": "meet",
+          "npcLine": "OK! When can we practise?",
+          "npcLineTh": "โอเค จะซ้อมกันเมื่อไร",
+          "hintTh": "เสนอเวลา: How about Thursday after school?",
+          "choices": [
+            "How about Thursday after school?",
+            "I practise piano.",
+            "We are students."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เสนอ",
+              "any": [
+                "how about",
+                "what about",
+                "let's",
+                "can we"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เวลา",
+              "any": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday",
+                "tomorrow",
+                "after school",
+                "lunch"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Let's practise on Wednesday at lunch."
+          ],
+          "sampleAnswer": "How about Thursday after school?"
+        }
+      ],
+      "closingLine": "Deal! This will be a great presentation.",
+      "closingLineTh": "ตกลง พรีเซนต์ต้องออกมาดีแน่"
     }
   ]
 }

@@ -22,6 +22,7 @@ internal static class SeedData
     public const int ZoneTravel = 5; // MVP2 M2.2
     public const int ZoneCareer = 6; // MVP2 M2.4
     public const int ZoneBusiness = 7;
+    public const int ZoneCommunity = 8; // world expansion
 
     public const int LocHouse = 1;
     public const int LocClassroom = 2;
@@ -38,6 +39,10 @@ internal static class SeedData
     public const int LocInterviewRoom = 13;
     public const int LocClientOffice = 14;
     public const int LocVendorOffice = 15;
+    public const int LocLibrary = 16;
+    public const int LocClinic = 17;
+    public const int LocBank = 18;
+    public const int LocPostOffice = 19;
 
     public const int QuestIntroduceYourself = 1;
     public const int QuestOrderCoffee = 5;
@@ -63,6 +68,7 @@ internal static class SeedData
         // MVP2 M2.4: B1–B2 zones. Quests here are gated by the B1/B2 checkpoints (prerequisites), not by level.
         Zone(ZoneCareer, "CAREER", "Career Center", "Skills, interviews and proposals for your career.", requiredLevel: 1, sort: 6),
         Zone(ZoneBusiness, "BUSINESS", "Business District", "Clients, vendors and customers: briefs, negotiation and complaints.", requiredLevel: 1, sort: 7),
+        Zone(ZoneCommunity, "COMMUNITY", "Community Services", "Clinic, bank and post office: everyday services.", requiredLevel: 1, sort: 8),
     ];
 
     public static readonly object[] Locations =
@@ -82,6 +88,10 @@ internal static class SeedData
         Location(LocInterviewRoom, ZoneCareer, "CAREER_INTERVIEW_ROOM", "Interview Room", "Locations/Career/InterviewRoom", 2),
         Location(LocClientOffice, ZoneBusiness, "BUSINESS_CLIENT_OFFICE", "Client Office", "Locations/Business/ClientOffice", 1),
         Location(LocVendorOffice, ZoneBusiness, "BUSINESS_VENDOR_OFFICE", "Vendor Office", "Locations/Business/VendorOffice", 2),
+        Location(LocLibrary, ZoneSchool, "SCHOOL_LIBRARY", "Library", "Locations/School/Library", 2),
+        Location(LocClinic, ZoneCommunity, "COMMUNITY_CLINIC", "Clinic", "Locations/Community/Clinic", 1),
+        Location(LocBank, ZoneCommunity, "COMMUNITY_BANK", "Bank", "Locations/Community/Bank", 2),
+        Location(LocPostOffice, ZoneCommunity, "COMMUNITY_POST_OFFICE", "Post Office", "Locations/Community/PostOffice", 3),
     ];
 
     // Rewards by level: A1 = 50 EXP / 10 coins, A2 = 80 / 15, B1 = 120 / 25.

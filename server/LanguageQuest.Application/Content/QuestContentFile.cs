@@ -186,7 +186,7 @@ public static partial class QuestContentValidator
     public static readonly IReadOnlyDictionary<string, string> ZoneCodeSegment = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["HOME"] = "HOME", ["SCHOOL"] = "SCHOOL", ["CITY"] = "CITY", ["TRAVEL"] = "TRAVEL",
-        ["OFFICE"] = "OFFICE", ["BUSINESS"] = "BIZ", ["CAREER"] = "CAREER",
+        ["OFFICE"] = "OFFICE", ["BUSINESS"] = "BIZ", ["CAREER"] = "CAREER", ["COMMUNITY"] = "COMM",
     };
 
     public static readonly IReadOnlySet<string> QuestTypes = Enum.GetNames<Domain.Common.QuestType>().ToHashSet(StringComparer.Ordinal);
@@ -196,7 +196,7 @@ public static partial class QuestContentValidator
         "Listening", "Speaking", "Reading", "Writing", "Vocabulary", "Grammar", "Pragmatics",
     };
 
-    [GeneratedRegex("^(A1|A2|B1|B2|C1)-(HOME|SCHOOL|CITY|TRAVEL|OFFICE|BIZ|CAREER)-[0-9]{3}$")]
+    [GeneratedRegex("^(A1|A2|B1|B2|C1)-(HOME|SCHOOL|CITY|TRAVEL|OFFICE|BIZ|CAREER|COMM)-[0-9]{3}$")]
     private static partial Regex QuestCodePattern();
 
     [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]

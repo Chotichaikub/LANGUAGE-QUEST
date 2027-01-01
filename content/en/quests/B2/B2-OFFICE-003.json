@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 40,
   "questCode": "B2-OFFICE-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -195,6 +195,100 @@
       ],
       "sampleAnswer": "Since we launched the app, waiting time fell from 20 to 8 minutes. Based on these results, I recommend using it in all branches.",
       "hintTh": "ตัวเลข + rose/fell + I recommend ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Victor: choose a reply or type your own.",
+      "npcCode": "STAKEHOLDER_VICTOR",
+      "scenario": "Victor asks follow-up questions after your presentation.",
+      "goalTh": "ตอบด้วยข้อมูลและยอมรับข้อจำกัด",
+      "turns": [
+        {
+          "id": "numbers",
+          "npcLine": "What was the biggest change in the numbers?",
+          "npcLineTh": "ตัวเลขเปลี่ยนมากที่สุดตรงไหน",
+          "hintTh": "บอกตัวเลข + แนวโน้ม: ... rose/fell from ... to ...",
+          "choices": [
+            "Complaints fell from 40 to 12 a month, which was the biggest change.",
+            "Numbers changed a lot.",
+            "I like numbers."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "แนวโน้ม",
+              "any": [
+                "fell",
+                "rose",
+                "increased",
+                "decreased",
+                "dropped",
+                "went up",
+                "went down"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "ตัวเลข",
+              "any": [
+                "from",
+                "to",
+                "percent",
+                "40",
+                "12"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Sales rose by 15 percent, from 200 to 230 orders."
+          ],
+          "sampleAnswer": "Complaints fell from 40 to 12 a month, which was the biggest change."
+        },
+        {
+          "id": "limit",
+          "npcLine": "Could the results be a coincidence?",
+          "npcLineTh": "ผลอาจเป็นเรื่องบังเอิญไหม",
+          "hintTh": "ยอมรับข้อจำกัด + ทางต่อ",
+          "choices": [
+            "That's possible, so I'd recommend extending the pilot to confirm the results.",
+            "No, never.",
+            "Coincidence is a word."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับข้อจำกัด",
+              "any": [
+                "possible",
+                "fair",
+                "good question",
+                "can't be sure",
+                "might"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "recommend",
+                "suggest",
+                "extend",
+                "more data",
+                "longer",
+                "confirm"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "It might be, so I suggest collecting more data for three months."
+          ],
+          "sampleAnswer": "That's possible, so I'd recommend extending the pilot to confirm the results."
+        }
+      ],
+      "closingLine": "Good. I'll support the extension.",
+      "closingLineTh": "ดี ผมจะสนับสนุนการขยายเวลา"
     }
   ]
 }

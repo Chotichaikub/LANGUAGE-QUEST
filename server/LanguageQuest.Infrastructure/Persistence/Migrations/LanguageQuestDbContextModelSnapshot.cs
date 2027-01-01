@@ -861,7 +861,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Npcs", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide', N'Recruiter', N'Interviewer', N'Stakeholder', N'Client', N'Vendor', N'Executive', N'Partner', N'Professor')");
+                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide', N'Recruiter', N'Interviewer', N'Stakeholder', N'Client', N'Vendor', N'Executive', N'Partner', N'Professor', N'Librarian', N'Doctor', N'BankClerk', N'PostalClerk')");
                         });
 
                     b.HasData(
@@ -1619,6 +1619,46 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             LocationName = "Vendor Office",
                             SortOrder = 2,
                             ZoneId = 7
+                        },
+                        new
+                        {
+                            LocationId = 16,
+                            AssetKey = "Locations/School/Library",
+                            IsActive = true,
+                            LocationCode = "SCHOOL_LIBRARY",
+                            LocationName = "Library",
+                            SortOrder = 2,
+                            ZoneId = 2
+                        },
+                        new
+                        {
+                            LocationId = 17,
+                            AssetKey = "Locations/Community/Clinic",
+                            IsActive = true,
+                            LocationCode = "COMMUNITY_CLINIC",
+                            LocationName = "Clinic",
+                            SortOrder = 1,
+                            ZoneId = 8
+                        },
+                        new
+                        {
+                            LocationId = 18,
+                            AssetKey = "Locations/Community/Bank",
+                            IsActive = true,
+                            LocationCode = "COMMUNITY_BANK",
+                            LocationName = "Bank",
+                            SortOrder = 2,
+                            ZoneId = 8
+                        },
+                        new
+                        {
+                            LocationId = 19,
+                            AssetKey = "Locations/Community/PostOffice",
+                            IsActive = true,
+                            LocationCode = "COMMUNITY_POST_OFFICE",
+                            LocationName = "Post Office",
+                            SortOrder = 3,
+                            ZoneId = 8
                         });
                 });
 
@@ -1730,6 +1770,16 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
                             SortOrder = 7,
                             ZoneCode = "BUSINESS",
                             ZoneName = "Business District"
+                        },
+                        new
+                        {
+                            ZoneId = 8,
+                            Description = "Clinic, bank and post office: everyday services.",
+                            IsActive = true,
+                            RequiredLevel = 1,
+                            SortOrder = 8,
+                            ZoneCode = "COMMUNITY",
+                            ZoneName = "Community Services"
                         });
                 });
 
