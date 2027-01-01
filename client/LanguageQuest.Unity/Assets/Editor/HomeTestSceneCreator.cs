@@ -19,10 +19,11 @@ namespace LanguageQuest.Client.Editor
 {
     /// <summary>
     /// Menu: Language Quest > Create Home Test Scene.
-    /// Generates Assets/Scenes/Home_Test.unity — a grey-box test environment for Phase 3:
-    /// house with a doorway, path to a Coffee Shop block, a 15° ramp, stairs, pillars for camera collision,
-    /// a capsule player (CharacterController + Input System), the third-person camera, NPCs Sam (house) and
-    /// Mia the barista (coffee shop counter), and the dialogue UI.
+    /// Generates Assets/Scenes/Home_Test.unity — the grey-box MVP2 world: 7 zones along one main road
+    /// (Home, School, City, Travel, Office, Career Center, Business District) with every backend location as a
+    /// building with a door, a sign and a LocationMarker (<see cref="WorldLayout"/>), every NPC of
+    /// content/en/npcs.json in its location, movement test props near home, the capsule player, the camera,
+    /// M = fast travel between zones, and the dialogue UI.
     /// Placeholder primitives only (no imported art), so nothing binary is added to Git.
     /// </summary>
     public static class HomeTestSceneCreator
@@ -46,32 +47,40 @@ namespace LanguageQuest.Client.Editor
             var player = GetOrCreateMaterial("Player", new Color(0.25f, 0.5f, 0.95f));
             var npcFriend = GetOrCreateMaterial("NpcFriend", new Color(0.35f, 0.75f, 0.45f));
             var npcBarista = GetOrCreateMaterial("NpcBarista", new Color(0.85f, 0.35f, 0.55f));
+            var buildingWall = GetOrCreateMaterial("BuildingWall", new Color(0.82f, 0.84f, 0.88f));
 
             var environment = new GameObject("Environment").transform;
+            Block("Ground", environment, new Vector3(0f, -0.5f, WorldLayout.GroundCenterZ), new Vector3(WorldLayout.GroundWidth, 1f, WorldLayout.GroundDepth), grass);
 
-            Block("Ground", environment, new Vector3(0f, -0.5f, 10f), new Vector3(60f, 1f, 70f), grass);
+            // Roads between the zones (MVP2 world).
+            var roads = new GameObject("Roads").transform;
+            roads.SetParent(environment, false);
+            int roadIndex = 0;
+            foreach (var road in WorldLayout.Roads)
+            {
+                Block("Road_" + (++roadIndex), roads, new Vector3(road.X, 0.01f, road.Z), new Vector3(road.Width, 0.02f, road.Depth), stone);
+            }
 
-            // House (HOME_HOUSE): 10 x 10 m, doorway 2 m wide in the north wall.
-            var house = new GameObject("House").transform;
-            house.SetParent(environment, false);
-            Block("Wall_North_L", house, new Vector3(-3f, 1.5f, 5f), new Vector3(4f, 3f, 0.3f), wall);
-            Block("Wall_North_R", house, new Vector3(3f, 1.5f, 5f), new Vector3(4f, 3f, 0.3f), wall);
-            Block("Wall_South", house, new Vector3(0f, 1.5f, -5f), new Vector3(10.3f, 3f, 0.3f), wall);
-            Block("Wall_East", house, new Vector3(5f, 1.5f, 0f), new Vector3(0.3f, 3f, 10f), wall);
-            Block("Wall_West", house, new Vector3(-5f, 1.5f, 0f), new Vector3(0.3f, 3f, 10f), wall);
-            Block("Table", house, new Vector3(-3f, 0.4f, -3f), new Vector3(2f, 0.8f, 1f), wood);
-            Marker("Location_HOME_HOUSE", house, "HOME_HOUSE", "Player's House", new Vector3(0f, 1f, 0f), new Vector3(9.4f, 2f, 9.4f));
+            // Every backend location as a building (or an open market), grouped by zone, with a sign at the door.
+            var font = UiAssets.LoadFont();
+            var zoneRoots = new System.Collections.Generic.Dictionary<string, Transform>();
+            foreach (var zone in WorldLayout.Zones)
+            {
+                var root = new GameObject("Zone_" + zone.Code).transform;
+                root.SetParent(environment, false);
+                zoneRoots[zone.Code] = root;
+                Block("ZoneSignPost", root, new Vector3(zone.SpawnX + 3f, 1.2f, zone.SpawnZ + 2.5f), new Vector3(0.2f, 2.4f, 0.2f), wood);
+                Label(root, zone.NameEn + "\n" + zone.NameTh, new Vector3(zone.SpawnX + 3f, 2.9f, zone.SpawnZ + 2.5f), 180f, font, 0.12f);
+            }
 
-            // Coffee Shop block (CITY_COFFEE_SHOP) at the end of the path; trigger zone in front of the door.
-            var shop = new GameObject("CoffeeShop").transform;
-            shop.SetParent(environment, false);
-            Block("Building", shop, new Vector3(0f, 1.5f, 25f), new Vector3(8f, 3f, 5f), wood);
-            Block("Sign", shop, new Vector3(0f, 3.4f, 22.4f), new Vector3(3f, 0.8f, 0.2f), accent);
-            Block("Path", environment, new Vector3(0f, 0.01f, 13.5f), new Vector3(2f, 0.02f, 17f), stone);
-            Block("Counter", shop, new Vector3(0f, 0.5f, 21.5f), new Vector3(3f, 1f, 0.6f), wall);
-            Marker("Location_CITY_COFFEE_SHOP", shop, "CITY_COFFEE_SHOP", "Coffee Shop", new Vector3(0f, 1f, 20.5f), new Vector3(6f, 2f, 3f));
+            foreach (var location in WorldLayout.Locations)
+            {
+                BuildLocation(location, zoneRoots[location.ZoneCode], location.Code == "HOME_HOUSE" ? wall : buildingWall, wood, accent, font);
+            }
 
-            // Movement tests: 15° ramp (east) and 8 steps of 0.25 m (west), each to a platform.
+            Block("Table", zoneRoots["HOME"], new Vector3(-3.2f, 0.4f, 2.5f), new Vector3(2f, 0.8f, 1f), wood);
+
+            // Movement tests near home: 15° ramp (east) and 8 steps of 0.25 m (west), each to a platform.
             var ramp = Block("Ramp_15deg", environment, new Vector3(12f, 1.035f, 10f), new Vector3(3f, 0.3f, 8f), stone);
             ramp.transform.rotation = Quaternion.Euler(-15f, 0f, 0f);
             Block("Ramp_Platform", environment, new Vector3(12f, 1.05f, 16f), new Vector3(4f, 2.1f, 4f), stone);
@@ -85,13 +94,13 @@ namespace LanguageQuest.Client.Editor
             }
             Block("Stairs_Platform", environment, new Vector3(-12f, 1f, 12.5f), new Vector3(4f, 2f, 4f), stone);
 
-            // Pillars near the path to test camera collision.
+            // Pillars near the road to test camera collision.
             Block("Pillar_A", environment, new Vector3(3.5f, 1.5f, 12f), new Vector3(1f, 3f, 1f), wall);
             Block("Pillar_B", environment, new Vector3(-3.5f, 1.5f, 15f), new Vector3(1f, 3f, 1f), wall);
 
             // Player: root at the feet, CharacterController for collision, capsule + "nose" as visuals only.
             var playerRoot = new GameObject("Player");
-            playerRoot.transform.position = new Vector3(0f, 0.05f, -2f);
+            playerRoot.transform.position = new Vector3(0f, 0.05f, -1f);
             var controller = playerRoot.AddComponent<CharacterController>();
             controller.height = 1.8f;
             controller.radius = 0.35f;
@@ -105,12 +114,12 @@ namespace LanguageQuest.Client.Editor
             var playerController = playerRoot.AddComponent<PlayerController>();
             var interactor = playerRoot.AddComponent<PlayerInteractor>();
 
-            // NPCs (Phase 4): only the backend code is stored in the scene; names and dialogues come from the API.
-            Npc("NPC_FRIEND_SAM", "FRIEND_SAM", "Sam", new Vector3(2.5f, 0f, 2f), 225f, npcFriend, accent);
-            Npc("NPC_BARISTA", "BARISTA", "Mia", new Vector3(0f, 0f, 22.15f), 180f, npcBarista, accent);
+            // NPCs: every NPC of content/en/npcs.json stands in its location (MVP2 world). Only the backend code is
+            // stored in the scene; names, roles and dialogues come from the API (the JSON name is a fallback).
+            PlaceNpcs(npcFriend, npcBarista, accent);
 
             Camera camera = FindMainCamera(scene);
-            camera.transform.SetPositionAndRotation(new Vector3(0f, 2.8f, -6.5f), Quaternion.Euler(15f, 0f, 0f));
+            camera.transform.SetPositionAndRotation(new Vector3(0f, 2.8f, -5.5f), Quaternion.Euler(15f, 0f, 0f));
             camera.nearClipPlane = 0.1f;
             var orbit = camera.gameObject.AddComponent<ThirdPersonCamera>();
 
@@ -161,6 +170,11 @@ namespace LanguageQuest.Client.Editor
             SetReference(freeTalk, "interactor", interactor);
 
             // Player settings (Phase 8): O = text size, Thai translation default.
+            // Fast travel between zones (MVP2 world): M.
+            var travel = dialogueGo.AddComponent<ZoneTravelController>();
+            SetReference(travel, "dialogue", dialogue);
+            SetReference(travel, "player", controller);
+
             var settingsController = dialogueGo.AddComponent<SettingsController>();
             SetReference(settingsController, "dialogue", dialogue);
             SetReference(settingsController, "panel", panel);
@@ -173,7 +187,143 @@ namespace LanguageQuest.Client.Editor
             Debug.Log("[Language Quest] Created " + ScenePath + " and added it to Build Settings after Boot.");
         }
 
-        private static void Npc(string name, string code, string fallbackName, Vector3 position, float yaw, Material body, Material accent)
+        public const string NpcContentPath = "../../content/en/npcs.json"; // relative to the Unity project folder
+
+        [System.Serializable]
+        private sealed class NpcFile
+        {
+            public NpcEntry[] npcs = new NpcEntry[0];
+        }
+
+        [System.Serializable]
+        private sealed class NpcEntry
+        {
+            public string npcCode = "";
+            public string displayName = "";
+            public string locationCode = "";
+            public int sortOrder = 0;
+        }
+
+        private static void PlaceNpcs(Material friend, Material barista, Material accent)
+        {
+            string path = Path.GetFullPath(Path.Combine(Application.dataPath, "..", NpcContentPath));
+            if (!File.Exists(path))
+            {
+                Debug.LogWarning("[Language Quest] " + path + " not found: placing only Sam and Mia.");
+                Npc("NPC_FRIEND_SAM", "FRIEND_SAM", "Sam", new Vector3(2.5f, 0f, -3.5f), 0f, friend, accent);
+                Npc("NPC_BARISTA", "BARISTA", "Mia", new Vector3(-10.5f, 0f, 55f), 90f, barista, accent);
+                return;
+            }
+
+            var file = JsonUtility.FromJson<NpcFile>(File.ReadAllText(path));
+            var byLocation = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<NpcEntry>>();
+            foreach (var npc in file.npcs)
+            {
+                if (!byLocation.TryGetValue(npc.locationCode, out var list)) byLocation[npc.locationCode] = list = new System.Collections.Generic.List<NpcEntry>();
+                list.Add(npc);
+            }
+
+            var parent = new GameObject("NPCs").transform;
+            int placed = 0;
+            foreach (var pair in byLocation)
+            {
+                var location = WorldLayout.Location(pair.Key);
+                if (location == null)
+                {
+                    Debug.LogWarning("[Language Quest] No building for location " + pair.Key + "; its NPCs are not placed.");
+                    continue;
+                }
+
+                pair.Value.Sort((a, b) => a.sortOrder != b.sortOrder ? a.sortOrder.CompareTo(b.sortOrder) : string.CompareOrdinal(a.npcCode, b.npcCode));
+                for (int i = 0; i < pair.Value.Count; i++)
+                {
+                    var npc = pair.Value[i];
+                    WorldLayout.NpcSlot(location, i, pair.Value.Count, out float x, out float z, out float yaw);
+                    var body = npc.npcCode == "BARISTA" ? barista : friend;
+                    var go = Npc("NPC_" + npc.npcCode, npc.npcCode, npc.displayName, new Vector3(x, 0f, z), yaw, body, accent);
+                    go.transform.SetParent(parent, true);
+                    placed++;
+                }
+            }
+
+            Debug.Log("[Language Quest] Placed " + placed + " NPCs from " + path + ".");
+        }
+
+        private static void BuildLocation(LocationLayout l, Transform zone, Material wall, Material wood, Material accent, Font font)
+        {
+            var root = new GameObject(l.Code).transform;
+            root.SetParent(zone, false);
+            float h = WorldLayout.WallHeight;
+            if (l.Open)
+            {
+                // Open market street: stalls along the back, no walls.
+                for (int i = -1; i <= 1; i++)
+                {
+                    Block("Stall_" + (i + 2), root, new Vector3(l.X + 2.8f, 0.5f, l.Z + i * 2.5f), new Vector3(1.2f, 1f, 2f), wood);
+                }
+            }
+            else
+            {
+                Wall(root, l, DoorSide.North, wall, h);
+                Wall(root, l, DoorSide.South, wall, h);
+                Wall(root, l, DoorSide.East, wall, h);
+                Wall(root, l, DoorSide.West, wall, h);
+            }
+
+            WorldLayout.DoorPoint(l, 0.2f, out float sx, out float sz);
+            float signYaw = l.Door == DoorSide.North ? 180f : l.Door == DoorSide.South ? 0f : l.Door == DoorSide.East ? 270f : 90f;
+            var sign = Block("Sign", root, new Vector3(sx, h + 0.45f, sz), WorldLayout.IsNorthSouth(l.Door) ? new Vector3(3.2f, 0.9f, 0.15f) : new Vector3(0.15f, 0.9f, 3.2f), accent);
+            sign.isStatic = true;
+            WorldLayout.DoorPoint(l, 0.32f, out float lx, out float lz);
+            Label(root, l.NameEn + "\n" + l.NameTh, new Vector3(lx, h + 0.45f, lz), signYaw, font, 0.08f);
+
+            // Trigger area so gameplay can tell where the player is (backend Locations.LocationCode).
+            Marker("Location_" + l.Code, root, l.Code, l.NameEn, new Vector3(l.X, 1f, l.Z), new Vector3(l.Width - 0.6f, 2f, l.Depth - 0.6f));
+        }
+
+        private static void Wall(Transform root, LocationLayout l, DoorSide side, Material material, float h)
+        {
+            const float t = 0.3f;
+            bool ns = WorldLayout.IsNorthSouth(side);
+            float length = ns ? l.Width + t : l.Depth;
+            float cx = side == DoorSide.East ? l.X + l.Width / 2f : side == DoorSide.West ? l.X - l.Width / 2f : l.X;
+            float cz = side == DoorSide.North ? l.Z + l.Depth / 2f : side == DoorSide.South ? l.Z - l.Depth / 2f : l.Z;
+            if (side != l.Door)
+            {
+                Block("Wall_" + side, root, new Vector3(cx, h / 2f, cz), ns ? new Vector3(length, h, t) : new Vector3(t, h, length), material);
+                return;
+            }
+
+            // Door wall: two pieces with a gap in the middle.
+            float piece = (length - WorldLayout.DoorWidth) / 2f;
+            float offset = WorldLayout.DoorWidth / 2f + piece / 2f;
+            for (int s = -1; s <= 1; s += 2)
+            {
+                var position = ns ? new Vector3(cx + s * offset, h / 2f, cz) : new Vector3(cx, h / 2f, cz + s * offset);
+                Block("Wall_" + side + (s < 0 ? "_A" : "_B"), root, position, ns ? new Vector3(piece, h, t) : new Vector3(t, h, piece), material);
+            }
+        }
+
+        private static void Label(Transform parent, string text, Vector3 position, float yaw, Font font, float size)
+        {
+            var go = new GameObject("Label");
+            go.transform.SetParent(parent, false);
+            go.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            var mesh = go.AddComponent<TextMesh>();
+            mesh.text = text;
+            mesh.anchor = TextAnchor.MiddleCenter;
+            mesh.alignment = TextAlignment.Center;
+            mesh.characterSize = size;
+            mesh.fontSize = 48;
+            mesh.color = Color.black;
+            if (font != null)
+            {
+                mesh.font = font;
+                go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            }
+        }
+
+        private static GameObject Npc(string name, string code, string fallbackName, Vector3 position, float yaw, Material body, Material accent)
         {
             var root = new GameObject(name);
             root.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
@@ -184,6 +334,7 @@ namespace LanguageQuest.Client.Editor
             Visual(PrimitiveType.Capsule, "Body", root.transform, new Vector3(0f, 0.9f, 0f), new Vector3(0.7f, 0.9f, 0.7f), body);
             Visual(PrimitiveType.Cube, "FacingIndicator", root.transform, new Vector3(0f, 1.45f, 0.32f), new Vector3(0.15f, 0.15f, 0.3f), accent);
             root.AddComponent<NpcCharacter>().Configure(code, fallbackName);
+            return root;
         }
 
 
