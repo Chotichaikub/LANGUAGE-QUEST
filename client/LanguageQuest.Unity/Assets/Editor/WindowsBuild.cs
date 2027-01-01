@@ -13,7 +13,7 @@ namespace LanguageQuest.Client.Editor
     /// </summary>
     internal static class WindowsBuild
     {
-        public const string Version = "1.0.0";
+        public const string Version = "2.0.0"; // MVP2
         public const string ExeName = "LanguageQuest.exe";
 
         public static string OutputFolder =>

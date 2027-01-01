@@ -124,6 +124,42 @@ internal sealed partial class AuthService(
         return CreateResponse(user, playerId.Value);
     }
 
+    public async Task<Result<bool>> DeleteAccountAsync(Guid userId, DeleteAccountRequest request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (string.IsNullOrEmpty(request.Password)) return Error.Validation("password", "Type your password to confirm.");
+
+        var user = await db.Users.FirstOrDefaultAsync(u => u.UserId == userId, cancellationToken).ConfigureAwait(false);
+        if (user is null) return new Error(ErrorType.NotFound, "player_not_found", "No player exists for this account.");
+        if (passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
+        {
+            LogDeleteRefused(logger, userId);
+            return new Error(ErrorType.Unauthorized, "password_incorrect", "The password is not correct.");
+        }
+
+        var playerIds = await db.Players.Where(p => p.UserId == userId).Select(p => p.PlayerId).ToListAsync(cancellationToken).ConfigureAwait(false);
+        var playerQuestIds = await db.PlayerQuests.Where(pq => playerIds.Contains(pq.PlayerId)).Select(pq => pq.PlayerQuestId)
+            .ToListAsync(cancellationToken).ConfigureAwait(false);
+
+        // Explicit, child-first deletes (the same result on SQL Server and on providers without cascades),
+        // saved by one SaveChanges, which is one transaction.
+        db.AiConversations.RemoveRange(await db.AiConversations.Where(c => playerIds.Contains(c.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerQuestSteps.RemoveRange(await db.PlayerQuestSteps.Where(s => playerQuestIds.Contains(s.PlayerQuestId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.QuestAttempts.RemoveRange(await db.QuestAttempts.Where(a => playerQuestIds.Contains(a.PlayerQuestId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerQuests.RemoveRange(await db.PlayerQuests.Where(pq => playerIds.Contains(pq.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.RewardTransactions.RemoveRange(await db.RewardTransactions.Where(r => playerIds.Contains(r.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerVocabularies.RemoveRange(await db.PlayerVocabularies.Where(v => playerIds.Contains(v.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerMistakes.RemoveRange(await db.PlayerMistakes.Where(m => playerIds.Contains(m.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerProgressRecords.RemoveRange(await db.PlayerProgressRecords.Where(p => playerIds.Contains(p.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.AiUsages.RemoveRange(await db.AiUsages.Where(u => playerIds.Contains(u.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.PlayerAchievements.RemoveRange(await db.PlayerAchievements.Where(a => playerIds.Contains(a.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.Players.RemoveRange(await db.Players.Include(p => p.Languages).Where(p => playerIds.Contains(p.PlayerId)).ToListAsync(cancellationToken).ConfigureAwait(false));
+        db.Users.Remove(user);
+        await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        LogAccountDeleted(logger, userId);
+        return true;
+    }
+
     private AuthResponse CreateResponse(User user, Guid playerId)
     {
         var (token, expires) = tokenIssuer.Issue(user.UserId);
@@ -144,4 +180,10 @@ internal sealed partial class AuthService(
 
     [LoggerMessage(EventId = 2002, Level = LogLevel.Warning, Message = "Failed login for user {UserId}.")]
     private static partial void LogLoginFailed(ILogger logger, Guid userId);
+
+    [LoggerMessage(EventId = 2003, Level = LogLevel.Information, Message = "User {UserId} deleted their account and all player data.")]
+    private static partial void LogAccountDeleted(ILogger logger, Guid userId);
+
+    [LoggerMessage(EventId = 2004, Level = LogLevel.Warning, Message = "Account deletion for user {UserId} refused: wrong password.")]
+    private static partial void LogDeleteRefused(ILogger logger, Guid userId);
 }

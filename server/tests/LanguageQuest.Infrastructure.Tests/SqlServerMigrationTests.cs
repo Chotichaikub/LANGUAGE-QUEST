@@ -251,6 +251,22 @@ public sealed class SqlServerMigrationTests
             await dbA.SaveChangesAsync(ct);
             second.CountMessage(DateTime.UtcNow);
             await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => dbB.SaveChangesAsync(ct));
+
+            // M2.7 privacy: deleting the account removes every row of the player on SQL Server too.
+            using (var del = provider.CreateScope())
+            {
+                var deleted = await del.ServiceProvider.GetRequiredService<IAuthService>().DeleteAccountAsync(userId, new DeleteAccountRequest("Passw0rd!"), ct);
+                Assert.True(deleted.IsSuccess, deleted.Error?.Code);
+            }
+
+            using var after = provider.CreateScope();
+            var dbC = after.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
+            Assert.False(await dbC.Players.AnyAsync(p => p.UserId == userId, ct));
+            Assert.Equal(0, await dbC.PlayerQuests.CountAsync(ct));
+            Assert.Equal(0, await dbC.RewardTransactions.CountAsync(ct));
+            Assert.Equal(0, await dbC.PlayerAchievements.CountAsync(ct));
+            Assert.Equal(0, await dbC.AiConversations.CountAsync(ct));
+            Assert.Equal(0, await dbC.PlayerQuestSteps.CountAsync(ct));
         }
         finally
         {

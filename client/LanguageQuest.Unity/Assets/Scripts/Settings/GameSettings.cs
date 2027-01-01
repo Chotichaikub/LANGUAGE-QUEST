@@ -49,10 +49,40 @@ namespace LanguageQuest.Client.Settings
         public static TextSize FromStored(int value) =>
             value >= (int)TextSize.Small && value <= (int)TextSize.ExtraLarge ? (TextSize)value : TextSize.Medium;
 
+        public const string DeleteAccountChoice = "ลบบัญชีและข้อมูลทั้งหมด";
+
+        public const string DeleteAccountWarning =
+            "จะลบบัญชี ตัวละคร ความคืบหน้า คะแนน คำศัพท์ และประวัติทั้งหมดออกจากเซิร์ฟเวอร์อย่างถาวร กู้คืนไม่ได้";
+
         public string[] MenuChoices() => new[]
         {
             "ขนาดตัวอักษร: " + NameTh(TextSize) + "  (กดเพื่อเปลี่ยน)",
             "คำแปลไทยตอนเริ่มบทสนทนา: " + (ShowTranslationByDefault ? "เปิด" : "ปิด") + "  (กดเพื่อเปลี่ยน)",
         };
+
+        /// <summary>Menu with the account option when signed in (M2.7 privacy).</summary>
+        public string[] MenuChoices(bool signedIn)
+        {
+            var basic = MenuChoices();
+            if (!signedIn) return basic;
+            var all = new string[basic.Length + 1];
+            basic.CopyTo(all, 0);
+            all[basic.Length] = DeleteAccountChoice;
+            return all;
+        }
+
+        /// <summary>Thai message for the delete request's HTTP status.</summary>
+        public static string DeleteResultTh(long status)
+        {
+            switch (status)
+            {
+                case 204: return "ลบบัญชีและข้อมูลทั้งหมดแล้ว";
+                case 401: return "รหัสผ่านไม่ถูกต้อง หรือหมดเวลาเข้าสู่ระบบ ยังไม่ได้ลบอะไร";
+                case 400: return "กรุณาพิมพ์รหัสผ่าน";
+                case 429: return "ลองหลายครั้งเกินไป รอสักครู่แล้วลองใหม่";
+                case 0: return "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ยังไม่ได้ลบอะไร";
+                default: return "ลบไม่สำเร็จ (" + status + ") ยังไม่ได้ลบอะไร";
+            }
+        }
     }
 }

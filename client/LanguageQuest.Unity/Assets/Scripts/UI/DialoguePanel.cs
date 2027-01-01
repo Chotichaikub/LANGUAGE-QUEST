@@ -37,6 +37,9 @@ namespace LanguageQuest.Client.UI
 
         /// <summary>Placeholder shown above the text box.</summary>
         public string TextPrompt;
+
+        /// <summary>Hide what is typed (passwords).</summary>
+        public bool PasswordInput;
     }
 
     /// <summary>
@@ -184,6 +187,7 @@ namespace LanguageQuest.Client.UI
             _choices.style.display = _choices.childCount > 0 ? DisplayStyle.Flex : DisplayStyle.None;
 
             TextInputVisible = view.TextInput;
+            _input.isPasswordField = view.TextInput && view.PasswordInput;
             _input.style.display = view.TextInput ? DisplayStyle.Flex : DisplayStyle.None;
             SetText(_inputPrompt, view.TextInput ? view.TextPrompt : null);
             if (view.TextInput)

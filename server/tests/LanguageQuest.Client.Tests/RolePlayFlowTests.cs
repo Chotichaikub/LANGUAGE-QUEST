@@ -69,3 +69,25 @@ public sealed class RolePlayFlowTests
         Assert.False(QuestFlow.IsSupported(new QuestStepData { stepType = QuestFlow.RolePlay }));
     }
 }
+
+/// <summary>MVP2 M2.7: account deletion texts in the settings screen.</summary>
+public sealed class DeleteAccountSettingsTests
+{
+    [Fact]
+    public void The_delete_option_appears_only_when_signed_in()
+    {
+        var settings = new LanguageQuest.Client.Settings.GameSettings();
+        Assert.Equal(2, settings.MenuChoices(false).Length);
+        var signedIn = settings.MenuChoices(true);
+        Assert.Equal(3, signedIn.Length);
+        Assert.Equal(LanguageQuest.Client.Settings.GameSettings.DeleteAccountChoice, signedIn[2]);
+    }
+
+    [Theory]
+    [InlineData(204, "ลบบัญชีและข้อมูลทั้งหมดแล้ว")]
+    [InlineData(401, "รหัสผ่านไม่ถูกต้อง หรือหมดเวลาเข้าสู่ระบบ ยังไม่ได้ลบอะไร")]
+    [InlineData(0, "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ยังไม่ได้ลบอะไร")]
+    [InlineData(500, "ลบไม่สำเร็จ (500) ยังไม่ได้ลบอะไร")]
+    public void Delete_results_are_explained_in_thai(long status, string text) =>
+        Assert.Equal(text, LanguageQuest.Client.Settings.GameSettings.DeleteResultTh(status));
+}
