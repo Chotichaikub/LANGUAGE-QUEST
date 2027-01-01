@@ -1,5 +1,13 @@
 # Changelog / Implementation status
 
+## MVP2 world – zones in the scene (2027-01-01)
+
+### Added
+- Town plan `WorldLayout` with 7 zones and all 15 locations; the scene generator builds every zone with buildings, doors, signs and location markers.
+- All 33 NPCs placed in their locations from `content/en/npcs.json`.
+- M = fast travel between zones; the HUD shows where the player is.
+- Tests: `WorldLayoutTests`, `WorldLayoutContractTests`.
+
 ## MVP2 M2.7 – Release QA, v2.0.0 (2026-12-11)
 
 ### Added

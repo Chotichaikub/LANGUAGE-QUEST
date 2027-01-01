@@ -18,6 +18,7 @@
     <Using Include="Xunit" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\World\WorldLayout.cs" Link="Linked\WorldLayout.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\API\ApiUrlBuilder.cs" Link="Linked\ApiUrlBuilder.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\MovementMath.cs" Link="Linked\MovementMath.cs" />
     <Compile Include="..\..\..\client\LanguageQuest.Unity\Assets\Scripts\Player\CameraMath.cs" Link="Linked\CameraMath.cs" />
