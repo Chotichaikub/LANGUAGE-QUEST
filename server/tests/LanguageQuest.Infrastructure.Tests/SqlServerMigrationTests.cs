@@ -65,8 +65,8 @@ public sealed class SqlServerMigrationTests
             Assert.Equal(62, await db.Quests.CountAsync(ct));
             Assert.Equal("A1-CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).QuestCode);
             Assert.Equal("CITY-001", (await db.Quests.SingleAsync(q => q.QuestId == 5, ct)).LegacyCode);
-            Assert.Equal(4, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct));
-            Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
+            Assert.Equal(5, await db.QuestSteps.CountAsync(q => q.QuestId == 5, ct)); // + the closing role-play
+            Assert.Equal(6, await db.QuestSteps.CountAsync(q => q.QuestId == 1, ct));
             Assert.Equal(80, await db.QuestPrerequisites.CountAsync(ct));
             Assert.Equal(37, await db.Npcs.CountAsync(ct));
             Assert.Equal(61, await db.Dialogues.CountAsync(ct));
@@ -202,6 +202,18 @@ public sealed class SqlServerMigrationTests
                 Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 3, new SubmitStepRequest(null, "b", null), ct)).Value!.Passed);
                 Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 4,
                     new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"), ct)).Value!.Passed);
+
+                // Step 5: the closing role-play with Mia (rubric only, no AI provider needed).
+                var rolePlay = scope.ServiceProvider.GetRequiredService<LanguageQuest.Application.Ai.IRolePlayService>();
+                var started = await rolePlay.StartAsync(userId, new LanguageQuest.Application.Ai.StartConversationRequest("A1-CITY-001", null), ct);
+                Assert.True(started.IsSuccess, started.Error?.Code);
+                foreach (var line in new[] { "Can I have a latte, please?", "Large, please." })
+                {
+                    var sent = await rolePlay.SendAsync(userId, started.Value!.ConversationId, new LanguageQuest.Application.Ai.ConversationMessageRequest(line, null), ct);
+                    Assert.True(sent.IsSuccess, sent.Error?.Code);
+                }
+                Assert.True((await quests.SubmitStepAsync(userId, "A1-CITY-001", 5,
+                    new SubmitStepRequest(null, null, null, ConversationId: started.Value!.ConversationId), ct)).Value!.Passed);
             }
 
             // Five "complete" requests at the same time (double click, network retry...): one reward only.
