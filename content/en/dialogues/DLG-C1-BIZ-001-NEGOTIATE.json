@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-BIZ-001-NEGOTIATE",
+  "npcCode": "PARTNER_ELENA",
+  "questCode": "C1-BIZ-001",
+  "levelCode": "C1",
+  "title": "Partnership Terms",
+  "sortOrder": 6,
+  "startNodeId": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "text": "We'd want exclusivity in Asia, a three-year contract and a 10% discount.",
+      "translationTh": "เราต้องการสิทธิ์ผูกขาดในเอเชีย สัญญาสามปี และส่วนลด 10%",
+      "hintTh": "แยกประเด็นและบอกลำดับความสำคัญ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Let's take those one at a time. Exclusivity is the hardest for us; the other two are open to discussion.",
+          "translationTh": "มาคุยทีละเรื่อง สิทธิ์ผูกขาดยากที่สุดสำหรับเรา อีกสองเรื่องคุยได้",
+          "quality": "best",
+          "feedbackTh": "แยกประเด็นและส่งสัญญาณลำดับความสำคัญ",
+          "next": "trade"
+        },
+        {
+          "id": "b",
+          "text": "No to everything.",
+          "translationTh": "ไม่ทั้งหมด",
+          "quality": "poor",
+          "feedbackTh": "ปิดการเจรจาเร็วเกินไป",
+          "next": "open"
+        },
+        {
+          "id": "c",
+          "text": "That's a lot to ask.",
+          "translationTh": "ขอเยอะนะ",
+          "quality": "ok",
+          "feedbackTh": "จริง แต่ลองแยกว่าเรื่องไหนคุยได้",
+          "next": "trade"
+        }
+      ]
+    },
+    {
+      "id": "trade",
+      "text": "Exclusivity matters to us. What would make it possible?",
+      "translationTh": "สิทธิ์ผูกขาดสำคัญกับเรา อะไรจะทำให้เป็นไปได้",
+      "hintTh": "แลกเปลี่ยนแบบมีเงื่อนไข",
+      "choices": [
+        {
+          "id": "a",
+          "text": "If you commit to minimum annual sales, we could consider exclusivity for two years rather than three.",
+          "translationTh": "ถ้าคุณรับปากยอดขายขั้นต่ำต่อปี เราอาจพิจารณาสิทธิ์ผูกขาดสองปีแทนสามปี",
+          "quality": "best",
+          "feedbackTh": "แลกสิ่งที่สำคัญกับเงื่อนไขที่ปกป้องเรา",
+          "next": "close"
+        },
+        {
+          "id": "b",
+          "text": "Fine, take it.",
+          "translationTh": "ได้ เอาไป",
+          "quality": "poor",
+          "feedbackTh": "ยอมโดยไม่ได้อะไรตอบแทน",
+          "next": "trade"
+        },
+        {
+          "id": "c",
+          "text": "Maybe if you pay more.",
+          "translationTh": "อาจได้ถ้าจ่ายเพิ่ม",
+          "quality": "ok",
+          "feedbackTh": "เป็นการแลกเปลี่ยน แต่ลองระบุเงื่อนไขให้ชัด",
+          "next": "close"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "text": "Two years with minimum sales... and the discount?",
+      "translationTh": "สองปีพร้อมยอดขายขั้นต่ำ... แล้วส่วนลดล่ะ",
+      "hintTh": "สรุปแพ็กเกจก่อนตกลง",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Let me summarise: two years' exclusivity, minimum sales of 50,000 units, and a 5% discount. Does that work for you?",
+          "translationTh": "ขอสรุป: สิทธิ์ผูกขาดสองปี ยอดขายขั้นต่ำ 50,000 ชิ้น และส่วนลด 5% แบบนี้ได้ไหม",
+          "quality": "best",
+          "feedbackTh": "สรุปทั้งแพ็กเกจก่อนตกลง ป้องกันความเข้าใจผิด",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Whatever you want.",
+          "translationTh": "แล้วแต่คุณ",
+          "quality": "poor",
+          "feedbackTh": "ไม่ควรตกลงแบบไม่ชัดเจน",
+          "next": "close"
+        },
+        {
+          "id": "c",
+          "text": "5% maybe.",
+          "translationTh": "อาจจะ 5%",
+          "quality": "ok",
+          "feedbackTh": "ลองสรุปเงื่อนไขทั้งหมดอีกครั้ง",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That works. Let's get our lawyers to draft it.",
+      "translationTh": "ได้เลย ให้ทนายร่างสัญญากัน",
+      "end": true
+    }
+  ]
+}

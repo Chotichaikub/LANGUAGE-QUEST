@@ -1,5 +1,16 @@
 # Changelog / Implementation status
 
+## MVP2 M2.6 – C1 content & capstone (2026-12-11)
+
+### Added
+- **C1:** 9 quests + capstone C1-BIZ-004 "Global Business Challenge"; every C1 quest ends with a free role-play.
+- **World:** NPC roles Executive, Partner, Professor (migration `C1NpcRoles`) and 5 NPCs.
+- **Editorial QA:** `tools/content_qa.py` writes `docs/MVP2/qa-report.md` and runs in CI.
+- **Tests:** C1 gate test; the end-to-end test now completes every quest A1–C1.
+
+### Changed
+- Hints that were only English patterns start with "รูปประโยค:" (content versions +1).
+
 ## MVP2 M2.5 – AI NPC role-play (2026-12-11)
 
 ### Added

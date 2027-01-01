@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "questId": 51,
+  "questCode": "C1-BIZ-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_VENDOR_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "Strategic Negotiation",
+  "description": "Negotiate several issues at once and trade concessions wisely.",
+  "scenario": {
+    "location": "Vendor office",
+    "npcRole": "Partner",
+    "npcCode": "PARTNER_ELENA",
+    "context": "Elena's company wants to partner with you, but price, exclusivity and contract length are all on the table."
+  },
+  "objectives": [
+    "Separate the issues",
+    "Trade what matters less for what matters more",
+    "Summarise the package before agreeing"
+  ],
+  "skills": [
+    "Speaking",
+    "Pragmatics",
+    "Listening",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "B2-BIZ-004"
+  ],
+  "estimatedMinutes": 13,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 5,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Elena.",
+      "npcCode": "PARTNER_ELENA",
+      "dialogueCode": "DLG-C1-BIZ-001-NEGOTIATE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn negotiation language.",
+      "words": [
+        {
+          "word": "concession",
+          "meaningTh": "การยอมผ่อนปรน",
+          "example": "We can make a concession on price."
+        },
+        {
+          "word": "exclusivity",
+          "meaningTh": "สิทธิ์ผูกขาด",
+          "example": "They want exclusivity in Asia."
+        },
+        {
+          "word": "in exchange for",
+          "meaningTh": "เพื่อแลกกับ",
+          "example": "We'll lower the price in exchange for a longer contract."
+        },
+        {
+          "word": "non-negotiable",
+          "meaningTh": "ต่อรองไม่ได้",
+          "example": "Safety standards are non-negotiable."
+        },
+        {
+          "word": "package",
+          "meaningTh": "ชุดข้อเสนอรวม",
+          "example": "Let's look at the whole package."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "concession",
+          "right": "การยอมผ่อนปรน"
+        },
+        {
+          "id": "p2",
+          "left": "exclusivity",
+          "right": "สิทธิ์ผูกขาด"
+        },
+        {
+          "id": "p3",
+          "left": "in exchange for",
+          "right": "เพื่อแลกกับ"
+        },
+        {
+          "id": "p4",
+          "left": "non-negotiable",
+          "right": "ต่อรองไม่ได้"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-elena",
+      "type": "ListenAndSelect",
+      "instruction": "Read what Elena says (audio comes later) and answer.",
+      "stimulusKey": "audio/c1/biz-001-elena-terms",
+      "transcript": "We're flexible on price and could even shorten the contract, but the delivery schedule is non-negotiable because of our factory capacity.",
+      "question": "Which point is Elena NOT willing to change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The price"
+        },
+        {
+          "id": "b",
+          "text": "The contract length"
+        },
+        {
+          "id": "c",
+          "text": "The delivery schedule"
+        }
+      ],
+      "correctOptionId": "c",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า non-negotiable"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "We could agree to that in exchange for a longer contract.",
+      "hintTh": "รูปประโยค: We could agree + in exchange for + ..."
+    },
+    {
+      "order": 6,
+      "id": "trade-offer",
+      "type": "SpeakResponse",
+      "instruction": "A partner asks for free training for all staff. Make a conditional counter-offer (say it or type it).",
+      "prompt": "Offer something in exchange and summarise the deal.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "เงื่อนไข",
+          "any": [
+            "if you",
+            "provided that",
+            "as long as",
+            "on condition that",
+            "in exchange for",
+            "in return"
+          ],
+          "dimension": "grammar"
+        },
+        {
+          "labelTh": "สิ่งที่ยอมให้",
+          "any": [
+            "training",
+            "free",
+            "sessions",
+            "discount",
+            "include"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สิ่งที่ขอกลับ",
+          "any": [
+            "contract",
+            "commit",
+            "order",
+            "years",
+            "minimum",
+            "volume",
+            "renew"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "We could include free training provided that you commit to a two-year contract.",
+        "If you renew for three years, we'll add training sessions for all staff in return."
+      ],
+      "sampleAnswer": "We could include free training for all staff, provided that you commit to a two-year contract with a minimum order.",
+      "hintTh": "ข้อเสนอ + provided that / in exchange for + สิ่งที่ขอกลับ"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Elena: choose a reply or type your own.",
+      "npcCode": "PARTNER_ELENA",
+      "scenario": "Elena pushes for better terms in the final round of the partnership talks.",
+      "goalTh": "เจรจาหลายประเด็น: แยกประเด็น แลกเปลี่ยนแบบมีเงื่อนไข และสรุปแพ็กเกจ",
+      "turns": [
+        {
+          "id": "issues",
+          "npcLine": "We need exclusivity, a lower price and a longer contract. Can you do all three?",
+          "npcLineTh": "เราต้องการสิทธิ์ผูกขาด ราคาต่ำลง และสัญญายาวขึ้น ทำได้ทั้งสามข้อไหม",
+          "hintTh": "แยกประเด็นและบอกว่าข้อไหนยากที่สุด",
+          "choices": [
+            "Let's look at them one by one; exclusivity is the hardest for us, but price is open.",
+            "Yes, all three, no problem.",
+            "No, none of them."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "แยกประเด็น",
+              "any": [
+                "one by one",
+                "one at a time",
+                "separately",
+                "each",
+                "first"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ลำดับความสำคัญ",
+              "any": [
+                "hardest",
+                "difficult",
+                "open",
+                "flexible",
+                "priority",
+                "matters most",
+                "can't"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Let's take them separately: price is flexible, but exclusivity is difficult."
+          ],
+          "sampleAnswer": "Let's look at them one by one; exclusivity is the hardest for us, but price is open."
+        },
+        {
+          "id": "condition",
+          "npcLine": "What would it take for you to accept exclusivity?",
+          "npcLineTh": "ต้องมีอะไรคุณถึงจะยอมรับสิทธิ์ผูกขาด",
+          "hintTh": "แลกแบบมีเงื่อนไข: provided that / in exchange for",
+          "choices": [
+            "We could accept it for two years, provided that you guarantee minimum sales.",
+            "Nothing, just take it.",
+            "It's impossible."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เงื่อนไข",
+              "any": [
+                "provided that",
+                "if you",
+                "as long as",
+                "in exchange for",
+                "on condition that"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "สิ่งที่ขอกลับ",
+              "any": [
+                "minimum",
+                "guarantee",
+                "volume",
+                "sales",
+                "commit",
+                "two years"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "As long as you commit to a minimum volume, we could agree to two years."
+          ],
+          "sampleAnswer": "We could accept it for two years, provided that you guarantee minimum sales."
+        },
+        {
+          "id": "summary",
+          "npcLine": "Alright. So where does that leave us?",
+          "npcLineTh": "โอเค แล้วสรุปเราอยู่ตรงไหน",
+          "hintTh": "สรุปแพ็กเกจแล้วถามยืนยัน",
+          "choices": [
+            "To summarise: two years' exclusivity, guaranteed minimum sales and a 5% discount. Does that work for you?",
+            "We'll see.",
+            "I forgot."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สรุป",
+              "any": [
+                "to summarise",
+                "to summarize",
+                "so we have",
+                "let me summarise",
+                "let me summarize",
+                "in summary"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เงื่อนไขครบ",
+              "any": [
+                "two years",
+                "minimum",
+                "discount",
+                "exclusivity"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ถามยืนยัน",
+              "any": [
+                "does that work",
+                "is that acceptable",
+                "do we agree",
+                "agreed",
+                "can we agree"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "In summary, exclusivity for two years, minimum sales and a small discount. Can we agree on that?"
+          ],
+          "sampleAnswer": "To summarise: two years' exclusivity, guaranteed minimum sales and a 5% discount. Does that work for you?"
+        }
+      ],
+      "closingLine": "That works for us. Let's shake on it.",
+      "closingLineTh": "ได้เลย ตกลงกัน"
+    }
+  ]
+}

@@ -147,6 +147,35 @@ public sealed class QuestAssessmentEndpointTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task The_b2_checkpoint_gates_c1_and_the_capstone_closes_the_path()
+    {
+        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        using (client)
+        {
+            var path = await client.GetFromJsonAsync<QuestPathDto>("/api/v1/quests/path", Ct);
+            var c1 = path!.Levels.Single(l => l.LevelCode == "C1");
+            Assert.Equal((0, 10), (c1.Completed, c1.Total));
+            Assert.All(c1.Quests, q => Assert.Equal(("Locked", true), (q.Status, q.Playable)));
+
+            foreach (var entry in new[] { "C1-OFFICE-001", "C1-BIZ-001", "C1-CAREER-001", "C1-SCHOOL-001", "C1-HOME-001" })
+                Assert.Equal(["B2-BIZ-004"], (await client.GetFromJsonAsync<QuestDetailDto>($"/api/v1/quests/{entry}", Ct))!.Prerequisites);
+
+            var capstone = await client.GetFromJsonAsync<QuestDetailDto>("/api/v1/quests/C1-BIZ-004", Ct);
+            Assert.True(capstone!.IsCheckpoint);
+            Assert.Equal(75, capstone.PassScore);
+            Assert.Equal(["C1-BIZ-003", "C1-CAREER-002", "C1-HOME-001", "C1-OFFICE-002", "C1-SCHOOL-001"], capstone.Prerequisites.Order());
+
+            // Every C1 quest ends with a free role-play.
+            foreach (var quest in c1.Quests)
+            {
+                var detail = await client.GetFromJsonAsync<QuestDetailDto>($"/api/v1/quests/{quest.QuestCode}", Ct);
+                Assert.Equal("RolePlay", detail!.Steps[^1].StepType);
+                Assert.Equal(3, detail.Steps[^1].TurnCount);
+            }
+        }
+    }
+
     private static async Task<StepResultDto> Submit(HttpClient client, int step, SubmitStepRequest request)
     {
         var response = await client.PostAsJsonAsync($"/api/v1/quests/{Coffee}/steps/{step}/submit", request, Ct);

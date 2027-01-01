@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "questId": 53,
+  "questCode": "C1-BIZ-003",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "Writing",
+  "title": "Crisis Communication",
+  "description": "Communicate carefully during a crisis: facts, empathy and next steps.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Client",
+    "npcCode": "LIAISON_TARA",
+    "context": "A data outage stopped your client's online orders for six hours. Tara wants answers."
+  },
+  "objectives": [
+    "Acknowledge impact before explaining",
+    "State only confirmed facts",
+    "Commit to concrete next steps and updates"
+  ],
+  "skills": [
+    "Writing",
+    "Speaking",
+    "Pragmatics",
+    "Reading"
+  ],
+  "prerequisites": [
+    "C1-BIZ-002"
+  ],
+  "estimatedMinutes": 13,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 7,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Tara.",
+      "npcCode": "LIAISON_TARA",
+      "dialogueCode": "DLG-C1-BIZ-003-CRISIS"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn crisis language.",
+      "words": [
+        {
+          "word": "take full responsibility",
+          "meaningTh": "รับผิดชอบเต็มที่",
+          "example": "We take full responsibility for the outage."
+        },
+        {
+          "word": "outage",
+          "meaningTh": "การหยุดทำงานของระบบ",
+          "example": "The outage lasted six hours."
+        },
+        {
+          "word": "root cause",
+          "meaningTh": "ต้นเหตุ",
+          "example": "We are still investigating the root cause."
+        },
+        {
+          "word": "what we know so far",
+          "meaningTh": "สิ่งที่เรารู้ ณ ตอนนี้",
+          "example": "What we know so far is that the update failed."
+        },
+        {
+          "word": "keep you posted",
+          "meaningTh": "แจ้งความคืบหน้าให้ทราบ",
+          "example": "We'll keep you posted every day."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "outage",
+          "right": "การหยุดทำงานของระบบ"
+        },
+        {
+          "id": "p2",
+          "left": "root cause",
+          "right": "ต้นเหตุ"
+        },
+        {
+          "id": "p3",
+          "left": "take full responsibility",
+          "right": "รับผิดชอบเต็มที่"
+        },
+        {
+          "id": "p4",
+          "left": "keep you posted",
+          "right": "แจ้งความคืบหน้าให้ทราบ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-statement",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the two draft statements and choose the better one for a crisis.",
+      "question": "Draft A: \"Due to unforeseen circumstances beyond our control, some users may have experienced minor issues.\" Draft B: \"On Monday, our system was down for six hours. We are sorry. Here is what we know and what we are doing.\" Which is better and why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A, because it sounds professional"
+        },
+        {
+          "id": "b",
+          "text": "B, because it is specific and honest"
+        },
+        {
+          "id": "c",
+          "text": "A, because it avoids blame"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ในภาวะวิกฤต ความชัดเจนและความซื่อตรงสร้างความเชื่อมั่น"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "What we know so far is that the update failed.",
+      "hintTh": "รูปประโยค: What we know so far + is that + ..."
+    },
+    {
+      "order": 6,
+      "id": "write-statement",
+      "type": "WriteResponse",
+      "instruction": "Write a short public statement about a two-hour app outage.",
+      "prompt": "Acknowledge the impact, give confirmed facts only, and say what happens next.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอโทษ/ผลกระทบ",
+          "any": [
+            "sorry",
+            "apologise",
+            "apologize",
+            "apologies",
+            "we understand",
+            "inconvenience",
+            "impact"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ข้อเท็จจริง",
+          "any": [
+            "two hours",
+            "2 hours",
+            "was down",
+            "outage",
+            "unavailable",
+            "on monday",
+            "on tuesday",
+            "yesterday",
+            "today"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "สิ่งที่ยังไม่รู้/กำลังตรวจสอบ",
+          "any": [
+            "investigating",
+            "still",
+            "so far",
+            "confirming",
+            "root cause",
+            "looking into"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขั้นตอนต่อไป",
+          "any": [
+            "we will",
+            "we'll",
+            "update",
+            "next",
+            "by friday",
+            "report",
+            "keep you posted"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "Yesterday our app was down for two hours. We're sorry for the inconvenience. We are still investigating the root cause and will share an update by Friday.",
+        "We apologise: the app was unavailable for 2 hours on Monday. What we know so far is that an update failed. We'll keep you posted."
+      ],
+      "sampleAnswer": "Yesterday our app was down for two hours, and we're sorry for the disruption. We are still investigating the root cause and will publish a full update by Friday.",
+      "hintTh": "ขอโทษ + ข้อเท็จจริง + กำลังตรวจสอบ + จะอัปเดตเมื่อไร"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Tara: choose a reply or type your own.",
+      "npcCode": "LIAISON_TARA",
+      "scenario": "Tara calls again the next morning; her CEO is angry about the outage.",
+      "goalTh": "สื่อสารภาวะวิกฤต: ยอมรับผลกระทบ พูดเฉพาะข้อเท็จจริง และสัญญาขั้นตอนต่อไป",
+      "turns": [
+        {
+          "id": "angry",
+          "npcLine": "My CEO is furious. Six hours without orders!",
+          "npcLineTh": "ซีอีโอโกรธมาก หกชั่วโมงไม่มีออร์เดอร์เลย",
+          "hintTh": "ยอมรับผลกระทบและรับผิดชอบ",
+          "choices": [
+            "I completely understand, and I'm sorry; we take full responsibility for the lost orders.",
+            "It wasn't that long.",
+            "Tell him to relax."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอโทษ/เข้าใจ",
+              "any": [
+                "sorry",
+                "apologise",
+                "apologize",
+                "i understand",
+                "completely understand"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "รับผิดชอบ/ผลกระทบ",
+              "any": [
+                "responsibility",
+                "lost orders",
+                "serious",
+                "impact",
+                "our fault",
+                "we failed"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm very sorry. The impact on your sales is serious and it was our fault."
+          ],
+          "sampleAnswer": "I completely understand, and I'm sorry; we take full responsibility for the lost orders."
+        },
+        {
+          "id": "cause",
+          "npcLine": "Was it a cyberattack?",
+          "npcLineTh": "เป็นการโจมตีทางไซเบอร์หรือเปล่า",
+          "hintTh": "อย่าเดา: บอกสิ่งที่รู้และสิ่งที่ยังตรวจสอบ",
+          "choices": [
+            "There's no sign of that so far; a failed update caused it, and we're still confirming the root cause.",
+            "Probably, yes.",
+            "No idea, maybe."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อเท็จจริง",
+              "any": [
+                "so far",
+                "no sign",
+                "no evidence",
+                "failed update",
+                "what we know",
+                "confirmed"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ยังตรวจสอบ",
+              "any": [
+                "still",
+                "confirming",
+                "investigating",
+                "root cause",
+                "checking",
+                "looking into"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "What we know so far is that an update failed; we're still investigating, and there's no evidence of an attack."
+          ],
+          "sampleAnswer": "There's no sign of that so far; a failed update caused it, and we're still confirming the root cause."
+        },
+        {
+          "id": "next",
+          "npcLine": "What can I tell my CEO right now?",
+          "npcLineTh": "ตอนนี้บอกซีอีโอว่าอะไรได้บ้าง",
+          "hintTh": "บอกการกระทำ + เวลาอัปเดต",
+          "choices": [
+            "We've paused all updates and added a backup system; I'll send a full report by Friday.",
+            "That it's fixed, don't worry.",
+            "Nothing yet."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "การกระทำ",
+              "any": [
+                "paused",
+                "added",
+                "backup",
+                "fixed",
+                "monitoring",
+                "put in place",
+                "stopped"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "การอัปเดต",
+              "any": [
+                "report",
+                "by friday",
+                "update",
+                "every day",
+                "keep you posted",
+                "tomorrow"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "We've stopped all changes and are monitoring closely; I'll update you every day until the report is ready."
+          ],
+          "sampleAnswer": "We've paused all updates and added a backup system; I'll send a full report by Friday."
+        }
+      ],
+      "closingLine": "OK. That's something concrete I can pass on.",
+      "closingLineTh": "โอเค เป็นข้อมูลที่ชัดเจนพอจะส่งต่อได้"
+    }
+  ]
+}

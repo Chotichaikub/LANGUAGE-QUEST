@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 37,
   "questCode": "B1-OFFICE-004",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -225,7 +225,7 @@
         "First the venue cancelled, so I called other places. After that I booked Lake Hall, and now the event is safe."
       ],
       "sampleAnswer": "This morning the venue cancelled. First I called two other venues, then Lake Hall confirmed Friday. In the end I updated the invitations, so everything is ready.",
-      "hintTh": "First ... then ... in the end ... (past simple)"
+      "hintTh": "รูปประโยค: First ... then ... in the end ... (past simple)"
     },
     {
       "order": 7,

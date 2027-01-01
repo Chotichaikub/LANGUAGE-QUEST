@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "questId": 58,
+  "questCode": "C1-BIZ-004",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "ProblemSolving",
+  "title": "Global Business Challenge",
+  "description": "C1 capstone: brief an executive, negotiate a deal and handle a crisis, all in one day.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Executive",
+    "npcCode": "BOARD_HUGO",
+    "context": "Launch day abroad: a partner threatens to pull out, a product fault hits the news, and the board wants a briefing. Show everything you learned."
+  },
+  "objectives": [
+    "Brief the board clearly and concisely",
+    "Negotiate to keep a key partner",
+    "Communicate a crisis with facts and empathy"
+  ],
+  "skills": [
+    "Speaking",
+    "Writing",
+    "Listening",
+    "Reading",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "C1-OFFICE-002",
+    "C1-BIZ-003",
+    "C1-CAREER-002",
+    "C1-SCHOOL-001",
+    "C1-HOME-001"
+  ],
+  "estimatedMinutes": 15,
+  "isCheckpoint": true,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 8,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Hugo.",
+      "npcCode": "BOARD_HUGO",
+      "dialogueCode": "DLG-C1-BIZ-004-CHALLENGE"
+    },
+    {
+      "order": 2,
+      "id": "listen-partner",
+      "type": "ListenAndSelect",
+      "instruction": "Read the partner's voicemail (audio comes later) and answer.",
+      "stimulusKey": "audio/c1/biz-004-partner-voicemail",
+      "transcript": "We're seriously considering ending the agreement unless the price comes down. Delivery and quality have been fine.",
+      "question": "What would make the partner stay?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A faster delivery"
+        },
+        {
+          "id": "b",
+          "text": "A better price"
+        },
+        {
+          "id": "c",
+          "text": "A new product"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังเงื่อนไขหลังคำว่า unless"
+    },
+    {
+      "order": 3,
+      "id": "read-news",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the news headline and first line, then answer.",
+      "question": "Headline: \"Smart kettle maker faces questions over overheating.\" First line: \"At least 12 customers have reported kettles overheating; no injuries have been reported.\" Which statement is accurate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Customers were injured"
+        },
+        {
+          "id": "b",
+          "text": "Some kettles may overheat"
+        },
+        {
+          "id": "c",
+          "text": "All kettles are dangerous"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "อ่านให้ตรงข้อเท็จจริง ไม่เกินกว่าที่ข่าวบอก"
+    },
+    {
+      "order": 4,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "We could offer 8%, provided they extend the contract.",
+      "hintTh": "ข้อเสนอ + provided + เงื่อนไข"
+    },
+    {
+      "order": 5,
+      "id": "board-brief",
+      "type": "WriteResponse",
+      "instruction": "Write a three-sentence briefing for the board: the situation, your recommendation and the main risk.",
+      "prompt": "Brief the board about the partner and the product fault.",
+      "requiredConcepts": [
+        {
+          "labelTh": "ข้อสรุป",
+          "any": [
+            "in short",
+            "the bottom line",
+            "two issues",
+            "the situation"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ประเด็น",
+          "any": [
+            "partner",
+            "discount",
+            "fault",
+            "recall",
+            "news",
+            "overheating"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ข้อเสนอ",
+          "any": [
+            "i recommend",
+            "we recommend",
+            "i'd recommend",
+            "i propose",
+            "we should"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ความเสี่ยง",
+          "any": [
+            "risk",
+            "although",
+            "however",
+            "margin",
+            "cost",
+            "reputation"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "In short, we face two issues: a partner asking for a discount and a product fault in the news. I recommend offering 8% for a longer contract and recalling affected units. The main risk is damage to our reputation.",
+        "The situation: our partner may leave over price, and an overheating fault is in the news. We should offer a smaller discount in exchange for two years and start a recall. The risk is a lower margin this year."
+      ],
+      "sampleAnswer": "In short, a key partner wants a 15% discount and a product fault is in the news. I recommend offering 8% for a two-year contract and recalling affected units immediately. The main risk is short-term damage to our reputation.",
+      "hintTh": "ข้อสรุป + ข้อเสนอ + ความเสี่ยง"
+    },
+    {
+      "order": 6,
+      "id": "press-line",
+      "type": "SpeakResponse",
+      "instruction": "Give a short statement to the journalist (say it or type it).",
+      "prompt": "Apologise, give confirmed facts and say what happens next.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ขอโทษ/เห็นใจ",
+          "any": [
+            "sorry",
+            "apologise",
+            "apologize",
+            "we understand",
+            "concern"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ข้อเท็จจริง",
+          "any": [
+            "12",
+            "twelve",
+            "reports",
+            "reported",
+            "no injuries",
+            "some kettles",
+            "overheating"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ขั้นตอนต่อไป",
+          "any": [
+            "recall",
+            "recalling",
+            "we will",
+            "we'll",
+            "investigating",
+            "update",
+            "replace"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "We're sorry for the concern. We've had 12 reports of overheating and no injuries. We're recalling affected kettles and will share an update this week.",
+        "We apologise to our customers. Some kettles have overheated, with no injuries reported, and we'll replace every affected unit."
+      ],
+      "sampleAnswer": "We're sorry for the worry this has caused. We've received 12 reports of overheating and no injuries, and we're recalling affected kettles while we investigate.",
+      "hintTh": "ขอโทษ + ข้อเท็จจริง + ขั้นตอนต่อไป"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Hugo: choose a reply or type your own.",
+      "npcCode": "BOARD_HUGO",
+      "scenario": "Hugo grills you in the emergency board meeting at the end of launch day.",
+      "goalTh": "แคปสโตน: สรุปให้บอร์ด เจรจาแบบมีเงื่อนไข และสื่อสารวิกฤตอย่างซื่อตรง",
+      "turns": [
+        {
+          "id": "status",
+          "npcLine": "Give me the bottom line.",
+          "npcLineTh": "ขอข้อสรุปสำคัญ",
+          "hintTh": "ข้อสรุป + ผลกระทบในประโยคเดียว",
+          "choices": [
+            "In short, the launch went ahead, but the partner deal and the product fault still put revenue at risk.",
+            "Let me tell you about my morning.",
+            "Everything is perfect."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อสรุป",
+              "any": [
+                "in short",
+                "the bottom line",
+                "basically",
+                "to summarise",
+                "to summarize"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ผลกระทบ",
+              "any": [
+                "risk",
+                "at risk",
+                "revenue",
+                "partner",
+                "fault",
+                "launch"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "The bottom line is that the launch happened, but two issues put revenue at risk."
+          ],
+          "sampleAnswer": "In short, the launch went ahead, but the partner deal and the product fault still put revenue at risk."
+        },
+        {
+          "id": "deal",
+          "npcLine": "Why didn't you just give the partner the 15%?",
+          "npcLineTh": "ทำไมไม่ให้ส่วนลด 15% ไปเลย",
+          "hintTh": "อธิบายการแลกเปลี่ยนแบบมีเงื่อนไข",
+          "choices": [
+            "Because 15% would wipe out our margin; 8% for a two-year contract keeps them and protects us.",
+            "I forgot.",
+            "Because I don't like them."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เหตุผล",
+              "any": [
+                "because",
+                "since",
+                "as",
+                "would"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ข้อแลกเปลี่ยน",
+              "any": [
+                "8",
+                "eight",
+                "two-year",
+                "two years",
+                "contract",
+                "margin",
+                "in exchange",
+                "provided"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Since a 15% cut would hurt our margin, I offered eight percent in exchange for a two-year contract."
+          ],
+          "sampleAnswer": "Because 15% would wipe out our margin; 8% for a two-year contract keeps them and protects us."
+        },
+        {
+          "id": "press",
+          "npcLine": "And what did you tell the press?",
+          "npcLineTh": "แล้วบอกสื่อว่าอะไร",
+          "hintTh": "ข้อเท็จจริง + ขอโทษ + ขั้นตอนต่อไป",
+          "choices": [
+            "That we're sorry, there are no injuries, and we're recalling affected units while we investigate.",
+            "No comment.",
+            "That it's fake news."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอโทษ",
+              "any": [
+                "sorry",
+                "apologised",
+                "apologized",
+                "apologise",
+                "apologize"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ข้อเท็จจริง/การกระทำ",
+              "any": [
+                "no injuries",
+                "recall",
+                "recalling",
+                "investigate",
+                "investigating",
+                "affected"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "We apologised, confirmed there were no injuries, and announced a recall while we investigate."
+          ],
+          "sampleAnswer": "That we're sorry, there are no injuries, and we're recalling affected units while we investigate."
+        }
+      ],
+      "closingLine": "Outstanding work today. You handled a very difficult situation.",
+      "closingLineTh": "วันนี้ทำได้ยอดเยี่ยม คุณรับมือกับสถานการณ์ยากมากได้ดี"
+    }
+  ]
+}

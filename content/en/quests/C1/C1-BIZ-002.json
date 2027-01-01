@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "questId": 52,
+  "questCode": "C1-BIZ-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "BUSINESS",
+  "locationCode": "BUSINESS_CLIENT_OFFICE",
+  "questType": "Speaking",
+  "title": "Pitch a Business Strategy",
+  "description": "Pitch a strategy to the board and handle tough questions.",
+  "scenario": {
+    "location": "Client office",
+    "npcRole": "Executive",
+    "npcCode": "BOARD_HUGO",
+    "context": "You present a plan to enter a new market to Hugo, the chair of the board."
+  },
+  "objectives": [
+    "Structure a pitch: problem, strategy, evidence",
+    "Answer a tough question without being defensive",
+    "Close with a clear ask"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Pragmatics",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "C1-BIZ-001"
+  ],
+  "estimatedMinutes": 13,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Hugo.",
+      "npcCode": "BOARD_HUGO",
+      "dialogueCode": "DLG-C1-BIZ-002-PITCH"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn pitch language.",
+      "words": [
+        {
+          "word": "market entry",
+          "meaningTh": "การเข้าสู่ตลาด",
+          "example": "Our market entry plan has three phases."
+        },
+        {
+          "word": "competitive advantage",
+          "meaningTh": "ความได้เปรียบทางการแข่งขัน",
+          "example": "Speed is our competitive advantage."
+        },
+        {
+          "word": "pilot",
+          "meaningTh": "โครงการนำร่อง",
+          "example": "Let's start with a small pilot."
+        },
+        {
+          "word": "fair challenge",
+          "meaningTh": "ข้อท้วงติงที่สมเหตุสมผล",
+          "example": "That's a fair challenge."
+        },
+        {
+          "word": "return on investment",
+          "meaningTh": "ผลตอบแทนจากการลงทุน",
+          "example": "We expect a return on investment within two years."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "market entry",
+          "right": "การเข้าสู่ตลาด"
+        },
+        {
+          "id": "p2",
+          "left": "competitive advantage",
+          "right": "ความได้เปรียบทางการแข่งขัน"
+        },
+        {
+          "id": "p3",
+          "left": "fair challenge",
+          "right": "ข้อท้วงติงที่สมเหตุสมผล"
+        },
+        {
+          "id": "p4",
+          "left": "return on investment",
+          "right": "ผลตอบแทนจากการลงทุน"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-board",
+      "type": "ListenAndSelect",
+      "instruction": "Read the board member's question (audio comes later) and answer.",
+      "stimulusKey": "audio/c1/biz-002-board-question",
+      "transcript": "I like the ambition, but what's our downside if this goes wrong? How much could we lose before we pull out?",
+      "question": "What is the board member really worried about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pitch is too long"
+        },
+        {
+          "id": "b",
+          "text": "Losing money if the plan fails"
+        },
+        {
+          "id": "c",
+          "text": "The team is too small"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า downside"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "That's a fair challenge, and here is what we learned.",
+      "hintTh": "รูปประโยค: That's a fair challenge, + and + ..."
+    },
+    {
+      "order": 6,
+      "id": "handle-question",
+      "type": "SpeakResponse",
+      "instruction": "A board member says: 'This is too risky.' Respond without being defensive (say it or type it).",
+      "prompt": "Acknowledge, reduce the risk with a fact or plan, and restate the benefit.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ยอมรับข้อท้วง",
+          "any": [
+            "fair",
+            "i understand",
+            "that's a valid",
+            "good point",
+            "you're right",
+            "i appreciate"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "ลดความเสี่ยง",
+          "any": [
+            "pilot",
+            "small",
+            "limit",
+            "phase",
+            "review",
+            "test",
+            "cap",
+            "partner"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ประโยชน์",
+          "any": [
+            "growth",
+            "return",
+            "market",
+            "revenue",
+            "advantage",
+            "opportunity",
+            "customers"
+          ],
+          "dimension": "vocabulary"
+        }
+      ],
+      "acceptedAnswers": [
+        "That's a fair point. We'd limit the risk with a small pilot and a budget cap, and the growth opportunity is significant.",
+        "I understand the concern. That's why we'd start in one city with a local partner; if it works, the return is high."
+      ],
+      "sampleAnswer": "That's a fair concern. That's why we'd start with a six-month pilot and a fixed budget; if it works, it opens a fast-growing market.",
+      "hintTh": "ยอมรับ + วิธีลดความเสี่ยง + ประโยชน์"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Hugo: choose a reply or type your own.",
+      "npcCode": "BOARD_HUGO",
+      "scenario": "Hugo questions your strategy after the formal pitch.",
+      "goalTh": "ตอบคำถามบอร์ด: หลักฐาน ยอมรับข้อท้วงโดยไม่ตั้งรับ และคำขอที่ชัดเจน",
+      "turns": [
+        {
+          "id": "why",
+          "npcLine": "Why this market, and why now?",
+          "npcLineTh": "ทำไมตลาดนี้ และทำไมตอนนี้",
+          "hintTh": "ใช้หลักฐาน: because demand grew ... and ...",
+          "choices": [
+            "Because demand grew 30% last year and our competitors haven't moved yet.",
+            "Because I like it.",
+            "Why not?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เหตุผล",
+              "any": [
+                "because",
+                "since",
+                "as",
+                "the reason"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "หลักฐาน",
+              "any": [
+                "grew",
+                "growth",
+                "demand",
+                "percent",
+                "30",
+                "competitors",
+                "data",
+                "market"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "The reason is that the market is growing fast and competitors haven't arrived yet."
+          ],
+          "sampleAnswer": "Because demand grew 30% last year and our competitors haven't moved yet."
+        },
+        {
+          "id": "failure",
+          "npcLine": "Our last expansion lost money. Convince me this is different.",
+          "npcLineTh": "การขยายครั้งก่อนขาดทุน โน้มน้าวว่าครั้งนี้ต่าง",
+          "hintTh": "ยอมรับก่อน แล้วบอกบทเรียน",
+          "choices": [
+            "That's a fair challenge; this time we'd start small with a local partner.",
+            "That wasn't my project.",
+            "Trust me."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับ",
+              "any": [
+                "fair",
+                "you're right",
+                "i understand",
+                "valid",
+                "good point"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ต่างจากเดิม",
+              "any": [
+                "this time",
+                "start small",
+                "pilot",
+                "local partner",
+                "learned",
+                "instead",
+                "unlike"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "You're right to ask. Unlike last time, we'd run a pilot with a local partner."
+          ],
+          "sampleAnswer": "That's a fair challenge; this time we'd start small with a local partner."
+        },
+        {
+          "id": "ask",
+          "npcLine": "What do you want from the board today?",
+          "npcLineTh": "วันนี้ต้องการอะไรจากบอร์ด",
+          "hintTh": "คำขอชัด: approval for ... with a budget of ...",
+          "choices": [
+            "Approval for a six-month pilot with a fixed budget and clear targets.",
+            "Just your support.",
+            "Nothing yet."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "คำขอ",
+              "any": [
+                "approval",
+                "approve",
+                "sign off",
+                "green light",
+                "agree to"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ขอบเขต",
+              "any": [
+                "pilot",
+                "budget",
+                "months",
+                "targets",
+                "fixed",
+                "review",
+                "limit"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'd like you to approve a pilot with a limited budget, reviewed in six months."
+          ],
+          "sampleAnswer": "Approval for a six-month pilot with a fixed budget and clear targets."
+        }
+      ],
+      "closingLine": "Well argued. You'll have our decision next week.",
+      "closingLineTh": "นำเสนอได้หนักแน่น จะแจ้งผลสัปดาห์หน้า"
+    }
+  ]
+}

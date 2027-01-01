@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 41,
   "questCode": "B2-OFFICE-004",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -192,7 +192,7 @@
         "I understand. I will keep my emails shorter and put the main request first."
       ],
       "sampleAnswer": "Thank you, I appreciate the feedback. From now on, I'll put a short summary at the top and use bullet points for the details.",
-      "hintTh": "Thanks ... + From now on, I'll ..."
+      "hintTh": "รูปประโยค: Thanks ... + From now on, I'll ..."
     }
   ]
 }

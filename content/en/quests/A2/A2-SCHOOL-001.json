@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 21,
   "questCode": "A2-SCHOOL-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -141,7 +141,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "Could you explain that again, please?",
-      "hintTh": "Could you + explain + that + again, please?"
+      "hintTh": "รูปประโยค: Could you + explain + that + again, please?"
     },
     {
       "order": 6,

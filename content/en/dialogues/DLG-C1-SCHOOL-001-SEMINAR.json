@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-SCHOOL-001-SEMINAR",
+  "npcCode": "PROFESSOR_ADA",
+  "questCode": "C1-SCHOOL-001",
+  "levelCode": "C1",
+  "title": "Seminar",
+  "sortOrder": 8,
+  "startNodeId": "claim",
+  "nodes": [
+    {
+      "id": "claim",
+      "text": "What exactly is the author claiming?",
+      "translationTh": "ผู้เขียนอ้างว่าอะไรกันแน่",
+      "hintTh": "แยกข้ออ้าง (claim) ให้ชัด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The author claims that social media directly causes lower happiness in teenagers.",
+          "translationTh": "ผู้เขียนอ้างว่าโซเชียลมีเดียเป็นสาเหตุโดยตรงที่ทำให้วัยรุ่นมีความสุขน้อยลง",
+          "quality": "best",
+          "feedbackTh": "ระบุข้ออ้างชัดเจน รวมคำว่า causes",
+          "next": "evidence"
+        },
+        {
+          "id": "b",
+          "text": "Social media is bad.",
+          "translationTh": "โซเชียลมีเดียไม่ดี",
+          "quality": "ok",
+          "feedbackTh": "ใกล้เคียง ลองระบุให้ตรงกับที่ผู้เขียนพูด",
+          "next": "evidence"
+        },
+        {
+          "id": "c",
+          "text": "I like social media.",
+          "translationTh": "ฉันชอบโซเชียลมีเดีย",
+          "quality": "poor",
+          "feedbackTh": "นั่นคือความเห็นของคุณ ไม่ใช่ข้ออ้างของผู้เขียน",
+          "next": "claim"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "And how strong is the evidence?",
+      "translationTh": "หลักฐานแข็งแรงแค่ไหน",
+      "hintTh": "ประเมินหลักฐาน: correlation ≠ causation",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It's fairly weak: the survey shows a correlation, but that doesn't prove social media is the cause.",
+          "translationTh": "ค่อนข้างอ่อน แบบสำรวจแสดงความสัมพันธ์ แต่ไม่ได้พิสูจน์ว่าโซเชียลมีเดียเป็นสาเหตุ",
+          "quality": "best",
+          "feedbackTh": "แยกความสัมพันธ์กับเหตุและผลได้ ยอดเยี่ยม",
+          "next": "bias"
+        },
+        {
+          "id": "b",
+          "text": "It's strong because it's in an article.",
+          "translationTh": "แข็งแรงเพราะอยู่ในบทความ",
+          "quality": "poor",
+          "feedbackTh": "การตีพิมพ์ไม่ได้ทำให้หลักฐานแข็งแรง",
+          "next": "evidence"
+        },
+        {
+          "id": "c",
+          "text": "It's a survey.",
+          "translationTh": "เป็นแบบสำรวจ",
+          "quality": "ok",
+          "feedbackTh": "ถูก ลองประเมินว่าแบบสำรวจพิสูจน์อะไรได้",
+          "next": "bias"
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "text": "Is there anything else we should notice?",
+      "translationTh": "มีอะไรอีกที่ควรสังเกต",
+      "hintTh": "มองหาอคติหรือสมมติฐาน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The study was funded by a company selling 'digital detox' camps, which suggests possible bias.",
+          "translationTh": "งานวิจัยได้ทุนจากบริษัทขายแคมป์ดีท็อกซ์ดิจิทัล ซึ่งบ่งชี้ว่าอาจมีอคติ",
+          "quality": "best",
+          "feedbackTh": "ตั้งข้อสังเกตเรื่องแหล่งทุนอย่างรอบคอบ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No, it's all true.",
+          "translationTh": "ไม่ ทุกอย่างจริง",
+          "quality": "poor",
+          "feedbackTh": "ควรตั้งคำถามกับแหล่งที่มาเสมอ",
+          "next": "bias"
+        },
+        {
+          "id": "c",
+          "text": "The author is biased.",
+          "translationTh": "ผู้เขียนมีอคติ",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกหลักฐานที่ทำให้คิดอย่างนั้น",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Excellent critical reading. Write it up for next week.",
+      "translationTh": "อ่านเชิงวิพากษ์ได้ยอดเยี่ยม เขียนส่งสัปดาห์หน้า",
+      "end": true
+    }
+  ]
+}

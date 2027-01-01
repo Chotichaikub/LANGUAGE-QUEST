@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "questId": 50,
+  "questCode": "C1-OFFICE-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "OFFICE",
+  "locationCode": "OFFICE_MEETING_ROOM",
+  "questType": "Listening",
+  "title": "Manage a Conflict",
+  "description": "Mediate between two colleagues and agree on a fair way forward.",
+  "scenario": {
+    "location": "Meeting room",
+    "npcRole": "Colleague",
+    "npcCode": "COLLEAGUE_DAN",
+    "context": "Dan and the design team disagree about a deadline, and the tension is affecting everyone."
+  },
+  "objectives": [
+    "Acknowledge each side without taking sides",
+    "Reframe the problem as a shared goal",
+    "Agree on concrete next steps"
+  ],
+  "skills": [
+    "Listening",
+    "Speaking",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "C1-OFFICE-001"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 12,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dan.",
+      "npcCode": "COLLEAGUE_DAN",
+      "dialogueCode": "DLG-C1-OFFICE-002-MEDIATE"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn phrases for mediation.",
+      "words": [
+        {
+          "word": "it sounds like",
+          "meaningTh": "ฟังดูเหมือนว่า",
+          "example": "It sounds like you feel ignored."
+        },
+        {
+          "word": "common ground",
+          "meaningTh": "จุดร่วม",
+          "example": "Let's find some common ground."
+        },
+        {
+          "word": "perspective",
+          "meaningTh": "มุมมอง",
+          "example": "I understand your perspective."
+        },
+        {
+          "word": "escalate",
+          "meaningTh": "ยกระดับ (ปัญหา)",
+          "example": "Let's try to solve it before we escalate."
+        },
+        {
+          "word": "hand-off",
+          "meaningTh": "การส่งต่องาน",
+          "example": "The hand-off between teams is slow."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "it sounds like",
+          "right": "ฟังดูเหมือนว่า"
+        },
+        {
+          "id": "p2",
+          "left": "common ground",
+          "right": "จุดร่วม"
+        },
+        {
+          "id": "p3",
+          "left": "perspective",
+          "right": "มุมมอง"
+        },
+        {
+          "id": "p4",
+          "left": "escalate",
+          "right": "ยกระดับ (ปัญหา)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-designer",
+      "type": "ListenAndSelect",
+      "instruction": "Read what the design lead says (audio comes later) and answer.",
+      "stimulusKey": "audio/c1/office-002-design-lead",
+      "transcript": "We're not lazy. We miss deadlines because the requirements keep changing in the last week, and nobody tells us why.",
+      "question": "What is the design lead's main complaint?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dan is rude"
+        },
+        {
+          "id": "b",
+          "text": "Requirements change late"
+        },
+        {
+          "id": "c",
+          "text": "Deadlines are too long"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังเหตุผลหลังคำว่า because"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "It sounds like we both want the same result.",
+      "hintTh": "รูปประโยค: It sounds like + we both want + ..."
+    },
+    {
+      "order": 6,
+      "id": "mediate",
+      "type": "SpeakResponse",
+      "instruction": "Two teammates argue about who should present at a client meeting. Mediate (say it or type it).",
+      "prompt": "Acknowledge both sides, name a shared goal and suggest a fair solution.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "รับรู้ทั้งสองฝ่าย",
+          "any": [
+            "both",
+            "each of you",
+            "i understand",
+            "it sounds like",
+            "i hear"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "เป้าหมายร่วม",
+          "any": [
+            "we all want",
+            "we both want",
+            "the goal",
+            "shared",
+            "the client",
+            "together"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ทางออก",
+          "any": [
+            "how about",
+            "what if",
+            "could",
+            "split",
+            "share",
+            "take turns",
+            "each present",
+            "suggest"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "I understand you both want to present. We all want the client to be impressed, so how about you split the presentation?",
+        "It sounds like each of you has a good reason. The goal is a strong pitch, so what if you take turns: one opens, one closes?"
+      ],
+      "sampleAnswer": "It sounds like you both care about this. We all want the client to say yes, so how about you split it: one presents the data and the other the plan?",
+      "hintTh": "รับรู้ทั้งสองฝ่าย + เป้าหมายร่วม + How about ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dan: choose a reply or type your own.",
+      "npcCode": "COLLEAGUE_DAN",
+      "scenario": "Dan comes to you after another tense meeting with the design team.",
+      "goalTh": "ไกล่เกลี่ย: รับฟัง เปลี่ยนเป็นเป้าหมายร่วม และตกลงขั้นตอนถัดไป",
+      "turns": [
+        {
+          "id": "listen",
+          "npcLine": "They missed the deadline again. I'm done with them.",
+          "npcLineTh": "พวกเขาพลาดกำหนดส่งอีกแล้ว ฉันเบื่อพวกเขาแล้ว",
+          "hintTh": "สะท้อนความรู้สึก: It sounds like ...",
+          "choices": [
+            "It sounds like you're really frustrated with the delays.",
+            "You're right, they're useless.",
+            "Stop complaining."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สะท้อนความรู้สึก",
+              "any": [
+                "it sounds like",
+                "i can see",
+                "i understand",
+                "i hear",
+                "that must be"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ความรู้สึก/สถานการณ์",
+              "any": [
+                "frustrated",
+                "stressful",
+                "tired",
+                "annoyed",
+                "pressure",
+                "difficult",
+                "delays",
+                "upset"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I can see this is really stressful for you."
+          ],
+          "sampleAnswer": "It sounds like you're really frustrated with the delays."
+        },
+        {
+          "id": "goal",
+          "npcLine": "So whose side are you on?",
+          "npcLineTh": "แล้วคุณอยู่ข้างใคร",
+          "hintTh": "ไม่เลือกข้าง: เน้นเป้าหมายร่วม",
+          "choices": [
+            "I'm not taking sides; we all want the release to go well.",
+            "Yours, obviously.",
+            "The designers'."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ไม่เลือกข้าง",
+              "any": [
+                "not taking sides",
+                "no side",
+                "not about sides",
+                "both",
+                "everyone"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เป้าหมายร่วม",
+              "any": [
+                "we all want",
+                "we both want",
+                "the same goal",
+                "the release",
+                "the project",
+                "the team"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "It's not about sides; we both want the project to succeed."
+          ],
+          "sampleAnswer": "I'm not taking sides; we all want the release to go well."
+        },
+        {
+          "id": "plan",
+          "npcLine": "Fine. What do we do now?",
+          "npcLineTh": "ก็ได้ แล้วทำอะไรต่อ",
+          "hintTh": "เสนอขั้นตอนร่วมกัน: How about we ... together?",
+          "choices": [
+            "How about we meet with the designers tomorrow and agree on hand-off dates together?",
+            "Let's ignore them.",
+            "Wait and see."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "how about",
+                "what if",
+                "let's",
+                "could we",
+                "i suggest"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ร่วมกัน/รูปธรรม",
+              "any": [
+                "together",
+                "meet",
+                "agree",
+                "both teams",
+                "check-in",
+                "dates",
+                "plan"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "What if both teams meet on Monday to agree on a realistic plan?"
+          ],
+          "sampleAnswer": "How about we meet with the designers tomorrow and agree on hand-off dates together?"
+        }
+      ],
+      "closingLine": "Alright. Thanks for keeping this fair.",
+      "closingLineTh": "โอเค ขอบคุณที่ช่วยให้เรื่องนี้ยุติธรรม"
+    }
+  ]
+}

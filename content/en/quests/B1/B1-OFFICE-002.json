@@ -3,7 +3,7 @@
   "questId": 10,
   "questCode": "B1-OFFICE-002",
   "legacyCode": "OFFICE-003",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -191,7 +191,7 @@
         "This week I have completed the survey. Currently I am working on the report. Next, I will share it with the client."
       ],
       "sampleAnswer": "This week I've finished the customer survey. I'm working on the report now, and I'll share it with the team on Thursday.",
-      "hintTh": "I've finished ... + I'm working on ... + I'll ..."
+      "hintTh": "รูปประโยค: I've finished ... + I'm working on ... + I'll ..."
     }
   ]
 }

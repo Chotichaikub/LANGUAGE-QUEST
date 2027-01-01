@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "questId": 55,
+  "questCode": "C1-CAREER-002",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "C1",
+  "zoneCode": "CAREER",
+  "locationCode": "CAREER_INTERVIEW_ROOM",
+  "questType": "Speaking",
+  "title": "Defend a Recommendation",
+  "description": "Defend your recommendation against counter-arguments.",
+  "scenario": {
+    "location": "Interview room",
+    "npcRole": "Interviewer",
+    "npcCode": "HIRING_HELEN",
+    "context": "In the final round, Helen's panel challenges your case study recommendation."
+  },
+  "objectives": [
+    "Restate your position clearly",
+    "Concede a valid point without abandoning your case",
+    "Use evidence to counter an argument"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Pragmatics",
+    "Grammar"
+  ],
+  "prerequisites": [
+    "C1-CAREER-001"
+  ],
+  "estimatedMinutes": 12,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 200,
+    "coins": 45
+  },
+  "sortOrder": 6,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Helen.",
+      "npcCode": "HIRING_HELEN",
+      "dialogueCode": "DLG-C1-CAREER-002-DEFEND"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn debate language.",
+      "words": [
+        {
+          "word": "valid concern",
+          "meaningTh": "ข้อกังวลที่มีเหตุผล",
+          "example": "That's a valid concern."
+        },
+        {
+          "word": "i'd argue that",
+          "meaningTh": "ฉันขอแย้งว่า",
+          "example": "I'd argue that the risk is smaller than it looks."
+        },
+        {
+          "word": "concede",
+          "meaningTh": "ยอมรับ (ในบางประเด็น)",
+          "example": "I concede that the cost is higher."
+        },
+        {
+          "word": "evidence",
+          "meaningTh": "หลักฐาน",
+          "example": "The evidence supports this plan."
+        },
+        {
+          "word": "counter-argument",
+          "meaningTh": "ข้อโต้แย้ง",
+          "example": "Let me answer that counter-argument."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "valid concern",
+          "right": "ข้อกังวลที่มีเหตุผล"
+        },
+        {
+          "id": "p2",
+          "left": "concede",
+          "right": "ยอมรับ (ในบางประเด็น)"
+        },
+        {
+          "id": "p3",
+          "left": "evidence",
+          "right": "หลักฐาน"
+        },
+        {
+          "id": "p4",
+          "left": "counter-argument",
+          "right": "ข้อโต้แย้ง"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "listen-panel",
+      "type": "ListenAndSelect",
+      "instruction": "Read the panel member's challenge (audio comes later) and answer.",
+      "stimulusKey": "audio/c1/career-002-panel",
+      "transcript": "Your numbers look good, but what about the support staff? Nothing in your plan explains how they'll be trained for the new system.",
+      "question": "What is the panel member's main argument?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The plan is too cheap"
+        },
+        {
+          "id": "b",
+          "text": "The plan ignores staff training"
+        },
+        {
+          "id": "c",
+          "text": "The plan is too slow"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ฟังคำว่า what about"
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I concede that point, but the evidence still supports my plan.",
+      "hintTh": "รูปประโยค: I concede + that point, + but + ..."
+    },
+    {
+      "order": 6,
+      "id": "defend",
+      "type": "SpeakResponse",
+      "instruction": "Someone says your plan to allow remote work will hurt teamwork. Defend your recommendation (say it or type it).",
+      "prompt": "Concede a valid point, add evidence, and restate your position.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "ยอมรับบางส่วน",
+          "any": [
+            "i concede",
+            "that's a valid",
+            "fair point",
+            "i agree that",
+            "you're right that",
+            "admittedly"
+          ],
+          "dimension": "pragmatics"
+        },
+        {
+          "labelTh": "หลักฐาน",
+          "any": [
+            "data",
+            "survey",
+            "study",
+            "percent",
+            "results",
+            "evidence",
+            "shows"
+          ],
+          "dimension": "taskCompletion"
+        },
+        {
+          "labelTh": "ยืนจุดยืน",
+          "any": [
+            "however",
+            "but",
+            "still",
+            "i'd argue",
+            "i would argue",
+            "overall",
+            "that's why"
+          ],
+          "dimension": "taskCompletion"
+        }
+      ],
+      "acceptedAnswers": [
+        "That's a valid concern. However, our survey shows productivity rose 10%, so I still recommend two remote days a week.",
+        "I concede that teamwork matters, but the data shows people collaborate well with weekly team days. That's why I'd keep the plan."
+      ],
+      "sampleAnswer": "That's a valid concern, which is why I suggested one team day a week. However, our survey shows productivity rose 10%, so I'd still recommend the plan.",
+      "hintTh": "ยอมรับ + หลักฐาน + However, ... still ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Helen: choose a reply or type your own.",
+      "npcCode": "HIRING_HELEN",
+      "scenario": "Helen keeps pushing back on your case study recommendation.",
+      "goalTh": "ปกป้องข้อเสนอ: ยอมรับประเด็นที่มีเหตุผล ใช้หลักฐาน และยืนจุดยืน",
+      "turns": [
+        {
+          "id": "cost",
+          "npcLine": "Your plan is too expensive.",
+          "npcLineTh": "แผนของคุณแพงเกินไป",
+          "hintTh": "ยอมรับบางส่วน + หลักฐานเรื่องผลตอบแทน",
+          "choices": [
+            "I concede the upfront cost is high, but it pays for itself within a year.",
+            "It's cheap.",
+            "Money isn't important."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับบางส่วน",
+              "any": [
+                "i concede",
+                "admittedly",
+                "you're right that",
+                "i agree that",
+                "that's true"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "หลักฐาน/ผลตอบแทน",
+              "any": [
+                "pays for itself",
+                "return",
+                "save",
+                "within a year",
+                "months",
+                "savings",
+                "roi"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Admittedly the cost is high, but the savings cover it within twelve months."
+          ],
+          "sampleAnswer": "I concede the upfront cost is high, but it pays for itself within a year."
+        },
+        {
+          "id": "risk",
+          "npcLine": "What if customers hate the change?",
+          "npcLineTh": "ถ้าลูกค้าเกลียดการเปลี่ยนแปลงล่ะ",
+          "hintTh": "ลดความเสี่ยงด้วยแผน: That's why ...",
+          "choices": [
+            "That's a valid concern, which is why we'd test it with a small group first.",
+            "They won't.",
+            "Then we fail."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับข้อกังวล",
+              "any": [
+                "valid",
+                "fair",
+                "good question",
+                "i understand",
+                "concern"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "แผนลดความเสี่ยง",
+              "any": [
+                "test",
+                "small group",
+                "pilot",
+                "first",
+                "feedback",
+                "gradually",
+                "phase"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Good question. We'd introduce it gradually and collect feedback at each phase."
+          ],
+          "sampleAnswer": "That's a valid concern, which is why we'd test it with a small group first."
+        },
+        {
+          "id": "final",
+          "npcLine": "So, would you still recommend it?",
+          "npcLineTh": "สรุปแล้วยังแนะนำแผนนี้อยู่ไหม",
+          "hintTh": "ยืนจุดยืนอย่างมั่นใจพร้อมเหตุผลหลัก",
+          "choices": [
+            "Yes, I'd still recommend it, because the long-term benefits clearly outweigh the risks.",
+            "Not anymore.",
+            "I'm not sure now."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยืนจุดยืน",
+              "any": [
+                "still recommend",
+                "i'd still",
+                "i would still",
+                "yes",
+                "i stand by"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "เหตุผลหลัก",
+              "any": [
+                "because",
+                "outweigh",
+                "benefits",
+                "long-term",
+                "evidence",
+                "data"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I stand by it, because the evidence shows the benefits outweigh the risks."
+          ],
+          "sampleAnswer": "Yes, I'd still recommend it, because the long-term benefits clearly outweigh the risks."
+        }
+      ],
+      "closingLine": "Convincing. Thank you, that's all from the panel.",
+      "closingLineTh": "น่าเชื่อถือมาก ขอบคุณ คณะกรรมการไม่มีคำถามเพิ่ม"
+    }
+  ]
+}

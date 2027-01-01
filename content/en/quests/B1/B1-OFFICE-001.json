@@ -3,7 +3,7 @@
   "questId": 9,
   "questCode": "B1-OFFICE-001",
   "legacyCode": "OFFICE-002",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -139,7 +139,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "I've already restarted the laptop twice this morning.",
-      "hintTh": "I've already + past participle + ..."
+      "hintTh": "รูปประโยค: I've already + past participle + ..."
     },
     {
       "order": 6,

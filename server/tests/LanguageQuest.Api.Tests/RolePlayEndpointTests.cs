@@ -238,10 +238,12 @@ public sealed class RolePlayEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task The_whole_a1_to_b2_path_can_be_completed_with_the_model_answers()
+    public async Task The_whole_a1_to_c1_path_can_be_completed_with_the_model_answers()
     {
         // End-to-end content check: every quest (incl. role-plays and checkpoints) is reachable and passes.
-        var (client, _) = await _factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
+        // One player plays ~15 role-plays in seconds, so the per-minute AI limit is raised for this test only.
+        using var factory = new ApiFactory(b => b.UseSetting("Ai:PermitPerMinute", "1000"));
+        var (client, _) = await factory.CreateAuthenticatedClientAsync(cancellationToken: Ct);
         using (client)
         {
             foreach (var code in QuestPlayer.AllCodes) await QuestPlayer.CompleteAsync(client, code, Ct);
@@ -373,11 +375,12 @@ internal static class QuestPlayer
                 return new SubmitStepRequest(null, null, null, Order: order);
             case "RolePlay":
                 var conversation = await client.PostAsJsonAsync("/api/v1/ai/conversations", new StartConversationRequest(quest, null), ct);
+                Assert.True(conversation.IsSuccessStatusCode, quest + ": " + await conversation.Content.ReadAsStringAsync(ct));
                 var id = (await conversation.Content.ReadFromJsonAsync<ConversationTurnDto>(ct))!.ConversationId;
                 foreach (var turn in c.Turns!)
                 {
                     var r = await client.PostAsJsonAsync($"/api/v1/ai/conversations/{id}/messages", new ConversationMessageRequest(turn.SampleAnswer, null), ct);
-                    Assert.True(r.IsSuccessStatusCode, await r.Content.ReadAsStringAsync(ct));
+                    Assert.True(r.IsSuccessStatusCode, quest + ": " + await r.Content.ReadAsStringAsync(ct));
                 }
 
                 return new SubmitStepRequest(null, null, null, ConversationId: id);

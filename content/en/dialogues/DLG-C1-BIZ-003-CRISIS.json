@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-BIZ-003-CRISIS",
+  "npcCode": "LIAISON_TARA",
+  "questCode": "C1-BIZ-003",
+  "levelCode": "C1",
+  "title": "Outage Call",
+  "sortOrder": 8,
+  "startNodeId": "impact",
+  "nodes": [
+    {
+      "id": "impact",
+      "text": "Our customers couldn't order for six hours. Do you understand what that cost us?",
+      "translationTh": "ลูกค้าเราสั่งซื้อไม่ได้หกชั่วโมง เข้าใจไหมว่าเสียหายแค่ไหน",
+      "hintTh": "ยอมรับผลกระทบก่อนอธิบาย",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I do, and I'm truly sorry. Losing six hours of orders is serious, and we take full responsibility.",
+          "translationTh": "เข้าใจค่ะ ขอโทษอย่างจริงใจ การเสียยอดสั่งหกชั่วโมงเป็นเรื่องร้ายแรง และเรารับผิดชอบเต็มที่",
+          "quality": "best",
+          "feedbackTh": "ยอมรับผลกระทบและรับผิดชอบก่อน",
+          "next": "facts"
+        },
+        {
+          "id": "b",
+          "text": "It was only six hours.",
+          "translationTh": "แค่หกชั่วโมงเอง",
+          "quality": "poor",
+          "feedbackTh": "ลดทอนผลกระทบทำให้ลูกค้าโกรธขึ้น",
+          "next": "impact"
+        },
+        {
+          "id": "c",
+          "text": "Sorry about that.",
+          "translationTh": "ขอโทษด้วย",
+          "quality": "ok",
+          "feedbackTh": "ขอโทษแล้ว แต่ควรแสดงว่าเข้าใจผลกระทบ",
+          "next": "facts"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "text": "What happened? And don't give me excuses.",
+      "translationTh": "เกิดอะไรขึ้น และไม่ต้องแก้ตัว",
+      "hintTh": "บอกเฉพาะข้อเท็จจริงที่ยืนยันแล้ว",
+      "choices": [
+        {
+          "id": "a",
+          "text": "What we know so far: a database update failed at 9 a.m. We're still confirming why, and I'll share the full report by Friday.",
+          "translationTh": "สิ่งที่รู้ตอนนี้: การอัปเดตฐานข้อมูลล้มเหลวตอนเก้าโมง ยังยืนยันสาเหตุอยู่ และจะส่งรายงานฉบับเต็มภายในวันศุกร์",
+          "quality": "best",
+          "feedbackTh": "แยกสิ่งที่รู้กับสิ่งที่ยังไม่รู้ ซื่อตรงมาก",
+          "next": "next"
+        },
+        {
+          "id": "b",
+          "text": "Probably hackers, I guess.",
+          "translationTh": "น่าจะเป็นแฮกเกอร์มั้ง",
+          "quality": "poor",
+          "feedbackTh": "ห้ามเดาในภาวะวิกฤต พูดเฉพาะข้อเท็จจริง",
+          "next": "facts"
+        },
+        {
+          "id": "c",
+          "text": "A technical problem.",
+          "translationTh": "ปัญหาทางเทคนิค",
+          "quality": "ok",
+          "feedbackTh": "กว้างไป ลองบอกสิ่งที่รู้แน่ชัด",
+          "next": "next"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "text": "And how do I know it won't happen again?",
+      "translationTh": "แล้วจะรู้ได้ยังไงว่าจะไม่เกิดอีก",
+      "hintTh": "ขั้นตอนต่อไปที่เป็นรูปธรรม + การอัปเดต",
+      "choices": [
+        {
+          "id": "a",
+          "text": "We've paused all updates, added a backup system, and I'll update you every day until the review is complete.",
+          "translationTh": "เราหยุดการอัปเดตทั้งหมด เพิ่มระบบสำรอง และจะอัปเดตทุกวันจนการตรวจสอบเสร็จ",
+          "quality": "best",
+          "feedbackTh": "ขั้นตอนชัดเจนและสัญญาการสื่อสาร",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "It won't. Trust us.",
+          "translationTh": "ไม่เกิดแน่ เชื่อเรา",
+          "quality": "poor",
+          "feedbackTh": "สัญญาโดยไม่มีหลักฐานลดความน่าเชื่อถือ",
+          "next": "next"
+        },
+        {
+          "id": "c",
+          "text": "We'll be more careful.",
+          "translationTh": "เราจะระวังมากขึ้น",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกการกระทำที่เป็นรูปธรรม",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Alright. I expect that report on Friday.",
+      "translationTh": "โอเค รอรายงานวันศุกร์",
+      "end": true
+    }
+  ]
+}

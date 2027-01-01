@@ -84,6 +84,11 @@ public enum NpcRole
     Stakeholder = 19,
     Client = 20,
     Vendor = 21,
+
+    // M2.6 (C1)
+    Executive = 22,
+    Partner = 23,
+    Professor = 24,
 }
 
 /// <summary>Interaction modes from handoff §5. Guided = player picks answers; Free = AI conversation (Phase 7).</summary>

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 44,
   "questCode": "B2-BIZ-003",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -138,7 +138,7 @@
       "type": "ArrangeSentence",
       "instruction": "Put the words in the right order.",
       "sentence": "I'm very sorry for the inconvenience this has caused.",
-      "hintTh": "I'm very sorry for + the inconvenience + ..."
+      "hintTh": "รูปประโยค: I'm very sorry for + the inconvenience + ..."
     },
     {
       "order": 6,

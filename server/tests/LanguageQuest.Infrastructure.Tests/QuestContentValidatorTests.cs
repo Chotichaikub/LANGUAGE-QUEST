@@ -49,17 +49,18 @@ public sealed class QuestContentValidatorTests
         var issues = worldIssues.Concat(QuestContentValidator.Validate(quests, catalog)).Concat(QuestVocabulary.Collect(quests).Issues).ToList();
         Assert.True(issues.Count == 0, string.Join(Environment.NewLine, issues));
 
-        // A1–B2 of the MVP2 catalogue are playable (M2.4): 44 quests + 4 checkpoints; C1 comes in M2.6.
-        Assert.Equal(48, files.Count);
+        // The whole MVP2 catalogue A1–C1 is playable (M2.6): 53 quests + 4 checkpoints + the C1 capstone.
+        Assert.Equal(58, files.Count);
         Assert.All(files, f => Assert.False(f.File.IsPlanned, f.File.QuestCode));
-        Assert.Equal(["A1-CITY-004", "A2-TRAVEL-003", "B1-OFFICE-004", "B2-BIZ-004"], files.Where(f => f.File.IsCheckpoint).Select(f => f.File.QuestCode).Order());
+        Assert.Equal(["A1-CITY-004", "A2-TRAVEL-003", "B1-OFFICE-004", "B2-BIZ-004", "C1-BIZ-004"], files.Where(f => f.File.IsCheckpoint).Select(f => f.File.QuestCode).Order());
         Assert.All(files.Where(f => f.File.IsCheckpoint), f => Assert.Equal(75, f.File.EffectivePassScore));
         Assert.Equal(13, files.Count(f => f.File.CefrReference == "A1"));
         Assert.Equal(12, files.Count(f => f.File.CefrReference == "A2"));
         Assert.Equal(12, files.Count(f => f.File.CefrReference == "B1"));
         Assert.Equal(11, files.Count(f => f.File.CefrReference == "B2"));
-        Assert.Equal(28, npcs!.Value.File.Npcs.Count);
-        Assert.Equal(45, dialogues.Count);
+        Assert.Equal(10, files.Count(f => f.File.CefrReference == "C1"));
+        Assert.Equal(33, npcs!.Value.File.Npcs.Count);
+        Assert.Equal(55, dialogues.Count);
         Assert.True(QuestVocabulary.Collect(quests).Words.Count >= 200);
     }
 

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-BIZ-004-CHALLENGE",
+  "npcCode": "BOARD_HUGO",
+  "questCode": "C1-BIZ-004",
+  "levelCode": "C1",
+  "title": "Launch Day",
+  "sortOrder": 9,
+  "startNodeId": "brief",
+  "nodes": [
+    {
+      "id": "brief",
+      "text": "The board meets in ten minutes. Give me the situation in two sentences.",
+      "translationTh": "บอร์ดประชุมในสิบนาที สรุปสถานการณ์ในสองประโยค",
+      "hintTh": "ข้อสรุปก่อน: ปัญหาหลักสองเรื่อง + ผลกระทบ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In short, our main partner may pull out, and a product fault is in the news. Both put today's launch at risk.",
+          "translationTh": "สรุปคือ พันธมิตรหลักอาจถอนตัว และข้อบกพร่องของสินค้าเป็นข่าว ทั้งสองเรื่องทำให้การเปิดตัววันนี้เสี่ยง",
+          "quality": "best",
+          "feedbackTh": "สรุปสั้น ครบ และบอกผลกระทบ",
+          "next": "partner"
+        },
+        {
+          "id": "b",
+          "text": "Many things happened since this morning...",
+          "translationTh": "เกิดหลายเรื่องตั้งแต่เช้า...",
+          "quality": "poor",
+          "feedbackTh": "ผู้บริหารต้องการข้อสรุปก่อน",
+          "next": "brief"
+        },
+        {
+          "id": "c",
+          "text": "We have problems.",
+          "translationTh": "เรามีปัญหา",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกว่าปัญหาอะไรและผลกระทบ",
+          "next": "partner"
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "text": "The partner wants a 15% discount or they walk. What's our move?",
+      "translationTh": "พันธมิตรขอส่วนลด 15% ไม่งั้นถอนตัว เราจะทำยังไง",
+      "hintTh": "แลกแบบมีเงื่อนไข ไม่ยอมทั้งหมด",
+      "choices": [
+        {
+          "id": "a",
+          "text": "We offer 8%, provided they extend the contract to two years; that protects our margin.",
+          "translationTh": "เสนอ 8% โดยมีเงื่อนไขว่าต้องต่อสัญญาเป็นสองปี ช่วยรักษากำไรของเรา",
+          "quality": "best",
+          "feedbackTh": "ข้อเสนอแบบมีเงื่อนไขที่ปกป้องผลประโยชน์",
+          "next": "crisis"
+        },
+        {
+          "id": "b",
+          "text": "Give them 15%, whatever.",
+          "translationTh": "ให้ 15% ไปเลย",
+          "quality": "poor",
+          "feedbackTh": "ยอมทั้งหมดโดยไม่ได้อะไรกลับ",
+          "next": "partner"
+        },
+        {
+          "id": "c",
+          "text": "Say no.",
+          "translationTh": "ปฏิเสธ",
+          "quality": "ok",
+          "feedbackTh": "อาจเสียพันธมิตร ลองเสนอทางกลาง",
+          "next": "crisis"
+        }
+      ]
+    },
+    {
+      "id": "crisis",
+      "text": "A journalist is on the line about the product fault. What do we say?",
+      "translationTh": "นักข่าวโทรมาเรื่องข้อบกพร่องของสินค้า เราจะพูดว่าอะไร",
+      "hintTh": "ข้อเท็จจริง + ขอโทษ + ขั้นตอนต่อไป",
+      "choices": [
+        {
+          "id": "a",
+          "text": "We say we're sorry, that affected units are being recalled, and that we'll share the cause once it's confirmed.",
+          "translationTh": "บอกว่าเราขอโทษ กำลังเรียกคืนสินค้าที่ได้รับผลกระทบ และจะแจ้งสาเหตุเมื่อยืนยันแล้ว",
+          "quality": "best",
+          "feedbackTh": "ข้อเท็จจริง ความเห็นใจ และขั้นตอนต่อไปครบ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "No comment.",
+          "translationTh": "ไม่มีความเห็น",
+          "quality": "poor",
+          "feedbackTh": "ทำให้ดูเหมือนปิดบัง",
+          "next": "crisis"
+        },
+        {
+          "id": "c",
+          "text": "It's not a big problem.",
+          "translationTh": "ไม่ใช่ปัญหาใหญ่",
+          "quality": "poor",
+          "feedbackTh": "ลดทอนปัญหาทำลายความเชื่อมั่น",
+          "next": "crisis"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "Clear, calm and decisive. That's leadership.",
+      "translationTh": "ชัดเจน ใจเย็น และเด็ดขาด นี่แหละภาวะผู้นำ",
+      "end": true
+    }
+  ]
+}

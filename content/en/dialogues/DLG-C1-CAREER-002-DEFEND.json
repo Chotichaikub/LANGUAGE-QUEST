@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-C1-CAREER-002-DEFEND",
+  "npcCode": "HIRING_HELEN",
+  "questCode": "C1-CAREER-002",
+  "levelCode": "C1",
+  "title": "Panel Challenge",
+  "sortOrder": 7,
+  "startNodeId": "position",
+  "nodes": [
+    {
+      "id": "position",
+      "text": "Remind us: what did you recommend, and why?",
+      "translationTh": "ช่วยทวน: คุณแนะนำอะไร และทำไม",
+      "hintTh": "ทวนจุดยืนสั้น ๆ พร้อมเหตุผลหลัก",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I recommended moving customer support online first, mainly because 70% of requests are simple and repetitive.",
+          "translationTh": "แนะนำให้ย้ายฝ่ายบริการลูกค้าขึ้นออนไลน์ก่อน เพราะ 70% ของคำขอเป็นเรื่องง่ายและซ้ำ ๆ",
+          "quality": "best",
+          "feedbackTh": "จุดยืนและเหตุผลหลักชัดเจน",
+          "next": "counter"
+        },
+        {
+          "id": "b",
+          "text": "I don't remember exactly.",
+          "translationTh": "จำไม่ได้แน่ชัด",
+          "quality": "poor",
+          "feedbackTh": "ต้องจำและทวนจุดยืนได้",
+          "next": "position"
+        },
+        {
+          "id": "c",
+          "text": "Going online.",
+          "translationTh": "ทำออนไลน์",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกเหตุผลหลักด้วย",
+          "next": "counter"
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "text": "But older customers may not use online support.",
+      "translationTh": "แต่ลูกค้าสูงอายุอาจไม่ใช้บริการออนไลน์",
+      "hintTh": "ยอมรับบางส่วน แล้วโต้ด้วยหลักฐาน",
+      "choices": [
+        {
+          "id": "a",
+          "text": "That's a valid concern, which is why phone support would stay for complex cases; our data shows most older users already use the app.",
+          "translationTh": "เป็นข้อกังวลที่มีเหตุผล จึงยังคงโทรศัพท์ไว้สำหรับกรณีซับซ้อน และข้อมูลชี้ว่าผู้ใช้สูงอายุส่วนใหญ่ใช้แอปอยู่แล้ว",
+          "quality": "best",
+          "feedbackTh": "ยอมรับ + ปรับแผน + หลักฐาน ยอดเยี่ยม",
+          "next": "pressure"
+        },
+        {
+          "id": "b",
+          "text": "They'll have to learn.",
+          "translationTh": "พวกเขาต้องเรียนรู้เอง",
+          "quality": "poor",
+          "feedbackTh": "ไม่เคารพข้อกังวลและลูกค้า",
+          "next": "counter"
+        },
+        {
+          "id": "c",
+          "text": "Maybe you're right.",
+          "translationTh": "คุณอาจพูดถูก",
+          "quality": "ok",
+          "feedbackTh": "ยอมรับได้ แต่อย่าทิ้งจุดยืนโดยไม่มีเหตุผล",
+          "next": "pressure"
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "text": "Wouldn't it be safer to do nothing for now?",
+      "translationTh": "ไม่ทำอะไรตอนนี้จะปลอดภัยกว่าไหม",
+      "hintTh": "ยืนจุดยืนอย่างสุภาพ ชี้ต้นทุนของการไม่ทำ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd argue that doing nothing also has a cost: waiting times are rising every month.",
+          "translationTh": "ขอแย้งว่าการไม่ทำอะไรก็มีต้นทุน เวลารอเพิ่มขึ้นทุกเดือน",
+          "quality": "best",
+          "feedbackTh": "ยืนจุดยืนพร้อมเหตุผล",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Yes, let's do nothing.",
+          "translationTh": "ใช่ ไม่ต้องทำอะไร",
+          "quality": "poor",
+          "feedbackTh": "ทิ้งข้อเสนอของตัวเองง่ายเกินไป",
+          "next": "pressure"
+        },
+        {
+          "id": "c",
+          "text": "I don't think so.",
+          "translationTh": "ไม่คิดอย่างนั้น",
+          "quality": "ok",
+          "feedbackTh": "ลองให้เหตุผลประกอบ",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "You held your ground well. Thank you.",
+      "translationTh": "คุณยืนหยัดได้ดี ขอบคุณ",
+      "end": true
+    }
+  ]
+}

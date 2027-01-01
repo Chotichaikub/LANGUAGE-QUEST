@@ -861,7 +861,7 @@ namespace LanguageQuest.Infrastructure.Persistence.Migrations
 
                     b.ToTable("Npcs", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide', N'Recruiter', N'Interviewer', N'Stakeholder', N'Client', N'Vendor')");
+                            t.HasCheckConstraint("CK_Npcs_Role", "[Role] IN (N'Teacher', N'Friend', N'Shopkeeper', N'Colleague', N'Manager', N'Customer', N'Family', N'Roommate', N'Classmate', N'Waiter', N'Cashier', N'Receptionist', N'AirportStaff', N'Local', N'ServiceStaff', N'TourGuide', N'Recruiter', N'Interviewer', N'Stakeholder', N'Client', N'Vendor', N'Executive', N'Partner', N'Professor')");
                         });
 
                     b.HasData(

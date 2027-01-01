@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 46,
   "questCode": "B2-CAREER-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -204,7 +204,7 @@
         "The problem is that we have meetings every day. I suggest keeping Fridays free. The main benefit is higher productivity. We could start with a two-month pilot."
       ],
       "sampleAnswer": "Currently, our team spends around 12 hours a week in meetings. I propose a no-meeting Friday. This would give everyone a full day to focus and should improve productivity. As a next step, we could run a one-month pilot and then review the results.",
-      "hintTh": "Problem → I propose ... → This would ... → Next step: pilot"
+      "hintTh": "รูปประโยค: Problem → I propose ... → This would ... → Next step: pilot"
     }
   ]
 }
