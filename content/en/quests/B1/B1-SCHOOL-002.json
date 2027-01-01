@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 33,
   "questCode": "B1-SCHOOL-002",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -186,6 +186,86 @@
       ],
       "sampleAnswer": "First, boil some water. Next, put a tea bag in a cup and pour in the hot water. Then wait three minutes. Finally, take out the tea bag.",
       "hintTh": "First ... Next ... Then ... Finally ... (ขึ้นต้นด้วยกริยา)"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Tom: choose a reply or type your own.",
+      "npcCode": "CLASSMATE_TOM",
+      "scenario": "Tom asks how to join the online class.",
+      "goalTh": "อธิบายขั้นตอนตามลำดับและเช็กความเข้าใจ",
+      "turns": [
+        {
+          "id": "steps",
+          "npcLine": "How do I join the online class?",
+          "npcLineTh": "เข้าคลาสออนไลน์ยังไง",
+          "hintTh": "รูปประโยค: First, ... Then, ...",
+          "choices": [
+            "First, open the school app. Then, click the class link.",
+            "Just join.",
+            "Online is good."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ลำดับ",
+              "any": [
+                "first",
+                "then",
+                "next",
+                "after that"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "คำสั่ง",
+              "any": [
+                "open",
+                "click",
+                "choose",
+                "log in",
+                "type",
+                "press",
+                "go to"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "First, log in to the website, then choose your class."
+          ],
+          "sampleAnswer": "First, open the school app. Then, click the class link."
+        },
+        {
+          "id": "check",
+          "npcLine": "Got it, I think.",
+          "npcLineTh": "น่าจะเข้าใจแล้ว",
+          "hintTh": "เช็กความเข้าใจ: Does that make sense?",
+          "choices": [
+            "Does that make sense? Call me if it doesn't work.",
+            "You don't understand.",
+            "Bye."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เช็กความเข้าใจ",
+              "any": [
+                "does that make sense",
+                "is that clear",
+                "any questions",
+                "ok?"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Is that clear? Tell me if you have any questions."
+          ],
+          "sampleAnswer": "Does that make sense? Call me if it doesn't work."
+        }
+      ],
+      "closingLine": "Yes, thanks! That was easy.",
+      "closingLineTh": "เข้าใจแล้ว ขอบคุณ ง่ายมาก"
     }
   ]
 }

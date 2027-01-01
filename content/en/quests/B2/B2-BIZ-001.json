@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 42,
   "questCode": "B2-BIZ-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -195,6 +195,98 @@
       ],
       "sampleAnswer": "Could you tell me what you'd like to achieve with social media? And who is the main target audience?",
       "hintTh": "ถามเป้าหมาย + ถามอีกหนึ่งเรื่อง (audience / budget / deadline)"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Aria: choose a reply or type your own.",
+      "npcCode": "CLIENT_ARIA",
+      "scenario": "Aria calls with a new idea a week later.",
+      "goalTh": "ทวนความเข้าใจและบอกผลกระทบต่อขอบเขต",
+      "turns": [
+        {
+          "id": "paraphrase",
+          "npcLine": "We'd also like customers to book birthday cakes online.",
+          "npcLineTh": "เราอยากให้ลูกค้าจองเค้กวันเกิดออนไลน์ด้วย",
+          "hintTh": "ทวนด้วยคำของตัวเอง: So if I understand correctly, ...",
+          "choices": [
+            "So if I understand correctly, you want an online booking form for cakes?",
+            "Cakes are sweet.",
+            "Okay whatever."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ทวนความเข้าใจ",
+              "any": [
+                "if i understand correctly",
+                "so you want",
+                "do you mean",
+                "just to confirm",
+                "so you'd like"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "รายละเอียด",
+              "any": [
+                "booking",
+                "online",
+                "form",
+                "order",
+                "cakes"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Just to confirm, you'd like customers to order cakes online?"
+          ],
+          "sampleAnswer": "So if I understand correctly, you want an online booking form for cakes?"
+        },
+        {
+          "id": "scope",
+          "npcLine": "Exactly. Is that a problem?",
+          "npcLineTh": "ใช่เลย มีปัญหาไหม",
+          "hintTh": "บอกผลกระทบ: It's possible, but it would affect the timeline/budget.",
+          "choices": [
+            "It's possible, but it's outside the current scope, so it would affect the timeline.",
+            "No problem, free, tomorrow.",
+            "Problems are bad."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ผลกระทบ/ขอบเขต",
+              "any": [
+                "outside",
+                "scope",
+                "affect",
+                "timeline",
+                "budget",
+                "extra",
+                "cost"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ท่าทีเชิงบวก",
+              "any": [
+                "possible",
+                "we can",
+                "happy to",
+                "but"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "We can do it, but it's an extra cost outside the scope."
+          ],
+          "sampleAnswer": "It's possible, but it's outside the current scope, so it would affect the timeline."
+        }
+      ],
+      "closingLine": "Understood. Send me a quote for it.",
+      "closingLineTh": "เข้าใจแล้ว ส่งใบเสนอราคามาได้เลย"
     }
   ]
 }

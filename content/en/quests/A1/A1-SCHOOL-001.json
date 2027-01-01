@@ -3,7 +3,7 @@
   "questId": 3,
   "questCode": "A1-SCHOOL-001",
   "legacyCode": "SCHOOL-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -176,6 +176,82 @@
       ],
       "sampleAnswer": "Sorry, can you say that again, please?",
       "hintTh": "ใช้ Sorry, can you say that again, please?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Ms. Kim: choose a reply or type your own.",
+      "npcCode": "TEACHER_KIM",
+      "scenario": "Ms. Kim checks that you understand before the lesson starts.",
+      "goalTh": "ขอให้ครูพูดซ้ำและถามความหมาย",
+      "turns": [
+        {
+          "id": "repeat",
+          "npcLine": "Please open your books to page twelve.",
+          "npcLineTh": "เปิดหนังสือหน้า 12",
+          "hintTh": "ขอให้พูดซ้ำ: Sorry, can you repeat that, please?",
+          "choices": [
+            "Sorry, can you repeat that, please?",
+            "I am twelve.",
+            "Good night."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขอให้พูดซ้ำ",
+              "any": [
+                "repeat",
+                "say that again",
+                "one more time",
+                "again"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สุภาพ",
+              "any": [
+                "sorry",
+                "please",
+                "excuse me"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Excuse me, can you say that again?"
+          ],
+          "sampleAnswer": "Sorry, can you repeat that, please?"
+        },
+        {
+          "id": "meaning",
+          "npcLine": "Page twelve. Any questions?",
+          "npcLineTh": "หน้า 12 มีคำถามไหม",
+          "hintTh": "ถามความหมาย: What does ... mean?",
+          "choices": [
+            "Yes. What does 'homework' mean?",
+            "No, I am Tom.",
+            "It's red."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามความหมาย",
+              "any": [
+                "what does",
+                "what is",
+                "mean",
+                "meaning"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "What is the meaning of 'page'?"
+          ],
+          "sampleAnswer": "Yes. What does 'homework' mean?"
+        }
+      ],
+      "closingLine": "Good questions! Let's begin.",
+      "closingLineTh": "คำถามดีมาก เริ่มเรียนกัน"
     }
   ]
 }

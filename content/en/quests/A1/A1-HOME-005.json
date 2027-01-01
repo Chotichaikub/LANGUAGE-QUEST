@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 13,
   "questCode": "A1-HOME-005",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -182,6 +182,86 @@
       ],
       "sampleAnswer": "My phone is on the desk. My bag is next to the door.",
       "hintTh": "ใช้ My + สิ่งของ + is + in/on/under/next to + ที่"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Ken: choose a reply or type your own.",
+      "npcCode": "ROOMMATE_KEN",
+      "scenario": "Ken still can't find some things.",
+      "goalTh": "บอกตำแหน่งของด้วย in/on/under",
+      "turns": [
+        {
+          "id": "keys",
+          "npcLine": "Where are my keys?",
+          "npcLineTh": "กุญแจฉันอยู่ไหน",
+          "hintTh": "ใช้ They're on/in/under the ...",
+          "choices": [
+            "They're on the table.",
+            "I'm fine, thanks.",
+            "Yes, it is."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บุพบทบอกตำแหน่ง",
+              "any": [
+                "on the",
+                "in the",
+                "under the",
+                "next to",
+                "behind",
+                "in your",
+                "on your",
+                "under your"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "They are in your bag."
+          ],
+          "sampleAnswer": "They're on the table."
+        },
+        {
+          "id": "phone",
+          "npcLine": "Thanks! And my phone?",
+          "npcLineTh": "ขอบคุณ แล้วโทรศัพท์ล่ะ",
+          "hintTh": "ใช้ It's on/in/under the ...",
+          "choices": [
+            "It's under the sofa.",
+            "My name is Ken.",
+            "I like phones."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บุพบทบอกตำแหน่ง",
+              "any": [
+                "on the",
+                "in the",
+                "under the",
+                "next to",
+                "behind"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "รูป It's",
+              "any": [
+                "it's",
+                "it is"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "It is next to the TV."
+          ],
+          "sampleAnswer": "It's under the sofa."
+        }
+      ],
+      "closingLine": "Found it! You're the best roommate.",
+      "closingLineTh": "เจอแล้ว เป็นรูมเมทที่ดีที่สุดเลย"
     }
   ]
 }

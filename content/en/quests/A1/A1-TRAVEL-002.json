@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 17,
   "questCode": "A1-TRAVEL-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -178,6 +178,87 @@
       ],
       "sampleAnswer": "Good evening. I have a reservation for two nights. My name is Oum Srisuk.",
       "hintTh": "ใช้ I have a reservation. My name is ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Emma: choose a reply or type your own.",
+      "npcCode": "RECEPTION_EMMA",
+      "scenario": "Emma gives you your room key.",
+      "goalTh": "ถามเวลาอาหารเช้าและ Wi-Fi",
+      "turns": [
+        {
+          "id": "breakfast",
+          "npcLine": "Here's your key. Room 305.",
+          "npcLineTh": "นี่กุญแจค่ะ ห้อง 305",
+          "hintTh": "ถามเวลา: What time is breakfast?",
+          "choices": [
+            "Thank you. What time is breakfast?",
+            "I am 305.",
+            "I like the color."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามเวลา",
+              "any": [
+                "what time",
+                "when"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "อาหารเช้า",
+              "any": [
+                "breakfast"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "When is breakfast?"
+          ],
+          "sampleAnswer": "Thank you. What time is breakfast?"
+        },
+        {
+          "id": "wifi",
+          "npcLine": "From seven to ten. Anything else?",
+          "npcLineTh": "เจ็ดโมงถึงสิบโมงค่ะ มีอะไรอีกไหม",
+          "hintTh": "ถามรหัส Wi-Fi: What's the Wi-Fi password?",
+          "choices": [
+            "Yes. What's the Wi-Fi password?",
+            "No, I'm ten.",
+            "It's a big room."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "Wi-Fi",
+              "any": [
+                "wi-fi",
+                "wifi",
+                "internet"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "ถาม",
+              "any": [
+                "what's",
+                "what is",
+                "can i have",
+                "how"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "Can I have the wifi password?"
+          ],
+          "sampleAnswer": "Yes. What's the Wi-Fi password?"
+        }
+      ],
+      "closingLine": "It's on your key card. Enjoy your stay!",
+      "closingLineTh": "อยู่บนการ์ดกุญแจค่ะ ขอให้พักอย่างมีความสุข"
     }
   ]
 }

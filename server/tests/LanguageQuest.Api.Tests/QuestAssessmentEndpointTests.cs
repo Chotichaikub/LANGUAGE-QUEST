@@ -35,6 +35,7 @@ public sealed class QuestAssessmentEndpointTests : IDisposable
             await Submit(client, 3, new SubmitStepRequest(null, "b", null));
             Assert.False((await Submit(client, 4, new SubmitStepRequest(null, null, "A large coffee."))).Passed);
             await Submit(client, 4, new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"));
+            await QuestPlayer.PassRolePlayAsync(client, Coffee, Ct);
 
             // 4 mistakes → 60 < 70: failed, no reward, the assessment explains why.
             var failed = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{Coffee}/complete");
@@ -61,6 +62,7 @@ public sealed class QuestAssessmentEndpointTests : IDisposable
             await Submit(client, 2, new SubmitStepRequest(true, null, null));
             await Submit(client, 3, new SubmitStepRequest(null, "b", null));
             await Submit(client, 4, new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"));
+            await QuestPlayer.PassRolePlayAsync(client, Coffee, Ct);
             var passed = await Post<QuestCompletionDto>(client, $"/api/v1/quests/{Coffee}/complete");
             Assert.Equal(("Completed", true, 100, 2, 50), (passed.Status, passed.Passed, passed.Score, passed.AttemptNumber, passed.RewardExp));
             Assert.Empty(passed.Review);
@@ -122,7 +124,7 @@ public sealed class QuestAssessmentEndpointTests : IDisposable
             var path = await client.GetFromJsonAsync<QuestPathDto>("/api/v1/quests/path", Ct);
             var b1 = path!.Levels.Single(l => l.LevelCode == "B1");
             var b2 = path.Levels.Single(l => l.LevelCode == "B2");
-            Assert.Equal((0, 12, 0, 11), (b1.Completed, b1.Total, b2.Completed, b2.Total));
+            Assert.Equal((0, 13, 0, 11), (b1.Completed, b1.Total, b2.Completed, b2.Total));
             Assert.All(b1.Quests.Concat(b2.Quests), q => Assert.Equal(("Locked", true), (q.Status, q.Playable)));
 
             // B1 checkpoint closes every B1 branch; its pass score is 75 like the A-level checkpoints.

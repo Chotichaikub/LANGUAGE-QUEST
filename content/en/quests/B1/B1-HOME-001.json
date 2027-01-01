@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 31,
   "questCode": "B1-HOME-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -208,6 +208,101 @@
       ],
       "sampleAnswer": "Last summer I visited my grandparents. While we were having dinner, the lights went out. At first I was scared, but in the end it was really fun.",
       "hintTh": "เล่าตามลำดับ (first, then, in the end) + past simple + บอกความรู้สึก"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam wants to hear about a difficult day you had.",
+      "goalTh": "เล่าเรื่องตามลำดับและบอกความรู้สึก",
+      "turns": [
+        {
+          "id": "what",
+          "npcLine": "Tell me about a day when something went wrong.",
+          "npcLineTh": "เล่าถึงวันที่มีอะไรผิดพลาดหน่อย",
+          "hintTh": "เล่าเหตุการณ์: past simple + past continuous",
+          "choices": [
+            "While I was going to an exam, I lost my phone on the bus.",
+            "I lose my phone every day.",
+            "Something is wrong."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เหตุการณ์ (อดีต)",
+              "any": [
+                "lost",
+                "missed",
+                "broke",
+                "forgot",
+                "fell",
+                "happened",
+                "was late",
+                "went wrong"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "ฉาก/ลำดับ",
+              "any": [
+                "while",
+                "when",
+                "first",
+                "then",
+                "after"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "First I missed the bus, then it started to rain."
+          ],
+          "sampleAnswer": "While I was going to an exam, I lost my phone on the bus."
+        },
+        {
+          "id": "end",
+          "npcLine": "Oh no! What happened in the end?",
+          "npcLineTh": "แย่จัง สุดท้ายเป็นยังไง",
+          "hintTh": "ตอนจบ + ความรู้สึก: In the end, ... I felt ...",
+          "choices": [
+            "In the end, a kind driver found it, and I felt so relieved.",
+            "The end.",
+            "I am happy tomorrow."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอนจบ",
+              "any": [
+                "in the end",
+                "finally",
+                "at last",
+                "luckily"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ความรู้สึก",
+              "any": [
+                "felt",
+                "relieved",
+                "happy",
+                "glad",
+                "lucky",
+                "surprised",
+                "grateful"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Luckily, someone returned it and I felt really lucky."
+          ],
+          "sampleAnswer": "In the end, a kind driver found it, and I felt so relieved."
+        }
+      ],
+      "closingLine": "What a story! I'm glad it ended well.",
+      "closingLineTh": "เรื่องเด็ดมาก ดีใจที่จบดีนะ"
     }
   ]
 }

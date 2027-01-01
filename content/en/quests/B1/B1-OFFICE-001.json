@@ -3,7 +3,7 @@
   "questId": 9,
   "questCode": "B1-OFFICE-001",
   "legacyCode": "OFFICE-002",
-  "contentVersion": 4,
+  "contentVersion": 5,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -192,6 +192,89 @@
       ],
       "sampleAnswer": "Hi IT team, my email keeps showing an error when I send messages, so I can't reply to clients. I've already restarted my laptop and checked the connection.",
       "hintTh": "อาการ + ผลกระทบ + I've already ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dan: choose a reply or type your own.",
+      "npcCode": "COLLEAGUE_DAN",
+      "scenario": "Dan calls to follow up on your laptop problem.",
+      "goalTh": "บอกสถานะปัญหาและสิ่งที่ลองแล้ว",
+      "turns": [
+        {
+          "id": "status",
+          "npcLine": "Is the laptop still freezing?",
+          "npcLineTh": "แล็ปท็อปยังค้างอยู่ไหม",
+          "hintTh": "บอกสถานะ: It still ... / It's better, but ...",
+          "choices": [
+            "It's better, but it still freezes when I open video calls.",
+            "Laptops are computers.",
+            "I freeze every day."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สถานะ",
+              "any": [
+                "still",
+                "better",
+                "worse",
+                "again",
+                "sometimes",
+                "now"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "อาการ",
+              "any": [
+                "freezes",
+                "crashes",
+                "slow",
+                "stops",
+                "error",
+                "doesn't work"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "It still crashes sometimes, especially in the afternoon."
+          ],
+          "sampleAnswer": "It's better, but it still freezes when I open video calls."
+        },
+        {
+          "id": "tried",
+          "npcLine": "Have you installed the update I sent?",
+          "npcLineTh": "ติดตั้งอัปเดตที่ส่งไปหรือยัง",
+          "hintTh": "รูปประโยค: present perfect: Yes, I've already ... / No, I haven't ... yet",
+          "choices": [
+            "Yes, I've already installed it and restarted twice.",
+            "I install tomorrow yesterday.",
+            "Updates are new."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "present perfect",
+              "any": [
+                "i've",
+                "i have",
+                "i haven't",
+                "i have not",
+                "already",
+                "yet"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "No, I haven't installed it yet. I'll do it now."
+          ],
+          "sampleAnswer": "Yes, I've already installed it and restarted twice."
+        }
+      ],
+      "closingLine": "OK, bring it to my desk after lunch.",
+      "closingLineTh": "โอเค เอามาที่โต๊ะหลังพักเที่ยงนะ"
     }
   ]
 }

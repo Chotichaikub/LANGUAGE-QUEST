@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 46,
   "questCode": "B2-CAREER-002",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -205,6 +205,101 @@
       ],
       "sampleAnswer": "Currently, our team spends around 12 hours a week in meetings. I propose a no-meeting Friday. This would give everyone a full day to focus and should improve productivity. As a next step, we could run a one-month pilot and then review the results.",
       "hintTh": "รูปประโยค: Problem → I propose ... → This would ... → Next step: pilot"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Helen: choose a reply or type your own.",
+      "npcCode": "HIRING_HELEN",
+      "scenario": "Helen asks about your proposal in a short call.",
+      "goalTh": "อธิบายประโยชน์และขั้นตอนถัดไปของข้อเสนอ",
+      "turns": [
+        {
+          "id": "benefit",
+          "npcLine": "What's the main benefit of your proposal?",
+          "npcLineTh": "ประโยชน์หลักของข้อเสนอคืออะไร",
+          "hintTh": "ประโยชน์ + ตัวเลข/หลักฐาน",
+          "choices": [
+            "The main benefit is that new staff would settle in faster, which could reduce early resignations by 20%.",
+            "It's a good proposal.",
+            "Benefits are nice."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ประโยชน์",
+              "any": [
+                "benefit",
+                "would",
+                "could",
+                "help",
+                "reduce",
+                "save",
+                "improve"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "หลักฐาน/ตัวเลข",
+              "any": [
+                "20",
+                "percent",
+                "study",
+                "data",
+                "faster",
+                "studies"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "It would save time; studies show a 20 percent improvement."
+          ],
+          "sampleAnswer": "The main benefit is that new staff would settle in faster, which could reduce early resignations by 20%."
+        },
+        {
+          "id": "next",
+          "npcLine": "How would you start?",
+          "npcLineTh": "จะเริ่มอย่างไร",
+          "hintTh": "ขั้นต่อไปที่เป็นรูปธรรม: I'd suggest a pilot ...",
+          "choices": [
+            "I'd suggest a three-month pilot in one team, then we review the results.",
+            "Start tomorrow everywhere.",
+            "I don't know."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "i'd suggest",
+                "i would suggest",
+                "i suggest",
+                "i propose",
+                "we could"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "รูปธรรม",
+              "any": [
+                "pilot",
+                "trial",
+                "review",
+                "month",
+                "one team",
+                "test"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I propose a short trial in one department and a review after two months."
+          ],
+          "sampleAnswer": "I'd suggest a three-month pilot in one team, then we review the results."
+        }
+      ],
+      "closingLine": "Very convincing. Thank you.",
+      "closingLineTh": "น่าเชื่อถือมาก ขอบคุณ"
     }
   ]
 }

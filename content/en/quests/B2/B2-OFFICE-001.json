@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 38,
   "questCode": "B2-OFFICE-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -202,6 +202,96 @@
       ],
       "sampleAnswer": "To sum up, we've agreed on the launch date and the budget. Dan will book the venue by Monday and I'll send the notes tomorrow. Thanks, everyone.",
       "hintTh": "To sum up ... + คน + will ... + by ... + Thanks"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Grace: choose a reply or type your own.",
+      "npcCode": "MANAGER_GRACE",
+      "scenario": "In your next meeting, a discussion gets off track.",
+      "goalTh": "ดึงประชุมกลับเข้าเรื่องและสรุป",
+      "turns": [
+        {
+          "id": "track",
+          "npcLine": "Everyone is talking about the office party again.",
+          "npcLineTh": "ทุกคนคุยเรื่องปาร์ตี้ออฟฟิศอีกแล้ว",
+          "hintTh": "ดึงกลับอย่างสุภาพ: Good idea, but could we come back to that later?",
+          "choices": [
+            "That's a good topic, but could we come back to it at the end?",
+            "Stop talking, everyone!",
+            "I love parties."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับก่อน",
+              "any": [
+                "good",
+                "great",
+                "interesting",
+                "i like"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ดึงกลับ",
+              "any": [
+                "come back to",
+                "later",
+                "at the end",
+                "let's focus",
+                "move on"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Interesting, but let's focus on the launch and discuss that later."
+          ],
+          "sampleAnswer": "That's a good topic, but could we come back to it at the end?"
+        },
+        {
+          "id": "sum",
+          "npcLine": "Good. We're out of time.",
+          "npcLineTh": "ดี หมดเวลาแล้ว",
+          "hintTh": "สรุป + ผู้รับผิดชอบ + เวลา",
+          "choices": [
+            "To sum up, Dan will update the plan and I'll send the notes by tomorrow.",
+            "Bye everyone.",
+            "Time is money."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สรุป",
+              "any": [
+                "to sum up",
+                "to summarise",
+                "to summarize",
+                "in summary",
+                "so we agreed"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ผู้รับผิดชอบ/เวลา",
+              "any": [
+                "will",
+                "by",
+                "tomorrow",
+                "friday",
+                "monday"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "In summary, I will share the plan by Friday."
+          ],
+          "sampleAnswer": "To sum up, Dan will update the plan and I'll send the notes by tomorrow."
+        }
+      ],
+      "closingLine": "Well handled. Thanks, everyone.",
+      "closingLineTh": "จัดการได้ดี ขอบคุณทุกคน"
     }
   ]
 }

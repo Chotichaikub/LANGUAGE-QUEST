@@ -3,7 +3,7 @@
   "questId": 10,
   "questCode": "B1-OFFICE-002",
   "legacyCode": "OFFICE-003",
-  "contentVersion": 4,
+  "contentVersion": 5,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -192,6 +192,87 @@
       ],
       "sampleAnswer": "This week I've finished the customer survey. I'm working on the report now, and I'll share it with the team on Thursday.",
       "hintTh": "รูปประโยค: I've finished ... + I'm working on ... + I'll ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Grace: choose a reply or type your own.",
+      "npcCode": "MANAGER_GRACE",
+      "scenario": "After the meeting, Grace asks you to confirm the action points.",
+      "goalTh": "สรุปงานที่ได้รับและถามให้ชัด",
+      "turns": [
+        {
+          "id": "actions",
+          "npcLine": "Can you remind me what you're doing this week?",
+          "npcLineTh": "ช่วยทวนหน่อยว่าสัปดาห์นี้จะทำอะไร",
+          "hintTh": "ทวนงาน: I'll ... by ...",
+          "choices": [
+            "I'll finish the report and send it to the client by Wednesday.",
+            "This week is a week.",
+            "I did it last year."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "งานที่จะทำ",
+              "any": [
+                "i'll",
+                "i will",
+                "i'm going to"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "กำหนดเวลา",
+              "any": [
+                "by",
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "tomorrow",
+                "end of"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm going to update the budget by Friday."
+          ],
+          "sampleAnswer": "I'll finish the report and send it to the client by Wednesday."
+        },
+        {
+          "id": "clarify",
+          "npcLine": "Perfect. Anything unclear?",
+          "npcLineTh": "ดีมาก มีอะไรไม่ชัดไหม",
+          "hintTh": "ถามเพื่อความชัดเจน: Just to clarify, ...?",
+          "choices": [
+            "Just to clarify, should I copy you on the email?",
+            "No, everything is clear water.",
+            "I like emails."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามเพื่อความชัดเจน",
+              "any": [
+                "just to clarify",
+                "should i",
+                "do you mean",
+                "can i check",
+                "does that mean"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Can I check: do you want the slides too?"
+          ],
+          "sampleAnswer": "Just to clarify, should I copy you on the email?"
+        }
+      ],
+      "closingLine": "Yes, please copy me. Thanks!",
+      "closingLineTh": "ใช่ ช่วย cc มาด้วยนะ ขอบคุณ"
     }
   ]
 }

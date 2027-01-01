@@ -35,10 +35,12 @@ public sealed class CatalogEndpointTests : IDisposable
         var zones = await _anonymous.GetFromJsonAsync<List<ZoneDto>>("/api/v1/world/zones", Ct);
 
         Assert.NotNull(zones);
-        Assert.Equal(new[] { "HOME", "SCHOOL", "CITY", "TRAVEL", "OFFICE", "CAREER", "BUSINESS" }, zones.Select(z => z.ZoneCode)); // M2.2: TRAVEL, M2.4: CAREER, BUSINESS
+        Assert.Equal(new[] { "HOME", "SCHOOL", "CITY", "TRAVEL", "OFFICE", "CAREER", "BUSINESS", "COMMUNITY" }, zones.Select(z => z.ZoneCode)); // M2.2: TRAVEL, M2.4: CAREER, BUSINESS, world: COMMUNITY
         Assert.Equal(new[] { "CAREER_CENTER", "CAREER_INTERVIEW_ROOM" }, zones.Single(z => z.ZoneCode == "CAREER").Locations.Select(l => l.LocationCode));
         Assert.Equal(new[] { "BUSINESS_CLIENT_OFFICE", "BUSINESS_VENDOR_OFFICE" }, zones.Single(z => z.ZoneCode == "BUSINESS").Locations.Select(l => l.LocationCode));
         Assert.Equal(new[] { "TRAVEL_AIRPORT", "TRAVEL_HOTEL", "TRAVEL_TOUR_DESK" }, zones.Single(z => z.ZoneCode == "TRAVEL").Locations.Select(l => l.LocationCode));
+        Assert.Equal(new[] { "COMMUNITY_CLINIC", "COMMUNITY_BANK", "COMMUNITY_POST_OFFICE" }, zones.Single(z => z.ZoneCode == "COMMUNITY").Locations.Select(l => l.LocationCode));
+        Assert.Contains("SCHOOL_LIBRARY", zones.Single(z => z.ZoneCode == "SCHOOL").Locations.Select(l => l.LocationCode));
         var city = zones.Single(z => z.ZoneCode == "CITY");
         Assert.Equal("CITY_COFFEE_SHOP", city.Locations[0].LocationCode);
         Assert.Equal("Locations/City/CoffeeShop", city.Locations[0].AssetKey);
@@ -62,7 +64,7 @@ public sealed class CatalogEndpointTests : IDisposable
             var quests = await client.GetFromJsonAsync<List<QuestSummaryDto>>("/api/v1/quests", Ct);
 
             Assert.NotNull(quests);
-            Assert.Equal(58, quests.Count); // A1–C1: 53 quests + 4 checkpoints + capstone (M2.6)
+            Assert.Equal(62, quests.Count); // A1–C1: 53 quests + 4 checkpoints + capstone (M2.6) + 4 world-expansion quests
             Assert.Equal("A1-HOME-001", quests[0].QuestCode); // MVP2 codes (renamed from HOME-001 …)
             var coffee = quests.Single(q => q.QuestCode == "A1-CITY-001");
             Assert.Equal(("Available", "A1", "CITY_COFFEE_SHOP", 50, 10),
@@ -74,7 +76,7 @@ public sealed class CatalogEndpointTests : IDisposable
     }
 
     [Theory]
-    [InlineData("?levelCode=a1", 13)]
+    [InlineData("?levelCode=a1", 14)]
     [InlineData("?zoneCode=city", 8)]
     [InlineData("?zoneCode=CITY&levelCode=A2", 3)]
     [InlineData("?zoneCode=travel", 8)]
@@ -82,7 +84,8 @@ public sealed class CatalogEndpointTests : IDisposable
     [InlineData("?zoneCode=BUSINESS", 8)]
     [InlineData("?levelCode=C1", 10)]
     [InlineData("?levelCode=B2", 11)]
-    [InlineData("?languageCode=EN", 58)]
+    [InlineData("?languageCode=EN", 62)]
+    [InlineData("?zoneCode=COMMUNITY", 3)]
     [InlineData("?zoneCode=nowhere", 0)]
     public async Task Quests_can_be_filtered(string query, int expectedCount)
     {

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A1-SCHOOL-003-LIBRARY",
+  "npcCode": "LIBRARIAN_JUNE",
+  "questCode": "A1-SCHOOL-003",
+  "levelCode": "A1",
+  "title": "Borrow a Book",
+  "sortOrder": 9,
+  "startNodeId": "ask",
+  "nodes": [
+    {
+      "id": "ask",
+      "text": "Hello! Can I help you?",
+      "translationTh": "สวัสดีจ้ะ ให้ช่วยอะไรไหม",
+      "hintTh": "ขอหนังสือ: I'm looking for a book about ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, please. I'm looking for a book about animals.",
+          "translationTh": "ค่ะ กำลังหาหนังสือเกี่ยวกับสัตว์",
+          "quality": "best",
+          "feedbackTh": "ขออย่างสุภาพและบอกหัวข้อชัดเจน",
+          "next": "card"
+        },
+        {
+          "id": "b",
+          "text": "Book.",
+          "translationTh": "หนังสือ",
+          "quality": "ok",
+          "feedbackTh": "สั้นไป ลองใช้ I'm looking for a book about ...",
+          "next": "card"
+        },
+        {
+          "id": "c",
+          "text": "I am a library.",
+          "translationTh": "ฉันคือห้องสมุด",
+          "quality": "poor",
+          "feedbackTh": "ลองบอกว่ากำลังหาหนังสืออะไร",
+          "next": "ask"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "text": "Here's one. Do you have your library card?",
+      "translationTh": "นี่จ้ะ มีบัตรห้องสมุดไหม",
+      "hintTh": "ตอบ Yes, here it is.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, here it is.",
+          "translationTh": "มีค่ะ นี่ค่ะ",
+          "quality": "best",
+          "feedbackTh": "ตอบและยื่นบัตรอย่างเป็นธรรมชาติ",
+          "next": "time"
+        },
+        {
+          "id": "b",
+          "text": "No card.",
+          "translationTh": "ไม่มีบัตร",
+          "quality": "ok",
+          "feedbackTh": "ลองพูดเป็นประโยค: Sorry, I don't have it.",
+          "next": "time"
+        },
+        {
+          "id": "c",
+          "text": "Blue.",
+          "translationTh": "สีฟ้า",
+          "quality": "poor",
+          "feedbackTh": "ครูถามเรื่องบัตรห้องสมุด",
+          "next": "card"
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "text": "Great. You can keep it for two weeks.",
+      "translationTh": "เยี่ยม ยืมได้สองสัปดาห์จ้ะ",
+      "hintTh": "ขอบคุณ",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thank you very much!",
+          "translationTh": "ขอบคุณมากค่ะ",
+          "quality": "best",
+          "feedbackTh": "สุภาพ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Two weeks? OK, thanks.",
+          "translationTh": "สองสัปดาห์เหรอ โอเค ขอบคุณ",
+          "quality": "best",
+          "feedbackTh": "ทวนข้อมูลและขอบคุณ ดีมาก",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Give me more.",
+          "translationTh": "เอามาเพิ่ม",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป",
+          "next": "time"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "You're welcome. Enjoy the book!",
+      "translationTh": "ไม่เป็นไรจ้ะ อ่านให้สนุกนะ",
+      "end": true
+    }
+  ]
+}

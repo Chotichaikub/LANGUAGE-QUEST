@@ -5,10 +5,10 @@ the content validator and the API test that completes every quest A1–C1 with i
 
 | Level | Quests | Checkpoints | Steps | Role-plays | Free answers | Avg words | Max words |
 |---|---|---|---|---|---|---|---|
-| A1 | 13 | 1 | 76 | 2 | 14 | 11.9 | 17 |
-| A2 | 12 | 1 | 73 | 1 | 13 | 15.9 | 24 |
-| B1 | 12 | 1 | 73 | 1 | 13 | 26.0 | 35 |
-| B2 | 11 | 1 | 67 | 1 | 12 | 28.9 | 46 |
+| A1 | 14 | 1 | 94 | 14 | 15 | 11.7 | 17 |
+| A2 | 14 | 1 | 98 | 14 | 15 | 14.8 | 24 |
+| B1 | 13 | 1 | 91 | 13 | 14 | 25.5 | 35 |
+| B2 | 11 | 1 | 77 | 11 | 12 | 28.9 | 46 |
 | C1 | 10 | 1 | 70 | 10 | 11 | 28.6 | 41 |
 
 ## Blocking issues
@@ -19,7 +19,7 @@ None.
 
 - A1-CITY-004 order-lunch: same prompt as A1-CITY-002.
 - A1-HOME-001 introduce-yourself: same prompt as A1-CITY-004.
-- Average model-answer length does not grow with the level: 11.9, 15.9, 26.0, 28.9, 28.6
+- Average model-answer length does not grow with the level: 11.7, 14.8, 25.5, 28.9, 28.6
 
 ## Editorial checklist (MVP2 §11)
 

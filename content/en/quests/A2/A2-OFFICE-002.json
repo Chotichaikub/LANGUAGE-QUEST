@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 25,
   "questCode": "A2-OFFICE-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -178,6 +178,96 @@
       ],
       "sampleAnswer": "Hi Grace, I've finished the first draft of the poster. The final version will be ready by Thursday afternoon.",
       "hintTh": "ใช้ I've finished ... และ It will be ready by ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Grace: choose a reply or type your own.",
+      "npcCode": "MANAGER_GRACE",
+      "scenario": "Grace checks in again a few days later.",
+      "goalTh": "อัปเดตงานและบอกว่าต้องการความช่วยเหลืออะไร",
+      "turns": [
+        {
+          "id": "status",
+          "npcLine": "How's the project going now?",
+          "npcLineTh": "ตอนนี้โปรเจกต์เป็นยังไงบ้าง",
+          "hintTh": "อัปเดต: I've finished ... and I'm working on ...",
+          "choices": [
+            "I've finished the first part and I'm working on the report now.",
+            "The project is a project.",
+            "I will finish yesterday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "เสร็จแล้ว",
+              "any": [
+                "i've finished",
+                "i have finished",
+                "finished",
+                "done",
+                "completed"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "กำลังทำ",
+              "any": [
+                "i'm working on",
+                "i am working on",
+                "working on",
+                "now"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I have finished the slides and I'm working on the data."
+          ],
+          "sampleAnswer": "I've finished the first part and I'm working on the report now."
+        },
+        {
+          "id": "help",
+          "npcLine": "Great. Do you need anything?",
+          "npcLineTh": "ดีมาก ต้องการอะไรไหม",
+          "hintTh": "ขอความช่วยเหลือ: Could you check my report, please?",
+          "choices": [
+            "Could you check my report on Friday, please?",
+            "No, I'm a manager.",
+            "I need a holiday forever."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "could you",
+                "can you",
+                "would you"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "สิ่งที่ต้องการ",
+              "any": [
+                "check",
+                "help",
+                "look at",
+                "review",
+                "feedback",
+                "data",
+                "report"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Can you help me with the data?"
+          ],
+          "sampleAnswer": "Could you check my report on Friday, please?"
+        }
+      ],
+      "closingLine": "Sure, send it to me. Good work!",
+      "closingLineTh": "ได้เลย ส่งมาได้ ทำได้ดีมาก"
     }
   ]
 }

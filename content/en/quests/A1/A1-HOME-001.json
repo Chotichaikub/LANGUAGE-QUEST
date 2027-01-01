@@ -3,7 +3,7 @@
   "questId": 1,
   "questCode": "A1-HOME-001",
   "legacyCode": "HOME-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -153,6 +153,88 @@
       ],
       "sampleAnswer": "Hi, my name is Oum. I'm from Thailand. Nice to meet you!",
       "hintTh": "ทักทาย (Hi/Hello) + my name is ... / I'm ... + I'm from ..."
+    },
+    {
+      "order": 6,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam sees you again in front of the house.",
+      "goalTh": "ทักทายและบอกข้อมูลตัวเองสั้น ๆ",
+      "turns": [
+        {
+          "id": "greet",
+          "npcLine": "Hi again! How are you today?",
+          "npcLineTh": "สวัสดีอีกครั้ง วันนี้เป็นไงบ้าง",
+          "hintTh": "ตอบว่าสบายดี: I'm fine, thanks. And you?",
+          "choices": [
+            "I'm fine, thanks. And you?",
+            "My name is blue.",
+            "It's a cat."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกความรู้สึก",
+              "any": [
+                "fine",
+                "good",
+                "great",
+                "okay",
+                "ok",
+                "well",
+                "tired",
+                "happy"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "สุภาพ",
+              "any": [
+                "thanks",
+                "thank you",
+                "and you"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm good, thank you."
+          ],
+          "sampleAnswer": "I'm fine, thanks. And you?"
+        },
+        {
+          "id": "job",
+          "npcLine": "I'm great! What do you do?",
+          "npcLineTh": "สบายดี แล้วคุณทำอะไร",
+          "hintTh": "บอกอาชีพ: I'm a student / I'm a teacher.",
+          "choices": [
+            "I'm a student.",
+            "I like apples.",
+            "Yes, it is."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกอาชีพ",
+              "any": [
+                "i'm a",
+                "i am a",
+                "i'm an",
+                "i am an",
+                "i work",
+                "i study"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I work in an office."
+          ],
+          "sampleAnswer": "I'm a student."
+        }
+      ],
+      "closingLine": "Nice! See you around, neighbor.",
+      "closingLineTh": "ดีเลย แล้วเจอกันนะเพื่อนบ้าน"
     }
   ]
 }

@@ -73,12 +73,35 @@ namespace LanguageQuest.Client.Editor
                 Label(root, zone.NameEn + "\n" + zone.NameTh, new Vector3(zone.SpawnX + 3f, 2.9f, zone.SpawnZ + 2.5f), 180f, font, 0.12f);
             }
 
+            // Decoration (world expansion): a wall colour per zone, roofs that hide while the player is inside,
+            // furniture in every building and trees/lamps/benches along the roads. Placeholder primitives only.
+            var props = new PropMaterials
+            {
+                Wood = wood,
+                Stone = stone,
+                Accent = accent,
+                Metal = GetOrCreateMaterial("Metal", new Color(0.45f, 0.47f, 0.5f)),
+                Cloth = GetOrCreateMaterial("Cloth", new Color(0.97f, 0.97f, 0.97f)),
+                Leaf = GetOrCreateMaterial("Leaf", new Color(0.22f, 0.52f, 0.25f)),
+                Light = GetOrCreateMaterial("LampLight", new Color(1f, 0.93f, 0.6f)),
+                Red = GetOrCreateMaterial("PostRed", new Color(0.85f, 0.16f, 0.14f)),
+            };
+            var roofController = new GameObject("Roofs").AddComponent<RoofController>();
             foreach (var location in WorldLayout.Locations)
             {
-                BuildLocation(location, zoneRoots[location.ZoneCode], location.Code == "HOME_HOUSE" ? wall : buildingWall, wood, accent, font);
+                WorldLayout.ZoneColor(location.ZoneCode, out float wr, out float wg, out float wb);
+                WorldLayout.RoofColor(location.ZoneCode, out float rr, out float rg, out float rb);
+                var zoneWall = location.Code == "HOME_HOUSE" ? wall : GetOrCreateMaterial("Wall_" + location.ZoneCode, new Color(wr, wg, wb));
+                var roof = GetOrCreateMaterial("Roof_" + location.ZoneCode, new Color(rr, rg, rb));
+                BuildLocation(location, zoneRoots[location.ZoneCode], zoneWall, roof, roofController, props, wood, accent, font);
             }
 
-            Block("Table", zoneRoots["HOME"], new Vector3(-3.2f, 0.4f, 2.5f), new Vector3(2f, 0.8f, 1f), wood);
+            var street = new GameObject("StreetFurniture").transform;
+            street.SetParent(environment, false);
+            foreach (var prop in WorldLayout.StreetFurniture())
+            {
+                BuildProp(prop, street, props);
+            }
 
             // Movement tests near home: 15° ramp (east) and 8 steps of 0.25 m (west), each to a platform.
             var ramp = Block("Ramp_15deg", environment, new Vector3(12f, 1.035f, 10f), new Vector3(3f, 0.3f, 8f), stone);
@@ -110,6 +133,7 @@ namespace LanguageQuest.Client.Editor
             controller.skinWidth = 0.05f;
             Visual(PrimitiveType.Capsule, "Body", playerRoot.transform, new Vector3(0f, 0.9f, 0f), new Vector3(0.7f, 0.9f, 0.7f), player);
             Visual(PrimitiveType.Cube, "FacingIndicator", playerRoot.transform, new Vector3(0f, 1.45f, 0.32f), new Vector3(0.15f, 0.15f, 0.3f), accent);
+            SetReference(roofController, "player", playerRoot.transform);
             var input = playerRoot.AddComponent<InputSystemPlayerInput>();
             var playerController = playerRoot.AddComponent<PlayerController>();
             var interactor = playerRoot.AddComponent<PlayerInteractor>();
@@ -249,7 +273,58 @@ namespace LanguageQuest.Client.Editor
             Debug.Log("[Language Quest] Placed " + placed + " NPCs from " + path + ".");
         }
 
-        private static void BuildLocation(LocationLayout l, Transform zone, Material wall, Material wood, Material accent, Font font)
+        private sealed class PropMaterials
+        {
+            public Material Wood, Stone, Accent, Metal, Cloth, Leaf, Light, Red;
+        }
+
+        /// <summary>One prop of <see cref="WorldLayout"/> as primitives (art comes later).</summary>
+        private static void BuildProp(PropLayout p, Transform parent, PropMaterials m)
+        {
+            var center = new Vector3(p.X, p.Height / 2f, p.Z);
+            var size = new Vector3(p.Width, p.Height, p.Depth);
+            switch (p.Kind)
+            {
+                case "Tree":
+                    var trunk = Block("Tree", parent, new Vector3(p.X, 1f, p.Z), new Vector3(0.35f, 2f, 0.35f), m.Wood);
+                    Visual(PrimitiveType.Sphere, "Crown", trunk.transform, new Vector3(0f, 1.25f, 0f), new Vector3(p.Width / 0.35f, 1.1f, p.Depth / 0.35f), m.Leaf);
+                    break;
+                case "Lamp":
+                    var pole = Block("Lamp", parent, center, size, m.Metal);
+                    Visual(PrimitiveType.Sphere, "Light", pole.transform, new Vector3(0f, 0.55f, 0f), new Vector3(1.8f, 0.12f, 1.8f), m.Light);
+                    break;
+                case "Bed":
+                case "HospitalBed":
+                    var bed = Block(p.Kind, parent, center, size, p.Kind == "Bed" ? m.Wood : m.Metal);
+                    Visual(PrimitiveType.Cube, "Mattress", bed.transform, new Vector3(0f, 0.55f, 0f), new Vector3(0.95f, 0.2f, 0.95f), m.Cloth);
+                    break;
+                case "Shelf":
+                case "Cabinet":
+                case "Rack":
+                    Block(p.Kind, parent, center, size, m.Wood);
+                    break;
+                case "Counter":
+                    var counter = Block("Counter", parent, center, size, m.Stone);
+                    Visual(PrimitiveType.Cube, "Top", counter.transform, new Vector3(0f, 0.5f, 0f), new Vector3(1.04f, 0.06f, 1.04f), m.Wood);
+                    break;
+                case "Atm":
+                    var atm = Block("Atm", parent, new Vector3(p.X, p.Height / 2f, p.Z), new Vector3(Mathf.Min(p.Width, 0.9f), p.Height, Mathf.Min(p.Depth, 0.9f)), m.Metal);
+                    Visual(PrimitiveType.Cube, "Screen", atm.transform, new Vector3(0f, 0.2f, 0f), new Vector3(1.02f, 0.2f, 1.02f), m.Light);
+                    break;
+                case "PostBox":
+                    Block("PostBox", parent, new Vector3(p.X, p.Height / 2f, p.Z), new Vector3(Mathf.Min(p.Width, 0.8f), p.Height, Mathf.Min(p.Depth, 0.8f)), m.Red);
+                    break;
+                case "Sofa":
+                case "Bench":
+                    Block(p.Kind, parent, center, size, p.Kind == "Sofa" ? m.Accent : m.Wood);
+                    break;
+                default: // Table, Desk, Stall
+                    Block(p.Kind, parent, center, size, m.Wood);
+                    break;
+            }
+        }
+
+        private static void BuildLocation(LocationLayout l, Transform zone, Material wall, Material roofMaterial, RoofController roofs, PropMaterials props, Material wood, Material accent, Font font)
         {
             var root = new GameObject(l.Code).transform;
             root.SetParent(zone, false);
@@ -270,12 +345,24 @@ namespace LanguageQuest.Client.Editor
                 Wall(root, l, DoorSide.West, wall, h);
             }
 
-            WorldLayout.DoorPoint(l, 0.2f, out float sx, out float sz);
+            WorldLayout.DoorPoint(l, 0.5f, out float sx, out float sz); // clear of the roof overhang (0.3 m)
             float signYaw = l.Door == DoorSide.North ? 180f : l.Door == DoorSide.South ? 0f : l.Door == DoorSide.East ? 270f : 90f;
             var sign = Block("Sign", root, new Vector3(sx, h + 0.45f, sz), WorldLayout.IsNorthSouth(l.Door) ? new Vector3(3.2f, 0.9f, 0.15f) : new Vector3(0.15f, 0.9f, 3.2f), accent);
             sign.isStatic = true;
-            WorldLayout.DoorPoint(l, 0.32f, out float lx, out float lz);
+            WorldLayout.DoorPoint(l, 0.62f, out float lx, out float lz);
             Label(root, l.NameEn + "\n" + l.NameTh, new Vector3(lx, h + 0.45f, lz), signYaw, font, 0.08f);
+
+            if (!l.Open)
+            {
+                // Roof (hidden by RoofController while the player is inside, so the camera sees in).
+                var roof = Block("Roof", root, new Vector3(l.X, h + 0.1f, l.Z), new Vector3(l.Width + 0.6f, 0.2f, l.Depth + 0.6f), roofMaterial);
+                roofs.Add(l.Code, roof.GetComponent<Renderer>());
+            }
+
+            foreach (var prop in WorldLayout.Furniture(l))
+            {
+                BuildProp(prop, root, props);
+            }
 
             // Trigger area so gameplay can tell where the player is (backend Locations.LocationCode).
             Marker("Location_" + l.Code, root, l.Code, l.NameEn, new Vector3(l.X, 1f, l.Z), new Vector3(l.Width - 0.6f, 2f, l.Depth - 0.6f));

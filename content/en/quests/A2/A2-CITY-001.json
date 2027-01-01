@@ -3,7 +3,7 @@
   "questId": 7,
   "questCode": "A2-CITY-001",
   "legacyCode": "CITY-003",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -190,6 +190,97 @@
       ],
       "sampleAnswer": "Excuse me, how do I get to the train station, please?",
       "hintTh": "เริ่มด้วย Excuse me แล้วถาม How do I get to ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Joe: choose a reply or type your own.",
+      "npcCode": "LOCAL_JOE",
+      "scenario": "Joe sees you looking lost again, this time near the bank.",
+      "goalTh": "ถามทางและทวนเส้นทาง",
+      "turns": [
+        {
+          "id": "ask",
+          "npcLine": "You look lost. Can I help?",
+          "npcLineTh": "ดูเหมือนหลงทาง ให้ช่วยไหม",
+          "hintTh": "ถามทาง: Excuse me, how do I get to ...?",
+          "choices": [
+            "Yes, please. How do I get to the train station?",
+            "I'm lost my name.",
+            "It's very hot today."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามทาง",
+              "any": [
+                "how do i get to",
+                "where is",
+                "how can i get to",
+                "the way to"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "สถานที่",
+              "any": [
+                "station",
+                "bank",
+                "museum",
+                "park",
+                "hospital",
+                "post office",
+                "market",
+                "hotel",
+                "library"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Where is the bank, please?"
+          ],
+          "sampleAnswer": "Yes, please. How do I get to the train station?"
+        },
+        {
+          "id": "check",
+          "npcLine": "Go straight, then turn left at the traffic lights.",
+          "npcLineTh": "ตรงไป แล้วเลี้ยวซ้ายที่ไฟแดง",
+          "hintTh": "ทวนเส้นทาง: So, straight and then left?",
+          "choices": [
+            "So, straight and then left at the lights?",
+            "I like traffic.",
+            "Left is a word."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ทวนเส้นทาง",
+              "any": [
+                "straight",
+                "left",
+                "lights"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ถามยืนยัน",
+              "any": [
+                "so",
+                "right",
+                "is that",
+                "correct"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Go straight, then turn left, right?"
+          ],
+          "sampleAnswer": "So, straight and then left at the lights?"
+        }
+      ],
+      "closingLine": "Exactly. You can't miss it!",
+      "closingLineTh": "ใช่เลย หาไม่ยากแน่นอน"
     }
   ]
 }

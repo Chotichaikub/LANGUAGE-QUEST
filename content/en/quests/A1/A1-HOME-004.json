@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 12,
   "questCode": "A1-HOME-004",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -185,6 +185,86 @@
       ],
       "sampleAnswer": "I like playing games and listening to music. I don't like running.",
       "hintTh": "ใช้ I like + กิจกรรม และ I don't like + กิจกรรม"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam wants to plan something fun with you.",
+      "goalTh": "บอกสิ่งที่ชอบ และตอบรับคำชวน",
+      "turns": [
+        {
+          "id": "like",
+          "npcLine": "Do you like sports?",
+          "npcLineTh": "ชอบกีฬาไหม",
+          "hintTh": "ตอบ Yes, I do / No, I don't + สิ่งที่ชอบ",
+          "choices": [
+            "Yes, I do. I like football.",
+            "I am at home.",
+            "It's Monday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับ/ปฏิเสธ",
+              "any": [
+                "yes",
+                "no",
+                "i do",
+                "i don't"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "สิ่งที่ชอบ",
+              "any": [
+                "like",
+                "love",
+                "enjoy"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "No, I don't. I like music."
+          ],
+          "sampleAnswer": "Yes, I do. I like football."
+        },
+        {
+          "id": "invite",
+          "npcLine": "Let's play together on Saturday!",
+          "npcLineTh": "วันเสาร์มาเล่นด้วยกันนะ",
+          "hintTh": "ตอบรับคำชวน: Sounds great!",
+          "choices": [
+            "Sounds great! See you on Saturday.",
+            "I'm a student.",
+            "How much is it?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับ",
+              "any": [
+                "sounds great",
+                "sounds good",
+                "okay",
+                "sure",
+                "great",
+                "yes",
+                "ok",
+                "good idea"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Sure, good idea!"
+          ],
+          "sampleAnswer": "Sounds great! See you on Saturday."
+        }
+      ],
+      "closingLine": "Awesome, it's a plan!",
+      "closingLineTh": "เยี่ยม ตกลงตามนี้"
     }
   ]
 }

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-COMM-001-DOCTOR",
+  "npcCode": "DOCTOR_LEE",
+  "questCode": "A2-COMM-001",
+  "levelCode": "A2",
+  "title": "At the Clinic",
+  "sortOrder": 2,
+  "startNodeId": "what",
+  "nodes": [
+    {
+      "id": "what",
+      "text": "Hello. What seems to be the problem?",
+      "translationTh": "สวัสดีครับ มีอาการอะไรครับ",
+      "hintTh": "บอกอาการ: I have a sore throat.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I have a sore throat and a headache.",
+          "translationTh": "เจ็บคอและปวดหัวค่ะ",
+          "quality": "best",
+          "feedbackTh": "บอกอาการชัดเจน",
+          "next": "long"
+        },
+        {
+          "id": "b",
+          "text": "I'm sick.",
+          "translationTh": "ฉันป่วย",
+          "quality": "ok",
+          "feedbackTh": "ลองบอกอาการให้ชัด: I have a ...",
+          "next": "long"
+        },
+        {
+          "id": "c",
+          "text": "I'm a doctor.",
+          "translationTh": "ฉันเป็นหมอ",
+          "quality": "poor",
+          "feedbackTh": "หมอถามอาการของคุณ",
+          "next": "what"
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "text": "How long have you had it?",
+      "translationTh": "เป็นมานานแค่ไหนแล้ว",
+      "hintTh": "ใช้ For + ระยะเวลา: For two days.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "For two days.",
+          "translationTh": "สองวันแล้วค่ะ",
+          "quality": "best",
+          "feedbackTh": "ตอบด้วย for + ระยะเวลา ถูกต้อง",
+          "next": "advice"
+        },
+        {
+          "id": "b",
+          "text": "Since two days.",
+          "translationTh": "ตั้งแต่สองวัน",
+          "quality": "ok",
+          "feedbackTh": "ใช้ for กับระยะเวลา: for two days",
+          "next": "advice"
+        },
+        {
+          "id": "c",
+          "text": "Tomorrow.",
+          "translationTh": "พรุ่งนี้",
+          "quality": "poor",
+          "feedbackTh": "หมอถามว่าเป็นมานานเท่าไร",
+          "next": "long"
+        }
+      ]
+    },
+    {
+      "id": "advice",
+      "text": "It's a cold. Drink warm water and rest. Come back if you have a fever.",
+      "translationTh": "เป็นหวัดครับ ดื่มน้ำอุ่นและพักผ่อน ถ้ามีไข้ให้กลับมาใหม่",
+      "hintTh": "ทวนคำแนะนำหรือถามคำถาม",
+      "choices": [
+        {
+          "id": "a",
+          "text": "OK, warm water and rest. Can I go to school tomorrow?",
+          "translationTh": "โอเค น้ำอุ่นและพักผ่อน พรุ่งนี้ไปโรงเรียนได้ไหม",
+          "quality": "best",
+          "feedbackTh": "ทวนคำแนะนำและถามต่อ ยอดเยี่ยม",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "Thank you, doctor.",
+          "translationTh": "ขอบคุณค่ะหมอ",
+          "quality": "ok",
+          "feedbackTh": "สุภาพ ลองทวนคำแนะนำด้วย",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "I want candy.",
+          "translationTh": "อยากได้ลูกอม",
+          "quality": "poor",
+          "feedbackTh": "ไม่เกี่ยวกับคำแนะนำ",
+          "next": "advice"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "If you feel better, yes. Take care!",
+      "translationTh": "ถ้ารู้สึกดีขึ้นก็ไปได้ครับ ดูแลตัวเองนะ",
+      "end": true
+    }
+  ]
+}

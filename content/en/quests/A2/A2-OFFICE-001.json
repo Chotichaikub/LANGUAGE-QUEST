@@ -3,7 +3,7 @@
   "questId": 8,
   "questCode": "A2-OFFICE-001",
   "legacyCode": "OFFICE-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -194,6 +194,91 @@
       ],
       "sampleAnswer": "Hi, I'm Oum. I'm the new designer in the marketing team. Nice to meet you!",
       "hintTh": "ใช้ Hi, I'm ... I'm the new ... Nice to meet you."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dan: choose a reply or type your own.",
+      "npcCode": "COLLEAGUE_DAN",
+      "scenario": "At lunch on your first day, Dan chats with you.",
+      "goalTh": "แนะนำงานเดิมและถามเกี่ยวกับงาน",
+      "turns": [
+        {
+          "id": "before",
+          "npcLine": "So, what did you do before this job?",
+          "npcLineTh": "ก่อนหน้านี้ทำงานอะไร",
+          "hintTh": "ใช้ past simple: I worked as ... / I studied ...",
+          "choices": [
+            "I worked as a sales assistant for two years.",
+            "I work here now.",
+            "I like lunch."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "อดีต",
+              "any": [
+                "worked",
+                "studied",
+                "was a",
+                "was an",
+                "did",
+                "taught",
+                "ran"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I studied business at university."
+          ],
+          "sampleAnswer": "I worked as a sales assistant for two years."
+        },
+        {
+          "id": "question",
+          "npcLine": "Cool. Any questions about the team?",
+          "npcLineTh": "เยี่ยม มีคำถามเรื่องทีมไหม",
+          "hintTh": "ถามเรื่องงาน: What time do meetings start?",
+          "choices": [
+            "Yes. When is our team meeting?",
+            "No, I'm Dan.",
+            "The food is good."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตั้งคำถาม",
+              "any": [
+                "when",
+                "what time",
+                "who",
+                "where",
+                "how",
+                "what"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "เรื่องงาน",
+              "any": [
+                "meeting",
+                "team",
+                "project",
+                "work",
+                "start",
+                "manager",
+                "office"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Who is our manager?"
+          ],
+          "sampleAnswer": "Yes. When is our team meeting?"
+        }
+      ],
+      "closingLine": "Every Monday at ten. You'll like it here.",
+      "closingLineTh": "ทุกวันจันทร์สิบโมง คุณจะชอบที่นี่"
     }
   ]
 }

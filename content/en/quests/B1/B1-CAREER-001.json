@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 35,
   "questCode": "B1-CAREER-001",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -200,6 +200,102 @@
       ],
       "sampleAnswer": "One of my strengths is organisation. For example, last year I planned our class trip for 40 students and managed the budget.",
       "hintTh": "ทักษะ + For example, + สิ่งที่เคยทำ (past simple)"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Priya: choose a reply or type your own.",
+      "npcCode": "RECRUITER_PRIYA",
+      "scenario": "Priya asks you to practise your skills pitch once more.",
+      "goalTh": "บอกทักษะพร้อมตัวอย่างและสิ่งที่อยากพัฒนา",
+      "turns": [
+        {
+          "id": "skill",
+          "npcLine": "Give me one skill and a real example.",
+          "npcLineTh": "บอกทักษะหนึ่งอย่างพร้อมตัวอย่างจริง",
+          "hintTh": "ทักษะ + For example, ...",
+          "choices": [
+            "I'm good at teamwork. For example, I led a group project last term.",
+            "I have many skills.",
+            "Teamwork is a word."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ทักษะ",
+              "any": [
+                "good at",
+                "my strength",
+                "my strengths",
+                "i'm organised",
+                "i'm reliable",
+                "skill",
+                "i can"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ตัวอย่าง",
+              "any": [
+                "for example",
+                "for instance",
+                "last",
+                "once",
+                "when i"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "One of my strengths is planning. For instance, I organised our school trip."
+          ],
+          "sampleAnswer": "I'm good at teamwork. For example, I led a group project last term."
+        },
+        {
+          "id": "improve",
+          "npcLine": "And something you want to improve?",
+          "npcLineTh": "แล้วสิ่งที่อยากพัฒนาล่ะ",
+          "hintTh": "รูปประโยค: I'd like to improve ..., so I'm ...",
+          "choices": [
+            "I'd like to improve my presentation skills, so I'm taking a course.",
+            "Nothing, I'm perfect.",
+            "Improve is good."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "สิ่งที่อยากพัฒนา",
+              "any": [
+                "i'd like to improve",
+                "i want to improve",
+                "improve",
+                "get better at",
+                "work on"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "แผน",
+              "any": [
+                "so i'm",
+                "so i am",
+                "i'm taking",
+                "i'm practising",
+                "i'm practicing",
+                "course",
+                "club",
+                "practice"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I want to get better at writing, so I'm practising every week."
+          ],
+          "sampleAnswer": "I'd like to improve my presentation skills, so I'm taking a course."
+        }
+      ],
+      "closingLine": "Strong and honest. Recruiters will like that.",
+      "closingLineTh": "ชัดเจนและจริงใจ ผู้สรรหาจะชอบ"
     }
   ]
 }

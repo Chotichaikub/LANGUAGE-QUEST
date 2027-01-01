@@ -112,6 +112,7 @@ public sealed class AchievementEndpointTests : IDisposable
             (await client.PostAsJsonAsync($"/api/v1/quests/CITY-001/steps/{i + 1}/submit", answers[i], Ct)).EnsureSuccessStatusCode();
         }
 
+        await QuestPlayer.PassRolePlayAsync(client, "CITY-001", Ct);
         var response = await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct);
         return (await response.Content.ReadFromJsonAsync<QuestCompletionDto>(Ct))!;
     }

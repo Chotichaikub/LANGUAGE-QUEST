@@ -43,7 +43,7 @@ public sealed class ContentImporterTests : IDisposable
         var report = await ImportAsync();
 
         Assert.True(report.Succeeded, string.Join("; ", report.Errors));
-        Assert.Equal((58, 0, 0, 58), (report.Files, report.Created, report.Updated, report.Unchanged));
+        Assert.Equal((62, 0, 0, 62), (report.Files, report.Created, report.Updated, report.Unchanged));
     }
 
     [Fact]
@@ -53,13 +53,13 @@ public sealed class ContentImporterTests : IDisposable
 
         var refused = await ImportAsync();
         Assert.False(refused.Succeeded);
-        Assert.Contains(refused.Errors, e => e.Contains("contentVersion is still 1", StringComparison.Ordinal));
+        Assert.Contains(refused.Errors, e => e.Contains("contentVersion is still 2", StringComparison.Ordinal));
         Assert.Equal("Hello, Nice to Meet You", await TitleAsync(1));
 
-        Edit(Home001Path, n => n["contentVersion"] = 2);
+        Edit(Home001Path, n => n["contentVersion"] = n["contentVersion"]!.GetValue<int>() + 1);
         var accepted = await ImportAsync();
         Assert.True(accepted.Succeeded, string.Join("; ", accepted.Errors));
-        Assert.Equal((0, 1, 57), (accepted.Created, accepted.Updated, accepted.Unchanged));
+        Assert.Equal((0, 1, 61), (accepted.Created, accepted.Updated, accepted.Unchanged));
         Assert.Equal("Hello, Neighbor", await TitleAsync(1));
     }
 
@@ -68,8 +68,10 @@ public sealed class ContentImporterTests : IDisposable
     {
         Edit(Home001Path, n =>
         {
-            n["contentVersion"] = 2;
-            n["steps"]!.AsArray().RemoveAt(4); // drop the speaking step
+            n["contentVersion"] = n["contentVersion"]!.GetValue<int>() + 1;
+            var steps = n["steps"]!.AsArray();
+            steps.RemoveAt(4); // drop the speaking step; the role-play moves up to order 5
+            steps[4]!["order"] = 5;
         });
         var added = Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json");
         File.Copy(Home001Path, added);
@@ -87,9 +89,9 @@ public sealed class ContentImporterTests : IDisposable
         Assert.Equal((1, 1), (report.Created, report.Updated));
         await using var scope = _factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-        Assert.Equal(4, await db.QuestSteps.CountAsync(s => s.QuestId == 1, Ct));
+        Assert.Equal(5, await db.QuestSteps.CountAsync(s => s.QuestId == 1, Ct)); // 6 steps incl. the role-play, minus speaking
         Assert.Equal("A1-HOME-009", (await db.Quests.SingleAsync(q => q.QuestId == 99, Ct)).QuestCode);
-        Assert.Equal(4, await db.QuestSteps.CountAsync(s => s.QuestId == 99, Ct));
+        Assert.Equal(5, await db.QuestSteps.CountAsync(s => s.QuestId == 99, Ct));
     }
 
     [Fact]
@@ -97,7 +99,7 @@ public sealed class ContentImporterTests : IDisposable
     {
         Edit(Home001Path, n =>
         {
-            n["contentVersion"] = 2;
+            n["contentVersion"] = n["contentVersion"]!.GetValue<int>() + 1;
             n["legacyCode"] = null;
         });
         File.Move(Home001Path, Path.Combine(_root, "en", "quests", "A1", "A1-HOME-009.json"));
@@ -124,7 +126,7 @@ public sealed class ContentImporterTests : IDisposable
     {
         Edit(Home001Path, n =>
         {
-            n["contentVersion"] = 2;
+            n["contentVersion"] = n["contentVersion"]!.GetValue<int>() + 1;
             n["title"] = "Should not be saved";
         });
         Edit(Path.Combine(_root, "en", "quests", "A1", "A1-HOME-003.json"), n => n["cefrReference"] = "Z9");
@@ -170,8 +172,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(33, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(57, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 55 from content
+            Assert.Equal(37, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(61, await db.Dialogues.CountAsync(Ct)); // 2 seeded + 59 from content
             var family = await db.Dialogues.Include(d => d.Npc).SingleAsync(d => d.DialogueCode == "DLG-A1-HOME-002-FAMILY", Ct);
             Assert.Equal(("FAMILY_ANNA", 11), (family.Npc!.NpcCode, family.QuestId));
             Assert.True(await db.VocabularyEntries.AnyAsync(v => v.Word == "boarding pass", Ct));
@@ -185,8 +187,8 @@ public sealed class ContentImporterTests : IDisposable
         await using (var scope = _factory.Services.CreateAsyncScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<LanguageQuestDbContext>();
-            Assert.Equal(33, await db.Npcs.CountAsync(Ct));
-            Assert.Equal(57, await db.Dialogues.CountAsync(Ct));
+            Assert.Equal(37, await db.Npcs.CountAsync(Ct));
+            Assert.Equal(61, await db.Dialogues.CountAsync(Ct));
             Assert.Equal("Joey", (await db.Npcs.SingleAsync(n => n.NpcCode == "LOCAL_JOE", Ct)).DisplayName);
         }
     }

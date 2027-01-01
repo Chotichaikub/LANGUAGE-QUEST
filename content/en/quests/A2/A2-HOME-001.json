@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 18,
   "questCode": "A2-HOME-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -195,6 +195,89 @@
       ],
       "sampleAnswer": "Yesterday I went to the market in the morning. After that, I cooked dinner and watched a movie.",
       "hintTh": "ใช้ past simple เช่น I went ..., I had ... และ then / after that"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam asks about your weekend the next Monday.",
+      "goalTh": "เล่าเหตุการณ์ในอดีตด้วย past simple",
+      "turns": [
+        {
+          "id": "weekend",
+          "npcLine": "How was your weekend?",
+          "npcLineTh": "วันหยุดเป็นไงบ้าง",
+          "hintTh": "ใช้ past simple: It was great. I went to ...",
+          "choices": [
+            "It was great. I went to the beach with my family.",
+            "It is great. I go to the beach.",
+            "Next weekend."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ความรู้สึก (อดีต)",
+              "any": [
+                "it was",
+                "was great",
+                "was good",
+                "was fun",
+                "was nice",
+                "was okay"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "กิจกรรม (อดีต)",
+              "any": [
+                "went",
+                "visited",
+                "played",
+                "watched",
+                "saw",
+                "ate",
+                "stayed",
+                "cooked",
+                "met"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "It was good. I visited my grandma."
+          ],
+          "sampleAnswer": "It was great. I went to the beach with my family."
+        },
+        {
+          "id": "feel",
+          "npcLine": "Nice! Did you have fun?",
+          "npcLineTh": "ดีจัง สนุกไหม",
+          "hintTh": "ตอบ Yes, I did / No, I didn't + เหตุผล",
+          "choices": [
+            "Yes, I did. The weather was perfect.",
+            "Yes, I do.",
+            "I have fun tomorrow."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบด้วย did",
+              "any": [
+                "i did",
+                "i didn't",
+                "did"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "No, I didn't. It rained all day."
+          ],
+          "sampleAnswer": "Yes, I did. The weather was perfect."
+        }
+      ],
+      "closingLine": "Sounds like a lovely weekend!",
+      "closingLineTh": "ฟังดูเป็นวันหยุดที่ดีนะ"
     }
   ]
 }

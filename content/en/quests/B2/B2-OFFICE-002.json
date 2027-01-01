@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 39,
   "questCode": "B2-OFFICE-002",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B2",
@@ -191,6 +191,97 @@
       ],
       "sampleAnswer": "I understand we need to cut costs, but I'm concerned that cancelling training will hurt quality. What if we reduce the budget by half instead?",
       "hintTh": "รูปประโยค: I understand ... but ... + What if we ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dan: choose a reply or type your own.",
+      "npcCode": "COLLEAGUE_DAN",
+      "scenario": "Dan brings up another idea: skipping the user survey.",
+      "goalTh": "แย้งอย่างมืออาชีพและเสนอทางสายกลาง",
+      "turns": [
+        {
+          "id": "disagree",
+          "npcLine": "Let's skip the user survey. It takes too long.",
+          "npcLineTh": "ข้ามแบบสำรวจผู้ใช้ไปเถอะ ใช้เวลานานเกิน",
+          "hintTh": "ยอมรับ + แย้งพร้อมเหตุผล",
+          "choices": [
+            "I see why you want to save time, but the survey tells us what users really need.",
+            "No, you're wrong.",
+            "Surveys are paper."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับมุมมอง",
+              "any": [
+                "i see why",
+                "i understand",
+                "i see your point",
+                "fair point",
+                "i know"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "แย้งพร้อมเหตุผล",
+              "any": [
+                "but",
+                "however",
+                "because",
+                "users",
+                "need"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I understand, however without it we might build the wrong thing."
+          ],
+          "sampleAnswer": "I see why you want to save time, but the survey tells us what users really need."
+        },
+        {
+          "id": "compromise",
+          "npcLine": "So what do you suggest?",
+          "npcLineTh": "แล้วเสนออะไร",
+          "hintTh": "เสนอทางสายกลาง: What if we ...?",
+          "choices": [
+            "What if we run a shorter survey with just five questions?",
+            "My way only.",
+            "Do nothing."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ข้อเสนอ",
+              "any": [
+                "what if we",
+                "how about",
+                "could we",
+                "maybe we could"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "ทางสายกลาง",
+              "any": [
+                "shorter",
+                "five questions",
+                "quick",
+                "smaller",
+                "online",
+                "fewer"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "How about a quick online survey with fewer questions?"
+          ],
+          "sampleAnswer": "What if we run a shorter survey with just five questions?"
+        }
+      ],
+      "closingLine": "That could work. Let's try it.",
+      "closingLineTh": "น่าจะได้ผล ลองดูกัน"
     }
   ]
 }

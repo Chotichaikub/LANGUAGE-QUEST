@@ -3,7 +3,7 @@
   "questId": 2,
   "questCode": "A1-HOME-003",
   "legacyCode": "HOME-002",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -174,6 +174,99 @@
       ],
       "sampleAnswer": "I wake up at six. I have breakfast at seven and I go to work at eight.",
       "hintTh": "ใช้ I + กริยา + at + เวลา เช่น I wake up at six."
+    },
+    {
+      "order": 6,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Sam: choose a reply or type your own.",
+      "npcCode": "FRIEND_SAM",
+      "scenario": "Sam asks more about your weekday.",
+      "goalTh": "บอกเวลาตื่นและสิ่งที่ทำตอนเย็น",
+      "turns": [
+        {
+          "id": "wake",
+          "npcLine": "What time do you get up?",
+          "npcLineTh": "คุณตื่นกี่โมง",
+          "hintTh": "ใช้ I get up at + เวลา",
+          "choices": [
+            "I get up at six o'clock.",
+            "I am six.",
+            "I like mornings."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "กิจวัตร",
+              "any": [
+                "get up",
+                "wake up"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "เวลา",
+              "any": [
+                "o'clock",
+                "at six",
+                "at seven",
+                "at eight",
+                "at five",
+                "at nine",
+                "thirty",
+                "half past",
+                "am"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "I wake up at 7 am."
+          ],
+          "sampleAnswer": "I get up at six o'clock."
+        },
+        {
+          "id": "evening",
+          "npcLine": "And what do you do in the evening?",
+          "npcLineTh": "แล้วตอนเย็นทำอะไร",
+          "hintTh": "บอกสิ่งที่ทำ: I watch TV / I cook dinner.",
+          "choices": [
+            "I cook dinner and watch TV.",
+            "In the evening.",
+            "Yes, I am."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "กิจกรรม",
+              "any": [
+                "cook",
+                "watch",
+                "read",
+                "study",
+                "play",
+                "eat",
+                "listen",
+                "walk",
+                "do homework",
+                "go"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "ประธาน I",
+              "any": [
+                "i"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I read a book."
+          ],
+          "sampleAnswer": "I cook dinner and watch TV."
+        }
+      ],
+      "closingLine": "Sounds like a nice routine!",
+      "closingLineTh": "กิจวัตรน่ารักดีนะ"
     }
   ]
 }

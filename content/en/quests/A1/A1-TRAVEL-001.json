@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 16,
   "questCode": "A1-TRAVEL-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A1",
@@ -176,6 +176,84 @@
       ],
       "sampleAnswer": "I'm flying to Tokyo and I have one bag to check in.",
       "hintTh": "ใช้ I'm flying to + เมือง แล้วบอก I have + จำนวน + bag(s)."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Raj: choose a reply or type your own.",
+      "npcCode": "AIRPORT_RAJ",
+      "scenario": "Raj finishes your check-in.",
+      "goalTh": "ตอบเรื่องกระเป๋าและถามประตูขึ้นเครื่อง",
+      "turns": [
+        {
+          "id": "bag",
+          "npcLine": "How many bags are you checking in?",
+          "npcLineTh": "จะโหลดกระเป๋ากี่ใบครับ",
+          "hintTh": "บอกจำนวน: One bag.",
+          "choices": [
+            "Just one bag.",
+            "I'm from Bangkok.",
+            "Yes, I like it."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "จำนวน",
+              "any": [
+                "one",
+                "two",
+                "three",
+                "no bags",
+                "1",
+                "2"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "กระเป๋า",
+              "any": [
+                "bag",
+                "bags",
+                "suitcase"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Two bags, please."
+          ],
+          "sampleAnswer": "Just one bag."
+        },
+        {
+          "id": "gate",
+          "npcLine": "Here's your boarding pass.",
+          "npcLineTh": "นี่บัตรขึ้นเครื่องครับ",
+          "hintTh": "ถามประตู: Which gate is it?",
+          "choices": [
+            "Thank you. Which gate is it?",
+            "I'm hungry.",
+            "Nice to meet you, too."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามประตู",
+              "any": [
+                "which gate",
+                "what gate",
+                "where is the gate",
+                "gate"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Where is the gate?"
+          ],
+          "sampleAnswer": "Thank you. Which gate is it?"
+        }
+      ],
+      "closingLine": "Gate twelve. Have a good flight!",
+      "closingLineTh": "ประตู 12 ครับ เดินทางปลอดภัย"
     }
   ]
 }

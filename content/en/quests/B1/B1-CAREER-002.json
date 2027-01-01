@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 36,
   "questCode": "B1-CAREER-002",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -195,6 +195,88 @@
       ],
       "sampleAnswer": "I have a year of customer service experience and I'm very reliable. For example, I never missed a shift at the cafe, so I think I'd be a good fit for this role.",
       "hintTh": "คุณสมบัติ + ตัวอย่าง + เชื่อมกับงานนี้"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Owen: choose a reply or type your own.",
+      "npcCode": "INTERVIEWER_OWEN",
+      "scenario": "Owen asks two more interview questions.",
+      "goalTh": "ตอบเรื่องความยืดหยุ่นและถามคำถามกลับ",
+      "turns": [
+        {
+          "id": "weekend",
+          "npcLine": "The job includes some weekends. Is that OK for you?",
+          "npcLineTh": "งานนี้มีวันหยุดสุดสัปดาห์บ้าง โอเคไหม",
+          "hintTh": "ตอบชัดพร้อมเงื่อนไขถ้ามี",
+          "choices": [
+            "Yes, that's fine, as long as I know the schedule in advance.",
+            "I don't know what a weekend is.",
+            "Weekends are fun."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตอบรับ",
+              "any": [
+                "yes",
+                "that's fine",
+                "no problem",
+                "that works",
+                "okay"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เงื่อนไข/รายละเอียด",
+              "any": [
+                "as long as",
+                "in advance",
+                "schedule",
+                "if",
+                "but"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "No problem, if I get the schedule early."
+          ],
+          "sampleAnswer": "Yes, that's fine, as long as I know the schedule in advance."
+        },
+        {
+          "id": "ask",
+          "npcLine": "Great. Do you have any questions for me?",
+          "npcLineTh": "ดีมาก มีคำถามถามผมไหม",
+          "hintTh": "ถามเรื่องงาน: What does a typical day look like?",
+          "choices": [
+            "Yes, what does a typical day look like in this role?",
+            "No, goodbye.",
+            "How old are you?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "คำถามเรื่องงาน",
+              "any": [
+                "typical day",
+                "training",
+                "team",
+                "this role",
+                "the job",
+                "responsibilities",
+                "next step"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Is there any training for new staff?"
+          ],
+          "sampleAnswer": "Yes, what does a typical day look like in this role?"
+        }
+      ],
+      "closingLine": "Good question. We'll be in touch soon.",
+      "closingLineTh": "คำถามดีมาก จะติดต่อกลับเร็ว ๆ นี้"
     }
   ]
 }

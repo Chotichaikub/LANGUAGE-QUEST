@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 32,
   "questCode": "B1-SCHOOL-001",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -187,6 +187,93 @@
       ],
       "sampleAnswer": "In my opinion, schools should start later because teenagers need more sleep. Also, students would concentrate better in class.",
       "hintTh": "ความเห็น + because ... + Also, ..."
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Ms. Kim: choose a reply or type your own.",
+      "npcCode": "TEACHER_KIM",
+      "scenario": "Ms. Kim continues the debate with a new topic: school uniforms.",
+      "goalTh": "ให้ความเห็นพร้อมเหตุผลและแย้งอย่างสุภาพ",
+      "turns": [
+        {
+          "id": "opinion",
+          "npcLine": "Should students wear school uniforms?",
+          "npcLineTh": "นักเรียนควรใส่ชุดนักเรียนไหม",
+          "hintTh": "รูปประโยค: In my opinion, ... because ...",
+          "choices": [
+            "In my opinion, uniforms are a good idea because everyone looks equal.",
+            "Uniforms are clothes.",
+            "I wear shoes."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกความเห็น",
+              "any": [
+                "in my opinion",
+                "i think",
+                "i believe",
+                "personally",
+                "i feel"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "เหตุผล",
+              "any": [
+                "because",
+                "since",
+                "as"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I think uniforms are bad because they are expensive."
+          ],
+          "sampleAnswer": "In my opinion, uniforms are a good idea because everyone looks equal."
+        },
+        {
+          "id": "counter",
+          "npcLine": "Some people say uniforms stop students being creative.",
+          "npcLineTh": "บางคนบอกว่าชุดนักเรียนทำให้ไม่มีความคิดสร้างสรรค์",
+          "hintTh": "ยอมรับแล้วแย้ง: That's a fair point, but ...",
+          "choices": [
+            "That's a fair point, but students can be creative in other ways.",
+            "That's stupid.",
+            "Creative is a long word."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ยอมรับ",
+              "any": [
+                "fair point",
+                "i see your point",
+                "that's true",
+                "i understand",
+                "i partly agree"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "แย้ง",
+              "any": [
+                "but",
+                "however",
+                "on the other hand"
+              ],
+              "dimension": "grammar"
+            }
+          ],
+          "acceptedAnswers": [
+            "I see your point, however creativity is not only about clothes."
+          ],
+          "sampleAnswer": "That's a fair point, but students can be creative in other ways."
+        }
+      ],
+      "closingLine": "Well argued! Great discussion today.",
+      "closingLineTh": "ให้เหตุผลได้ดีมาก วันนี้อภิปรายสนุก"
     }
   ]
 }

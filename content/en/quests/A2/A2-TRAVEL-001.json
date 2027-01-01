@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 23,
   "questCode": "A2-TRAVEL-001",
-  "contentVersion": 2,
+  "contentVersion": 3,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -186,6 +186,92 @@
       ],
       "sampleAnswer": "Hello, I'd like to change my reservation, please. Could I move it to the 8th to the 10th?",
       "hintTh": "ใช้ I'd like to change my reservation. Could I move it to ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Emma: choose a reply or type your own.",
+      "npcCode": "RECEPTION_EMMA",
+      "scenario": "Emma calls you back about your new dates.",
+      "goalTh": "ยืนยันวันที่และถามเรื่องราคา",
+      "turns": [
+        {
+          "id": "dates",
+          "npcLine": "I can move your booking. Which dates would you like?",
+          "npcLineTh": "เปลี่ยนการจองได้ค่ะ ต้องการวันไหน",
+          "hintTh": "บอกวันที่: From the 10th to the 12th, please.",
+          "choices": [
+            "From the 10th to the 12th of May, please.",
+            "I like May.",
+            "I'm in room 305 yesterday."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ช่วงวันที่",
+              "any": [
+                "from",
+                "to",
+                "until",
+                "till"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "วันที่",
+              "any": [
+                "10th",
+                "12th",
+                "1st",
+                "2nd",
+                "3rd",
+                "th",
+                "monday",
+                "friday",
+                "may",
+                "june",
+                "july"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "From Monday to Wednesday, please."
+          ],
+          "sampleAnswer": "From the 10th to the 12th of May, please."
+        },
+        {
+          "id": "cost",
+          "npcLine": "Done. Is there anything else?",
+          "npcLineTh": "เรียบร้อยค่ะ มีอะไรอีกไหม",
+          "hintTh": "ถามค่าใช้จ่าย: Is there an extra charge?",
+          "choices": [
+            "Is there an extra charge for the change?",
+            "No, I'm Emma.",
+            "The room is nice."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามค่าใช้จ่าย",
+              "any": [
+                "extra charge",
+                "cost",
+                "how much",
+                "fee",
+                "pay more",
+                "price"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Do I need to pay more?"
+          ],
+          "sampleAnswer": "Is there an extra charge for the change?"
+        }
+      ],
+      "closingLine": "No, there's no extra charge. See you soon!",
+      "closingLineTh": "ไม่มีค่าใช้จ่ายเพิ่มค่ะ แล้วพบกัน"
     }
   ]
 }

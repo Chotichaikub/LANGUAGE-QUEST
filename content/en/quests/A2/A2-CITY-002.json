@@ -3,7 +3,7 @@
   "questId": 6,
   "questCode": "A2-CITY-002",
   "legacyCode": "CITY-002",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -185,6 +185,95 @@
       ],
       "sampleAnswer": "This shirt is too big. Do you have a smaller one in blue?",
       "hintTh": "ใช้ Do you have a smaller/bigger one? หรือ Do you have it in + สี?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Linda: choose a reply or type your own.",
+      "npcCode": "SHOP_LINDA",
+      "scenario": "You try on a shirt and it doesn't fit.",
+      "goalTh": "บอกว่าไซซ์ไม่พอดีและขอเปลี่ยน",
+      "turns": [
+        {
+          "id": "fit",
+          "npcLine": "How is the shirt?",
+          "npcLineTh": "เสื้อเป็นยังไงบ้างคะ",
+          "hintTh": "บอกปัญหาไซซ์: It's too small / too big.",
+          "choices": [
+            "It's too small. Do you have a bigger size?",
+            "It's Tuesday.",
+            "I'm a shirt."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกปัญหา",
+              "any": [
+                "too small",
+                "too big",
+                "too tight",
+                "too long",
+                "too short",
+                "doesn't fit"
+              ],
+              "dimension": "vocabulary"
+            },
+            {
+              "labelTh": "ขอไซซ์อื่น",
+              "any": [
+                "bigger",
+                "smaller",
+                "larger",
+                "another size",
+                "medium",
+                "large",
+                "size"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "It doesn't fit. Can I try a medium?"
+          ],
+          "sampleAnswer": "It's too small. Do you have a bigger size?"
+        },
+        {
+          "id": "pay",
+          "npcLine": "Here's a large. Would you like it?",
+          "npcLineTh": "นี่ไซซ์ L ค่ะ เอาไหมคะ",
+          "hintTh": "ตอบรับและถามราคา: Yes, I'll take it. How much is it?",
+          "choices": [
+            "Yes, I'll take it. How much is it?",
+            "No, I'm fine, thanks, bye.",
+            "The weather is nice."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ตัดสินใจซื้อ",
+              "any": [
+                "i'll take it",
+                "i will take it",
+                "yes",
+                "i'd like it"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ถามราคา",
+              "any": [
+                "how much"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Yes, please. How much does it cost?"
+          ],
+          "sampleAnswer": "Yes, I'll take it. How much is it?"
+        }
+      ],
+      "closingLine": "It's twenty dollars. Great choice!",
+      "closingLineTh": "ยี่สิบดอลลาร์ค่ะ เลือกได้ดีมาก"
     }
   ]
 }

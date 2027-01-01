@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 28,
   "questCode": "B1-CITY-001",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "B1",
@@ -214,6 +214,97 @@
       ],
       "sampleAnswer": "Excuse me, I'm afraid there's a mistake with my booking. I booked Friday and Saturday night, but it says Sunday. Could you change it, please?",
       "hintTh": "บอกปัญหา + รายละเอียดวัน + ขอทางแก้ด้วย Could you ...?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Rita: choose a reply or type your own.",
+      "npcCode": "BOOKING_RITA",
+      "scenario": "On the night of the dinner, Rita checks your group in.",
+      "goalTh": "แจ้งการเปลี่ยนแปลงและขอสิ่งที่ต้องการ",
+      "turns": [
+        {
+          "id": "change",
+          "npcLine": "Welcome back! Table for six on the terrace?",
+          "npcLineTh": "ยินดีต้อนรับกลับมา โต๊ะหกที่ที่ระเบียงใช่ไหม",
+          "hintTh": "แจ้งจำนวนคนที่เปลี่ยน: Actually, there are now ... of us.",
+          "choices": [
+            "Actually, there are seven of us now. Is that possible?",
+            "Six is a number.",
+            "I like terraces."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "แจ้งการเปลี่ยนแปลง",
+              "any": [
+                "actually",
+                "now",
+                "instead",
+                "one more",
+                "change"
+              ],
+              "dimension": "taskCompletion"
+            },
+            {
+              "labelTh": "ถามความเป็นไปได้",
+              "any": [
+                "is that possible",
+                "is that ok",
+                "can you",
+                "could you",
+                "would that be"
+              ],
+              "dimension": "pragmatics"
+            }
+          ],
+          "acceptedAnswers": [
+            "Actually, one more friend is coming. Could you add a chair?"
+          ],
+          "sampleAnswer": "Actually, there are seven of us now. Is that possible?"
+        },
+        {
+          "id": "cake",
+          "npcLine": "No problem. Anything else for the birthday?",
+          "npcLineTh": "ไม่มีปัญหา มีอะไรอีกไหมสำหรับวันเกิด",
+          "hintTh": "ขออย่างสุภาพ: Would it be possible to ...?",
+          "choices": [
+            "Would it be possible to bring out the cake after dinner?",
+            "Happy birthday to me.",
+            "The cake is big."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ขออย่างสุภาพ",
+              "any": [
+                "would it be possible",
+                "could you",
+                "can you",
+                "would you mind"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "คำขอ",
+              "any": [
+                "cake",
+                "candles",
+                "song",
+                "after dinner",
+                "music",
+                "dessert"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "Could you bring candles with the dessert?"
+          ],
+          "sampleAnswer": "Would it be possible to bring out the cake after dinner?"
+        }
+      ],
+      "closingLine": "Of course. Have a wonderful celebration!",
+      "closingLineTh": "ได้เลยค่ะ ขอให้สนุกกับงานฉลองนะ"
     }
   ]
 }

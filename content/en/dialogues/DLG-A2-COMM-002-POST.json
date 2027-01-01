@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "dialogueCode": "DLG-A2-COMM-002-POST",
+  "npcCode": "POSTAL_ROSA",
+  "questCode": "A2-COMM-002",
+  "levelCode": "A2",
+  "title": "Send a Parcel",
+  "sortOrder": 3,
+  "startNodeId": "send",
+  "nodes": [
+    {
+      "id": "send",
+      "text": "Good morning. What would you like to send?",
+      "translationTh": "อรุณสวัสดิ์ค่ะ จะส่งอะไรคะ",
+      "hintTh": "บอกของและปลายทาง: I'd like to send this parcel to ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'd like to send this parcel to Japan, please.",
+          "translationTh": "อยากส่งพัสดุนี้ไปญี่ปุ่นค่ะ",
+          "quality": "best",
+          "feedbackTh": "บอกของและปลายทางครบ",
+          "next": "option"
+        },
+        {
+          "id": "b",
+          "text": "Parcel. Japan.",
+          "translationTh": "พัสดุ ญี่ปุ่น",
+          "quality": "ok",
+          "feedbackTh": "ลองพูดเป็นประโยค: I'd like to send ...",
+          "next": "option"
+        },
+        {
+          "id": "c",
+          "text": "I'm from Japan.",
+          "translationTh": "ฉันมาจากญี่ปุ่น",
+          "quality": "poor",
+          "feedbackTh": "เจ้าหน้าที่ถามว่าจะส่งอะไร",
+          "next": "send"
+        }
+      ]
+    },
+    {
+      "id": "option",
+      "text": "Standard takes ten days. Express takes three days, but it's more expensive.",
+      "translationTh": "แบบธรรมดาสิบวัน แบบด่วนสามวันแต่แพงกว่า",
+      "hintTh": "เลือกพร้อมเหตุผล: I'll take express because ...",
+      "choices": [
+        {
+          "id": "a",
+          "text": "I'll take express because the birthday is next week.",
+          "translationTh": "เอาแบบด่วนค่ะ เพราะวันเกิดสัปดาห์หน้า",
+          "quality": "best",
+          "feedbackTh": "เลือกพร้อมเหตุผลด้วย because",
+          "next": "price"
+        },
+        {
+          "id": "b",
+          "text": "Standard, please.",
+          "translationTh": "แบบธรรมดาค่ะ",
+          "quality": "ok",
+          "feedbackTh": "เลือกได้ ลองบอกเหตุผลด้วย",
+          "next": "price"
+        },
+        {
+          "id": "c",
+          "text": "Ten days is a number.",
+          "translationTh": "สิบวันคือตัวเลข",
+          "quality": "poor",
+          "feedbackTh": "ลองเลือกว่าแบบไหน",
+          "next": "option"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "text": "OK. Anything else?",
+      "translationTh": "ได้ค่ะ มีอะไรอีกไหม",
+      "hintTh": "ถามราคา: How much is it?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "How much is it, please?",
+          "translationTh": "ราคาเท่าไรคะ",
+          "quality": "best",
+          "feedbackTh": "ถามราคาอย่างสุภาพ",
+          "next": "bye"
+        },
+        {
+          "id": "b",
+          "text": "How much does it cost to send it express?",
+          "translationTh": "ส่งด่วนราคาเท่าไร",
+          "quality": "best",
+          "feedbackTh": "ถามราคาชัดเจน",
+          "next": "bye"
+        },
+        {
+          "id": "c",
+          "text": "Give it fast.",
+          "translationTh": "ส่งเร็ว ๆ",
+          "quality": "poor",
+          "feedbackTh": "ห้วนเกินไป",
+          "next": "price"
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "text": "That's twenty-five dollars. It'll arrive on Friday.",
+      "translationTh": "25 ดอลลาร์ค่ะ จะถึงวันศุกร์",
+      "end": true
+    }
+  ]
+}

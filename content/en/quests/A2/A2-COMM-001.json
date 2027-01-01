@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "questId": 60,
+  "questCode": "A2-COMM-001",
+  "contentVersion": 1,
+  "status": "ready",
+  "languageCode": "en",
+  "cefrReference": "A2",
+  "zoneCode": "COMMUNITY",
+  "locationCode": "COMMUNITY_CLINIC",
+  "questType": "Speaking",
+  "title": "See a Doctor",
+  "description": "Describe how you feel and understand simple advice.",
+  "scenario": {
+    "location": "Clinic",
+    "npcRole": "Doctor",
+    "npcCode": "DOCTOR_LEE",
+    "context": "You have had a sore throat for two days and visit the clinic."
+  },
+  "objectives": [
+    "Describe symptoms and how long you have had them",
+    "Understand the doctor's advice",
+    "Ask a simple question"
+  ],
+  "skills": [
+    "Speaking",
+    "Listening",
+    "Vocabulary"
+  ],
+  "prerequisites": [
+    "A1-CITY-004"
+  ],
+  "estimatedMinutes": 7,
+  "isCheckpoint": false,
+  "rewards": {
+    "exp": 80,
+    "coins": 15
+  },
+  "sortOrder": 1,
+  "steps": [
+    {
+      "order": 1,
+      "id": "talk",
+      "type": "GuidedDialogue",
+      "instruction": "Talk with Dr. Lee.",
+      "npcCode": "DOCTOR_LEE",
+      "dialogueCode": "DLG-A2-COMM-001-DOCTOR"
+    },
+    {
+      "order": 2,
+      "id": "learn-words",
+      "type": "LearnVocabulary",
+      "instruction": "Learn words for feeling unwell.",
+      "words": [
+        {
+          "word": "sore throat",
+          "meaningTh": "เจ็บคอ",
+          "example": "I have a sore throat."
+        },
+        {
+          "word": "headache",
+          "meaningTh": "ปวดหัว",
+          "example": "She has a headache."
+        },
+        {
+          "word": "cough",
+          "meaningTh": "ไอ",
+          "example": "I have a bad cough."
+        },
+        {
+          "word": "fever",
+          "meaningTh": "ไข้",
+          "example": "Do you have a fever?"
+        },
+        {
+          "word": "rest",
+          "meaningTh": "พักผ่อน",
+          "example": "You need to rest."
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "match-words",
+      "type": "MatchVocabulary",
+      "instruction": "Match each word with its meaning.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "sore throat",
+          "right": "เจ็บคอ"
+        },
+        {
+          "id": "p2",
+          "left": "headache",
+          "right": "ปวดหัว"
+        },
+        {
+          "id": "p3",
+          "left": "cough",
+          "right": "ไอ"
+        },
+        {
+          "id": "p4",
+          "left": "rest",
+          "right": "พักผ่อน"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "read-label",
+      "type": "ReadAndAnswer",
+      "instruction": "Read the clinic note and answer.",
+      "question": "Note: \"Drink lots of water. Rest for two days. Come back if the cough is worse after three days.\" When should you come back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tomorrow"
+        },
+        {
+          "id": "b",
+          "text": "If the cough is worse after three days"
+        },
+        {
+          "id": "c",
+          "text": "After one week"
+        }
+      ],
+      "correctOptionId": "b",
+      "mistakeType": "Comprehension",
+      "hintTh": "ดูประโยค Come back if ..."
+    },
+    {
+      "order": 5,
+      "id": "arrange-sentence",
+      "type": "ArrangeSentence",
+      "instruction": "Put the words in the right order.",
+      "sentence": "I have had a cough for three days.",
+      "hintTh": "I have had + อาการ + for + ระยะเวลา"
+    },
+    {
+      "order": 6,
+      "id": "describe",
+      "type": "SpeakResponse",
+      "instruction": "Tell the doctor how you feel (say it or type it).",
+      "prompt": "You have a stomachache since yesterday.",
+      "allowTextFallback": true,
+      "requiredConcepts": [
+        {
+          "labelTh": "อาการ",
+          "any": [
+            "stomachache",
+            "stomach ache",
+            "my stomach hurts",
+            "pain",
+            "hurts"
+          ],
+          "dimension": "vocabulary"
+        },
+        {
+          "labelTh": "ระยะเวลา",
+          "any": [
+            "since yesterday",
+            "for one day",
+            "for a day",
+            "yesterday",
+            "since"
+          ],
+          "dimension": "grammar"
+        }
+      ],
+      "acceptedAnswers": [
+        "I have a stomachache since yesterday.",
+        "My stomach hurts. It started yesterday."
+      ],
+      "sampleAnswer": "I have a stomachache. It started yesterday.",
+      "hintTh": "อาการ + since / for + เวลา"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Dr. Lee: choose a reply or type your own.",
+      "npcCode": "DOCTOR_LEE",
+      "scenario": "Two days later you come back for a check-up.",
+      "goalTh": "บอกว่ารู้สึกดีขึ้นไหม และถามคำแนะนำ",
+      "turns": [
+        {
+          "id": "better",
+          "npcLine": "How are you feeling now?",
+          "npcLineTh": "ตอนนี้รู้สึกยังไงบ้างครับ",
+          "hintTh": "บอกความรู้สึก: I feel better, but ...",
+          "choices": [
+            "I feel better, but I still have a little cough.",
+            "I am a cough.",
+            "I feel tomorrow."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "บอกความรู้สึก",
+              "any": [
+                "i feel",
+                "i'm feeling",
+                "i am feeling",
+                "better",
+                "worse"
+              ],
+              "dimension": "taskCompletion"
+            }
+          ],
+          "acceptedAnswers": [
+            "I'm feeling much better, thanks."
+          ],
+          "sampleAnswer": "I feel better, but I still have a little cough."
+        },
+        {
+          "id": "question",
+          "npcLine": "Good. Do you have any questions?",
+          "npcLineTh": "ดีครับ มีคำถามไหม",
+          "hintTh": "ถามคำแนะนำ: Can I play sports?",
+          "choices": [
+            "Yes. Can I play football this weekend?",
+            "No, I'm fine, doctor, doctor.",
+            "What is your name?"
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถาม",
+              "any": [
+                "can i",
+                "should i",
+                "is it ok",
+                "may i"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "กิจกรรม",
+              "any": [
+                "play",
+                "sports",
+                "football",
+                "swim",
+                "school",
+                "run",
+                "go"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Should I go to school tomorrow?"
+          ],
+          "sampleAnswer": "Yes. Can I play football this weekend?"
+        }
+      ],
+      "closingLine": "Yes, if you feel well. Get well soon!",
+      "closingLineTh": "ได้ครับ ถ้ารู้สึกสบายดี หายไว ๆ นะ"
+    }
+  ]
+}

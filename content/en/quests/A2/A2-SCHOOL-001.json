@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "questId": 21,
   "questCode": "A2-SCHOOL-001",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "status": "ready",
   "languageCode": "en",
   "cefrReference": "A2",
@@ -181,6 +181,94 @@
       ],
       "sampleAnswer": "Excuse me, Ms. Kim. What does 'deadline' mean?",
       "hintTh": "ใช้ Excuse me, what does ... mean?"
+    },
+    {
+      "order": 7,
+      "id": "roleplay",
+      "type": "RolePlay",
+      "instruction": "Role-play with Ms. Kim: choose a reply or type your own.",
+      "npcCode": "TEACHER_KIM",
+      "scenario": "You stay after class to ask Ms. Kim about the test.",
+      "goalTh": "ถามรายละเอียดการสอบอย่างสุภาพ",
+      "turns": [
+        {
+          "id": "when",
+          "npcLine": "Yes? How can I help?",
+          "npcLineTh": "มีอะไรจ๊ะ",
+          "hintTh": "ถามอย่างสุภาพ: Could you tell me when the test is?",
+          "choices": [
+            "Could you tell me when the test is, please?",
+            "I am a test.",
+            "I'm hungry now."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามอย่างสุภาพ",
+              "any": [
+                "could you tell me",
+                "can you tell me",
+                "excuse me",
+                "could you"
+              ],
+              "dimension": "pragmatics"
+            },
+            {
+              "labelTh": "เรื่องสอบ",
+              "any": [
+                "test",
+                "exam",
+                "quiz"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Excuse me, when is the exam?"
+          ],
+          "sampleAnswer": "Could you tell me when the test is, please?"
+        },
+        {
+          "id": "study",
+          "npcLine": "It's next Friday.",
+          "npcLineTh": "วันศุกร์หน้าจ้ะ",
+          "hintTh": "ถามว่าควรอ่านอะไร: What should I study?",
+          "choices": [
+            "Thank you. What should I study for it?",
+            "Friday is my day.",
+            "I don't like Fridays."
+          ],
+          "requiredConcepts": [
+            {
+              "labelTh": "ถามคำแนะนำ",
+              "any": [
+                "what should i",
+                "should i",
+                "which",
+                "what do i need"
+              ],
+              "dimension": "grammar"
+            },
+            {
+              "labelTh": "เรื่องเรียน",
+              "any": [
+                "study",
+                "read",
+                "review",
+                "learn",
+                "practise",
+                "practice"
+              ],
+              "dimension": "vocabulary"
+            }
+          ],
+          "acceptedAnswers": [
+            "Which chapters should I review?"
+          ],
+          "sampleAnswer": "Thank you. What should I study for it?"
+        }
+      ],
+      "closingLine": "Chapters three and four. Good luck!",
+      "closingLineTh": "บทที่ 3 และ 4 จ้ะ โชคดีนะ"
     }
   ]
 }

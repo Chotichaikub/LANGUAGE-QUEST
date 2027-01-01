@@ -47,6 +47,7 @@ public sealed class QaScenarioTests
             Assert.Equal(("InProgress", 3), (detail.Status, detail.CurrentStepOrder));
             await Submit(second, 3, new SubmitStepRequest(null, "b", null));
             await Submit(second, 4, new SubmitStepRequest(null, null, "Can I have a large coffee to go, please?"));
+            await QuestPlayer.PassRolePlayAsync(second, "CITY-001", Ct);
             (await second.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct)).EnsureSuccessStatusCode();
         }
 
@@ -154,6 +155,8 @@ public sealed class QaScenarioTests
 
     private static async Task<QuestCompletionDto> Complete(HttpClient client)
     {
+        var current = (await client.GetFromJsonAsync<QuestDetailDto>("/api/v1/quests/CITY-001", Ct))!;
+        if (current.Status == "InProgress" && current.CurrentStepOrder == current.Steps.Count) await QuestPlayer.PassRolePlayAsync(client, "CITY-001", Ct);
         var response = await client.PostAsync("/api/v1/quests/CITY-001/complete", null, Ct);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<QuestCompletionDto>(Ct))!;
